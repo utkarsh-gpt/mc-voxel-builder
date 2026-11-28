@@ -606,7 +606,10 @@ REGISTRY = {"window_grid": window_grid, "opening_trim": opening_trim, "plinth": 
 # DEFAULT runs unless STENCIL_TEMPLATES says otherwise; FLAGGED only with STENCIL_TEMPLATES=all or by name.
 import templates_v2b as TVB
 REGISTRY.update(TVB.REGISTRY_B)
-FLAGGED = set(TVB.REGISTRY_B)
+# Opus q4/q5 (fd-work/templates-impl/opus): roof_skin + finial pass D3-D8 on all four subjects -> default; plinth (mosque D6 17.0),
+# roof_revolve (rapunzel D6 19.2, cathedral 11.0) and opening_trim (cathedral D6 +19 over its per-line opening baseline) and
+# the whole second batch (too little evidence / D5 misses) stay flagged until they pass on every subject.
+FLAGGED = set(TVB.REGISTRY_B) | {"plinth", "roof_revolve", "opening_trim"}
 def enabled():
     v = os.environ.get("STENCIL_TEMPLATES", "default").strip()
     if v in ("", "default"): return [n for n in REGISTRY if n not in FLAGGED]

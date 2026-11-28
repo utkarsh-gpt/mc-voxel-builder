@@ -4,6 +4,11 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 import stamp_v2 as SV, template_gallery as TG
 
+import pytest
+@pytest.fixture(autouse=True)
+def _all_templates(monkeypatch):   # unit tests cover the flagged templates too (scoped: no leak into other modules)
+    monkeypatch.setenv("STENCIL_TEMPLATES", "all")
+
 def _stamp(occ, P, feats=()):
     res = SV.stamp(occ.copy(), list(feats), P, log=lambda *a, **k: None)
     return res[0], res[1]["counts"], res[4], res[3], res[2], (res[5] if len(res) > 5 else {})

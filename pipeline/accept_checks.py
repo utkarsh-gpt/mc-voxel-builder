@@ -13,6 +13,8 @@ Per template (from out/combined/{a}_v2_cells.json, written by run_combined):
                 no such variant: reported as material_limited)
                 window_grid = glass cells / ring cells of each band row (>= 60%)
                 opening_trim = stamped / matched openings (100%)
+      opening_trim D6 baseline: max(subject, opening glass, the openings' sill / head / jamb lines'
+      own mismatch, each line weighted by the share of trim cells lining it)
 D8 (determinism + runtime) is measured by running the subject twice (tools in fd-work), not here."""
 import collections, json, sys
 import numpy as np
@@ -21,6 +23,29 @@ STAIR = "stairs"
 def _blocks(a):
     d = json.load(open(f"art/final/{a}_mc_blocks.json")); pal = d["palette"]
     return d, {(v["x"], v["y"], v["z"]): pal[v["b"]] for v in d["voxels"]}
+
+def _opening_edges(TF):
+    """each detected window's rectangle edges as separate lines, one cell outside the glass in its face plane:
+    {"sill": cells, "head": cells, "jamb": cells} plus the openings' (lo, hi, h-axis) boxes to classify trim cells by line"""
+    E = {"sill": set(), "head": set(), "jamb": set()}; boxes = []
+    for f in TF:
+        g = f.get("glass_cells") or []
+        if f.get("kind") != "window" or str(f.get("template", "")).startswith(("window_grid", "v2")) or not g: continue
+        a = np.array(g); lo, hi = a.min(0), a.max(0)
+        h = 0 if hi[0] - lo[0] >= hi[2] - lo[2] else 2; nrm = 2 - h; nv = int(round(a[:, nrm].mean()))
+        def P(u, y): p = [0, y, 0]; p[h] = u; p[nrm] = nv; return tuple(p)
+        for u in range(lo[h], hi[h] + 1): E["sill"].add(P(u, lo[1] - 1)); E["head"].add(P(u, hi[1] + 1))
+        for y in range(lo[1], hi[1] + 1): E["jamb"].add(P(lo[h] - 1, y)); E["jamb"].add(P(hi[h] + 1, y))
+        boxes.append((lo, hi, h))
+    return E, boxes
+
+def _line_of(p, boxes):
+    """which edge line of the nearest opening a trim cell lines: below its glass = sill, above = head, beside = jamb"""
+    best = None
+    for lo, hi, h in boxes:
+        du = max(lo[h] - p[h], 0, p[h] - hi[h]); dy = max(lo[1] - p[1], 0, p[1] - hi[1]); d = du + dy
+        if best is None or d < best[0]: best = (d, "sill" if p[1] < lo[1] else "head" if p[1] > hi[1] else "jamb")
+    return best[1] if best else "jamb"
 
 def _sym(cells, size, ax, span=None):
     """share of cells whose mirror (about the subject's bounding-box centre on axis ax) is also a cell"""
@@ -72,7 +97,11 @@ def check(n):
             tc = [p for p in tc if p not in sc and not any((p[0] + a, p[1], p[2] + b) in sc for a in (-1, 0, 1) for b in (-1, 0, 1))]
         if name == "opening_trim":  # trim follows the detected openings: their own mirror mismatch is the baseline
             oc = [tuple(c) for f in TF if f.get("kind") == "window" and not str(f.get("template", "")).startswith(("window_grid", "v2")) for c in f.get("glass_cells") or []]
-            if len(oc) >= 20: base = max(base, 1 - _sym(oc, size, ax, span)); r["D6_baseline_openings"] = round(100 * base, 1)
+            if len(oc) >= 20:   # like with like: the trim lines the openings' outlines, so the baseline is the outline's mismatch
+                E, boxes = _opening_edges(TF); cls = collections.Counter(_line_of(p, boxes) for p in tc)
+                eb = sum(cls[k] * (1 - _sym(sorted(E[k]), size, ax, span)) for k in cls) / max(1, sum(cls.values()))   # per line, weighted by the trim's use
+                base = max(base, 1 - _sym(oc, size, ax, span), eb); r["D6_baseline_openings"] = round(100 * base, 1)
+                r["D6_trim_lines"] = dict(cls)
         if symmetric and len(tc) >= 100:   # below ~100 cells one off-by-one cell is several points: not measurable
             r["D6_mismatch_pts"] = round(100 * ((1 - _sym(tc, size, ax, span)) - base), 1); r["D6"] = r["D6_mismatch_pts"] <= 5.0
         else: r["D6"] = None

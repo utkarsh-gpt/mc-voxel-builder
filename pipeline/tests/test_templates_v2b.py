@@ -19,7 +19,9 @@ def cells_of(res, name):
 
 def test_flagged_by_default():
     import templates_v2 as TV
-    assert set(B.REGISTRY_B) <= set(TV.FLAGGED) and not set(B.REGISTRY_B) & set(TV.enabled())
+    os.environ.pop("STENCIL_TEMPLATES", None)
+    assert set(B.REGISTRY_B) <= set(TV.FLAGGED) and not set(TV.FLAGGED) & set(TV.enabled())
+    assert {"roof_skin", "finial", "window_grid", "dome"} <= set(TV.enabled())
 
 def test_arcade_capitals():
     occ, res = run("arcade_trim", "wall")
