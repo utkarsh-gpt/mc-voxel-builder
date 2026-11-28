@@ -189,21 +189,29 @@ def window_grid(S_, ctx, part=None):
     plist = ctx["plist"]; byid = {q["id"]: q for q in plist}; claimed = {o["part"] for o in S_.stamped}
     n = {"glass": 0, "bands": 0, "strips": 0, "grids": 0}
     for p in plist:
-        txt = ((p.get("notes") or "") + " " + (p.get("where") or "") + " " + p["id"]).lower()
-        grid = p.get("vtype") == "window_grid" or p["type"] == "window_grid"
-        if not grid and not (p["type"] in ("opening.rect", "opening.lancet") and any(w in txt for w in GRID_WORDS)): continue
-        if p["id"] in claimed: continue
-        par = byid.get(p.get("parent")) or {}
-        prow = photo_rows(S_, plist, p.get("photo_box")); parrow = photo_rows(S_, plist, par.get("photo_box"))
-        if ("strip" in txt or "vertical" in txt) and prow:
-            n["glass"] += _strip(S_, p, plist, prow); n["strips"] += 1; continue
-        rows = parrow or prow
-        if rows and _round_rows(S_, rows):
-            g = _pod_ring(S_, p, rows, prow)
-            if g: n["glass"] += g; n["bands"] += 1; continue
-        if grid or rows:
-            n["glass"] += _flat_grid(S_, p, prow); n["grids"] += 1
+        k0 = len(S_.feats); _window_grid_part(S_, p, plist, byid, claimed, n)
+        g = [c for f in S_.feats[k0:] if f.get("template") == "window_grid" for c in f["glass_cells"]]
+        if g:   # template windows are part-checked like stamped openings (the panes must survive to the final blocks)
+            S_.checks.append({"part": p["id"], "type": "window_grid", "face": "all", "cut": [tuple(c) for c in g], "add": [],
+                              "lod": S_.feats[-1].get("lod", "grid")})
     return {"n": n["glass"], "lod": "grid", **n}
+
+def _window_grid_part(S_, p, plist, byid, claimed, n):
+    """one window_grid candidate part (band / strip / flat grid); returns nothing, counts into n"""
+    txt = ((p.get("notes") or "") + " " + (p.get("where") or "") + " " + p["id"]).lower()
+    grid = p.get("vtype") == "window_grid" or p["type"] == "window_grid"
+    if not grid and not (p["type"] in ("opening.rect", "opening.lancet") and any(w in txt for w in GRID_WORDS)): return
+    if p["id"] in claimed: return
+    par = byid.get(p.get("parent")) or {}
+    prow = photo_rows(S_, plist, p.get("photo_box")); parrow = photo_rows(S_, plist, par.get("photo_box"))
+    if ("strip" in txt or "vertical" in txt) and prow:
+        n["glass"] += _strip(S_, p, plist, prow); n["strips"] += 1; return
+    rows = parrow or prow
+    if rows and _round_rows(S_, rows):
+        g = _pod_ring(S_, p, rows, prow)
+        if g: n["glass"] += g; n["bands"] += 1; return
+    if grid or rows:
+        n["glass"] += _flat_grid(S_, p, prow); n["grids"] += 1
 
 def _round_rows(S_, rows):
     """the widest slice inside the rows is round (fill / aspect test of roof.revolve)"""
