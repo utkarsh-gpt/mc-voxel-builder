@@ -332,7 +332,7 @@ def caps(S_, ymin=0, min_h=3):
             if a >= 16: rr = _roundish(lab == lab[x, z])
             else: xs_, zs_ = np.nonzero(lab == lab[x, z]); rr = (xs_.mean() + 0.5, zs_.mean() + 0.5)   # small rows: no shape test
             if rr is None: break
-            flat = flat + 1 if (prev and a <= 1.05 * prev) else 0
+            flat = flat + 1 if (prev and a <= 1.05 * prev and a >= 16) else 0   # thin masts are not drums
             if flat >= 3: break                                          # a vertical drum / shaft below the cap
             if ctop is None: ctop = rr
             prev, base, c, area = a, yy, rr, a
@@ -379,14 +379,14 @@ def dome(S_, ctx, part=None):
 def finial(S_, ctx, part=None):
     """finial parts (vtype finial / pinnacle key, or a spire part): a 1x1 rod (wall shape, role accent) of h = 2 (R < 4) or
     3 on every finial slot (domes) or, when there are no slots, on the apex of the tallest caps (count of the part); a cross
-    when the notes say cross (arms at 2h/3 along x). A spire part whose cap is a thin mast (R <= 1.5, h >= 12) gets bands:
+    when the notes say cross (arms at 2h/3 along x). A spire part whose cap is a thin mast (R <= 2.5, h >= 12) gets bands:
     every 4th row of the mast recoloured (role trim). Rods only stand on solid cells and stay inside the grid."""
     fins = [p for p in ctx["plist"] if p.get("vtype") == "finial" or p["type"] == "pinnacle"]
     spires = [p for p in ctx["plist"] if p.get("vtype") == "spire" or p["type"] == "spire"]
     if not fins and not spires: return {"n": 0}
     n = {"rods": 0, "bands": 0}; cs = caps(S_, ctx.get("roof_ymin", 0))
     for p in spires:
-        for c in [c for c in cs if c["R"] <= 1.5 and c["h"] >= 12][:max(1, p.get("count", 1))]:
+        for c in [c for c in cs if c["R"] <= 2.5 and c["h"] >= 12][:max(1, p.get("count", 1))]:
             st = STC.Stamp("volume", p["id"], STC.L_TRIM, type="finial", lod="mast_bands")
             x, y0, z = c["apex"]
             for y in range(c["base_y"], y0 + 1):
@@ -397,7 +397,7 @@ def finial(S_, ctx, part=None):
                             if 0 <= q[0] < S_.W and 0 <= q[2] < S_.D and S_.occ[q]: st.cells[q] = STC.keep(role="trim")
             n["bands"] += STC.apply(S_, st, guard=False)["written"]
     for p in fins:
-        slots = [d["at"] for d in S_.finial_slots] or [(c["apex"][0], c["apex"][1] + 1, c["apex"][2]) for c in cs if c["R"] >= 1.5][:max(1, p.get("count", 1))]
+        slots = [d["at"] for d in sorted(S_.finial_slots, key=lambda d: -d["R"])][:max(1, p.get("count", 1))] or [(c["apex"][0], c["apex"][1] + 1, c["apex"][2]) for c in cs if c["R"] >= 1.5][:max(1, p.get("count", 1))]
         cross = "cross" in ((p.get("notes") or "") + p["id"]).lower()
         for (x, y, z) in slots:
             if not (0 < y < S_.occ.shape[1] - 1) or not S_.occ[x, y - 1, z]: continue
