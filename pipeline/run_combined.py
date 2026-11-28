@@ -47,6 +47,12 @@ def pick_tag(n, occ):
         if s and (best is None or np.mean(s) > best[0]): best = (float(np.mean(s)), t)
     print(f"  sheet tag by IoU: {best}"); return best[1] if best else "_v1"
 
+def _scale_record(n):
+    """the shape_fit scale decision (branch, dims, Haiku size estimate, thinnest shaft) for the report"""
+    try: sc = json.load(open(f"art/{n}_shapefit.json")).get("scale") or {}
+    except Exception: return None
+    return {k: sc.get(k) for k in ("branch", "length_m", "height_m", "size_estimate", "haiku_scales", "thinnest_part", "ceiling")}
+
 def peak_material(L, T, hexc):
     """the subject material whose base colour is nearest the peak's drawn colour (slate cap -> roof slate, stone pinnacle -> stone)"""
     import mc_map as MM
@@ -347,7 +353,7 @@ def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False)
     au = audit(a, feats2 if not organic else None)
     pc = part_checks(a, rep.get("checks") or [])
     info = {"subject": n, "alias": a, "sheet_tag": tag, "orient_flip_verdict": bool(flip), "orient_applied": bool(flip and orient_apply),
-            "organic": organic, "organic_why": why, "stamp": rep.get("counts"), "peaks": rep.get("peaks", []), "occupancy": [int(occ.sum()), int(occ2.sum())], "audit": au,
+            "organic": organic, "organic_why": why, "scale": _scale_record(n), "stamp": rep.get("counts"), "peaks": rep.get("peaks", []), "occupancy": [int(occ.sum()), int(occ2.sum())], "audit": au,
             "stamper": "v2" if (not organic and use_v2) else ("v1" if not organic else "none"), "owned_cells": len(own),
             "owned_materials": rep.get("owned_materials"), "openings": rep.get("openings"), "part_checks": pc}
     json.dump(info, open(f"out/combined/{a}_report.json", "w"), indent=1); print("  audit", au)

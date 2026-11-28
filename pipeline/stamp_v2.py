@@ -28,6 +28,11 @@ INWARD = {"front": "north", "back": "south", "right": "west", "left": "east"}   
 OPENING_KINDS = ("window", "door", "arcade", "arch", "open_arch")
 CAP = 1.25
 CLAIM_MIN = -0.5
+
+def OUTWARD_SIDE(face, left_half):
+    """stairs facing for a gable slope on face 'face': the step rises toward the apex"""
+    along = {"front": ("east", "west"), "back": ("west", "east"), "right": ("north", "south"), "left": ("south", "north")}[face]
+    return along[0] if left_half else along[1]
 SIZED_TYPES = ("opening.lancet", "opening.rect", "belfry_opening", "niche")
 
 def _iou(a, b):
@@ -399,6 +404,148 @@ class Stamper:
                 n += 1; s.checks.append({"part": part, "type": kind, "face": "top", "cut": [], "add": added, "lod": "rim"})
         return n
 
+
+    # -------------------------------------------------------------- gable / balcony templates (general, from the parts list)
+    def gable(s, F, part, coping_part=None, style="stepped", check_id=None, xrange=None):
+        """a gable end on face F (Opus T1): the widest flat wall-top run inside the part's photo x-range whose top sits within 2
+        of the face's wall plane; skipped when >30% of the triangle is already mesh; a 45 deg stepped (or stairs-sloped)
+        triangle extruded back through the mass (a roof prism, capped at w deep), height <= 0.6 w; top cells are the coping."""
+        S = s.S0.get(F.name) if getattr(s, "S0", None) else F.surf()
+        top = np.array([int(np.nonzero(S[a] >= 0)[0].max()) if (S[a] >= 0).any() else -1 for a in range(F.A)])
+        live = S[S >= 0]
+        if len(live) < 12: return "no_wall"
+        plane = int(np.bincount(live.astype(int)).argmax())
+        ok = np.array([top[a] >= 0 and abs(int(S[a, top[a]]) - plane) <= 2 for a in range(F.A)])
+        if xrange is not None and F.name in ("front", "back"):
+            xs = np.array([F.xyz(a, 0, 0)[0] for a in range(F.A)], float)
+            ok &= (xs >= xrange[0] - 1) & (xs <= xrange[1] + 1)
+        best = None; a = 0
+        while a < F.A:
+            if not ok[a]: a += 1; continue
+            b = a
+            while b + 1 < F.A and ok[b + 1] and abs(top[b + 1] - top[a]) <= 1: b += 1
+            if best is None or (b - a) > (best[1] - best[0]): best = (a, b)
+            a = b + 1
+        def _peaked():   # no flat run: does the wall top inside the range already rise to an apex (a mesh gable)?
+            cols = [a for a in range(F.A) if top[a] >= 0 and (xrange is None or F.name not in ("front", "back")
+                    or xrange[0] - 1 <= F.xyz(a, 0, 0)[0] <= xrange[1] + 1)]
+            if len(cols) < 5: return False
+            t = top[cols]; k = int(np.argmax(t))
+            return t[k] - max(t[0], t[-1]) >= 3 and 0 < k < len(t) - 1   # apex above BOTH ends (a shed ramp is not a gable)
+        if best is None or best[1] - best[0] + 1 < 5: return "mesh_has_gable" if _peaked() else "no_flat_top"
+        a0, a1 = best; w = a1 - a0 + 1
+        base = int(np.median(top[a0:a1 + 1]))
+        hmax = max(1, int(0.6 * w)); tri = [(a, k) for a in range(a0, a1 + 1) for k in range(1, min(hmax, min(a - a0, a1 - a) + 1) + 1)]
+        have = sum(1 for a, k in tri if base + k < F.B and F.V[a, base + k, max(0, plane - 2):plane + 1].any())
+        if have > 0.3 * max(1, len(tri)): return "mesh_has_gable"
+        added = []; mid = (a0 + a1) / 2.0
+        for a in range(a0, a1 + 1):
+            hgt = min(hmax, int(min(a - a0, a1 - a)) + 1)
+            depth = [n for n in range(min(F.N - 1, plane), max(-1, plane - w), -1) if F.V[a, base, n]]
+            if not depth: continue
+            for k in range(1, hgt + 1):
+                b = base + k
+                if b >= F.B: break
+                for n in depth:
+                    if not F.V[a, b, n]:
+                        q = s.set_cell(F, a, b, n, coping_part if (k == hgt and coping_part) else part); q and added.append(q)
+                if k == hgt and style == "sloped" and a != int(round(mid)):
+                    for n in depth:
+                        q = tuple(int(c) for c in F.xyz(a, b, n))
+                        s.shapes[q] = {"type": "stairs", "facing": OUTWARD_SIDE(F.name, a < mid), "half": "bottom", "shape": "straight"}
+        if not added: return "nothing_added"
+        s.checks.append({"part": check_id or part, "type": "gable", "face": F.name, "cut": [], "add": added, "lod": f"{style}{w}"})
+        return "ok"
+
+    def balcony(s, part, band, faces, count=1, rail="wall", xfrac=None, parent_is_tower=False):
+        """a gallery around a tower-like shaft at the part's level (Opus T2), on any cross-section (round / polygonal):
+        - shaft = a slice component <= 35% of the footprint, or any component when the subject is a tall tower / the parent
+          is a tower mass; several shafts resolved by the part's photo x; the shaft must continue >= 3 rows above
+        - if the band already holds a pod (slice >= 1.5x the shaft's median), only a railing goes on top of the pod
+        - else a ring: full 3x3 dilation, r = 2 when the slice is >= 3 across (inner + outer top slabs, wall-post railing on
+          the outer edge, upside-down corbel stairs under the outer ring), r = 1 for thin shafts; 2 rows of headroom
+        - count = number of shafts when that many exist at the row, otherwise tiers spaced through the band"""
+        occ = s.occ; ys = np.nonzero(occ.any(axis=(0, 2)))[0]
+        if not len(ys): return 0, "empty"
+        y_lo, y_hi = int(ys.min()), int(ys.max()); Hh = y_hi - y_lo + 1
+        foot = occ.any(axis=1); fa = max(1, int(foot.sum())); fx, fz = np.nonzero(foot)
+        tall = Hh >= 2.0 * max(np.ptp(fx) + 1, np.ptp(fz) + 1)
+        K = np.ones((3, 3), bool); lo, hi = band
+        r0, r1 = max(y_lo + 2, int(y_lo + lo * Hh)), min(y_hi - 4, int(y_lo + hi * Hh))
+        if r1 < r0: return 0, "band_out_of_range"
+        def shafts_at(y):
+            lab, nl = ndimage.label(occ[:, y, :], K)
+            if not nl: return lab, []
+            sz = np.bincount(lab.ravel())[1:]
+            ts = [i + 1 for i in np.argsort(-sz) if (sz[i] <= 0.35 * fa or tall or parent_is_tower)]
+            if xfrac is not None and len(ts) > 1:
+                Wx = max(1, occ.shape[0] - 1); ts.sort(key=lambda t: abs(np.nonzero(lab == t)[0].mean() / Wx - xfrac))
+            return lab, ts
+        # the shaft's slice size per row of the band (the chosen shaft = the first candidate at the band centre)
+        yc = (r0 + r1) // 2; lab_c, ts_c = shafts_at(yc)
+        if not ts_c: return 0, "no_shaft"
+        multi = len(ts_c) >= count > 1
+        cx, cz = [float(v.mean()) for v in np.nonzero(lab_c == ts_c[0])]
+        sizes = {}
+        for y in range(r0, r1 + 1):
+            lab, nl = ndimage.label(occ[:, y, :], K); i = lab[int(round(cx)), int(round(cz))] if occ[int(round(cx)), y, int(round(cz))] else 0
+            if i: sizes[y] = int((lab == i).sum())
+        if not sizes: return 0, "no_shaft"
+        med = float(np.median(list(sizes.values())))
+        pods = [y for y, v in sizes.items() if v >= 1.5 * med]
+        tiers = [yc] if multi else ([int(round(r0 + (k + 0.5) * (r1 - r0) / max(1, count))) for k in range(max(1, count))])
+        n = 0
+        for yt in tiers:
+            if pods:   # the mesh already has the gallery: a railing on top of the pod
+                ytop = max(y for y in pods if y <= max(pods)); ytop = max(pods)
+                y = ytop + 1
+                lab, ts = shafts_at(ytop); i = lab[int(round(cx)), int(round(cz))] if occ[int(round(cx)), ytop, int(round(cz))] else (ts[0] if ts else 0)
+                if not i or y >= s.H: continue
+                sl = lab == i; outer = sl & ~ndimage.binary_erosion(sl, K)
+                added = []
+                for x, z in zip(*np.nonzero(outer)):
+                    p = (int(x), y, int(z))
+                    if occ[p] or p in s.own: continue
+                    occ[p] = True; s.own[p] = part; added.append(p); s.shapes[p] = {"type": rail}
+                if added: n += 1; s.checks.append({"part": part, "type": "balcony", "face": "all", "cut": [], "add": added, "lod": "pod_rail"})
+                break
+            # choose the narrowest shaft row near the tier with shaft >= 3 rows above
+            cand = [y for y in sizes if abs(y - yt) <= max(2, (r1 - r0) // 4) and all(occ[int(round(cx)), y + k, int(round(cz))] for k in (1, 2, 3))]
+            if not cand: continue
+            y = min(cand, key=lambda y: (sizes[y], abs(y - yt)))
+            lab, ts = shafts_at(y); targets = ts[:count] if multi else [lab[int(round(cx)), int(round(cz))]]
+            for t in targets:
+                if not t: continue
+                sl = lab == t; xs, zs = np.nonzero(sl); tcx, tcz = xs.mean(), zs.mean()
+                across = min(np.ptp(xs) + 1, np.ptp(zs) + 1); r = 2 if across >= 3 else 1
+                d1 = ndimage.binary_dilation(sl, K); dr = ndimage.binary_dilation(sl, K, iterations=r)
+                ring = dr & ~sl; outer = dr & ~ndimage.binary_erosion(dr, K) & ~sl
+                keep = np.ones_like(ring); fs = set(faces or []) & set(FACES)
+                if fs and fs != set(FACES):
+                    X, Z = np.meshgrid(np.arange(sl.shape[0]), np.arange(sl.shape[1]), indexing="ij"); keep[:] = False
+                    if "front" in fs: keep |= Z >= tcz
+                    if "back" in fs: keep |= Z <= tcz
+                    if "right" in fs: keep |= X >= tcx
+                    if "left" in fs: keep |= X <= tcx
+                if y + 2 >= s.H or any(occ[int(x), y + k, int(z)] for x, z in zip(*np.nonzero(ring & keep)) for k in (1, 2)): s.rep["balcony_no_headroom"] += 1; continue
+                added = []
+                for x, z in zip(*np.nonzero(ring & keep)):
+                    p = (int(x), y, int(z))
+                    if occ[p] or p in s.own: continue
+                    occ[p] = True; s.own[p] = part; added.append(p); s.shapes[p] = {"type": "slab", "align": "top"}
+                for x, z in zip(*np.nonzero(outer & keep)):
+                    p = (int(x), y + 1, int(z))
+                    if not (occ[p] or p in s.own): occ[p] = True; s.own[p] = part; added.append(p); s.shapes[p] = {"type": rail}
+                    if r == 2 and y - 1 >= 0:
+                        q = (int(x), y - 1, int(z))
+                        if not (occ[q] or q in s.own):
+                            dx, dz = x - tcx, z - tcz
+                            fac = ("west" if dx > 0 else "east") if abs(dx) >= abs(dz) else ("north" if dz > 0 else "south")
+                            occ[q] = True; s.own[q] = part; added.append(q); s.shapes[q] = {"type": "stairs", "facing": fac, "half": "top", "shape": "straight"}
+                if added:
+                    n += 1; s.checks.append({"part": part, "type": "balcony", "face": "all", "cut": [], "add": added, "lod": f"ring{r}"})
+        return n, "ok" if n else "nothing_added"
+
 # ------------------------------------------------------------------ main
 def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
     import parts_list as PL
@@ -580,8 +727,45 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
     for p in plist:
         if p["type"] in ("parapet.battlement", "parapet.balustrade"):
             rep[f"outline:{p['id']}"] = S_.parapet(p["id"], p["type"], math.ceil(p["count"] * CAP))
+    gabled = set()
     for p in plist:
-        if p["type"] in ("pilaster", "string_course", "balcony", "proud.box", "gable", "dormer") and not rep.get(f"proud:{p['id']}"):
+        if p["type"] == "gable":
+            mat = PL.material_of(p) or {}; coping = p["id"] if mat.get("name") else None
+            body = p.get("parent") or p["id"]
+            n = 0
+            fl = [f for f in (p.get("faces") or []) if f in FACES]
+            if not fl or set(fl) == set(FACES):   # no face: the pair of short sides (gable ends), at most one opposite pair
+                wfb = S_.faces["front"].A; wlr = S_.faces["right"].A
+                fl = ["front", "back"] if wfb <= wlr else ["right", "left"]
+                if (P.get("symmetry") or "") not in ("bilateral", "near"): fl = fl[:1]
+            else:
+                fl = fl[:1] + ([{"front": "back", "back": "front", "right": "left", "left": "right"}[fl[0]]] if (P.get("symmetry") or "") == "bilateral" else [])
+            bx = p.get("photo_box") or (byid.get(p.get("parent")) or {}).get("photo_box"); xr = None
+            if isinstance(bx, (list, tuple)) and len(bx) == 4:
+                mb = [q["photo_box"] for q in plist if q.get("kind") == "mass" and isinstance(q.get("photo_box"), (list, tuple)) and len(q["photo_box"]) == 4]
+                X0, X1 = (min(b_[0] for b_ in mb), max(b_[2] for b_ in mb)) if mb else (0.0, 1.0)
+                xs_ = np.nonzero(S_.occ.any(axis=(1, 2)))[0]; W0, W1 = (int(xs_.min()), int(xs_.max())) if len(xs_) else (0, S_.W - 1)
+                f0 = (float(bx[0]) - X0) / max(1e-3, X1 - X0); f1 = (float(bx[2]) - X0) / max(1e-3, X1 - X0)
+                xr = (W0 + f0 * (W1 - W0), W0 + f1 * (W1 - W0))
+            for face in [f for f in fl if f not in gabled]:
+                r = S_.gable(S_.faces[face], body, coping_part=coping, style="sloped" if "slop" in ((p.get("notes") or "").lower()) else "stepped", check_id=p["id"], xrange=xr if face == fl[0] else None)
+                proud_log[f"{p['id']}:{r}"] += 1
+                if r == "ok": n += 1; gabled.add(face)
+            rep[f"outline:{p['id']}"] = n
+        elif p["type"] == "balcony":
+            bx = p.get("photo_box") or (byid.get(p.get("parent")) or {}).get("photo_box")
+            xf = None
+            if isinstance(bx, (list, tuple)) and len(bx) == 4:
+                mb = [q["photo_box"] for q in plist if q.get("kind") == "mass" and isinstance(q.get("photo_box"), (list, tuple)) and len(q["photo_box"]) == 4]
+                X0, X1 = (min(b[0] for b in mb), max(b[2] for b in mb)) if mb else (0.0, 1.0)
+                xf = min(1.0, max(0.0, ((float(bx[0]) + float(bx[2])) / 2.0 - X0) / max(1e-3, X1 - X0)))   # relative to the subject's span
+            par = byid.get(p.get("parent")) or {}
+            n, why = S_.balcony(p["id"], PL.level_of(p), p.get("faces"), count=p.get("count", 1), xfrac=xf, parent_is_tower=par.get("type") == "tower")
+            proud_log[f"{p['id']}:{why}"] += 1; rep[f"proud:{p['id']}"] = n
+    for p in plist:
+        if p["type"] in ("pilaster", "string_course", "proud.box", "dormer") and not rep.get(f"proud:{p['id']}"):
+            rep[f"not_built:{p['id']}:{p['type']}"] += 1
+        if p["type"] in ("gable", "balcony") and not rep.get(f"outline:{p['id']}") and not rep.get(f"proud:{p['id']}"):
             rep[f"not_built:{p['id']}:{p['type']}"] += 1
     # legacy depth-1 cut for openings on curved walls (round towers): the previous behaviour, unowned
     occ2 = S_.occ; feats2 = list(others) + S_.feats
