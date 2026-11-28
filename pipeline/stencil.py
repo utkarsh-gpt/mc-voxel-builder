@@ -176,11 +176,22 @@ def apply(S_, st, guard=None):
     return res
 
 # ------------------------------------------------------------------ legacy adapter
-def from_legacy(stl, owner, face, a0, b0, ref, layer=L_OPEN):
+def wall_thickness(F, a, b, ref, cap=8):
+    """solid cells going inward from the wall plane at face column (a, b)"""
+    t = 0
+    while t < cap and 0 <= ref - t < F.N and F.V[a, b, ref - t]: t += 1
+    return t
+
+def from_legacy(stl, owner, face, a0, b0, ref, layer=L_OPEN, F=None):
     """old stencil dict {cut:{(i,j):d}, add:{(i,j):k}, glass, door} -> Stamp. cut d: air at k = -(d-1)..0 (+ clears mesh bumps
-    at k = 1, 2), the back cell k = -d solid (glass / door / shadow role); add k: solid at 1..k"""
+    at k = 1, 2), the back cell k = -d solid (glass / door / shadow role); add k: solid at 1..k. With F, a cut never goes
+    through the wall: d <= thickness - 1 (a thin wall keeps its back layer, so no floating backing plate / tracery)"""
     st = Stamp("face", owner, layer, face=face, a0=a0, b0=b0, ref=ref, type=stl.get("type", ""), lod=stl.get("lod", ""))
+    rf = ref if callable(ref) else (lambda a: ref)
     for (i, j), d in stl["cut"].items():
+        if F is not None and 0 <= a0 + i < F.A and 0 <= b0 + j < F.B:
+            t = wall_thickness(F, a0 + i, b0 + j, rf(a0 + i))
+            if t and t <= d: d = max(1, t - 1)
         for k in range(-(d - 1), 3): st.cells[(i, j, k)] = air()
         role = "glass" if (i, j) in stl["glass"] else ("door" if (i, j) in stl["door"] else "wall")
         st.cells[(i, j, -d)] = solid(role=role)

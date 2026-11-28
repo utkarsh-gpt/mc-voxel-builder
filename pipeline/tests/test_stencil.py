@@ -124,3 +124,14 @@ def test_vocabulary_36_types_and_aliases_roundtrip():
                                 "w": {"kind": "feature", "type": "window", "head": "horseshoe", "infill": "nonsense", "face": "front", "notes": "arched", "built_as": ["set_back"]}}}, "t")
     assert P["parts"]["r"]["type"] == "roof.hip" and P["parts"]["r"]["vtype"] == "roof" and P["parts"]["r"]["style"] == "hip"
     assert P["parts"]["w"]["vtype"] == "window" and P["parts"]["w"]["head"] == "horseshoe" and "infill" not in P["parts"]["w"]
+
+# ---------------------------------------------------------------- gallery harness
+def test_gallery_runs_clean_without_render():
+    import template_gallery as TG
+    pal = TG.PALETTES["stone"]; infos = []
+    for name in ("opening.lancet", "opening.rose", "portal", "balcony"):
+        hosts, _ = TG.CASES[name]
+        infos.append(TG.run_case(name, hosts[0], 24, pal, "/tmp", render=False))
+    for i in infos:
+        assert i["stencil_path"] == "v2" and i["detached_new"] <= 0 and i["glass_not_exposed"] == 0 and not i["canvas"]["rollbacks"], i
+        assert i["lod"], i

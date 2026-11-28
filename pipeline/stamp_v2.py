@@ -262,7 +262,7 @@ class Stamper:
         rf = (lambda a: refcol.get(a, ref)) if refcol is not None else (lambda a: ref)
         glass, door, cut_cells, add_cells = [], [], [], []
         if not s.v1:   # stencil v2: the legacy stencil through the adapter (layers, backing, roles, journal)
-            stp = STC.from_legacy(st, part, F.name, a0, b0, rf, layer=STC.L_OPEN)
+            stp = STC.from_legacy(st, part, F.name, a0, b0, rf, layer=STC.L_OPEN, F=F)
             r = STC.apply(s, stp, guard=False)
             cut_cells = r["cut"]; add_cells = [q for q in r["add"] if s.cv.role.get(q) == "trim"]
             glass = [list(c) for c in r["glass"]]; door = [_abn(F, c) for c in r["door"]]
@@ -296,7 +296,7 @@ class Stamper:
         if glass:
             us = [uv(a0 + i, b0, 0)[0] for i in range(o["w"])]
             plane = uv(a0, b0, ref - dmax_g)[1]
-            if refcol is not None:   # per-column depths: the pane plane is where the panes actually are
+            if refcol is not None or not s.v1:   # per-column depths (or v2 thin-wall clamp): the pane plane is where the panes are
                 pi = 0 if ax == "x" else 2; plane = int(np.median([g[pi] for g in glass]))
             ys = [g[1] for g in glass]
             s.feats.append({"kind": "window", "template": t, "lod": st["lod"], "view": o["face"], "out": list(OUT[o["face"]]),
@@ -713,6 +713,7 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
             pos.append(int(a))
         top = max(o["b0"] + o["h"] for o in best)
         return sorted(pos), top
+    S_.at(STC.L_ARTIC, "wall")   # v2 bookkeeping for the procedural templates below
     fly = [p for p in plist if p["type"] == "flying_buttress"]
     butt = [p for p in plist if p["type"] in ("buttress", "pilaster")]
     want_pin = any(p["type"] == "pinnacle" for p in plist) or any("pinnacle" in ((p.get("notes") or "") + (p.get("where") or "")).lower() for p in fly + butt)
@@ -746,12 +747,14 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
                 r = S_.pier(F, a, fi.b_lo, min(F.B - 4, top + 1), p["id"], pinnacle=want_pin); proud_log[f"{p['id']}:{r}"] += 1
                 if r == "ok": n += 1
         rep[f"proud:{p['id']}"] = n
+    S_.at(STC.L_TRIM, "wall")
     for p in plist:
         if p["type"] in ("parapet.battlement", "parapet.balustrade"):
             rep[f"outline:{p['id']}"] = S_.parapet(p["id"], p["type"], math.ceil(p["count"] * CAP))
-    gabled = set()
+    gabled = set(); S_.at(STC.L_ARTIC, "wall")
     for p in plist:
         if p["type"] == "gable":
+            S_.at(STC.L_ARTIC, "wall")
             mat = PL.material_of(p) or {}; coping = p["id"] if mat.get("name") else None
             body = p.get("parent") or p["id"]
             n = 0
@@ -775,6 +778,7 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
                 if r == "ok": n += 1; gabled.add(face)
             rep[f"outline:{p['id']}"] = n
         elif p["type"] == "balcony":
+            S_.at(STC.L_ADDON, "deck")
             bx = p.get("photo_box") or (byid.get(p.get("parent")) or {}).get("photo_box")
             xf = None
             if isinstance(bx, (list, tuple)) and len(bx) == 4:
