@@ -54,11 +54,14 @@ def roof_skin(S_, ctx, part=None):
     return {"n": sum(n.values()), "lod": "skin", **n}
 
 # ------------------------------------------------------------------ 2. roof.revolve (cone / helm / dome / tapering round mass)
-def _roundish(m):
+def _roundish(m, strict=False):
+    """centroid of a round-ish 2-D mask (fill 0.55-0.93 of its box, aspect <= 1.35; strict = Opus 0.4: fill 0.70-0.86,
+    |w - d| <= 1, w >= 5), else None"""
     xs, zs = np.nonzero(m); A = len(xs)
     if A < 9: return None
     w = xs.max() - xs.min() + 1; d = zs.max() - zs.min() + 1
     fill = A / float(w * d)
+    if strict and (abs(w - d) > 1 or w < 5 or not (0.70 <= fill <= 0.86)): return None
     if max(w, d) > 1.35 * min(w, d) or not (0.55 <= fill <= 0.93): return None
     return xs.mean() + 0.5, zs.mean() + 0.5
 
@@ -464,7 +467,7 @@ def plinth(S_, ctx, part=None):
     from scipy import ndimage
     lab, k = ndimage.label(S_.occ[:, 0, :])
     if k:
-        big = lab == 1 + int(np.argmax(np.bincount(lab.ravel())[1:])); c = _roundish(big)
+        big = lab == 1 + int(np.argmax(np.bincount(lab.ravel())[1:])); c = _roundish(big, strict=True)
         if c is not None and Hb >= 8:                                  # round host: a ring course + a water table facing the axis
             p = ps[0]; st = STC.Stamp("volume", p["id"], STC.L_ARTIC, type="plinth", lod=f"ring:h{h}")
             ring = ndimage.binary_dilation(big) & ~big

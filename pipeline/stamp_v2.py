@@ -800,8 +800,9 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
     if not S_.v1:
         ctx = {"infos": infos, "b_wall": b_wall, "roof_ymin": int(0.5 * b_wall), "plist": plist, "P": P}
         for name, fn in TV.REGISTRY.items():
-            r = fn(S_, ctx)
-            if r and r.get("n"): rep[f"v2:{name}:{r.get('lod', '')}"] += int(r["n"])
+            n0 = int(S_.occ.sum()); r = fn(S_, ctx)
+            if r and r.get("n"):
+                rep[f"v2:{name}:{r.get('lod', '')}"] += int(r["n"]); rep[f"v2_docc:{name}"] += int(S_.occ.sum()) - n0
     # legacy depth-1 cut for openings on curved walls (round towers): the previous behaviour, unowned
     occ2 = S_.occ; feats2 = list(others) + S_.feats
     if legacy:
