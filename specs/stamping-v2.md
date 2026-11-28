@@ -1,0 +1,57 @@
+# Stamping v2: part materials + block-native templates
+
+Status: implemented on `feature-detect` (Nov 27 2026). Design notes: DESIGN.md (stamping redesign).
+Old stamper kept: `STAMP_V1=1` (or a subject with no parts list) runs `stamp_generic.stamp` as before.
+
+## Parts list v2 (`parts_list.py`, steps 1-2)
+Each part may now carry:
+- `type` from a closed vocabulary (`parts_list.TYPES`: `opening.lancet`, `opening.rose`, `portal`, `belfry_opening`,
+  `flying_buttress`, `buttress`, `parapet.battlement`, `roof.gable`, `spire`, ...). v1 lists get a type inferred from the
+  id / notes (`infer_type`).
+- `level` (ground / lower / middle / upper / top / all), `layout` ({pattern, rows, per_row, lights, symmetric}).
+- `material` {name, hex, confidence}: colour lives here and only here (still never in notes).
+- `photo_box` [x0, y0, x1, y1] (image fractions) for measuring the part's colour in the photo.
+- "each side" / "both sides" in where/notes means right + left.
+
+## Material colours (`materials.py`, `materials_lexicon.json`)
+`reconcile(name, named_hex, measured_hex)`: the lexicon fixes the chroma class, L range and hue window of a named
+material; the photo measurement (lit half of the masked pixels in `photo_box`) wins when it fits, otherwise the named
+hue/chroma are kept with the measured L. Slate stays neutral grey even if the photo cluster reads tan.
+`auto_cfg` turns part materials into `pm_<role>_<lexkey>` materials (hint_only bases, `strict`, `classes`, `families`,
+`prefer`, `part_materials`, `part_of`); photo clusters they explain (dE00 <= 15 or same hue = lighting) are dropped, the
+rest stay as capped accents. Materials named only by openings (door wood, window glass) are not colour zones.
+Guards downstream: `palette_generic` prior `slope` (a named roof never takes a vertical face), `colour_albedo` clamps
+fitted bases into the class and penalises chroma mismatch, `mc_map` rejects blocks outside the class (`block_ok`) and
+keeps strict materials in their lexicon families, `shade_gradient` ladders stay inside those families.
+
+auto_cfg fixes folded in: the rembg mask is loaded by path (`.convert()` dropped the filename, the white floor leaked in),
+green is hue 95-170 (sandstone h 68-81 was "foliage"), a low sloped cluster can be the roof, a distinct sizeable 6th/7th
+cluster is no longer dropped.
+
+## Stamping (`stamp_templates.py`, `stamp_v2.py`)
+1. detector boxes -> face coordinates, overlaps merged, a doorway split by a trumeau re-joined
+2. greedy match to opening parts (type / level / size score; belfries only on tower columns; cap ceil(count x 1.25));
+   size outliers unclaimed; unclaimed boxes kept only if >= 2x2, <= 24 cells and ring dE >= 12 or arched (else speckle)
+3. rows: shared size and sill, regular gaps filled; right/left mirrored when one side has < 50% of the other
+4. stencil per type with LOD fallbacks (see the module docstring); patch flattened to the local plane (+-2), recess
+   depth 2-3 behind it, FILL 1 backing; curved patches keep the old depth-1 cut for listed parts only
+5. proud/outline: flying buttresses on the aisle/clerestory step (pier + 45 degree arm, stairs on top, pinnacle), stepped
+   buttress piers between bays, battlements / balustrades on flat plateau rims
+6. ownership {cell: part}: `run_combined.write_alias` gives owned cells one clean material colour (an opening's
+   stonework = its parent's / the wall's material), `mc_features` keeps their template shapes, `mc_map` uses role plain
+   with no accent dither, `shade_gradient` skips them. `mc_map.feature_pass` builds template windows from `glass_cells`
+   only (no hood / sill / arch stairs) and template doors at the innermost archivolt.
+7. per-part checks on the final blocks (`report["part_checks"]`): cut cells air/glass/door, added cells solid, >= 0.85.
+
+Tests: `python -m pytest pipeline/tests/test_stamping_v2.py -q`.
+
+## Late rules (validation round 2)
+
+- `parts_list.infer_type` reads only `notes` (the `where` text names neighbouring parts) and never
+  infers an opening type for a part whose `built_as` lacks `set_back`/`open` (a proud ornament is not a hole).
+- `materials.lookup`: colour words steer stone class — a warm word (tan, sandy, honey, buff, ochre, ...)
+  turns `grey_stone` into `limestone`; a grey word turns `limestone`/sandstone into `grey_stone`.
+- Detections of 1–2 cells are claimable only with contrast evidence (ring dE ≥ 8 or an arch), and are
+  matched after every larger box (they only fill remaining capacity); the size-outlier median ignores them.
+- With part materials present, the free dark-grey `window_dark` slot only takes dark *neutral* voxels
+  (C < 10); dark warm patches are shaded masonry and stay with the wall material.
