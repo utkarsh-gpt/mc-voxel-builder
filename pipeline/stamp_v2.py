@@ -751,7 +751,7 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
         return sorted(pos), top
     S_.at(STC.L_ARTIC, "wall")   # v2 bookkeeping for the procedural templates below
     fly = [p for p in plist if p["type"] == "flying_buttress"]
-    butt = [p for p in plist if p["type"] in ("buttress", "pilaster")]
+    butt = [p for p in plist if p["type"] in ("buttress",) + (() if "pilaster" in TV.enabled() else ("pilaster",))]   # v2 pilaster template takes them
     want_pin = any(p["type"] == "pinnacle" for p in plist) or any("pinnacle" in ((p.get("notes") or "") + (p.get("where") or "")).lower() for p in fly + butt)
     for p in fly:
         capn = math.ceil(p["count"] * CAP); n = 0

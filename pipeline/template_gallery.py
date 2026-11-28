@@ -59,7 +59,11 @@ def dome_drum(L):
     occ[:, :Hd, :] = (r2 <= (R + 0.5) ** 2)[:, None, :]
     for k in range(R + 1): occ[:, Hd + k, :] = r2 <= (R + 0.5) ** 2 - k * k
     return occ
-HOSTS = {"dome_drum": dome_drum, "pod_tower": pod_tower, "wall": flat_wall, "tower": round_tower, "gable_box": gable_box, "flat_box": flat_box, "cone_tower": cone_tower}
+def porch_box(L):
+    occ = flat_box(L); W, H, D = occ.shape; zf = int(np.nonzero(occ.any(axis=(0, 1)))[0].max())
+    w = max(5, L // 2); x0 = (W - w) // 2; h = max(3, H // 3)
+    occ[x0:x0 + w, :h, zf - 2:zf + 1] = False; return occ                           # a recessed porch under the front wall
+HOSTS = {"porch_box": porch_box, "dome_drum": dome_drum, "pod_tower": pod_tower, "wall": flat_wall, "tower": round_tower, "gable_box": gable_box, "flat_box": flat_box, "cone_tower": cone_tower}
 
 def front_plane(occ):
     zs = np.nonzero(occ.any(axis=(0, 1)))[0]; return int(zs.max())
@@ -85,6 +89,11 @@ def _opening(t, kind="window", wf=8, hf=4, level="middle", built=("set_back",)):
 def _proud(t, faces=("front",), count=2, **kw):
     def b(occ, L): return [], {"parts": {"p": part(t, faces=faces, count=count, built_as=["proud"], **kw)}, "symmetry": "bilateral"}
     return b
+def _windows3(occ, L):
+    """three evenly spaced windows on the front (a bay rhythm for buttresses / pilasters)"""
+    xs = np.nonzero(occ.any(axis=(1, 2)))[0]; x0, x1 = int(xs.min()), int(xs.max()); w = max(2, L // 12); h = max(3, L // 8); y0 = max(2, L // 8)
+    cs = [int(x0 + (i + 1) * (x1 - x0) / 4) for i in range(3)]
+    return [det("front", c - w // 2, c - w // 2 + w - 1, y0, y0 + h - 1, front_plane(occ)) for c in cs]
 CASES = {
     "opening.rect": (("wall", "tower"), _opening("opening.rect")),
     "opening.lancet": (("wall", "tower"), _opening("opening.lancet", wf=10, hf=3)),
@@ -111,6 +120,18 @@ CASES = {
     "string_course": (("flat_box",), lambda occ, L: ([], {"parts": {"s": part("string_course", faces=("front",), built_as=["proud"])}})),
     "wall_pattern": (("flat_box", "tower"), lambda occ, L: ([], {"parts": {"t": part("wall_pattern", faces=("front", "right"), notes="half-timbered dark wood frame", built_as=["proud"]),
                                                                           "b": part("wall_pattern", faces=("left", "back"), notes="horizontal bands", built_as=["proud"])}})),
+    "arcade_trim": (("wall",), _opening("arcade", built=("open",))),
+    "buttress_caps": (("flat_box",), lambda occ, L: ([G_det for G_det in _windows3(occ, L)], {"parts": {"p": part("buttress", faces=("front",), count=4, built_as=["proud"]),
+                                                                                                  "w": part("opening.rect", faces=("front",), count=3)}, "symmetry": "bilateral"})),
+    "parapet_trim": (("flat_box",), lambda occ, L: ([], {"parts": {"p": part("parapet.battlement", faces=("top",), built_as=["proud"])}})),
+    "gable_trim": (("gable_box",), lambda occ, L: ([], {"parts": {"g": part("gable", faces=("right",), built_as=["outline"])}})),
+    "balcony_ring": (("tower",), lambda occ, L: ([], {"parts": {
+        "body": {"kind": "mass", "type": "tower", "count": 1, "face": "all", "notes": "minaret shaft", "built_as": ["outline"], "photo_box": [0.0, 0.0, 1.0, 1.0]},
+        "gal": dict(part("balcony", faces=("front", "right", "back", "left"), notes="gallery ring"), parent="body", photo_box=[0.0, 0.3, 1.0, 0.36])}})),
+    "pilaster": (("flat_box",), lambda occ, L: (_windows3(occ, L), {"parts": {"w": part("opening.rect", faces=("front",), count=3), "p": part("pilaster", faces=("front",), count=4, built_as=["proud"]),
+                                                             "q": part("quoin", faces=("right",), built_as=["proud"])}})),
+    "column": (("porch_box",), lambda occ, L: ([], {"parts": {"c": part("column", faces=("front",), count=4, built_as=["proud"])}})),
+    "dormer": (("gable_box",), lambda occ, L: ([], {"parts": {"d": part("dormer", faces=("front",), count=2, built_as=["proud"])}})),
     "roof_revolve": (("cone_tower",), lambda occ, L: ([], {"parts": {"r": dict(part("roof.cone", faces=("top",), built_as=["outline"]), kind="mass")}})),
     "roof_skin": (("gable_box", "cone_tower"), lambda occ, L: ([], {"parts": {"r": dict(part("roof.gable", faces=("top",), built_as=["outline"]), kind="mass")}})),
 }
@@ -189,6 +210,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("outdir"); ap.add_argument("--sizes", default="24,48,96"); ap.add_argument("--only", default="")
     ap.add_argument("--palette", default="stone"); ap.add_argument("--no-render", action="store_true")
     a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True); np.random.seed(0)
+    os.environ.setdefault("STENCIL_TEMPLATES", "all")   # the gallery shows flagged templates too
     sizes = [int(s) for s in a.sizes.split(",")]; only = [s for s in a.only.split(",") if s]
     pal = PALETTES[a.palette]; infos = []
     for name, (hosts, _) in CASES.items():

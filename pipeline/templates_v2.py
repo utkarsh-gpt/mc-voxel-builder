@@ -604,7 +604,9 @@ REGISTRY = {"window_grid": window_grid, "opening_trim": opening_trim, "plinth": 
 
 # ------------------------------------------------------------------ default / flagged (acceptance criteria D, accept_checks.py)
 # DEFAULT runs unless STENCIL_TEMPLATES says otherwise; FLAGGED only with STENCIL_TEMPLATES=all or by name.
-FLAGGED = set()
+import templates_v2b as TVB
+REGISTRY.update(TVB.REGISTRY_B)
+FLAGGED = set(TVB.REGISTRY_B)
 def enabled():
     v = os.environ.get("STENCIL_TEMPLATES", "default").strip()
     if v in ("", "default"): return [n for n in REGISTRY if n not in FLAGGED]
@@ -622,7 +624,9 @@ TRIGGERS = {   # parts a template is meant to act on (hit rate D5); geometry-dri
     "chimney": lambda p: _vt(p, "chimney"), "wall_pattern": lambda p: _vt(p, "wall_pattern"), "dome": lambda p: _vt(p, "dome"),
     "finial": lambda p: _vt(p, "finial", "pinnacle", "spire"),
 }
+TRIGGERS.update({k: v for k, v in TVB.TRIGGERS_B.items() if v})
 def tried(name, ctx, S_):
     if name == "opening_trim": return {o["part"] for o in S_.stamped if o.get("part") and o["type"] in WINDOW_T + DOOR_T and o["rows"]}
+    if name == "arcade_trim": return {o["part"] for o in S_.stamped if o.get("part") and o["type"] == "arcade" and o["rows"]}
     f = TRIGGERS.get(name)
     return {p["id"] for p in ctx["plist"] if f(p)} if f else set()
