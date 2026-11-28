@@ -189,6 +189,35 @@ def drop_detached_scraps(occ, ground_h=2):
     for x, y, z in keep: out[x, y, z] = True
     return out, dropped
 
+def bridge_mast_gaps(occ, max_gap=8, max_frac=0.05):
+    """A small piece floating straight above the structure (a mast / spire tip thinner than a voxel for a few rows) is
+    re-joined by a 1-wide vertical run down to the structure below it, if that is within max_gap rows. Pieces with
+    nothing below them in reach (lanterns, flyers off the side) are left alone. Returns (occ, cells added)."""
+    from scipy import ndimage
+    lab, k = ndimage.label(occ)                                   # 6-connected, like _components
+    if k <= 1: return occ, 0
+    sz = np.bincount(lab.ravel()); sz[0] = 0; main = int(sz.argmax())
+    out, added = occ.copy(), 0
+    for c in range(1, k + 1):
+        if c == main or sz[c] > max_frac * sz[main]: continue
+        xs, ys, zs = np.nonzero(lab == c); y0 = ys.min(); best = None
+        for x, z in {(int(a), int(b)) for a, b, yy in zip(xs, zs, ys) if yy == y0}:
+            for dx, dz in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+                xx, zz = x + dx, z + dz
+                if not (0 <= xx < occ.shape[0] and 0 <= zz < occ.shape[2]): continue
+                for g in range(1, max_gap + 2):
+                    y = y0 - g
+                    if y < 0: break
+                    if lab[xx, y, zz] == main:
+                        if best is None or (g, abs(dx) + abs(dz)) < best[0]: best = ((g, abs(dx) + abs(dz)), x, z, xx, zz, y)
+                        break
+                    if lab[xx, y, zz]: break
+        if best is None: continue
+        _, x, z, xx, zz, y = best
+        for yy in range(y + 1, y0): out[xx, yy, zz] = True; added += 1
+        if (xx, zz) != (x, z): out[x, y0 - 1, z] = True; added += 1      # step back under the piece's own column
+    return out, added
+
 def _lonely_runs(occ, min_h=4):
     """Contiguous 1x1 vertical runs with no 4-neighbour in the xz plane, length >= min_h."""
     by_xz = collections.defaultdict(list)
@@ -314,6 +343,10 @@ def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False)
     feats = (fj or {}).get("features", [])
     print(f"  organic={organic} {why}")
     use_v2 = False
+    if not organic:
+        occ, n_br = bridge_mast_gaps(occ)
+        if n_br: print(f"  bridged {n_br} cells under floating mast pieces")
+    else: n_br = 0
     if organic:
         occ2, rep, feats2 = occ, {"counts": {"organic_bypass": 1}}, feats
     else:
@@ -335,6 +368,7 @@ def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False)
         for pr, m, rm in zip(prep, mats, rowm): pr["material"] = m; pr["row_materials"] = {str(y): v for y, v in sorted(rm.items())}
         rep["peaks"] = prep; rep["counts"]["peaks"] = len(prep)
         rep["peaks_cells"] = {f"{c[0]},{c[1]},{c[2]}": k for c, k in owner.items()}
+    if n_br: rep.setdefault("counts", {})["mast_gap_bridged"] = n_br
     occ2, n_scrap = drop_detached_scraps(occ2)
     if n_scrap: print(f"  dropped {n_scrap} detached ground-scrap voxels"); rep.setdefault("counts", {})["ground_scraps_dropped"] = n_scrap
     shp = dict(sshapes); shp.update(pshapes if not organic and not no_peaks else {})

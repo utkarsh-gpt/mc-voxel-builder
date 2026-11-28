@@ -136,3 +136,10 @@ def test_gallery_runs_clean_without_render():
     for i in infos:
         assert i["stencil_path"] == "v2" and i["detached_new"] <= 0 and i["glass_not_exposed"] == 0 and not i["canvas"]["rollbacks"], i
         assert i["lod"], i
+
+def test_bridge_mast_gaps():
+    import numpy as np, run_combined as RC
+    o = np.zeros((9, 40, 9), bool); o[2:7, 0:20, 2:7] = True; o[4, 20:25, 4] = True; o[4, 30:36, 4] = True   # mast, 5-row gap
+    o[0, 30:33, 0] = True                                                                                       # off to the side: kept as is
+    out, n = RC.bridge_mast_gaps(o)
+    assert n == 5 and out[4, 25:30, 4].all() and not out[0, 0:30, 0].any()
