@@ -22,7 +22,7 @@ Spend: $0 (no fal, no LLM: feature_detect runs with llm=False and only when no c
 import argparse, collections, json, os, subprocess, sys
 import numpy as np
 from scipy.spatial import cKDTree
-import orient, stamp_generic as SG
+import orient, stamp_generic as SG, stamp_v2 as SV
 
 def load(n):
     T = json.load(open(f"art/final/{n}_voxels_textured.json")); L = json.load(open(f"art/final/meta/{n}_texture_labels.json"))
@@ -55,7 +55,26 @@ def peak_material(L, T, hexc):
     if not cand or not hexc: return None
     t = MM.hex2lab(hexc); return min(cand, key=lambda m: MM.dE(t, MM.hex2lab(cand[m])))
 
-def write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override=None, shapes=None):
+def _owned_material(k, part, P, part_of, Lidx, bases):
+    """material of a stamped cell: the part's own (parts list v2) material, else its parent's, else the most common wall-ish
+    material among the original cells around it (never a window / accent colour copied from one neighbour)"""
+    import parts_list as PL, stamp_templates as ST
+    pp = (P.get("parts") or {}) if isinstance(P.get("parts"), dict) else {}
+    own_t = PL.infer_type(part, pp.get(part) or {}) if part in pp else ""
+    first = None if own_t in ST.OPENING_TYPES else part   # an opening's material is its glass / door; its stonework is the wall's
+    for q in (first, (pp.get(part) or {}).get("parent")):
+        m = part_of.get(q) if q else None
+        if m and m in bases and not m.startswith("window"): return m
+    cnt = collections.Counter()
+    x, y, z = k
+    for dx in range(-2, 3):
+        for dy in range(-2, 3):
+            for dz in range(-2, 3):
+                v = Lidx.get((x + dx, y + dy, z + dz))
+                if v and not v["m"].startswith("window") and v["m"] not in ("glass", "door", "frame"): cnt[v["m"]] += 1
+    return cnt.most_common(1)[0][0] if cnt else None
+
+def write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override=None, shapes=None, own=None, P=None, part_of=None):
     o_xyz = np.array([[v["x"], v["y"], v["z"]] for v in T["voxels"]]); tree = cKDTree(o_xyz)
     idx = {(v["x"], v["y"], v["z"]): i for i, v in enumerate(T["voxels"])}
     W, H, D = occ2.shape; cells = list(zip(*np.nonzero(occ2)))
@@ -68,6 +87,18 @@ def write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override=None, sh
         if vs:
             cc = collections.Counter(T["voxels"][idx[(v["x"], v["y"], v["z"])]]["c"] for v in vs).most_common(1)[0][0]
             tmpl[m] = next((v["x"], v["y"], v["z"]) for v in vs if T["voxels"][idx[(v["x"], v["y"], v["z"])]]["c"] == cc)
+    own = own or {}; bases = L.get("bases") or {}; part_of = part_of or {}
+    hex2key = {h.lower(): kk for kk, h in T["palette"].items()}; pal2 = dict(T["palette"]); omat = {}
+    def key_of(hx):
+        hx = hx.lower()
+        if hx not in hex2key: kk = f"own{len(hex2key)}"; hex2key[hx] = kk; pal2[kk] = hx
+        return hex2key[hx]
+    keep_dark = set()   # v2: window-dark paint is kept only inside a real opening (stamped or legacy feature cells)
+    if own:
+        for f in feats2 or []:
+            if f.get("kind") in ("window", "door"):
+                for c in (f.get("cells") or []) + ((f.get("stamp") or {}).get("plane_cells") or []): keep_dark.add(tuple(int(v) for v in c))
+    relabel = 0
     for (x, y, z) in cells:
         k = (int(x), int(y), int(z))
         if k in override and override[k] in tmpl: src = tmpl[override[k]]; new += k not in idx
@@ -79,14 +110,23 @@ def write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override=None, sh
         if shapes and k in shapes: t["s"] = shapes[k]         # peak slope (stairs)
         elif k in override: t.pop("s", None)
         l = dict(Lidx[src], x=k[0], y=k[1], z=k[2]); l["surf"] = bool(surf(*k))
+        if k in own and k not in override:   # stamped cell: one clean material colour, no copied neighbour colour / shade
+            m = _owned_material(k, own[k], P or {}, part_of, Lidx, bases)
+            if m and m in bases:
+                l["m"] = m; l["sh"] = 0; l.pop("blend", None); t["c"] = key_of(bases[m])
+            l["own"] = own[k]; omat[m] = omat.get(m, 0) + 1
+        elif own and l["m"].startswith("window") and k not in keep_dark:
+            m = _owned_material(k, None, {}, {}, Lidx, bases)   # a shadow speck painted as a pane: back to the local wall material
+            if m and m in bases: l["m"] = m; l.pop("blend", None); t["c"] = key_of(bases[m]); relabel += 1
         nz = dict(Nidx[src], x=k[0], y=k[1], z=k[2])
         tv.append(t); lv.append(l); nv.append(nz)
-    T2 = dict(T, name=a, voxels=tv, size=list(occ2.shape)); T2["stamp"] = {"source": n, "organic": organic, "counts": rep.get("counts", {}), "new_cells": new}
+    T2 = dict(T, name=a, voxels=tv, size=list(occ2.shape), palette=pal2); T2["stamp"] = {"source": n, "organic": organic, "counts": rep.get("counts", {}), "new_cells": new}
+    if own: rep["owned_materials"] = {str(k): v for k, v in omat.items()}; rep["dark_specks_relabelled"] = relabel
     json.dump(T2, open(f"art/final/{a}_voxels_textured.json", "w"))
     json.dump(dict(L, subject=a, voxels=lv, size=list(occ2.shape)), open(f"art/final/meta/{a}_texture_labels.json", "w"))
     json.dump(dict(N, subject=a, voxels=nv), open(f"art/final/meta/{a}_noise.json", "w"))
     if fj is not None:
-        json.dump(dict(fj, subject=a, features=feats2, stamp={k: v for k, v in rep.items() if k != "parts"}), open(f"art/final/meta/{a}_features.json", "w"))
+        json.dump(dict(fj, subject=a, features=feats2, stamp={k: v for k, v in rep.items() if k not in ("parts", "checks")}), open(f"art/final/meta/{a}_features.json", "w"))
     elif os.path.exists(f"art/final/meta/{a}_features.json"): os.remove(f"art/final/meta/{a}_features.json")
     return new
 
@@ -216,6 +256,27 @@ def audit(a, feats2):
             "stray_glass": len(stray), "creaking_heart": ids.get("creaking_heart", 0), "shroomlight": ids.get("shroomlight", 0),
             **extra}
 
+def part_checks(a, checks, thr=0.85):
+    """per-part geometry check on the FINAL blocks: a stamp's cut cells must be air / glass / door / frame, its added cells
+    solid. A stamp passes at >= thr of its cells; reported per part (and the failing stamps' types)."""
+    if not checks: return {}
+    d = json.load(open(f"art/final/{a}_mc_blocks.json")); pal = d["palette"]
+    ids = {(v["x"], v["y"], v["z"]): pal[v["b"]]["id"] for v in d["voxels"]}
+    open_ok = lambda b: b is None or any(w in b for w in ("pane", "glass", "door", "trapdoor"))
+    out = {}
+    for c in checks:
+        cut = [ids.get(tuple(p)) for p in c["cut"]]; add = [ids.get(tuple(p)) for p in c["add"]]
+        good = sum(open_ok(b) for b in cut) + sum(b is not None for b in add); tot = len(cut) + len(add)
+        sc = good / tot if tot else 1.0
+        r = out.setdefault(c["part"], {"stamps": 0, "passed": 0, "score_sum": 0.0, "types": collections.Counter(), "failed_types": collections.Counter()})
+        r["stamps"] += 1; r["score_sum"] += sc; r["types"][c["type"] + ":" + c.get("lod", "")] += 1
+        if sc >= thr: r["passed"] += 1
+        else: r["failed_types"][c["type"]] += 1
+    for r in out.values():
+        r["mean_score"] = round(r.pop("score_sum") / max(1, r["stamps"]), 3); r["types"] = dict(r["types"]); r["failed_types"] = dict(r["failed_types"])
+        r["pass"] = r["passed"] >= 0.85 * r["stamps"]
+    return out
+
 def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False):
     a = f"{n}_combined"; print(f"== {n} -> {a}")
     T, L, N = load(n); occ = occ_of(T)
@@ -240,10 +301,17 @@ def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False)
     if organic: fj = None                                         # no openings / chimneys / spires on a creature or a tree
     feats = (fj or {}).get("features", [])
     print(f"  organic={organic} {why}")
+    use_v2 = False
     if organic:
         occ2, rep, feats2 = occ, {"counts": {"organic_bypass": 1}}, feats
     else:
-        occ2, rep, feats2 = SG.stamp(occ, feats, P)
+        use_v2 = bool(list(__import__("parts_list").iter_parts(P))) and os.environ.get("STAMP_V1", "0") != "1"
+        if use_v2:   # parts list present: block-native templates + ownership (stamp_v2); STAMP_V1=1 keeps the old stamper
+            occ2, rep, feats2, own, sshapes = SV.stamp(occ, feats, P)
+        else:
+            occ2, rep, feats2 = SG.stamp(occ, feats, P)
+    if organic: own, sshapes = {}, {}
+    elif not use_v2: own, sshapes = {}, {}
     override = {}
     if not organic and not no_peaks:   # tower caps / turrets / spires / chimneys the mesh clipped (drawn above the mesh top)
         import feature_detect as fd
@@ -257,7 +325,12 @@ def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False)
         rep["peaks_cells"] = {f"{c[0]},{c[1]},{c[2]}": k for c, k in owner.items()}
     occ2, n_scrap = drop_detached_scraps(occ2)
     if n_scrap: print(f"  dropped {n_scrap} detached ground-scrap voxels"); rep.setdefault("counts", {})["ground_scraps_dropped"] = n_scrap
-    new = write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override, pshapes if not organic and not no_peaks else None)
+    shp = dict(sshapes); shp.update(pshapes if not organic and not no_peaks else {})
+    try:
+        import auto_cfg; part_of = (auto_cfg.load(n) or {}).get("part_of") or {}
+    except Exception: part_of = {}
+    own = {c: p for c, p in own.items() if occ2[c]}
+    new = write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override, shp or None, own=own, P=P, part_of=part_of)
     print(f"  occupancy {int(occ.sum())} -> {int(occ2.sum())} (new cells {new})")
     os.makedirs("out/combined", exist_ok=True); mapped = f"out/combined/{a}_mapped.json"
     e = dict(os.environ, MC_GLASS="windows", MC_MAP_OUT=mapped)
@@ -271,8 +344,11 @@ def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False)
     w = {"cottage_v2": (0.25, 0.75)}.get(n, (0.5, 0.5))
     shade_gradient.run(a, a, w[0], w[1], model=mapped, sheet_subject=n, sheet_tag=tag, auto=True)
     au = audit(a, feats2 if not organic else None)
+    pc = part_checks(a, rep.get("checks") or [])
     info = {"subject": n, "alias": a, "sheet_tag": tag, "orient_flip_verdict": bool(flip), "orient_applied": bool(flip and orient_apply),
-            "organic": organic, "organic_why": why, "stamp": rep.get("counts"), "peaks": rep.get("peaks", []), "occupancy": [int(occ.sum()), int(occ2.sum())], "audit": au}
+            "organic": organic, "organic_why": why, "stamp": rep.get("counts"), "peaks": rep.get("peaks", []), "occupancy": [int(occ.sum()), int(occ2.sum())], "audit": au,
+            "stamper": "v2" if (not organic and use_v2) else ("v1" if not organic else "none"), "owned_cells": len(own),
+            "owned_materials": rep.get("owned_materials"), "openings": rep.get("openings"), "part_checks": pc}
     json.dump(info, open(f"out/combined/{a}_report.json", "w"), indent=1); print("  audit", au)
     return info
 
