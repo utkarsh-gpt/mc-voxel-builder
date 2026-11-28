@@ -1,0 +1,1427 @@
+{
+ "version": 1,
+ "source": "fd-work/templates-catalog/catalog.json (template catalog research, 87 building types)",
+ "types": [
+  "wall",
+  "tower",
+  "plinth",
+  "steps",
+  "roof",
+  "dome",
+  "spire",
+  "gable",
+  "dormer",
+  "chimney",
+  "finial",
+  "window",
+  "oculus",
+  "door",
+  "arcade",
+  "window_grid",
+  "cornice",
+  "pilaster",
+  "buttress",
+  "flying_buttress",
+  "wall_pattern",
+  "parapet",
+  "balcony",
+  "porch",
+  "bay_window",
+  "column",
+  "bracket",
+  "shutter",
+  "turret",
+  "tier_stack",
+  "truss",
+  "gate_frame",
+  "sails",
+  "enclosure",
+  "proud.box",
+  "other"
+ ],
+ "fields": {
+  "style": "closed enum per type, first value = default (roof: gable|hip|mansard|gambrel|shed|flat|pyramid|cone|helm|sawtooth|tiered|monitor; parapet: battlement|balustrade|deco|plain|rail|coping; wall_pattern: timber|log|banding|checker; bracket: corbel|knee|dougong|vigas|muqarnas; gable: plain|stepped|dutch|curved|pediment|bargeboard)",
+  "head": "rect|round|pointed|horseshoe|ogee|segmental|slit (window, door, arcade)",
+  "infill": "glass|stained|louvre|lattice|blind|open",
+  "profile": "hemisphere|onion|pointed|saucer|melon (dome)",
+  "accent_material": "second colour (banding, shutters, trim)",
+  "symmetric": "bool facade-layout prior",
+  "storeys": "int prior for string courses / window grid"
+ },
+ "enums": {
+  "style": {
+   "roof": [
+    "gable",
+    "hip",
+    "mansard",
+    "gambrel",
+    "shed",
+    "flat",
+    "pyramid",
+    "cone",
+    "helm",
+    "sawtooth",
+    "tiered",
+    "monitor"
+   ],
+   "parapet": [
+    "battlement",
+    "balustrade",
+    "deco",
+    "plain",
+    "rail",
+    "coping"
+   ],
+   "wall_pattern": [
+    "timber",
+    "log",
+    "banding",
+    "checker"
+   ],
+   "bracket": [
+    "corbel",
+    "knee",
+    "dougong",
+    "vigas",
+    "muqarnas"
+   ],
+   "gable": [
+    "plain",
+    "stepped",
+    "dutch",
+    "curved",
+    "pediment",
+    "bargeboard"
+   ]
+  },
+  "head": [
+   "rect",
+   "round",
+   "pointed",
+   "horseshoe",
+   "ogee",
+   "segmental",
+   "slit"
+  ],
+  "infill": [
+   "glass",
+   "stained",
+   "louvre",
+   "lattice",
+   "blind",
+   "open"
+  ],
+  "profile": [
+   "hemisphere",
+   "onion",
+   "pointed",
+   "saucer",
+   "melon"
+  ]
+ },
+ "aliases": {
+  "roof.gable": [
+   "roof",
+   {
+    "style": "gable"
+   }
+  ],
+  "roof.hip": [
+   "roof",
+   {
+    "style": "hip"
+   }
+  ],
+  "roof.flat": [
+   "roof",
+   {
+    "style": "flat"
+   }
+  ],
+  "roof.cone": [
+   "roof",
+   {
+    "style": "cone"
+   }
+  ],
+  "opening.rect": [
+   "window",
+   {
+    "head": "rect"
+   }
+  ],
+  "opening.lancet": [
+   "window",
+   {
+    "head": "pointed"
+   }
+  ],
+  "opening.round": [
+   "oculus",
+   {}
+  ],
+  "opening.rose": [
+   "oculus",
+   {
+    "rose": true
+   }
+  ],
+  "portal": [
+   "door",
+   {
+    "orders": 1
+   }
+  ],
+  "belfry_opening": [
+   "window",
+   {
+    "infill": "louvre"
+   }
+  ],
+  "niche": [
+   "window",
+   {
+    "infill": "blind"
+   }
+  ],
+  "string_course": [
+   "cornice",
+   {
+    "role": "string"
+   }
+  ],
+  "parapet.battlement": [
+   "parapet",
+   {
+    "style": "battlement"
+   }
+  ],
+  "parapet.balustrade": [
+   "parapet",
+   {
+    "style": "balustrade"
+   }
+  ],
+  "pinnacle": [
+   "finial",
+   {}
+  ]
+ },
+ "templates": [
+  {
+   "id": "roof",
+   "type": "roof",
+   "tier": 1,
+   "build_order": 1,
+   "keywords": [
+    "barn roof",
+    "bell-cast",
+    "conical roof",
+    "coping",
+    "deep eaves",
+    "dutch roof",
+    "eaves",
+    "fascia",
+    "flared",
+    "flat roof",
+    "french roof",
+    "gable roof",
+    "gambrel",
+    "hip roof",
+    "hipped",
+    "jettied storey",
+    "jetty",
+    "lean-to",
+    "ledge",
+    "mansard",
+    "overhang",
+    "parapet coping",
+    "pitched roof",
+    "pyramid roof",
+    "roof terrace",
+    "sawtooth",
+    "setback",
+    "shed roof",
+    "slate roof",
+    "soffit",
+    "tented",
+    "terrace",
+    "thatch",
+    "tiled roof",
+    "wedding cake"
+   ],
+   "variants": [
+    "roof.skin",
+    "eave",
+    "roof.flat_trim"
+   ],
+   "min_size": [
+    "roof span>=3",
+    "1",
+    "any"
+   ],
+   "fallbacks": [
+    [
+     "span>=7 overhang + verge",
+     "span 3-6 stairs only",
+     "span<3 slabs ridge only / leave mesh"
+    ],
+    [
+     "overhang 1 (any build)",
+     "colour line only when the roof touches the bbox"
+    ],
+    [
+     "colour-only coping line"
+    ]
+   ]
+  },
+  {
+   "id": "roof.revolve",
+   "type": "roof",
+   "tier": 1,
+   "build_order": 2,
+   "keywords": [
+    "broach spire",
+    "candle-snuffer",
+    "conical cap",
+    "flèche",
+    "helm roof",
+    "needle",
+    "spire",
+    "steeple",
+    "turret roof",
+    "witch's hat"
+   ],
+   "variants": [
+    "spire"
+   ],
+   "min_size": [
+    "base 2x2"
+   ],
+   "fallbacks": [
+    [
+     "w>=5 ribs+lucarnes",
+     "w3-4 plain taper",
+     "w2 1-wide post + finial"
+    ]
+   ]
+  },
+  {
+   "id": "plinth",
+   "type": "plinth",
+   "tier": 1,
+   "build_order": 3,
+   "keywords": [
+    "base",
+    "base course",
+    "foundation",
+    "front steps",
+    "ghat",
+    "grand staircase",
+    "mound",
+    "perron",
+    "platform",
+    "plinth",
+    "podium",
+    "socle",
+    "staircase",
+    "stairs",
+    "steps",
+    "stoop",
+    "stylobate",
+    "terrace",
+    "water table"
+   ],
+   "variants": [
+    "plinth",
+    "stairs"
+   ],
+   "min_size": [
+    "1 row",
+    "w1"
+   ],
+   "fallbacks": [
+    [
+     "1 proud row",
+     "darker flush row"
+    ],
+    [
+     "slab ramp"
+    ]
+   ]
+  },
+  {
+   "id": "cornice",
+   "type": "cornice",
+   "tier": 1,
+   "build_order": 4,
+   "keywords": [
+    "attic storey",
+    "band",
+    "belt course",
+    "corbel table",
+    "cornice",
+    "crown moulding",
+    "dentils",
+    "eaves cornice",
+    "entablature",
+    "frieze",
+    "sign band",
+    "string course"
+   ],
+   "variants": [
+    "cornice"
+   ],
+   "min_size": [
+    "1 row"
+   ],
+   "fallbacks": [
+    [
+     "2-row profile",
+     "1 row of slabs/stairs",
+     "colour band only (1-thick shells)"
+    ]
+   ]
+  },
+  {
+   "id": "parapet",
+   "type": "parapet",
+   "tier": 1,
+   "build_order": 5,
+   "keywords": [
+    "balustrade",
+    "battlements",
+    "bretèche",
+    "coping",
+    "corbelled parapet",
+    "crenellations",
+    "fence",
+    "guardrail",
+    "handrail",
+    "hoarding",
+    "islamic crenellation",
+    "machicolated parapet",
+    "machicolations",
+    "merlons",
+    "murder holes",
+    "parapet",
+    "railing",
+    "sawtooth crenellation",
+    "stepped merlons"
+   ],
+   "variants": [
+    "parapet",
+    "machicolation"
+   ],
+   "min_size": [
+    "1 row",
+    "host w>=3"
+   ],
+   "fallbacks": [
+    [
+     "deco->battlement->plain coping"
+    ],
+    [
+     "corbel row only (no proud parapet)",
+     "string course"
+    ]
+   ]
+  },
+  {
+   "id": "window.rect",
+   "type": "window",
+   "tier": 1,
+   "build_order": 6,
+   "keywords": [
+    "casement",
+    "ribbon window",
+    "sash window",
+    "shoji",
+    "sliding screen",
+    "square window",
+    "strip window",
+    "window"
+   ],
+   "variants": [
+    "opening.rect"
+   ],
+   "min_size": [
+    "1x1"
+   ],
+   "fallbacks": [
+    [
+     "w>=4 mullioned",
+     "w2-3 plain + sill",
+     "1x1 single glazed recess",
+     "1x1 on 1-thick wall: pane-shaped glass flush, no sill"
+    ]
+   ]
+  },
+  {
+   "id": "window.arch",
+   "type": "window",
+   "tier": 1,
+   "build_order": 7,
+   "keywords": [
+    "arched window",
+    "arrow slit",
+    "arrowslit",
+    "belfry",
+    "bell opening",
+    "blind niche",
+    "blind window",
+    "clerestory",
+    "cross slit",
+    "embrasure",
+    "fretwork",
+    "gothic window",
+    "grille",
+    "horseshoe arch",
+    "jali",
+    "lancet",
+    "lattice",
+    "loophole",
+    "louver",
+    "louvre",
+    "louvred opening",
+    "mashrabiya",
+    "moorish window",
+    "murder hole",
+    "niche",
+    "ogee window",
+    "palladian",
+    "panel",
+    "pierced screen",
+    "pointed window",
+    "recessed panel",
+    "romanesque window",
+    "round-arched window",
+    "screen",
+    "shoji",
+    "statue niche",
+    "venetian window",
+    "vent"
+   ],
+   "variants": [
+    "opening.arch",
+    "belfry_opening",
+    "niche",
+    "opening.slit",
+    "mashrabiya"
+   ],
+   "min_size": [
+    "1x2",
+    "1x2",
+    "1x2",
+    "1x2",
+    "2x2"
+   ],
+   "fallbacks": [
+    [
+     "pointed/round head needs >=3x5 (Opus Q3)",
+     "horseshoe/ogee need w>=5 else -> pointed/round",
+     "w<=2 -> slot (1 wide, full height)",
+     "1x2 -> rect"
+    ],
+    [
+     "slot"
+    ],
+    [
+     "rect depth-1 panel"
+    ],
+    [
+     "1x1 dark recess"
+    ],
+    [
+     "checker",
+     "plain rect recess"
+    ]
+   ]
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "tier": 1,
+   "build_order": 8,
+   "keywords": [
+    "archway",
+    "barn door",
+    "door",
+    "doorway",
+    "entrance",
+    "garage door",
+    "gateway",
+    "iwan",
+    "main portal",
+    "portal",
+    "portcullis",
+    "west portal"
+   ],
+   "variants": [
+    "door"
+   ],
+   "min_size": [
+    "1x2"
+   ],
+   "fallbacks": [
+    [
+     "orders by width (3 at w>=9, 2 at w>=6, 1 at w>=4)",
+     "w2-3 rect door + lintel",
+     "1x2 dark recess"
+    ]
+   ]
+  },
+  {
+   "id": "pilaster",
+   "type": "pilaster",
+   "tier": 1,
+   "build_order": 9,
+   "keywords": [
+    "art deco pier",
+    "brise soleil",
+    "corner pilaster",
+    "corner posts",
+    "corner stones",
+    "corner trim",
+    "engaged column",
+    "lesene",
+    "mullion fin",
+    "pier strip",
+    "pilaster",
+    "quoins",
+    "rib",
+    "vertical fin"
+   ],
+   "variants": [
+    "pilaster",
+    "quoin"
+   ],
+   "min_size": [
+    "1-wide",
+    "1-wide"
+   ],
+   "fallbacks": [
+    [
+     "2-wide with capital",
+     "1-wide strip",
+     "colour-only stripe (no proud) on 1-thick shells"
+    ],
+    [
+     "solid corner column",
+     "none on round hosts"
+    ]
+   ]
+  },
+  {
+   "id": "gable",
+   "type": "gable",
+   "tier": 1,
+   "build_order": 10,
+   "keywords": [
+    "bargeboard",
+    "corbie",
+    "crow-stepped",
+    "curvilinear gable",
+    "dutch gable",
+    "flemish gable",
+    "front gable",
+    "frontispiece",
+    "gable",
+    "kokoshnik",
+    "pediment",
+    "stepped gable",
+    "tympanum"
+   ],
+   "variants": [
+    "gable"
+   ],
+   "min_size": [
+    "w>=3"
+   ],
+   "fallbacks": [
+    [
+     "stepped needs w>=6 else plain",
+     "pediment w>=5 else trim-only triangle",
+     "w<3 colour line"
+    ]
+   ]
+  },
+  {
+   "id": "chimney",
+   "type": "chimney",
+   "tier": 1,
+   "build_order": 11,
+   "keywords": [
+    "chimney",
+    "chimney pots",
+    "chimney stack",
+    "flue",
+    "smokestack",
+    "stack"
+   ],
+   "variants": [
+    "chimney"
+   ],
+   "min_size": [
+    "1x1"
+   ],
+   "fallbacks": [
+    [
+     "w2 with cap",
+     "1x1 column + campfire/dark top"
+    ]
+   ]
+  },
+  {
+   "id": "finial",
+   "type": "finial",
+   "tier": 1,
+   "build_order": 12,
+   "keywords": [
+    "acroterion",
+    "alem",
+    "antenna",
+    "crescent",
+    "cross",
+    "finial",
+    "flagpole",
+    "mast",
+    "pinnacle",
+    "ridge ornament",
+    "shachihoko",
+    "spike",
+    "spire needle",
+    "weathervane"
+   ],
+   "variants": [
+    "finial"
+   ],
+   "min_size": [
+    "1 wide"
+   ],
+   "fallbacks": [
+    [
+     "1x1 rod only"
+    ]
+   ]
+  },
+  {
+   "id": "dome",
+   "type": "dome",
+   "tier": 1,
+   "build_order": 13,
+   "keywords": [
+    "belvedere",
+    "bulbous dome",
+    "chhatri",
+    "cupola",
+    "dome",
+    "drum",
+    "kiosk",
+    "lantern",
+    "melon dome",
+    "onion dome",
+    "rotunda roof"
+   ],
+   "variants": [
+    "dome"
+   ],
+   "min_size": [
+    "r>=2"
+   ],
+   "fallbacks": [
+    [
+     "r>=4 ribs + drum windows",
+     "r 2-3 plain profile",
+     "r<2 slab cap + finial"
+    ]
+   ]
+  },
+  {
+   "id": "buttress",
+   "type": "buttress",
+   "tier": 1,
+   "build_order": 14,
+   "keywords": [
+    "buttress",
+    "clasping buttress",
+    "corner buttress",
+    "counterfort",
+    "pier",
+    "set-off"
+   ],
+   "variants": [
+    "buttress"
+   ],
+   "min_size": [
+    "1x2"
+   ],
+   "fallbacks": [
+    [
+     "1 set-off",
+     "flat strip (pilaster)"
+    ]
+   ]
+  },
+  {
+   "id": "balcony",
+   "type": "balcony",
+   "tier": 1,
+   "build_order": 15,
+   "keywords": [
+    "balconette",
+    "balconies",
+    "balcony",
+    "catwalk",
+    "engawa",
+    "gallery",
+    "jharokha",
+    "loggia balcony",
+    "minaret balcony",
+    "serefe",
+    "veranda",
+    "walkway",
+    "şerefe"
+   ],
+   "variants": [
+    "balcony"
+   ],
+   "min_size": [
+    "shaft 2x2 / wall w>=2"
+   ],
+   "fallbacks": [
+    [
+     "full ring+rail",
+     "deck ring only",
+     "1 proud string course ring"
+    ]
+   ]
+  },
+  {
+   "id": "column",
+   "type": "column",
+   "tier": 1,
+   "build_order": 16,
+   "keywords": [
+    "colonnade",
+    "column",
+    "columns",
+    "peristyle",
+    "pillar",
+    "pillars",
+    "portico",
+    "pylon",
+    "stoa",
+    "veranda posts"
+   ],
+   "variants": [
+    "column"
+   ],
+   "min_size": [
+    "1x3"
+   ],
+   "fallbacks": [
+    [
+     "d3 plus-shaped fluted",
+     "d2 pillar + base/capital",
+     "d1 wall/fence post (no capital)"
+    ]
+   ]
+  },
+  {
+   "id": "window_grid",
+   "type": "window_grid",
+   "tier": 1,
+   "build_order": 17,
+   "keywords": [
+    "control cab",
+    "curtain wall",
+    "glass facade",
+    "glass tower",
+    "glazed facade",
+    "glazed gallery",
+    "grid of windows",
+    "lantern room",
+    "mullions",
+    "observation deck",
+    "observation level",
+    "office windows",
+    "pod",
+    "restaurant ring",
+    "ring of windows",
+    "skypod",
+    "spandrels",
+    "window grid"
+   ],
+   "variants": [
+    "window_grid",
+    "pod"
+   ],
+   "min_size": [
+    "bay 2 x storey 2",
+    "1 row"
+   ],
+   "fallbacks": [
+    [
+     "bay2 storey2 checker",
+     "solid glass with spandrel lines",
+     "colour stripes"
+    ],
+    [
+     "2+ rows with mullions",
+     "1 glazed row ring"
+    ]
+   ]
+  },
+  {
+   "id": "wall_pattern",
+   "type": "wall_pattern",
+   "tier": 1,
+   "build_order": 18,
+   "keywords": [
+    "ablaq",
+    "banded",
+    "checkerboard",
+    "exposed beams",
+    "fachwerk",
+    "half-timbered",
+    "hoops",
+    "horizontal bands",
+    "log cabin",
+    "logs",
+    "polychrome bands",
+    "post and beam",
+    "rings",
+    "shoji frame",
+    "striped",
+    "stripes",
+    "timber framed",
+    "tudor"
+   ],
+   "variants": [
+    "timber_frame",
+    "banding"
+   ],
+   "min_size": [
+    "bay 2",
+    "2 rows"
+   ],
+   "fallbacks": [
+    [
+     "posts+beams (no braces)",
+     "beams only"
+    ],
+    [
+     "period>=2",
+     "single accent band"
+    ]
+   ]
+  },
+  {
+   "id": "arcade",
+   "type": "arcade",
+   "tier": 1,
+   "build_order": 19,
+   "keywords": [
+    "aqueduct arch",
+    "arcade",
+    "arch span",
+    "arches",
+    "blind arcade",
+    "bridge arch",
+    "cloister",
+    "corbel arcade",
+    "gallery of arches",
+    "loggia",
+    "span",
+    "underpass",
+    "viaduct"
+   ],
+   "variants": [
+    "arcade",
+    "span_arch"
+   ],
+   "min_size": [
+    "n x 1-wide lights",
+    "3x2"
+   ],
+   "fallbacks": [
+    [
+     "w>=3 arched lights",
+     "w2 flat-headed",
+     "w1 slots"
+    ],
+    [
+     "w>=5 round",
+     "w3-4 segmental",
+     "w2 rect through-cut"
+    ]
+   ]
+  },
+  {
+   "id": "dormer",
+   "type": "dormer",
+   "tier": 1,
+   "build_order": 20,
+   "keywords": [
+    "dormer",
+    "dormer window",
+    "eyebrow window",
+    "gable dormer",
+    "lucarne",
+    "shed dormer",
+    "wall dormer"
+   ],
+   "variants": [
+    "dormer"
+   ],
+   "min_size": [
+    "3x3"
+   ],
+   "fallbacks": [
+    [
+     "w3 gable dormer",
+     "w<3: skylight (glass slab flush in roof)"
+    ]
+   ]
+  },
+  {
+   "id": "oculus",
+   "type": "oculus",
+   "tier": 2,
+   "build_order": 21,
+   "keywords": [
+    "bullseye",
+    "clock",
+    "clock face",
+    "oculus",
+    "porthole",
+    "rose window",
+    "round window"
+   ],
+   "variants": [
+    "opening.round"
+   ],
+   "min_size": [
+    "1x1"
+   ],
+   "fallbacks": [
+    [
+     "d>=9 rim+12 spokes",
+     "d5-8 rim+8 spokes",
+     "d3-4 disc",
+     "d<=2 square"
+    ]
+   ]
+  },
+  {
+   "id": "porch",
+   "type": "porch",
+   "tier": 2,
+   "build_order": 22,
+   "keywords": [
+    "awning",
+    "canopy",
+    "cantilever",
+    "front porch",
+    "marquee",
+    "porch",
+    "porte-cochère",
+    "stoop",
+    "veranda",
+    "verandah"
+   ],
+   "variants": [
+    "porch"
+   ],
+   "min_size": [
+    "depth 1"
+   ],
+   "fallbacks": [
+    [
+     "depth>=2 posts + roof",
+     "awning row only"
+    ]
+   ]
+  },
+  {
+   "id": "turret",
+   "type": "turret",
+   "tier": 2,
+   "build_order": 23,
+   "keywords": [
+    "bartizan",
+    "corner turret",
+    "echauguette",
+    "pepper-pot",
+    "tourelle",
+    "turret",
+    "victorian turret"
+   ],
+   "variants": [
+    "turret"
+   ],
+   "min_size": [
+    "shaft 2x2"
+   ],
+   "fallbacks": [
+    [
+     "r>=2 round + windows",
+     "2x2 square + pyramid cap"
+    ]
+   ]
+  },
+  {
+   "id": "tier_stack",
+   "type": "tier_stack",
+   "tier": 2,
+   "build_order": 24,
+   "keywords": [
+    "gopuram",
+    "mokoshi",
+    "multi-tiered",
+    "pagoda roof",
+    "shikhara",
+    "stacked eaves",
+    "step pyramid",
+    "storeys of eaves",
+    "tenshu",
+    "tiered roof",
+    "tiers",
+    "vimana",
+    "ziggurat"
+   ],
+   "variants": [
+    "tier_stack"
+   ],
+   "min_size": [
+    "tier h>=2"
+   ],
+   "fallbacks": [
+    [
+     "tier h>=3 eave+bracket",
+     "tier h2 eave line only",
+     "tier h1 coloured band"
+    ]
+   ]
+  },
+  {
+   "id": "bracket",
+   "type": "bracket",
+   "tier": 2,
+   "build_order": 25,
+   "keywords": [
+    "beam ends",
+    "bracket set",
+    "brackets",
+    "corbelled niche hood",
+    "corbels",
+    "dougong",
+    "hoist beam",
+    "honeycomb",
+    "knee braces",
+    "modillions",
+    "muqarnas",
+    "rafter tails",
+    "stalactite vault",
+    "vigas"
+   ],
+   "variants": [
+    "bracket",
+    "muqarnas"
+   ],
+   "min_size": [
+    "1",
+    "2 rows"
+   ],
+   "fallbacks": [
+    [
+     "single corbel row"
+    ],
+    [
+     "corbel row (bracket)"
+    ]
+   ]
+  },
+  {
+   "id": "shutter",
+   "type": "shutter",
+   "tier": 2,
+   "build_order": 26,
+   "keywords": [
+    "flower box",
+    "planters",
+    "shutters",
+    "window box",
+    "window shutters"
+   ],
+   "variants": [
+    "shutter"
+   ],
+   "min_size": [
+    "window h>=2"
+   ],
+   "fallbacks": [
+    [
+     "colour strip"
+    ]
+   ]
+  },
+  {
+   "id": "bay_window",
+   "type": "bay_window",
+   "tier": 2,
+   "build_order": 27,
+   "keywords": [
+    "bay window",
+    "bow window",
+    "box bay",
+    "canted bay",
+    "oriel",
+    "oriel window"
+   ],
+   "variants": [
+    "bay_window"
+   ],
+   "min_size": [
+    "3 wide"
+   ],
+   "fallbacks": [
+    [
+     "proud 1 framed window"
+    ]
+   ]
+  },
+  {
+   "id": "truss",
+   "type": "truss",
+   "tier": 2,
+   "build_order": 28,
+   "keywords": [
+    "cables",
+    "girders",
+    "lattice",
+    "lattice tower",
+    "legs",
+    "stays",
+    "steel frame",
+    "suspension cables",
+    "trestle",
+    "truss"
+   ],
+   "variants": [
+    "truss"
+   ],
+   "min_size": [
+    "panel 3"
+   ],
+   "fallbacks": [
+    [
+     "X panels",
+     "chords + verticals only",
+     "solid (mesh)"
+    ]
+   ]
+  },
+  {
+   "id": "enclosure",
+   "type": "enclosure",
+   "tier": 2,
+   "build_order": 29,
+   "keywords": [
+    "boundary wall",
+    "compound wall",
+    "courtyard wall",
+    "curtain wall (castle)",
+    "fence",
+    "garden wall",
+    "palisade",
+    "wall"
+   ],
+   "variants": [
+    "enclosure"
+   ],
+   "min_size": [
+    "h1"
+   ],
+   "fallbacks": [
+    [
+     "fence/wall line"
+    ]
+   ]
+  },
+  {
+   "id": "roof_monitor",
+   "type": "roof",
+   "tier": 2,
+   "build_order": 30,
+   "keywords": [
+    "clerestory roof",
+    "lantern roof",
+    "ridge vent",
+    "roof monitor",
+    "rooflights",
+    "sawtooth roof",
+    "skylight"
+   ],
+   "variants": [
+    "roof_monitor"
+   ],
+   "min_size": [
+    "span>=7"
+   ],
+   "fallbacks": [
+    [
+     "glass slab strip on the ridge"
+    ]
+   ]
+  },
+  {
+   "id": "apron",
+   "type": "(always-on,",
+   "tier": 2,
+   "build_order": 31,
+   "keywords": [
+    "forecourt",
+    "ground",
+    "path",
+    "pavement",
+    "paving",
+    "plaza"
+   ],
+   "variants": [
+    "apron"
+   ],
+   "min_size": [
+    "1"
+   ],
+   "fallbacks": [
+    [
+     "none"
+    ]
+   ]
+  },
+  {
+   "id": "flying_buttress",
+   "type": "flying_buttress",
+   "tier": 2,
+   "build_order": 32,
+   "keywords": [
+    "arched buttress",
+    "flyer",
+    "flying buttress"
+   ],
+   "variants": [
+    "flying_buttress"
+   ],
+   "min_size": [
+    "span>=2"
+   ],
+   "fallbacks": [
+    [
+     "plain buttress pier"
+    ]
+   ]
+  },
+  {
+   "id": "gate_frame",
+   "type": "gate_frame",
+   "tier": 3,
+   "build_order": 33,
+   "keywords": [
+    "archway frame",
+    "gate",
+    "paifang",
+    "pailou",
+    "pylon gate",
+    "sanmon",
+    "torii"
+   ],
+   "variants": [
+    "gate_frame"
+   ],
+   "min_size": [
+    "w>=3,h>=4"
+   ],
+   "fallbacks": [
+    [
+     "2 posts + flat lintel"
+    ]
+   ]
+  },
+  {
+   "id": "sails",
+   "type": "sails",
+   "tier": 3,
+   "build_order": 34,
+   "keywords": [
+    "blades",
+    "rotor",
+    "sails",
+    "vanes",
+    "windmill blades"
+   ],
+   "variants": [
+    "sails"
+   ],
+   "min_size": [
+    "arm 3"
+   ],
+   "fallbacks": [
+    [
+     "spars only"
+    ]
+   ]
+  },
+  {
+   "id": "rooftop_clutter",
+   "type": "proud.box",
+   "tier": 3,
+   "build_order": 35,
+   "keywords": [
+    "bulkhead",
+    "hvac",
+    "mechanical penthouse",
+    "rooftop tank",
+    "satellite dish",
+    "water tank"
+   ],
+   "variants": [
+    "rooftop_clutter"
+   ],
+   "min_size": [
+    "roof 8x8"
+   ],
+   "fallbacks": [
+    [
+     "none"
+    ]
+   ]
+  },
+  {
+   "id": "door_accent",
+   "type": "door",
+   "tier": 3,
+   "build_order": 36,
+   "keywords": [
+    "banners",
+    "flags",
+    "lamps",
+    "lanterns",
+    "sign",
+    "signage"
+   ],
+   "variants": [
+    "door_accent"
+   ],
+   "min_size": [
+    "door 1x2"
+   ],
+   "fallbacks": [
+    [
+     "none at <40 blocks"
+    ]
+   ]
+  }
+ ]
+}

@@ -107,3 +107,20 @@ def test_vanilla_stair_corners():
     MM.stair_shapes(G)
     assert G[(0, 0, 0)]["props"]["shape"] == "outer_left"
     assert all(g["props"]["shape"] != "auto" for g in G.values())
+
+# ---------------------------------------------------------------- catalog vocabulary (template_catalog.json)
+def test_vocabulary_36_types_and_aliases_roundtrip():
+    import parts_list as PL
+    assert len(PL.VTYPES) == 36 and "cornice" in PL.VTYPES and "window_grid" in PL.VTYPES
+    for old, (vt, f) in PL.ALIASES.items():
+        assert PL.key_of(vt, f) == old, old                               # every v1 name is an alias of a catalog type + fields
+    assert PL.infer_type("x", {"type": "window", "head": "pointed"}) == "opening.lancet"
+    assert PL.infer_type("x", {"type": "window", "infill": "louvre"}) == "belfry_opening"
+    assert PL.infer_type("x", {"type": "roof", "style": "mansard"}) == "roof.mansard"
+    assert PL.infer_type("main_cornice", {"kind": "feature"}) == "cornice"
+    assert PL.infer_type("front_colonnade", {"kind": "feature"}) == "column"
+    assert PL.infer_type("roof_finial", {"kind": "feature"}) == "pinnacle"
+    P = PL.normalize({"parts": {"r": {"kind": "mass", "type": "roof", "style": "hip", "notes": "hipped roof", "built_as": ["outline"]},
+                                "w": {"kind": "feature", "type": "window", "head": "horseshoe", "infill": "nonsense", "face": "front", "notes": "arched", "built_as": ["set_back"]}}}, "t")
+    assert P["parts"]["r"]["type"] == "roof.hip" and P["parts"]["r"]["vtype"] == "roof" and P["parts"]["r"]["style"] == "hip"
+    assert P["parts"]["w"]["vtype"] == "window" and P["parts"]["w"]["head"] == "horseshoe" and "infill" not in P["parts"]["w"]

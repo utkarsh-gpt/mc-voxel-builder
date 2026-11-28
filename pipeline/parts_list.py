@@ -38,22 +38,79 @@ INFER = (("arcade", "open"), ("arch", "open"), ("portal", "set_back"), ("door", 
          ("battlement", "outline"), ("cap", "outline"), ("roof", "outline"), ("tower", "outline"),
          ("dome", "outline"), ("porch", "proud"), ("dormer", "outline"), ("step", "proud"))
 
-# parts list v2 (stamping redesign): a closed type vocabulary the stamper has templates for. Unknown -> inferred from the id.
-TYPES = ("wall", "tower", "plinth", "roof.gable", "roof.hip", "roof.flat", "roof.cone", "dome", "spire", "chimney", "gable", "dormer",
-         "opening.rect", "opening.lancet", "opening.round", "opening.rose", "portal", "door", "arcade", "belfry_opening", "niche",
-         "buttress", "flying_buttress", "pinnacle", "pilaster", "string_course", "parapet.battlement", "parapet.balustrade",
-         "balcony", "proud.box", "other")
-TYPE_KEYWORDS = (("flying_buttress", "flying_buttress"), ("flying", "flying_buttress"), ("rose", "opening.rose"), ("oculus", "opening.round"),
+# parts list v2 (stamping redesign) + template catalog vocabulary (template_catalog.json, 36 types + enum fields).
+# p["vtype"] is the catalog type, p["type"] the stamper key: the v1 names stay as aliases (roof.gable = roof style=gable,
+# opening.lancet = window head=pointed, ...), new catalog types without a v1 name are their own key.
+CATALOG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "template_catalog.json")))
+VTYPES = tuple(CATALOG["types"])
+ALIASES = {k: (v[0], v[1]) for k, v in CATALOG["aliases"].items()}
+ENUMS = CATALOG["enums"]
+TYPES_V1 = ("wall", "tower", "plinth", "roof.gable", "roof.hip", "roof.flat", "roof.cone", "dome", "spire", "chimney", "gable", "dormer",
+            "opening.rect", "opening.lancet", "opening.round", "opening.rose", "portal", "door", "arcade", "belfry_opening", "niche",
+            "buttress", "flying_buttress", "pinnacle", "pilaster", "string_course", "parapet.battlement", "parapet.balustrade",
+            "balcony", "proud.box", "other")
+TYPES = tuple(dict.fromkeys(TYPES_V1 + VTYPES))          # every accepted stamper key
+PROMPT_TYPES = VTYPES                                     # what the blueprint prompt offers (the catalog vocabulary)
+FIELD_KEYS = ("style", "head", "infill", "profile", "accent_material", "symmetric", "storeys", "rose", "orders", "role")
+
+def key_of(vt, f=None):
+    """stamper key for a catalog type + fields (the inverse of ALIASES; new types are their own key)"""
+    f = f or {}
+    if vt == "roof": return "roof." + (f.get("style") or "gable")
+    if vt == "window":
+        if f.get("infill") == "louvre": return "belfry_opening"
+        if f.get("infill") == "blind": return "niche"
+        return "opening.lancet" if f.get("head") in ("pointed", "slit", "ogee") else "opening.rect"
+    if vt == "oculus": return "opening.rose" if f.get("rose") else "opening.round"
+    if vt == "door": return "portal" if (f.get("orders") or 0) >= 1 else "door"
+    if vt == "cornice" and f.get("role") == "string": return "string_course"
+    if vt == "parapet": return "parapet." + (f.get("style") or "battlement")
+    if vt == "finial": return "pinnacle"
+    return vt
+
+def canon(t, p=None):
+    """(catalog type, fields) for a stamper key or catalog type; fields given on the part win over the alias defaults"""
+    p = p or {}
+    if t in ALIASES: vt, f = ALIASES[t]; f = dict(f)
+    elif t and t.startswith("roof."): vt, f = "roof", {"style": t.split(".", 1)[1]}
+    elif t and t.startswith("parapet."): vt, f = "parapet", {"style": t.split(".", 1)[1]}
+    elif t in VTYPES: vt, f = t, {}
+    else: vt, f = "other", {}
+    for k in FIELD_KEYS:
+        if p.get(k) not in (None, ""): f[k] = p[k]
+    for k, en in (("head", ENUMS["head"]), ("infill", ENUMS["infill"]), ("profile", ENUMS["profile"])):
+        if k in f and f[k] not in en: f.pop(k)
+    st = ENUMS["style"].get(vt)
+    if "style" in f and (not st or f["style"] not in st): f.pop("style")
+    return vt, f
+
+def _kw(phrases, key):
+    return tuple((ph, key) for ph in phrases)
+# keywords: catalog-only types first (they would otherwise fall into a v1 catch-all), then the v1 list, then the catalog's
+# per-template keyword lists for everything else
+_NEW_FIRST = (_kw(("cornice", "entablature", "frieze", "dentil", "corbel table", "crown moulding"), "cornice")
+              + _kw(("colonnade", "column", "pillar", "portico", "peristyle"), "column")
+              + _kw(("curtain wall", "glass facade", "glazed facade", "grid of windows", "window grid", "window_grid", "observation deck",
+                     "observation level", "mullions", "office windows"), "window_grid")
+              + _kw(("half-timber", "half_timber", "timber frame", "timber_frame", "fachwerk", "banded", "banding", "stripes", "ablaq",
+                     "polychrome", "checker"), "wall_pattern")
+              + _kw(("quoin",), "pilaster") + _kw(("steps", "staircase", "stairs", "stair"), "steps")
+              + _kw(("finial", "weathervane", "crescent", "antenna", "flagpole", "mast"), "pinnacle"))
+TYPE_KEYWORDS_V1 = (("flying_buttress", "flying_buttress"), ("flying", "flying_buttress"), ("rose", "opening.rose"), ("oculus", "opening.round"),
                  ("round_window", "opening.round"), ("portal", "portal"), ("door", "door"), ("entrance", "door"), ("belfry", "belfry_opening"),
                  ("louv", "belfry_opening"), ("arcade", "arcade"), ("lancet", "opening.lancet"), ("clerestory", "opening.lancet"),
                  ("niche", "niche"), ("window", "opening.rect"), ("buttress", "buttress"), ("pier", "buttress"), ("pinnacle", "pinnacle"),
-                 ("finial", "pinnacle"), ("pilaster", "pilaster"), ("crenel", "parapet.battlement"), ("battlement", "parapet.battlement"),
+                 ("pilaster", "pilaster"), ("crenel", "parapet.battlement"), ("battlement", "parapet.battlement"),
                  ("merlon", "parapet.battlement"), ("balustrade", "parapet.balustrade"), ("railing", "parapet.balustrade"),
-                 ("parapet", "parapet.battlement"), ("string_course", "string_course"), ("cornice", "string_course"), ("balcony", "balcony"),
+                 ("parapet", "parapet.battlement"), ("string_course", "string_course"), ("string course", "string_course"), ("balcony", "balcony"),
                  ("spire", "spire"), ("chimney", "chimney"), ("dome", "dome"), ("cone", "roof.cone"), ("roof", "roof.gable"),
                  ("gable", "gable"), ("dormer", "dormer"), ("tower", "tower"), ("minaret", "tower"), ("turret", "tower"), ("plinth", "plinth"),
                  ("base", "plinth"), ("wall", "wall"), ("nave", "wall"), ("aisle", "wall"), ("block", "wall"), ("wing", "wall"),
                  ("drum", "wall"), ("shaft", "tower"), ("chamber", "wall"))
+_SKIP_KW = {"wall", "fence", "base", "ground", "band", "span", "stack", "legs", "rib", "pod", "lattice", "cross", "sign", "drum", "tiers"}
+_CAT_KW = tuple((kw, key_of(*canon(t["type"]))) for t in sorted(CATALOG["templates"], key=lambda t: t["build_order"])
+                for kw in t["keywords"] if kw not in _SKIP_KW and t["type"] in VTYPES)
+TYPE_KEYWORDS = _NEW_FIRST + TYPE_KEYWORDS_V1 + _CAT_KW
 LEVELS = ("ground", "lower", "middle", "upper", "top", "all")
 OPENING_TYPES_PL = ("opening.rect", "opening.lancet", "opening.round", "opening.rose", "portal", "door", "arcade", "belfry_opening", "niche")
 
@@ -83,6 +140,7 @@ Each part must have:
 - where: one or two sentences naming the face or side, the height on that face, and the neighbours (above, below, beside, between).
 - notes: at most 15 words. Form, depth (set back / proud / open / outline) and how it meets its neighbours, as the pictures show. No colour-only notes ("a dark window" is not a note; "pointed opening set back with a ledge under it" is). Do not invent anything the pictures do not show.
 - type: one of {types}. Pick the closest; "other" if none fits.
+- type fields, only when the pictures show them: style (roof: gable|hip|mansard|gambrel|shed|flat|pyramid|cone|helm|sawtooth|tiered|monitor; parapet: battlement|balustrade|deco|plain|rail|coping; wall_pattern: timber|log|banding|checker; gable: plain|stepped|dutch|curved|pediment|bargeboard), head (window / door / arcade: rect|round|pointed|horseshoe|ogee|segmental|slit), infill (window: glass|stained|louvre|lattice|blind|open), profile (dome: hemisphere|onion|pointed|saucer|melon), rose: true (a rose window oculus), orders (a door's number of recessed arch rings), role: "string" (a thin cornice band between storeys).
 - level: where on its face it sits vertically: "ground", "lower", "middle", "upper", "top" or "all".
 - layout (features only, optional): {{"pattern": "single | row | pair | grid", "rows": 1, "per_row": 6, "symmetric": true, "lights": 5}} as the pictures show (lights = openings inside one arcade or window).
 - material: {{"name": "what it is made of in plain words (slate, sandy limestone, dark wood, stained glass, purple glazed tile ...)", "hex": "#rrggbb its colour in the photo as lit", "confidence": 0.0-1.0}}. Every mass needs one; a feature needs one only when it is not the same material as its parent. Name ONE dominant material, colour word first ("tan rubble stone", "dark slate"), never a mixture ("stone with wood trim", "ivy-covered ..."): trim, ivy or a second material is its own part. Windows and portals with glass or doors give the glass / door material.
@@ -109,7 +167,7 @@ landmark, use its known size. Give "size_estimate": {{"height_m": number, "width
 Reply with ONLY a JSON object and nothing else:
 {{"subject": "{subject}", "organic": false, "symmetry": "bilateral, near or asymmetric", "summary": "one paragraph of what the finished building must still read as",
   "size_estimate": {{"height_m": 30, "width_m": 20, "depth_m": 15, "cues": "...", "confidence": 0.5}},
-  "parts": {{"part_id": {{"kind": "mass or feature", "type": "opening.lancet", "count": 1, "parent": "mass_id (features only)", "face": "front", "level": "middle", "layout": {{"pattern": "row", "per_row": 6}}, "where": "...", "notes": "...", "built_as": ["set_back"], "material": {{"name": "...", "hex": "#rrggbb", "confidence": 0.7}}, "photo_box": [0.1, 0.2, 0.5, 0.6]}}}}}}
+  "parts": {{"part_id": {{"kind": "mass or feature", "type": "window", "head": "pointed", "count": 1, "parent": "mass_id (features only)", "face": "front", "level": "middle", "layout": {{"pattern": "row", "per_row": 6}}, "where": "...", "notes": "...", "built_as": ["set_back"], "material": {{"name": "...", "hex": "#rrggbb", "confidence": 0.7}}, "photo_box": [0.1, 0.2, 0.5, 0.6]}}}}}}
 """
 
 VER_PROMPT = """Read the image(s) at these exact paths with the Read tool (look at every one before you judge):
@@ -189,12 +247,14 @@ def stamp_op(p, default=None):
     return b[0]
 
 def infer_type(pid, p=None):
-    """v2 type for a part: a valid explicit type, else a keyword in the id, else in where/notes, else by kind"""
+    """stamper key for a part: a valid explicit type (catalog type + fields, or a v1 alias), else a keyword in the id, else in
+    the notes, else by kind"""
     t = (p or {}).get("type")
-    if t in TYPES: return t
-    pid_l = (pid or "").lower()
+    if t in ALIASES or t in TYPES_V1: return t
+    if t in VTYPES or (t or "").startswith(("roof.", "parapet.")): return key_of(*canon(t, p))
+    pid_l = (pid or "").lower(); pid_s = pid_l.replace("_", " ")
     for kw, ty in TYPE_KEYWORDS:
-        if kw in pid_l: return ty
+        if kw in pid_l or kw in pid_s: return ty
     txt = ((p or {}).get("notes") or "").lower()          # notes describe the part; 'where' names its neighbours
     built = built_list(p or {}) if p else []
     for kw, ty in TYPE_KEYWORDS:
@@ -246,7 +306,7 @@ def iter_parts(P):
     sym = ((P or {}).get("symmetry") or "").split(",")[0].strip().lower()
     for pid, p in _as_dict((P or {}).get("parts")).items():
         q = dict(p); q["id"] = pid; q["faces"] = faces_of(q); q["built_as"] = built_list(q); q["count"] = int(q.get("count") or 1)
-        q["type"] = infer_type(pid, q)
+        q["type"] = infer_type(pid, q); q["vtype"], q["fields"] = canon(q["type"], q)
         if sym in ("bilateral", "near") and q.get("kind") == "feature" and q["faces"] in (["right"], ["left"]):
             q["faces"] = ["right", "left"]; q["count"] *= 2   # a symmetric building: a side feature seen on one flank repeats on the other
         both = re.search(r"\b(each|both) (side|sides|flank|flanks)\b", ((q.get("where") or "") + " " + (q.get("notes") or "")).lower())
@@ -349,7 +409,12 @@ def normalize(bp, subject):
         q["where"] = " ".join((q.get("where") or "").split())
         q["notes"] = " ".join((q.get("notes") or "").split())
         if q["kind"] != "feature": q.pop("parent", None)
-        q["type"] = infer_type(pid, q)
+        vt0 = q.get("type") if q.get("type") in VTYPES else None
+        q["type"] = infer_type(pid, q); vt, f = canon(q["type"], q)
+        q["vtype"] = vt0 or vt
+        for k in FIELD_KEYS:
+            if k in f: q[k] = f[k]
+            elif k in q: q.pop(k)              # empty or outside the enum
         mt = material_of(q)
         if mt: q["material"] = mt
         else: q.pop("material", None)
@@ -396,7 +461,7 @@ def prompt_for(n):
 def generate(subject, images=None, model=None, force=False):
     images = find_images(subject, images)
     if not images: raise SystemExit(f"no reference image for {subject} (tried refs/{subject}.jpg, .png, .jpeg, then refs/{subject}_fal_in.png)")
-    text, cost, cached = _ask(GEN_PROMPT.format(subject=subject, images=_img_block(images), types=", ".join(TYPES)), images, model, force)
+    text, cost, cached = _ask(GEN_PROMPT.format(subject=subject, images=_img_block(images), types=", ".join(PROMPT_TYPES)), images, model, force)
     bp = normalize(_parse(text), subject)
     if not bp.get("parts") and not bp.get("organic"):
         raise SystemExit(f"parts_list generate({subject}) returned no JSON parts (usd {cost}): {text[:400]}")
