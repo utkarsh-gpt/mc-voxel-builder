@@ -80,7 +80,7 @@ def _owned_material(k, part, P, part_of, Lidx, bases):
                 if v and not v["m"].startswith("window") and v["m"] not in ("glass", "door", "frame"): cnt[v["m"]] += 1
     return cnt.most_common(1)[0][0] if cnt else None
 
-def write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override=None, shapes=None, own=None, P=None, part_of=None):
+def write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override=None, shapes=None, own=None, P=None, part_of=None, sroles=None):
     o_xyz = np.array([[v["x"], v["y"], v["z"]] for v in T["voxels"]]); tree = cKDTree(o_xyz)
     idx = {(v["x"], v["y"], v["z"]): i for i, v in enumerate(T["voxels"])}
     W, H, D = occ2.shape; cells = list(zip(*np.nonzero(occ2)))
@@ -121,6 +121,8 @@ def write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override=None, sh
             if m and m in bases:
                 l["m"] = m; l["sh"] = 0; l.pop("blend", None); t["c"] = key_of(bases[m])
             l["own"] = own[k]
+            if sroles and k in sroles:   # stencil v2 role -> label role (trim / shadow / smooth ramp block)
+                import stencil; l["srole"] = stencil.ROLE_LABEL.get(sroles[k], "plain")
             if m: omat[m] = omat.get(m, 0) + 1
         elif own and l["m"].startswith("window") and k not in keep_dark:
             m = _owned_material(k, None, {}, {}, Lidx, bases)   # a shadow speck painted as a pane: back to the local wall material
@@ -314,11 +316,11 @@ def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False)
     else:
         use_v2 = bool(list(__import__("parts_list").iter_parts(P))) and os.environ.get("STAMP_V1", "0") != "1"
         if use_v2:   # parts list present: block-native templates + ownership (stamp_v2); STAMP_V1=1 keeps the old stamper
-            occ2, rep, feats2, own, sshapes = SV.stamp(occ, feats, P)
+            res = SV.stamp(occ, feats, P); occ2, rep, feats2, own, sshapes = res[:5]
+            sroles = res[5] if len(res) > 5 else {}
         else:
             occ2, rep, feats2 = SG.stamp(occ, feats, P)
-    if organic: own, sshapes = {}, {}
-    elif not use_v2: own, sshapes = {}, {}
+    if organic or not use_v2: own, sshapes, sroles = {}, {}, {}
     override = {}
     if not organic and not no_peaks:   # tower caps / turrets / spires / chimneys the mesh clipped (drawn above the mesh top)
         import feature_detect as fd
@@ -337,7 +339,7 @@ def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False)
         import auto_cfg; part_of = (auto_cfg.load(n) or {}).get("part_of") or {}
     except Exception: part_of = {}
     own = {c: p for c, p in own.items() if occ2[c]}
-    new = write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override, shp or None, own=own, P=P, part_of=part_of)
+    new = write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override, shp or None, own=own, P=P, part_of=part_of, sroles=sroles)
     print(f"  occupancy {int(occ.sum())} -> {int(occ2.sum())} (new cells {new})")
     os.makedirs("out/combined", exist_ok=True); mapped = f"out/combined/{a}_mapped.json"
     e = dict(os.environ, MC_GLASS="windows", MC_MAP_OUT=mapped)
@@ -354,7 +356,7 @@ def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False)
     pc = part_checks(a, rep.get("checks") or [])
     info = {"subject": n, "alias": a, "sheet_tag": tag, "orient_flip_verdict": bool(flip), "orient_applied": bool(flip and orient_apply),
             "organic": organic, "organic_why": why, "scale": _scale_record(n), "stamp": rep.get("counts"), "peaks": rep.get("peaks", []), "occupancy": [int(occ.sum()), int(occ2.sum())], "audit": au,
-            "stamper": "v2" if (not organic and use_v2) else ("v1" if not organic else "none"), "owned_cells": len(own),
+            "stamper": "v2" if (not organic and use_v2) else ("v1" if not organic else "none"), "stencil_path": rep.get("stencil_path"), "canvas": rep.get("canvas"), "owned_cells": len(own),
             "owned_materials": rep.get("owned_materials"), "openings": rep.get("openings"), "part_checks": pc}
     json.dump(info, open(f"out/combined/{a}_report.json", "w"), indent=1); print("  audit", au)
     return info

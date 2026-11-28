@@ -19,7 +19,7 @@ No subject coordinates, colours or names: every position comes from the detector
 import collections, json, math
 import numpy as np
 from scipy import ndimage
-import stamp_generic as SG, stamp_templates as ST
+import stamp_generic as SG, stamp_templates as ST, stencil as STC
 
 FACES = ("front", "back", "right", "left")
 AXIS = {"front": "z", "back": "z", "right": "x", "left": "x"}
@@ -185,19 +185,36 @@ def size_row(row, face, infos, p, rep):
     return per
 
 # ------------------------------------------------------------------ stamping helpers
+def _abn(F, p):
+    """world cell -> face (a, b, n)"""
+    x, y, z = p; W, D = F.W, F.D
+    return {"front": (x, y, z), "back": (W - 1 - x, y, D - 1 - z), "right": (D - 1 - z, y, x), "left": (z, y, W - 1 - x)}[F.name]
+
 class Stamper:
     def __init__(s, occ):
         s.occ = occ; s.W, s.H, s.D = occ.shape
         s.faces = {nm: SG.Face(occ, nm) for nm in FACES}
         s.own = {}; s.shapes = {}; s.checks = []; s.feats = []
         s.rep = collections.Counter()
+        s.v1 = STC.v1(); s.cv = STC.Canvas(s); s.cur = (STC.L_ARTIC, "wall")   # stencil v2 bookkeeping (layer, role of set_cell writes)
+    def at(s, layer, role="wall"):
+        """set the layer / role procedural templates' set_cell writes are recorded with"""
+        s.cur = (layer, role); return s
     def owned_any(s, F, cells_abn):
         return any(F.xyz(a, b, n) in s.own for a, b, n in cells_abn)
-    def set_cell(s, F, a, b, n, part):
+    def set_cell(s, F, a, b, n, part, role=None):
         if not (0 <= a < F.A and 0 <= b < F.B and 0 <= n < F.N): return None
         p = tuple(int(c) for c in F.xyz(a, b, n))
-        if not F.V[a, b, n]: F.V[a, b, n] = True
-        s.own[p] = part; return p
+        return s.put(p, part, role)
+    def put(s, p, part, role=None, shape=None):
+        """world-cell write for procedural templates (v2: honours higher layers / protect, records layer + role)"""
+        if not s.v1:
+            L0 = s.cv.layer.get(p)
+            if L0 is not None and s.own.get(p) != part and (L0 > s.cur[0] or p in s.cv.protect): s.cv.log["conflicts"] += 1; return None
+            s.cv.layer[p] = s.cur[0]; s.cv.role[p] = role or s.cur[1]
+        s.occ[p] = True; s.own[p] = part
+        if shape: s.shapes[p] = shape
+        return p
 
     def stamp_opening(s, o):
         F = s.faces[o["face"]]; t = o["type"]; part = o["part"] or f"_unlisted:{t}"
@@ -244,9 +261,14 @@ class Stamper:
                 m1 = np.zeros((F.A, F.B), bool); m1[a] = fm[a]; F.flat(m1, ra)
         rf = (lambda a: refcol.get(a, ref)) if refcol is not None else (lambda a: ref)
         glass, door, cut_cells, add_cells = [], [], [], []
+        if not s.v1:   # stencil v2: the legacy stencil through the adapter (layers, backing, roles, journal)
+            stp = STC.from_legacy(st, part, F.name, a0, b0, rf, layer=STC.L_OPEN)
+            r = STC.apply(s, stp, guard=False)
+            cut_cells = r["cut"]; add_cells = [q for q in r["add"] if s.cv.role.get(q) == "trim"]
+            glass = [list(c) for c in r["glass"]]; door = [_abn(F, c) for c in r["door"]]
+            s.rep["stencil_v2"] += 1
         dmax_g = max((st["cut"][k] for k in st["glass"]), default=None)
-        door_d = max((st["cut"][k] for k in st["door"]), default=None)
-        for (a, b), d in cut.items():
+        for (a, b), d in (cut.items() if s.v1 else ()):
             ref_ = rf(a); keep_to = max(0, ref_ - d + 1)
             col = F.V[a, b]
             col[keep_to:] = False
@@ -255,13 +277,13 @@ class Stamper:
                 col[back] = True
                 p = tuple(int(c) for c in F.xyz(a, b, back)); s.own[p] = part
             for n in range(keep_to, ref_ + 1): cut_cells.append(tuple(int(c) for c in F.xyz(a, b, n)))
-        for (i, j) in st["glass"]:
+        for (i, j) in (st["glass"] if s.v1 else ()):
             a, b = a0 + i, b0 + j; back = rf(a) - st["cut"][(i, j)]
             if back >= 0: glass.append([int(c) for c in F.xyz(a, b, back)])
-        for (i, j) in st["door"]:
+        for (i, j) in (st["door"] if s.v1 else ()):
             a, b = a0 + i, b0 + j; back = rf(a) - st["cut"][(i, j)]
             if back >= 0: door.append((a, b, back))
-        for (a, b), k in add.items():
+        for (a, b), k in (add.items() if s.v1 else ()):
             ref_ = rf(a)
             if S[a, b] < 0 and not F.V[a, b, max(0, ref_)]: continue          # nothing to stand on
             for n in range(max(0, ref_ - 1), min(F.N, ref_ + k + 1)):
@@ -776,4 +798,5 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
     counts = dict(rep); counts.update({f"proud_log:{k}": v for k, v in proud_log.items()})
     log("stamp_v2", json.dumps(counts))
     ops = [{k: o.get(k) for k in ("face", "a0", "b0", "w", "h", "type", "part", "src", "stamped")} for o in openings]
-    return occ2, {"counts": counts, "parts": [], "checks": S_.checks, "openings": ops}, feats2, S_.own, S_.shapes
+    return occ2, {"counts": counts, "parts": [], "checks": S_.checks, "openings": ops, "stencil_path": "v1" if S_.v1 else "v2",
+                  "canvas": dict(S_.cv.log)}, feats2, S_.own, S_.shapes, ({} if S_.v1 else dict(S_.cv.role))

@@ -347,6 +347,24 @@ def _place(bid, shape, mat_blocks, target, mat=None):
                 alt = sorted([(dE(target, lab_of(BL[m], "side")), m) for m in pool if stairs_of(m)])
                 if alt and alt[0][0] <= 12: st = stairs_of(alt[0][1]); break
         return (st, props, "stairs") if st else (bid, {}, "full (no stairs for material)")
+    if t == "trapdoor":   # stencil v2: an explicit trapdoor (shutter, plate, fascia); nearest-colour trapdoor of the material's families
+        td = trapdoor_of(bid)
+        if td and dE(target, lab_of(BL[td], "side")) > 12: td = None
+        if not td:
+            alt = sorted([(dE(target, lab_of(BL[x], "side")), x) for x in BL if BL[x]["shape"] == "trapdoor" and not x.startswith("waxed_")
+                          and BL[x]["family"] in fams_for(mat)]) or sorted([(dE(target, lab_of(BL[x], "side")), x) for x in BL if BL[x]["shape"] == "trapdoor" and not x.startswith("waxed_")])
+            if alt and alt[0][0] <= 14: td = alt[0][1]
+        if td: return td, {"facing": shape.get("facing", "north"), "half": shape.get("half", "bottom"), "open": "true" if shape.get("open") else "false"}, "trapdoor (v2)"
+        if not shape.get("open"):
+            sl = slab_of(bid); return (sl, {"type": shape.get("half", "bottom")}, "slab (no trapdoor)") if sl else (bid, {}, "full (no trapdoor)")
+        return bid, {}, "full (no trapdoor)"
+    if t == "log":   # stencil v2: an axis-aligned pillar block (logs, quartz/purpur pillars, basalt) keeps its axis
+        if any(bid.endswith(x) for x in ("_log", "_wood", "_stem", "_hyphae", "pillar", "basalt", "bone_block", "hay_block", "bamboo_block")):
+            return bid, {"axis": shape.get("axis", "y")}, "log (v2)"
+        return bid, {}, "full"
+    if t in ("bars", "chain", "rod"):   # no bars / chain / rod blocks in the dataset: the material's thin post (wall, else a fence)
+        t = "wall" if t == "rod" else "fence"
+        shape = dict(shape, type=t)
     if t in ("wall", "fence"):   # shape_fit.py thin posts; connect() sets the arms afterwards
         if t == "wall":
             wl = wall_of(bid)
@@ -708,8 +726,32 @@ def feature_pass(G, fj, base_of, mat_blocks, size):
             log["spires"] += 1
     return dict(log), built
 CONN = {"wall", "pane", "bars", "fence"}
+_CCW = {"north": "west", "west": "south", "south": "east", "east": "north"}
+_DXZ = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}
+_OPPD = {"north": "south", "south": "north", "east": "west", "west": "east"}
+def stair_shapes(G):
+    """vanilla StairBlock.getStairsShape for stairs whose shape is 'auto' (stencil v2 stamps): a perpendicular stair of the same
+    half behind the back -> outer_left/right, in front -> inner_left/right (left = counter-clockwise of facing), else straight"""
+    def st(p):
+        g = G.get(p); return g if g and BL[g["id"]]["shape"] == "stairs" and "facing" in g["props"] else None
+    n = 0
+    for (x, y, z), g in G.items():
+        if BL[g["id"]]["shape"] != "stairs" or g["props"].get("shape") != "auto": continue
+        f, half = g["props"]["facing"], g["props"].get("half", "bottom"); shape = "straight"
+        def can_take(face):
+            q = st((x + _DXZ[face][0], y, z + _DXZ[face][1])); return not q or q["props"]["facing"] != f or q["props"].get("half") != half
+        b = st((x + _DXZ[f][0], y, z + _DXZ[f][1]))
+        if b and b["props"].get("half") == half and (b["props"]["facing"] in ("east", "west")) != (f in ("east", "west")) and can_take(_OPPD[b["props"]["facing"]]):
+            shape = "outer_left" if b["props"]["facing"] == _CCW[f] else "outer_right"
+        else:
+            fr = st((x - _DXZ[f][0], y, z - _DXZ[f][1]))
+            if fr and fr["props"].get("half") == half and (fr["props"]["facing"] in ("east", "west")) != (f in ("east", "west")) and can_take(fr["props"]["facing"]):
+                shape = "inner_left" if fr["props"]["facing"] == _CCW[f] else "inner_right"
+        g["props"] = dict(g["props"], shape=shape); n += 1
+    return n
 def connect(G):
     """Blockstate props for connecting blocks from their neighbours (Minecraft's rules, simplified: full blocks + same group)."""
+    stair_shapes(G)
     n = 0
     for (x, y, z), g in G.items():
         sh = BL[g["id"]]["shape"]
@@ -792,7 +834,8 @@ def run(n):
         partner = any((v["m"], o) in crisp or (o, v["m"]) in crisp for o in v["boundary"])
         lip = k in ("windmill", "cottage", "bonsai") and (k == "windmill" and v["m"] == "cap_slate" and v["under_open"]) or (k == "cottage" and v["m"] == "thatch" and v["under_open"] and v["y"] == zones["ye"]) \
               or (k == "bonsai" and v["m"] == "pot" and v["top_open"] and v["y"] >= zones["yp"])
-        if not v["surf"] or v.get("own"): role = "plain"   # stamped cells: one clean block, no trim/shadow/rough variation
+        if v.get("own"): role = v.get("srole") or "plain"   # stamped cells: one clean block; stencil v2 roles (trim / shadow / smooth) pick the ramp block
+        elif not v["surf"]: role = "plain"
         elif (partner or lip) and v["m"] not in ("sail_white", "foliage"): role = "trim"
         elif v["sh"] <= -2 or v["open"] < -0.35 or (v["sh"] < 0 and v["under_open"]) or (v.get("blend") and v["blend"][0] in ("thatch", "cap_slate", "soil")): role = "shadow"
         elif lstd >= 6.0: role = "rough"

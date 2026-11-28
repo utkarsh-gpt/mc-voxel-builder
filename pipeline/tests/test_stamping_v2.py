@@ -123,7 +123,7 @@ def test_speckle_dropped_and_rows_mirrored():
     feats += [_det("right", 31, 31, 14, 14, 25, ring=2.0)]                                # 1x1 speckle
     P = {"parts": {"aisle_windows": {"kind": "feature", "type": "opening.lancet", "count": 8, "face": ["right", "left"], "where": "each side",
                                      "notes": "tall pointed windows", "built_as": ["set_back"]}}}
-    occ2, rep, feats2, own, shapes = SV.stamp(occ, feats, P, log=lambda *a: None)
+    occ2, rep, feats2, own, shapes, *_ = SV.stamp(occ, feats, P, log=lambda *a: None)
     c = rep["counts"]
     assert c.get("dropped_speckle") == 1
     assert c.get("mirrored:aisle_windows") == 4
@@ -140,7 +140,7 @@ def test_speckle_dropped_and_rows_mirrored():
 def test_recess_depth_on_flattened_wall():
     occ = _box(); occ[4:26, 0:18, 35] = False; occ[10:12, 6:12, 35] = True                # bumpy facade: plane at z = 34
     P = {"parts": {"win": {"kind": "feature", "type": "opening.rect", "count": 1, "face": "front", "where": "front", "notes": "a window", "built_as": ["set_back"]}}}
-    occ2, rep, feats2, own, _ = SV.stamp(occ, [_det("front", 9, 12, 6, 10, 35, ring=20)], P, log=lambda *a: None)
+    occ2, rep, feats2, own, *_ = SV.stamp(occ, [_det("front", 9, 12, 6, 10, 35, ring=20)], P, log=lambda *a: None)
     f = [f for f in feats2 if f.get("template")][0]
     assert f["rect"]["plane"] == 32                                                       # depth 2 behind the local plane (34)
     assert not occ2[10, 7, 34] and not occ2[10, 7, 33] and occ2[10, 7, 32]
@@ -150,7 +150,7 @@ def test_ownership_priority_big_first():
     feats = [_det("front", 12, 18, 4, 10, 35, ring=20), _det("front", 14, 15, 6, 8, 35, ring=20)]   # big round + overlapping small
     P = {"parts": {"rose": {"kind": "feature", "type": "opening.rose", "count": 1, "face": "front", "where": "centre", "notes": "round window", "built_as": ["set_back"]},
                    "w": {"kind": "feature", "type": "opening.rect", "count": 2, "face": "front", "where": "front", "notes": "small windows", "built_as": ["set_back"]}}}
-    occ2, rep, feats2, own, _ = SV.stamp(occ, feats, P, log=lambda *a: None)
+    occ2, rep, feats2, own, *_ = SV.stamp(occ, feats, P, log=lambda *a: None)
     c = rep["counts"]
     assert any(k.startswith("template:opening.rose") for k in c)
 
@@ -165,7 +165,7 @@ def test_flying_buttress_on_step():
     occ[10:30, 0:30, 5:35] = True                                                         # nave 30 tall
     occ[30:36, 0:14, 5:35] = True                                                         # aisle on the right, 14 tall
     P = {"parts": {"fb": {"kind": "feature", "type": "flying_buttress", "count": 2, "face": "right", "where": "right side", "notes": "arches over the aisle", "built_as": ["proud", "outline"]}}}
-    occ2, rep, feats2, own, shapes = SV.stamp(occ, [], P, log=lambda *a: None)
+    occ2, rep, feats2, own, shapes, *_ = SV.stamp(occ, [], P, log=lambda *a: None)
     assert rep["counts"].get("proud:fb") == 2
     assert any(s.get("type") == "stairs" for s in shapes.values())
     from scipy import ndimage

@@ -30,5 +30,5 @@ def features(n):
         out.append({"x": x, "y": y, "z": z, "s": v.get("s"), "hex": T["palette"][v["c"]], "m": L["m"], "sh": L["sh"], "surf": L["surf"], "blend": L.get("blend"),
                     "noise": nz.get((x, y, z)), "open": float(openness[x, y, z]), "up": float(max(0, Nrm[x, y, z, 1])), "sun": float(Nrm[x, y, z] @ SUN),
                     "n_exposed": len(ex), "edge": len(axes) >= 2, "corner": len(axes) >= 3, "boundary": sorted(others),
-                    "under_open": bool((1, -1) in ex), "top_open": bool((1, 1) in ex), "own": L.get("own")})
+                    "under_open": bool((1, -1) in ex), "top_open": bool((1, 1) in ex), "own": L.get("own"), "srole": L.get("srole")})
     return T, out
