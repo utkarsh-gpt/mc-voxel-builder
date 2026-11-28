@@ -7,6 +7,7 @@ import json, sys, collections, os, math, numpy as np
 from pathlib import Path
 from skimage import color as skc
 import mc_features, mc_render, detail_metrics
+import materials as _materials
 _REPO = Path(__file__).resolve().parent.parent
 MC = os.environ.get("MC_BLOCKS", str(_REPO / "mc-blocks"))
 D = json.load(open(f"{MC}/blocks.json")); BL = {b["id"]: b for b in D["blocks"]}
@@ -151,6 +152,7 @@ STRICT = {"cathedral": {"limestone", "roof_slate", "window_dark"}, "cathedral_st
           "windmill_v2": {"stone", "cap_slate", "window_dark"}, "cottage_v2": {"wall_white", "window_dark", "chimney_brick", "thatch"},
           "gate": {"gate_stone", "roof_slate"}}
 STRICT_NOW = set()   # set per run: materials whose out-of-family blocks are not allowed at all
+CLASSES_NOW = {}     # set per run from auto_cfg "classes" (parts list v2 materials): chroma class / hue window per part material
 MAX_STEP = 15.0   # a new ramp block must be within this dE2000 of a block already in the material's ramp
 TECH = {"trim": ["outline"], "shadow": ["hatching", "cross_hatching"], "rough": ["stippling", "scumbling"], "smooth": ["glazing"], "plain": []}
 def allowed(b):
@@ -190,6 +192,7 @@ def slot_cost(b, s, base_L=None, used=()):
     """base_L: L* of the block chosen for the next shade toward the base (same sign), so the ramp stays monotonic"""
     c = face_lab(b, s["f_top"]); de = dE(s["lab"], c)
     if not hue_ok(s["lab"], c, 16 if s["m"] in GREYISH else 12): return 1e9, de
+    if s["m"] in CLASSES_NOW and not _materials.block_ok(CLASSES_NOW[s["m"]], c): return 1e9, de   # colour-family guard (slate never tan)
     if CHROMA_GUARD:   # SME-15 house fix: a chromatic target (brown trim C* 10) must not be matched by a grey block (pale_oak_wood
         Ct, Cb = float(np.hypot(*s["lab"][1:])), float(np.hypot(*c[1:]))   # C* 4.7): next to pale siding it reads as a black stain
         if Ct >= CHROMA_MIN and s["lab"][0] < CHROMA_MAX_L and Cb < CHROMA_KEEP*Ct: return 1e9, de
@@ -214,6 +217,8 @@ def choose(s, pool, base_L=None, used=()):
     ok = [x for x in sc if x[0][0] < 1e8]
     if not ok:   # hue guard rejected everything: plain nearest colour (in-family first for strict materials)
         fam_ok = [x for x in sc if s["m"] not in STRICT_NOW or BL[x[1]]["family"] in fams_for(s["m"])] or sc
+        if s["m"] in CLASSES_NOW:
+            fam_ok = [x for x in fam_ok if _materials.block_ok(CLASSES_NOW[s["m"]], face_lab(BL[x[1]], s["f_top"]))] or fam_ok
         return min(((x[0][1], x[1]) for x in fam_ok), default=(None, None))[1]
     sc = ok
     best_de = min(x[0][1] for x in sc)
@@ -473,6 +478,18 @@ def feature_pass(G, fj, base_of, mat_blocks, size):
             ua = UDIR[r["axis"]]; u0, u1 = r["u"]; y0, y1 = r["y"]; ki = kit_of(f); fr = frame.get(f.get("kit") or "", None) if f.get("kit") else None
             if fr is None:   # kits keyed without 'kit' field (older features json): match by key
                 fr = frame.get(f"{f['kind']}|{int(bool(f.get('arch')))}|{f['w']}|{f['h']}")
+            if f.get("template") and kind == "window":
+                # stamp_v2 template window: the stamp already cut the opening (pointed head, mullions, tracery). Glass goes only
+                # on the template's glass cells (the recess floor), dark backing behind; no hood, sill, frame or arch stairs.
+                ng = 0
+                for c in f.get("glass_cells") or []:
+                    q = tuple(c)
+                    if q not in G or q in built: continue
+                    G[q] = dict(G[q], id=pane, props={}, m="glass", role="plain"); built.add(q); KIT_GLASS.add(q); ng += 1
+                    b = _add(q, d_in)
+                    if b in G and b not in built and all(_add(b, d) in G for d in N6) and BACKING in BL: G[b] = dict(G[b], id=BACKING, props={}); built.add(b); log["backing"] += 1
+                log["template_panes"] += ng; log["template_windows" if ng else "template_window_skipped"] += 1; log[kind + "s"] += 1
+                continue
             cells = {}
             for u in range(u0, u1 + 1):
                 for y in range(y0, y1 + 1):
@@ -550,6 +567,8 @@ def feature_pass(G, fj, base_of, mat_blocks, size):
                     if b_ in G and full(G[b_]) and s_ not in G and inb(s_):
                         sl, props, note = place(G[b_]["id"], {"type": "slab", "size": 0.5, "align": "top"}, mat_blocks.get(G[b_]["m"], [G[b_]["id"]]), G[b_]["lab"], G[b_]["m"])
                         if note == "slab": G[s_] = dict(G[b_], id=sl, props=props); built.add(s_); log["thresholds"] += 1
+            if f.get("template"):   # stamp_v2 door: the archivolts are the stamp's; no lintel, frame or sill on top of them
+                log["template_doors"] += 1; log[kind + "s"] += 1; continue
             # head: hood (window) / lintel (door) in the wall plane over each top cell
             for u in range(u0, u1 + 1):
                 p = cells.get((u, y1))
@@ -730,10 +749,12 @@ def subject_key(n):
 
 def run(n):
     k = subject_key(n)
-    global STRICT_NOW, SAT_CAP, PREFER_NOW, _SUBJ
+    global STRICT_NOW, SAT_CAP, PREFER_NOW, _SUBJ, CLASSES_NOW
     _SUBJ = k
     STRICT_NOW = STRICT.get(n, STRICT.get(k, set())); SAT_CAP = n in ACCENT_ALL or k in ACCENT_ALL; PREFER_NOW = {**PREFER, **PREFER_SUBJ.get(n, PREFER_SUBJ.get(k, {}))}
     rec = _auto(k)
+    STRICT_NOW = set(STRICT_NOW) | set(rec.get("strict") or ())   # parts list v2 part materials: only their lexicon families
+    CLASSES_NOW = dict(rec.get("classes") or {})
     if rec.get("prefer"):
         for m, pref in rec["prefer"].items():
             PREFER_NOW.setdefault(m, set(pref) if not isinstance(pref, set) else pref)
@@ -767,7 +788,7 @@ def run(n):
         partner = any((v["m"], o) in crisp or (o, v["m"]) in crisp for o in v["boundary"])
         lip = k in ("windmill", "cottage", "bonsai") and (k == "windmill" and v["m"] == "cap_slate" and v["under_open"]) or (k == "cottage" and v["m"] == "thatch" and v["under_open"] and v["y"] == zones["ye"]) \
               or (k == "bonsai" and v["m"] == "pot" and v["top_open"] and v["y"] >= zones["yp"])
-        if not v["surf"]: role = "plain"
+        if not v["surf"] or v.get("own"): role = "plain"   # stamped cells: one clean block, no trim/shadow/rough variation
         elif (partner or lip) and v["m"] not in ("sail_white", "foliage"): role = "trim"
         elif v["sh"] <= -2 or v["open"] < -0.35 or (v["sh"] < 0 and v["under_open"]) or (v.get("blend") and v["blend"][0] in ("thatch", "cap_slate", "soil")): role = "shadow"
         elif lstd >= 6.0: role = "rough"
@@ -848,7 +869,7 @@ def run(n):
     for v in F:
         key = (v["m"], "blend:" + v["blend"][0] + f"{v['blend'][1]}/{v['blend'][2]}" if v.get("blend") else v["sh"], v["role"]); bid = choice[key]
         wi = warm_info.get(v["m"])
-        if wi and wi["accent"] and bid == wi["base"] and v["role"] in ("plain", "rough") and not v["s"] and BAYER(v["x"], v["y"], v["z"]) < wi["fraction"]: bid = wi["accent"]
+        if wi and wi["accent"] and bid == wi["base"] and v["role"] in ("plain", "rough") and not v["s"] and not v.get("own") and BAYER(v["x"], v["y"], v["z"]) < wi["fraction"]: bid = wi["accent"]
         if v["m"] in NATURAL_TOP and v["top_open"] >= 0.5 and dE(v["lab"], face_lab(BL[NATURAL_TOP[v["m"]]], 1.0)) <= 25: bid = NATURAL_TOP[v["m"]]   # vanilla terrain: grass_block wherever the grass layer sees the sky
         pid, props, note = place(bid, v["s"], used_by_mat.get(v["m"], [bid]), v["lab"], v["m"]); shape_log[note] += 1
         if pid is None: continue

@@ -133,14 +133,33 @@ def build(n, sheet=None, deshade=True, toned=None, variant=None, mesh=None, dark
             k = a == i; kl = k & Xl
             if kl.sum() >= 10: B[i] = np.median(X[kl], 0)
             elif k.sum() >= 10: B[i] = np.median(X[k], 0)
+    # part materials (parts list v2 via auto_cfg): a fitted base stays inside its named class (slate stays neutral grey), a
+    # block whose albedo chroma is far from a part material's pays for it, and a named roof never takes a vertical face
+    try:
+        import auto_cfg as _AC, materials as _MT
+        _ar = _AC.load(n) or {}
+    except Exception: _ar = {}
+    _cls = _ar.get("classes") or {}; _roles = _ar.get("roles") or {}
+    for i, k in enumerate(names):
+        if k in _cls: B[i] = _MT.clamp_rec(_cls[k], B[i])
     dist = np.linalg.norm(tgt[..., None, :] - B, axis=-1)
+    if _cls:
+        Ct = np.hypot(tgt[..., 1], tgt[..., 2]); upn = nrm[..., 1]
+        for i, k in enumerate(names):
+            if k not in _cls: continue
+            dist[..., i] += 1.5 * np.maximum(0.0, np.abs(Ct - float(np.hypot(B[i][1], B[i][2]))) - 12.0)
+            if _roles.get(k) == "roof": dist[..., i] = np.where(surf & (upn < 0.1), dist[..., i] + 1e3, dist[..., i])
+        info["part_materials"] = {k: labhex(B[i]) for i, k in enumerate(names) if k in _cls}
     gi = len(names); si = names.index("siding") if "siding" in names else 0
     if dark_rules:   # v2 runs (--dark-rules): panes go to window_dark only, and only where the albedo really is dark
         wi = names.index("window_dark") if "window_dark" in names else None   # a lit-window hint never takes the panes
     else: wi = names.index(dark[0]) if dark else None
     A0 = dist.argmin(-1); dist = dist[..., :gi]; B = B[:gi]
     # (dark rules) the free dark grey only means "pane" when the albedo is dark (L < 40): a shaded mid-grey thatch/stone stays its material
-    if wi is not None: dist[..., wi] = np.where((A0 == gi) & ((tgt[..., 0] < 40) if dark_rules else True), -1, dist[..., wi])
+    if wi is not None:
+        dark_ok = (tgt[..., 0] < 40) if dark_rules else np.ones(tgt.shape[:3], bool)
+        if _cls: dark_ok &= np.hypot(tgt[..., 1], tgt[..., 2]) < 10   # parts list v2: a dark WARM patch is shaded stone, not a pane
+        dist[..., wi] = np.where((A0 == gi) & dark_ok, -1, dist[..., wi])
     if not (dark_rules and "siding" not in names):   # house rule (light grey = siding); with dark rules and no siding material
         dist[..., si] = np.where(A0 == gi + 1, -1, dist[..., si])   # the light grey goes to its nearest real material (was: names[0], which put mid-grey thatch on the cottage walls)
     M = np.full(occ.shape, "", object); A = dist.argmin(-1)
