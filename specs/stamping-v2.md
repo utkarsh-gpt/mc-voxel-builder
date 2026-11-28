@@ -148,3 +148,25 @@ The flat 128 height cap is replaced by four ceilings in blocks per mesh unit; `s
 - Recorded in the scale meta: `scale_source`, `s_req`, `s_floor`, `ceilings_blocks`, `binding`, `f_coarse`, `est_filled`,
   `actual_filled`, `subvoxel_R`, `H_WORLD`, `MC_BASE_Y`.
 CN Tower (Haiku 553 m): 15x129x15 -> 35x321x35 (height binds; 47.6k filled vs 50.4k estimated, R=4), peak RSS 589 MB.
+
+## Round 4: stencil v2 + Tier-1 templates (feature-detect)
+
+- `stencil.py`: v2 stencil format (layers massing 0 / refit 10 / artic 20 / open 30 / trim 40 / addon 50, roles, protect,
+  backing, journal + connectivity guard), legacy opening adapter `from_legacy` (cut never goes through the wall; one
+  clamped depth per pane / door set), template windows registered per (face, plane) so stray glass stays 0.
+  `STENCIL_V1=1` restores the old path; `STENCIL_SKIP=name,...` leaves templates out (debugging).
+- `templates_v2.py` REGISTRY: window_grid (pod ring / strip / flat grid, part-checked), opening_trim (sills, lintels,
+  arched-head stairs), plinth, cornice + string course, chimney, wall_pattern, dome, finial, roof_revolve, roof_skin.
+- Not refit (legacy versions run on the v2 layers): parapet, gable, buttress / pier / flyer, balcony band.
+  Not built: column, dormer, pilaster, arcade refit, balcony ring.
+- Safety rules: an opening's patch flattening never refills an earlier cut; <= 8-cell orphans a stamp cut off the body are
+  removed (never finial rods / crosses); a mast-like piece (>= 3 tall, <= 3x3) floating <= 8 rows above the body is
+  re-joined by a vertical run.
+- Vocabulary: 36 catalog types + style / head / infill / profile fields (`template_catalog.json`), v1 names as aliases.
+- Final regression (old -> new): cathedral_l96 173986 -> 174616 blocks, glass 1863 -> 1863, parts 11/11, components 7 -> 7;
+  mosque 15516 -> 15725, glass 61 -> 59, 10/10, 8 -> 8; rapunzel_tower_v2 3949 -> 3956, 21 -> 21, 3/3, 12 -> 11;
+  cn_tower 15x129x15 -> 35x320x35, 2825 -> 43858, glass 58 -> 456, 2/2, 3 -> 2. Stray glass 0, creaking_heart 0
+  everywhere. Peak RSS 640 / 186 / 170 / 336 MB.
+- Opus q3: nothing becomes default until D4 (facing conversions), D6 (mirror), D8 (determinism hash) are measured;
+  roof_skin, roof_revolve, plinth, finial are DEFAULT-once-those-pass; opening_trim, window_grid, dome, cornice, chimney,
+  wall_pattern stay FLAG pending their D7 / D5 numbers.
