@@ -76,7 +76,8 @@ def test_legacy_adapter_matches_v1_geometry():
         finally: os.environ.pop("STENCIL_V1", None)
     o1, o2 = out["1"][0], out["0"][0]
     assert out["1"][1]["stencil_path"] == "v1" and out["0"][1]["stencil_path"] == "v2"
-    assert (o1 != o2).sum() <= 0.05 * max(1, (o1 != _box()).sum())          # same recesses / tracery (adds at k=-1 aside)
+    b = _box(); cut1, cut2 = b & ~o1, b & ~o2
+    assert (cut1 != cut2).sum() <= 0.05 * max(1, cut1.sum())                # same recesses / tracery (v2 trim only adds outside)
     g = lambda r: sorted(map(tuple, (c for f in r[2] if f.get("template") for c in f["glass_cells"])))
     assert g(out["1"]) == g(out["0"])
     assert out["0"][5] and set(out["0"][5]) <= set(out["0"][3]) | set(map(tuple, np.argwhere(o2)))

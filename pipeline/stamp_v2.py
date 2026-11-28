@@ -196,7 +196,7 @@ class Stamper:
         s.faces = {nm: SG.Face(occ, nm) for nm in FACES}
         s.own = {}; s.shapes = {}; s.checks = []; s.feats = []
         s.rep = collections.Counter()
-        s.v1 = STC.v1(); s.cv = STC.Canvas(s); s.cur = (STC.L_ARTIC, "wall"); s.soft = {}   # stencil v2 bookkeeping (layer, role of set_cell writes)
+        s.v1 = STC.v1(); s.cv = STC.Canvas(s); s.cur = (STC.L_ARTIC, "wall"); s.soft = {}; s.stamped = []   # stencil v2 bookkeeping (layer, role of set_cell writes)
     def at(s, layer, role="wall"):
         """set the layer / role procedural templates' set_cell writes are recorded with"""
         s.cur = (layer, role); return s
@@ -309,6 +309,9 @@ class Stamper:
                             "rect": {"axis": ax, "plane": int(plane), "u": [int(us[0]), int(us[-1])], "y": [int(ys[0]), int(ys[0]) + 1]},
                             "w": int(us[-1] - us[0] + 1), "h": 2, "arch": False, "colour": o.get("door_hex") or "#5a3e28", "part": part, "src": o["src"], "kit": ""})
         s.rep[f"template:{t}:{st['lod']}"] += 1
+        s.stamped.append({"face": o["face"], "a0": a0, "b0": b0, "w": st["w"], "h": st["h"], "type": t, "part": part, "lod": st["lod"],
+                          "ref": ref, "refcol": refcol, "rows": {j: sorted(i for (i, jj) in st["cut"] if jj == j) for j in {jj for _, jj in st["cut"]}},
+                          "glass": bool(glass), "door": bool(door)})
         return True
 
 # ------------------------------------------------------------------ proud / outline

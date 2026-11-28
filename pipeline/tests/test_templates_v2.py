@@ -28,3 +28,16 @@ def test_roof_revolve_cone_rings_face_the_axis():
         dx, dz = x + 0.5 - cx, z + 0.5 - cx
         want = {"west": dx > 0, "east": dx < 0, "north": dz > 0, "south": dz < 0}[s["facing"]]
         assert want                                                # never facing away from the axis
+
+def test_opening_trim_sill_and_head_stairs():
+    occ = TG.flat_wall(24); feats, P = TG.CASES["opening.lancet"][1](occ, 24)
+    occ2, c, shapes, own, feats2, roles = _stamp(occ, P, feats)
+    f = [f for f in feats2 if f.get("template")][0]
+    sills = [p for p, s in shapes.items() if s.get("type") == "slab" and s.get("align") == "top"]
+    assert len(sills) >= 3 and all(roles.get(p) == "trim" for p in sills)
+    ys = {p[1] for p in sills}; assert ys == {f["rect"]["y"][0] - 1}             # one row under the opening
+    heads = [(p, s) for p, s in shapes.items() if s.get("type") == "stairs" and s.get("half") == "top"]
+    assert heads and all(roles.get(p) == "frame" for p, _ in heads)
+    cx = (f["rect"]["u"][0] + f["rect"]["u"][1]) / 2.0
+    for (x, y, z), s in heads: assert s["facing"] == ("east" if x > cx else "west")   # away from the axis
+    assert not set(map(tuple, f["glass_cells"])) & set(sills)

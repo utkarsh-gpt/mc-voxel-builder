@@ -76,7 +76,7 @@ def shape_dict(cell, face=None, mirror=False):
     f = lambda key, d=None: world_facing(face, st.get(key, d), mirror) if face else st.get(key, d)
     if sh == "full": return None
     if sh == "slab": return {"type": "slab", "align": st.get("half", "bottom"), "size": 0.5}
-    if sh == "stairs": return {"type": "stairs", "facing": f("facing", "in"), "half": st.get("half", "bottom"), "shape": st.get("shape", "auto")}
+    if sh == "stairs": return {"type": "stairs", "facing": f("facing", "in"), "half": st.get("half", "bottom"), "shape": st.get("sshape", "auto")}
     if sh in ("wall", "fence", "bars", "chain"): return {"type": sh} if sh != "chain" else {"type": "chain", "axis": world_axis(face, st.get("axis", "y"))}
     if sh == "trapdoor": return {"type": "trapdoor", "facing": f("facing", "out"), "half": st.get("half", "bottom"), "open": bool(st.get("open", False))}
     if sh == "rod": return {"type": "rod", "facing": f("facing", "up")}
