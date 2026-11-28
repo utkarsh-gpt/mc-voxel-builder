@@ -19,7 +19,7 @@ No subject coordinates, colours or names: every position comes from the detector
 import collections, json, math
 import numpy as np
 from scipy import ndimage
-import stamp_generic as SG, stamp_templates as ST, stencil as STC
+import stamp_generic as SG, stamp_templates as ST, stencil as STC, templates_v2 as TV
 
 FACES = ("front", "back", "right", "left")
 AXIS = {"front": "z", "back": "z", "right": "x", "left": "x"}
@@ -196,7 +196,7 @@ class Stamper:
         s.faces = {nm: SG.Face(occ, nm) for nm in FACES}
         s.own = {}; s.shapes = {}; s.checks = []; s.feats = []
         s.rep = collections.Counter()
-        s.v1 = STC.v1(); s.cv = STC.Canvas(s); s.cur = (STC.L_ARTIC, "wall")   # stencil v2 bookkeeping (layer, role of set_cell writes)
+        s.v1 = STC.v1(); s.cv = STC.Canvas(s); s.cur = (STC.L_ARTIC, "wall"); s.soft = {}   # stencil v2 bookkeeping (layer, role of set_cell writes)
     def at(s, layer, role="wall"):
         """set the layer / role procedural templates' set_cell writes are recorded with"""
         s.cur = (layer, role); return s
@@ -793,6 +793,12 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
             rep[f"not_built:{p['id']}:{p['type']}"] += 1
         if p["type"] in ("gable", "balcony") and not rep.get(f"outline:{p['id']}") and not rep.get(f"proud:{p['id']}"):
             rep[f"not_built:{p['id']}:{p['type']}"] += 1
+    # stencil v2 Tier-1 templates (templates_v2.py); STENCIL_V1=1 skips them
+    if not S_.v1:
+        ctx = {"infos": infos, "b_wall": b_wall, "roof_ymin": int(0.5 * b_wall), "plist": plist, "P": P}
+        for name, fn in TV.REGISTRY.items():
+            r = fn(S_, ctx)
+            if r and r.get("n"): rep[f"v2:{name}:{r.get('lod', '')}"] += int(r["n"])
     # legacy depth-1 cut for openings on curved walls (round towers): the previous behaviour, unowned
     occ2 = S_.occ; feats2 = list(others) + S_.feats
     if legacy:
@@ -802,5 +808,8 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
     counts = dict(rep); counts.update({f"proud_log:{k}": v for k, v in proud_log.items()})
     log("stamp_v2", json.dumps(counts))
     ops = [{k: o.get(k) for k in ("face", "a0", "b0", "w", "h", "type", "part", "src", "stamped")} for o in openings]
+    shapes_out = dict(S_.shapes)
+    for p, sd in S_.soft.items():
+        if p not in shapes_out and occ2[p]: shapes_out[p] = dict(sd, soft=True)   # soft: only where shape_fit left a full block
     return occ2, {"counts": counts, "parts": [], "checks": S_.checks, "openings": ops, "stencil_path": "v1" if S_.v1 else "v2",
-                  "canvas": dict(S_.cv.log)}, feats2, S_.own, S_.shapes, ({} if S_.v1 else dict(S_.cv.role))
+                  "canvas": dict(S_.cv.log)}, feats2, S_.own, shapes_out, ({} if S_.v1 else dict(S_.cv.role))

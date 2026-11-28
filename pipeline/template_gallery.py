@@ -36,7 +36,15 @@ def gable_box(L):
 def flat_box(L):
     W, D = L, max(8, int(0.6 * L)); Hw = max(6, int(0.5 * L))
     occ = np.zeros((W + 8, Hw + 4, D + 8), bool); occ[4:W + 4, :Hw, 4:D + 4] = True; return occ
-HOSTS = {"wall": flat_wall, "tower": round_tower, "gable_box": gable_box, "flat_box": flat_box}
+def cone_tower(L):
+    occ = round_tower(L); W, H, D = occ.shape; d = W - 8; Hb = int(0.6 * H); occ[:, Hb:, :] = False
+    c = W / 2.0; x, z = np.meshgrid(np.arange(W) + 0.5, np.arange(D) + 0.5, indexing="ij"); r = (x - c) ** 2 + (z - c) ** 2
+    rr = d / 2.0 + 1                                                              # 1-cell eave overhang, 45-degree cone
+    for k in range(int(rr) + 1):
+        if Hb + k >= H: break
+        occ[:, Hb + k, :] = r <= (rr - k) ** 2
+    return occ
+HOSTS = {"wall": flat_wall, "tower": round_tower, "gable_box": gable_box, "flat_box": flat_box, "cone_tower": cone_tower}
 
 def front_plane(occ):
     zs = np.nonzero(occ.any(axis=(0, 1)))[0]; return int(zs.max())
@@ -75,6 +83,8 @@ CASES = {
     "parapet.battlement": (("flat_box",), lambda occ, L: ([], {"parts": {"p": part("parapet.battlement", faces=("top",), built_as=["proud"])}})),
     "gable": (("flat_box",), lambda occ, L: ([], {"parts": {"p": part("gable", faces=("front",), built_as=["outline"])}, "symmetry": "near"})),
     "balcony": (("tower", "flat_box"), _proud("balcony", faces=("front",), count=1, level="upper")),
+    "roof_revolve": (("cone_tower",), lambda occ, L: ([], {"parts": {"r": dict(part("roof.cone", faces=("top",), built_as=["outline"]), kind="mass")}})),
+    "roof_skin": (("gable_box", "cone_tower"), lambda occ, L: ([], {"parts": {"r": dict(part("roof.gable", faces=("top",), built_as=["outline"]), kind="mass")}})),
 }
 
 # ------------------------------------------------------------------ blocks

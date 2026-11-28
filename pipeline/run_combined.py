@@ -113,7 +113,10 @@ def write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override=None, sh
             _, j = tree.query(k); src = tuple(int(c) for c in o_xyz[j]); new += 1
         t = dict(T["voxels"][idx[src]], x=k[0], y=k[1], z=k[2])
         if src != k: t.pop("s", None)                          # a new (backing) cell is a full block
-        if shapes and k in shapes: t["s"] = shapes[k]         # peak slope (stairs)
+        if shapes and k in shapes:
+            sd = shapes[k]
+            if not sd.get("soft"): t["s"] = sd                 # peak slope (stairs), stamped shapes
+            elif not t.get("s") and k not in own: t["s"] = {kk: vv for kk, vv in sd.items() if kk != "soft"}   # v2 skin: only on full blocks
         elif k in override: t.pop("s", None)
         l = dict(Lidx[src], x=k[0], y=k[1], z=k[2]); l["surf"] = bool(surf(*k))
         if k in own and k not in override:   # stamped cell: one clean material colour, no copied neighbour colour / shade
