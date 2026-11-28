@@ -211,7 +211,7 @@ class Stamper:
         """world-cell write for procedural templates (v2: honours higher layers / protect, records layer + role)"""
         if not s.v1:
             L0 = s.cv.layer.get(p)
-            if L0 is not None and s.cv.writer.get(p, s.own.get(p)) != part and (L0 > s.cur[0] or p in s.cv.protect): s.cv.log["conflicts"] += 1; return None
+            if L0 is not None and s.cv.writer.get(p, s.own.get(p)) != part and (L0 > s.cur[0] or p in s.cv.protect): s.cv.log["conflicts"] += 1; s.cv.clog[f"procedural:{part}<{s.cv.writer.get(p, s.own.get(p))}@L{L0}"] += 1; return None
             s.cv.layer[p] = s.cur[0]; s.cv.role[p] = role or s.cur[1]; s.cv.writer[p] = part
         s.occ[p] = True; s.own[p] = part
         if shape: s.shapes[p] = shape
@@ -845,7 +845,7 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
             for d0, d1 in zip(snap, (S_.shapes, S_.soft, S_.cv.writer, S_.cv.role)):
                 ch |= {q for q, v in d1.items() if d0.get(q) != v}
             v2_cells[name] = {"cells": [[*q, S_.cv.writer.get(q) or S_.own.get(q), S_.shapes.get(q) or S_.soft.get(q), bool(S_.occ[q])]
-                                        for q in sorted(ch)], "tried": sorted(TV.tried(name, ctx, S_)), "hit": list((r or {}).get("hit") or []), "result": {k: v for k, v in (r or {}).items() if isinstance(v, (int, float, str))}}
+                                        for q in sorted(ch)], "tried": sorted(TV.tried(name, ctx, S_)), "hit": list((r or {}).get("hit") or []), "resolvable": (r or {}).get("resolvable"), "result": {k: v for k, v in (r or {}).items() if isinstance(v, (int, float, str))}}
         n_orph = drop_orphans(S_, occ_in)
         if n_orph: rep["v2_orphans_dropped"] += n_orph
     # legacy depth-1 cut for openings on curved walls (round towers): the previous behaviour, unowned
@@ -861,4 +861,4 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
     for p, sd in S_.soft.items():
         if p not in shapes_out and occ2[p]: shapes_out[p] = dict(sd, soft=True)   # soft: only where shape_fit left a full block
     return occ2, {"counts": counts, "parts": [], "checks": S_.checks, "openings": ops, "stencil_path": "v1" if S_.v1 else "v2",
-                  "canvas": dict(S_.cv.log), "v2_cells": v2_cells}, feats2, S_.own, shapes_out, ({} if S_.v1 else dict(S_.cv.role))
+                  "canvas": dict(S_.cv.log, breakdown=dict(S_.cv.clog.most_common(12))), "v2_cells": v2_cells}, feats2, S_.own, shapes_out, ({} if S_.v1 else dict(S_.cv.role))

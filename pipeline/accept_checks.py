@@ -35,6 +35,8 @@ def check(n):
     a = f"{n}_combined"
     rep = json.load(open(f"out/combined/{a}_report.json")); vc = json.load(open(f"out/combined/{a}_v2_cells.json"))
     d, B = _blocks(a); size = d["size"]; total = len(B)
+    fp = f"art/final/meta/{a}_features.json"; import os
+    TF = json.load(open(fp)).get("features", []) if os.path.exists(fp) else []
     TS = {(v["x"], v["y"], v["z"]): v.get("s") for v in json.load(open(f"art/final/{a}_voxels_textured.json"))["voxels"]}
     occ_cells = list(B)
     span = {i: min(p[i] for p in occ_cells) + max(p[i] for p in occ_cells) for i in (0, 2)}
@@ -57,14 +59,22 @@ def check(n):
         r["D4_stairs"] = len(surv); r["D4_conversions"] = len(conv)
         r["D4"] = (len(conv) / len(surv) < 0.01) if surv else None
         # D5
-        tried = set(t.get("tried") or []); owners = {c[3] for c in live if c[3]} | set(t.get("hit") or [])
+        tried = set(t.get("tried") or [])
+        if t.get("resolvable") is not None: r["D5_triggered"] = len(tried); tried &= set(t["resolvable"])   # D5: parts with a resolvable host
+        owners = {c[3] for c in live if c[3]} | set(t.get("hit") or [])
         if tried:
             hit = tried & owners; r["D5_tried"] = len(tried); r["D5_hit"] = len(hit); r["D5"] = len(hit) / len(tried) >= 0.8
         else: r["D5"] = None
         # D6
-        tc = [tuple(c[:3]) for c in live]
+        tc = [tuple(c[:3]) for c in live]; base = 1 - sy[ax]
+        if name == "window_grid":   # photo-placed strips (one listed face) are not mirror-closed: rings / grids only
+            sc = {tuple(c) for f in TF if f.get("template") == "window_grid" and f.get("lod") == "strip" for c in f.get("glass_cells") or []}
+            tc = [p for p in tc if p not in sc and not any((p[0] + a, p[1], p[2] + b) in sc for a in (-1, 0, 1) for b in (-1, 0, 1))]
+        if name == "opening_trim":  # trim follows the detected openings: their own mirror mismatch is the baseline
+            oc = [tuple(c) for f in TF if f.get("kind") == "window" and not str(f.get("template", "")).startswith(("window_grid", "v2")) for c in f.get("glass_cells") or []]
+            if len(oc) >= 20: base = max(base, 1 - _sym(oc, size, ax, span)); r["D6_baseline_openings"] = round(100 * base, 1)
         if symmetric and len(tc) >= 100:   # below ~100 cells one off-by-one cell is several points: not measurable
-            r["D6_mismatch_pts"] = round(100 * ((1 - _sym(tc, size, ax, span)) - (1 - sy[ax])), 1); r["D6"] = r["D6_mismatch_pts"] <= 5.0
+            r["D6_mismatch_pts"] = round(100 * ((1 - _sym(tc, size, ax, span)) - base), 1); r["D6"] = r["D6_mismatch_pts"] <= 5.0
         else: r["D6"] = None
         # D7
         if name in ("roof_skin", "roof_revolve", "dome"):

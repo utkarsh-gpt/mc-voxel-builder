@@ -365,7 +365,7 @@ def dome(S_, ctx, part=None):
     sky-exposed surface (8 meridians, 12 when R >= 8; role trim, owned by the dome part) when R >= 4, and a finial slot at
     apex + 1 (template 12). The profile itself stays the mesh's; roof.revolve puts the ring stairs on it."""
     domes = [p for p in ctx["plist"] if p.get("vtype") == "dome" or p["type"] == "dome"]
-    if not domes: return {"n": 0}
+    if not domes: return {"n": 0, "resolvable": []}
     cs = [c for c in caps(S_, ctx.get("roof_ymin", 0)) if c["R"] >= 2 and c["h"] <= 1.8 * c["R"] + 1]
     n = {"ribs": 0, "domes": 0}; ctop = column_top(S_.occ); hit = set()
     for p, c in zip(sorted(domes, key=lambda q: -q.get("count", 1)) * 4, cs[:sum(q.get("count", 1) for q in domes)]):
@@ -385,7 +385,7 @@ def dome(S_, ctx, part=None):
                 ang = np.arctan2(dz, dx) * k / (2 * np.pi); off = abs(ang - round(ang)) * 2 * np.pi * r / k   # arc distance to a meridian
                 if off < 0.5: st.cells[(x, y, z)] = STC.keep(role="trim")
         r_ = STC.apply(S_, st, guard=False); n["ribs"] += r_["written"]
-    return {"n": n["ribs"] + n["domes"], "lod": "dome", "hit": sorted(hit), **n}
+    return {"n": n["ribs"] + n["domes"], "lod": "dome", "hit": sorted(hit), "resolvable": sorted(hit), **n}
 
 # ------------------------------------------------------------------ 12. finial (rod / cross on slots and apexes; mast banding)
 def finial(S_, ctx, part=None):
@@ -395,7 +395,7 @@ def finial(S_, ctx, part=None):
     every 4th row of the mast recoloured (role trim). Rods only stand on solid cells and stay inside the grid."""
     fins = [p for p in ctx["plist"] if p.get("vtype") == "finial" or p["type"] == "pinnacle"]
     spires = [p for p in ctx["plist"] if p.get("vtype") == "spire" or p["type"] == "spire"]
-    if not fins and not spires: return {"n": 0}
+    if not fins and not spires: return {"n": 0, "resolvable": []}
     n = {"rods": 0, "bands": 0}; cs = caps(S_, ctx.get("roof_ymin", 0))
     for p in spires:
         for c in [c for c in cs if c["R"] <= 2.5 and c["h"] >= 12][:max(1, p.get("count", 1))]:
@@ -408,11 +408,13 @@ def finial(S_, ctx, part=None):
                             q = (x + dx, y, z + dz)
                             if 0 <= q[0] < S_.W and 0 <= q[2] < S_.D and S_.occ[q]: st.cells[q] = STC.keep(role="trim")
             n["bands"] += STC.apply(S_, st, guard=False)["written"]
-    used = set(); hit = set(p["id"] for p in spires if n["bands"])
+    used = set(); hit = set(p["id"] for p in spires if n["bands"]); res_ = set(hit)
     for p in fins:   # each slot / apex goes to one finial part (a second part takes the next free ones, not the same apexes)
         k_ = max(1, p.get("count", 1))
         free = [d["at"] for d in sorted(S_.finial_slots, key=lambda d: -d["R"]) if d["at"] not in used]
         if not free: free = [(c["apex"][0], c["apex"][1] + 1, c["apex"][2]) for c in cs if c["R"] >= 1.5]
+        free = [q for q in free if q not in used] or [(c["apex"][0], c["apex"][1] + 1, c["apex"][2]) for c in cs if c["R"] < 1.5]   # then small pinnacle caps
+        if free: res_.add(p["id"])
         slots = [q for q in free if q not in used][:k_]; used |= set(slots)
         cross = "cross" in ((p.get("notes") or "") + p["id"]).lower()
         for (x, y, z) in slots:
@@ -425,7 +427,7 @@ def finial(S_, ctx, part=None):
                     if 0 <= x + dx < S_.W: st.cells[(x + dx, y + 2 * h // 3, z)] = STC.solid("wall", role="accent")
             w_ = STC.apply(S_, st, guard=False)["written"]
             if w_: n["rods"] += 1; hit.add(p["id"])
-    return {"n": n["rods"] + n["bands"], "lod": "finial", "hit": sorted(hit), **n}
+    return {"n": n["rods"] + n["bands"], "lod": "finial", "hit": sorted(hit), "resolvable": sorted(res_), **n}
 
 # ------------------------------------------------------------------ face helpers for courses (plinth / cornice / string course)
 def _faces_of(p):

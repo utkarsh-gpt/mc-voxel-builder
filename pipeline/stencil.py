@@ -88,6 +88,7 @@ class Canvas:
     """layers / protect / stamp roles / journal on top of a Stamper's occ, own and shapes"""
     def __init__(s, S_):
         s.S = S_; s.layer = {}; s.protect = set(); s.role = {}; s.writer = {}; s.log = {"conflicts": 0, "rollbacks": 0, "guarded": 0, "backing": 0}
+        s.clog = __import__("collections").Counter()   # conflict breakdown: "<writer type> < <holder>@L<layer>"
     def detached(s):
         occ = s.S.occ
         lab, k = ndimage.label(occ)
@@ -127,8 +128,8 @@ def apply(S_, st, guard=None):
         prev = (bool(occ[p]), S_.own.get(p), S_.shapes.get(p), cv.role.get(p), cv.layer.get(p), cv.writer.get(p))
         L0 = cv.layer.get(p); w0 = cv.writer.get(p, S_.own.get(p))
         if L0 is not None and w0 != owner:
-            if L0 >= st.layer: cv.log["conflicts"] += 1; return False
-        if p in cv.protect and (L0 is None or L0 >= st.layer) and w0 != owner: cv.log["conflicts"] += 1; return False
+            if L0 >= st.layer: cv.log["conflicts"] += 1; cv.clog[f"{st.type or st.kind}<{w0}@L{L0}"] += 1; return False
+        if p in cv.protect and (L0 is None or L0 >= st.layer) and w0 != owner: cv.log["conflicts"] += 1; cv.clog[f"{st.type or st.kind}<protect:{w0}"] += 1; return False
         journal.append((p, prev))
         if cell.op == "air":
             occ[p] = False; S_.own.pop(p, None); S_.shapes.pop(p, None); cv.role.pop(p, None)
