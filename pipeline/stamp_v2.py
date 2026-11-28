@@ -576,9 +576,26 @@ class Stamper:
         return n, "ok" if n else "nothing_added"
 
 # ------------------------------------------------------------------ main
+def drop_orphans(S_, occ_in, max_cells=8):
+    """v2: a stamp can leave a few cells cut off from the body (a rim cell outside a set-back glass band, a sliver between
+    two openings). Components of <= max_cells that were part of the main body before stamping are removed; pieces that
+    were already separate in the mesh (lanterns, flyers) are left alone."""
+    from scipy import ndimage
+    lab0, k0 = ndimage.label(occ_in)
+    if not k0: return 0
+    sz0 = np.bincount(lab0.ravel()); sz0[0] = 0; main0 = int(sz0.argmax())
+    lab, k = ndimage.label(S_.occ)
+    if k <= 1: return 0
+    sz = np.bincount(lab.ravel()); sz[0] = 0; n = 0
+    for c in np.nonzero((sz > 0) & (sz <= max_cells))[0]:
+        cells = np.argwhere(lab == c)
+        if all(lab0[tuple(q)] == main0 for q in cells):
+            for q in map(tuple, cells): S_.occ[q] = False; S_.own.pop(q, None); S_.shapes.pop(q, None); n += 1
+    return n
+
 def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
     import parts_list as PL
-    occ = occ.copy(); S_ = Stamper(occ); rep = S_.rep
+    occ = occ.copy(); occ_in = occ.copy(); S_ = Stamper(occ); rep = S_.rep
     P = parts or {}; plist = list(PL.iter_parts(P)) if not P.get("organic") else []
     infos = {nm: FaceInfo(S_.faces[nm]) for nm in FACES}
     S_.S0 = {nm: infos[nm].S.copy() for nm in FACES}     # surface before any opening is cut (flyer profiles read this)
@@ -809,6 +826,8 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
             n0 = int(S_.occ.sum()); r = fn(S_, ctx)
             if r and r.get("n"):
                 rep[f"v2:{name}:{r.get('lod', '')}"] += int(r["n"]); rep[f"v2_docc:{name}"] += int(S_.occ.sum()) - n0
+        n_orph = drop_orphans(S_, occ_in)
+        if n_orph: rep["v2_orphans_dropped"] += n_orph
     # legacy depth-1 cut for openings on curved walls (round towers): the previous behaviour, unowned
     occ2 = S_.occ; feats2 = list(others) + S_.feats
     if legacy:

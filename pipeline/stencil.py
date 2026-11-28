@@ -189,10 +189,19 @@ def from_legacy(stl, owner, face, a0, b0, ref, layer=L_OPEN, F=None):
     through the wall: d <= thickness - 1 (a thin wall keeps its back layer, so no floating backing plate / tracery)"""
     st = Stamp("face", owner, layer, face=face, a0=a0, b0=b0, ref=ref, type=stl.get("type", ""), lod=stl.get("lod", ""))
     rf = ref if callable(ref) else (lambda a: ref)
+    dd = {}
     for (i, j), d in stl["cut"].items():
         if F is not None and 0 <= a0 + i < F.A and 0 <= b0 + j < F.B:
             t = wall_thickness(F, a0 + i, b0 + j, rf(a0 + i))
             if t and t <= d: d = max(1, t - 1)
+        dd[(i, j)] = d
+    for grp in (stl["glass"], stl["door"]):   # one depth per pane / leaf set: a clamped row must not float proud of the rest
+        g = [dd[c] for c in grp if c in dd]
+        if g and min(g) < max(g):
+            for c in grp:
+                if c in dd and dd[c] == stl["cut"][c]: dd[c] = min(g)
+                elif c in dd: dd[c] = min(g)
+    for (i, j), d in dd.items():
         for k in range(-(d - 1), 3): st.cells[(i, j, k)] = air()
         role = "glass" if (i, j) in stl["glass"] else ("door" if (i, j) in stl["door"] else "wall")
         st.cells[(i, j, -d)] = solid(role=role)
