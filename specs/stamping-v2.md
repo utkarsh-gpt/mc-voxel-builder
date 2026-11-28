@@ -71,3 +71,10 @@ Implemented:
 - Bugs: autocfg cache keyed by a parts+lexicon hash; despeckle of small named-material components (< 6, roofs < 20) inside another material; merged detections carry the merged rectangle to legacy cuts; per-subject hand tables (STRICT, ACCENT_ALL, WARM, PREFER_SUBJ, shade weights) are off when the parts list is v2; no "None" owned material.
 
 Parts list prompt / parsing (from the live Haiku diff): one dominant material per part, colour word first; ground/mound listed as a plinth; side features on both flanks; walls/roofs are outline; corbels are not buttresses; doorways are door/portal. `_parse` closes a reply that lost its final brace(s). `materials.lookup` reads the head noun (text before "with/and/,") and prefers the alias at its end; a chromatic colour word turns a neutral stone/slate into "painted". A symmetric ("bilateral"/"near") subject's one-flank feature is given both flanks.
+
+Deviations from the Opus verdicts found in validation:
+- Q7: Opus's C/L-ratio test kept the cathedral's deep sandstone shadows as fake brown materials (leftovers took ~40% of the
+  model). Added: same hue (< 15°), darker and not more saturated (C ≤ Cnamed + 3) also counts as shading.
+- Q2/Q8: the planar / per-column tests read only the stencil's own columns (a buttress beside a window is not curvature), and
+  `size_row` only grows a window over straight wall (no aisle step inside the box); two detections snapped to one bay are deduplicated.
+- Bilateral flank completion doubles the part count (Haiku counts what one flank shows).
