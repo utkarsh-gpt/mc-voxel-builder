@@ -17,6 +17,7 @@
 No subject coordinates, colours or names: every position comes from the detector, the voxels or the parts list.
 """
 import collections, json, math
+import os
 import numpy as np
 from scipy import ndimage
 import stamp_generic as SG, stamp_templates as ST, stencil as STC, templates_v2 as TV
@@ -196,7 +197,7 @@ class Stamper:
         s.faces = {nm: SG.Face(occ, nm) for nm in FACES}
         s.own = {}; s.shapes = {}; s.checks = []; s.feats = []
         s.rep = collections.Counter()
-        s.v1 = STC.v1(); s.cv = STC.Canvas(s); s.cur = (STC.L_ARTIC, "wall"); s.soft = {}; s.stamped = []; s.finial_slots = []   # stencil v2 bookkeeping (layer, role of set_cell writes)
+        s.v1 = STC.v1(); s.cv = STC.Canvas(s); s.cur = (STC.L_ARTIC, "wall"); s.soft = {}; s.stamped = []; s.finial_slots = []; s.cuts = set()   # stencil v2 bookkeeping (layer, role of set_cell writes)
     def at(s, layer, role="wall"):
         """set the layer / role procedural templates' set_cell writes are recorded with"""
         s.cur = (layer, role); return s
@@ -260,11 +261,14 @@ class Stamper:
             for a, ra in refcol.items():
                 m1 = np.zeros((F.A, F.B), bool); m1[a] = fm[a]; F.flat(m1, ra)
         rf = (lambda a: refcol.get(a, ref)) if refcol is not None else (lambda a: ref)
+        if not s.v1:   # flattening this patch must not refill an earlier opening's cut (e.g. one round a corner)
+            for q in s.cuts:
+                if s.occ[q]: s.occ[q] = False; s.rep["v2_cut_kept"] += 1
         glass, door, cut_cells, add_cells = [], [], [], []
         if not s.v1:   # stencil v2: the legacy stencil through the adapter (layers, backing, roles, journal)
             stp = STC.from_legacy(st, part, F.name, a0, b0, rf, layer=STC.L_OPEN, F=F)
             r = STC.apply(s, stp, guard=False)
-            cut_cells = r["cut"]; add_cells = [q for q in r["add"] if s.cv.role.get(q) == "trim"]
+            cut_cells = r["cut"]; s.cuts.update(map(tuple, cut_cells)); add_cells = [q for q in r["add"] if s.cv.role.get(q) == "trim"]
             glass = [list(c) for c in r["glass"]]; door = [_abn(F, c) for c in r["door"]]
             s.rep["stencil_v2"] += 1
         dmax_g = max((st["cut"][k] for k in st["glass"]), default=None)
@@ -799,7 +803,9 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
     # stencil v2 Tier-1 templates (templates_v2.py); STENCIL_V1=1 skips them
     if not S_.v1:
         ctx = {"infos": infos, "b_wall": b_wall, "roof_ymin": int(0.5 * b_wall), "plist": plist, "P": P}
+        skip = set(filter(None, os.environ.get("STENCIL_SKIP", "").split(",")))   # debugging: template names to leave out
         for name, fn in TV.REGISTRY.items():
+            if name in skip: rep[f"v2_skipped:{name}"] += 1; continue
             n0 = int(S_.occ.sum()); r = fn(S_, ctx)
             if r and r.get("n"):
                 rep[f"v2:{name}:{r.get('lod', '')}"] += int(r["n"]); rep[f"v2_docc:{name}"] += int(S_.occ.sum()) - n0

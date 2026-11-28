@@ -146,7 +146,7 @@ def apply(S_, st, guard=None):
         was = bool(occ[p])
         if not write(p, cell, st.owner): continue
         res["written"] += 1
-        if cell.op == "air": (res["cut"].append(p) if was or key[2] <= 0 else None)
+        if cell.op == "air": (res["cut"].append(p) if (F is None and was) or (F is not None and key[2] <= 0) else None)   # bump clearing (k > 0) is not the opening
         elif cell.op == "keep": res["keep"].append(p)
         else:
             if cell.role == "glass": res["glass"].append(p)
@@ -160,7 +160,7 @@ def apply(S_, st, guard=None):
         for (i, j), kmin in cols.items():
             if (i, j, kmin - 1) in st.cells: continue
             p = to_world(i, j, kmin - 1)
-            if p and write(p, solid(role="shadow"), st.owner): cv.log["backing"] += 1
+            if p and not (p in cv.layer and not occ[p]) and write(p, solid(role="shadow"), st.owner): cv.log["backing"] += 1   # never refill a cut
     if need_guard:
         cv.log["guarded"] += 1
         if cv.detached() - before > GUARD_MAX:
