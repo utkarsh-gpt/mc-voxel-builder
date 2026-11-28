@@ -157,8 +157,11 @@ CN Tower (Haiku 553 m): 15x129x15 -> 35x321x35 (height binds; 47.6k filled vs 50
   `STENCIL_V1=1` restores the old path; `STENCIL_SKIP=name,...` leaves templates out (debugging).
 - `templates_v2.py` REGISTRY: window_grid (pod ring / strip / flat grid, part-checked), opening_trim (sills, lintels,
   arched-head stairs), plinth, cornice + string course, chimney, wall_pattern, dome, finial, roof_revolve, roof_skin.
-- Not refit (legacy versions run on the v2 layers): parapet, gable, buttress / pier / flyer, balcony band.
-  Not built: column, dormer, pilaster, arcade refit, balcony ring.
+- `templates_v2b.py` (second Tier-1 batch, all flagged): arcade_trim (capital slabs at the springing), buttress_caps (set-off
+  stairs on a pier's own steps), parapet_trim (merlon caps / balustrade rail + pedestals), gable_trim (rake trim + stairs
+  facing the peak), balcony_ring (deck slab ring / wall rail / corbel stairs), pilaster + quoin, column (porch recess
+  shafts), dormer (box + registered pane + gablet). Legacy parapet / gable / buttress / balcony band still build the
+  massing; the refits shape on top. With `pilaster` enabled the legacy pier loop leaves pilaster parts to it.
 - Safety rules: an opening's patch flattening never refills an earlier cut; <= 8-cell orphans a stamp cut off the body are
   removed (never finial rods / crosses); a mast-like piece (>= 3 tall, <= 3x3) floating <= 8 rows above the body is
   re-joined by a vertical run.
@@ -170,3 +173,20 @@ CN Tower (Haiku 553 m): 15x129x15 -> 35x321x35 (height binds; 47.6k filled vs 50
 - Opus q3: nothing becomes default until D4 (facing conversions), D6 (mirror), D8 (determinism hash) are measured;
   roof_skin, roof_revolve, plinth, finial are DEFAULT-once-those-pass; opening_trim, window_grid, dome, cornice, chimney,
   wall_pattern stay FLAG pending their D7 / D5 numbers.
+
+### Acceptance + default set (`accept_checks.py`, Opus q4 / q5)
+- `accept_checks.py SUBJECT` -> `out/combined/{n}_combined_accept.json`: D3 |docc| <= 3%, D4 conversions on applied
+  stairs < 1%, D5 hit / tried (resolvable hosts only) >= 80%, D6 bbox-centre mirror (1-cell tolerance, >= 100 cells) minus
+  a baseline (subject; window_grid rings only; opening_trim: max of opening glass and the openings' sill / head / jamb
+  lines weighted by the trim's use) <= 5 pts, D7 coverage (material-limited counted). D8 (`fd-work/.../tools/d8.sh`):
+  legacy == v2 hash with templates off and v2 run twice identical on all four subjects, overhead -2 .. +1%.
+- `STENCIL_TEMPLATES` = default (REGISTRY minus FLAGGED) | all | name,... DEFAULT: window_grid, dome, finial.
+  FLAGGED: roof_skin (Opus q6: with roof_revolve flagged it takes the mosque's round roofs, D6 8.9; follow-up: never
+  shape revolve-candidate roofs),  opening_trim (cathedral D6 +19 over its line baseline: aisle openings differ per side), plinth (mosque D6 17.0),
+  roof_revolve (rapunzel 19.2, cathedral 11.0), cornice / chimney / wall_pattern (never triggered), the whole second batch
+  (arcade_trim / buttress_caps / gable_trim miss D5 on a subject; parapet_trim / balcony_ring pass on too few cells;
+  pilaster / column / dormer only in the gallery + unit tests).
+- Fixes this round: one opening narrowed at its edge columns instead of skipped as overlapping (mosque 61 -> 63 glass);
+  finial parts take distinct apexes (cathedral layer conflicts 17 -> 0); the mosque dome (37 cells) is the mesh's 5-row cap
+  on a drum, not undersized; gable runs allow a 3-row step at a coped apex.
+- CN legacy baseline under the new height rule (`STENCIL_V1=1`): 44286 blocks, 0 glass, 0 part checks -> v2 43858, 456, 2/2.
