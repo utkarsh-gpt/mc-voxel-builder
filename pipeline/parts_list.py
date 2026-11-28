@@ -38,6 +38,25 @@ INFER = (("arcade", "open"), ("arch", "open"), ("portal", "set_back"), ("door", 
          ("battlement", "outline"), ("cap", "outline"), ("roof", "outline"), ("tower", "outline"),
          ("dome", "outline"), ("porch", "proud"), ("dormer", "outline"), ("step", "proud"))
 
+# parts list v2 (stamping redesign): a closed type vocabulary the stamper has templates for. Unknown -> inferred from the id.
+TYPES = ("wall", "tower", "plinth", "roof.gable", "roof.hip", "roof.flat", "roof.cone", "dome", "spire", "chimney", "gable", "dormer",
+         "opening.rect", "opening.lancet", "opening.round", "opening.rose", "portal", "door", "arcade", "belfry_opening", "niche",
+         "buttress", "flying_buttress", "pinnacle", "pilaster", "string_course", "parapet.battlement", "parapet.balustrade",
+         "balcony", "proud.box", "other")
+TYPE_KEYWORDS = (("flying_buttress", "flying_buttress"), ("flying", "flying_buttress"), ("rose", "opening.rose"), ("oculus", "opening.round"),
+                 ("round_window", "opening.round"), ("portal", "portal"), ("door", "door"), ("entrance", "door"), ("belfry", "belfry_opening"),
+                 ("louv", "belfry_opening"), ("arcade", "arcade"), ("lancet", "opening.lancet"), ("clerestory", "opening.lancet"),
+                 ("niche", "niche"), ("window", "opening.rect"), ("buttress", "buttress"), ("pier", "buttress"), ("pinnacle", "pinnacle"),
+                 ("finial", "pinnacle"), ("pilaster", "pilaster"), ("crenel", "parapet.battlement"), ("battlement", "parapet.battlement"),
+                 ("merlon", "parapet.battlement"), ("balustrade", "parapet.balustrade"), ("railing", "parapet.balustrade"),
+                 ("parapet", "parapet.battlement"), ("string_course", "string_course"), ("cornice", "string_course"), ("balcony", "balcony"),
+                 ("spire", "spire"), ("chimney", "chimney"), ("dome", "dome"), ("cone", "roof.cone"), ("roof", "roof.gable"),
+                 ("gable", "gable"), ("dormer", "dormer"), ("tower", "tower"), ("minaret", "tower"), ("turret", "tower"), ("plinth", "plinth"),
+                 ("base", "plinth"), ("wall", "wall"), ("nave", "wall"), ("aisle", "wall"), ("block", "wall"), ("wing", "wall"),
+                 ("drum", "wall"), ("shaft", "tower"), ("chamber", "wall"))
+LEVELS = ("ground", "lower", "middle", "upper", "top", "all")
+OPENING_TYPES_PL = ("opening.rect", "opening.lancet", "opening.round", "opening.rose", "portal", "door", "arcade", "belfry_opening", "niche")
+
 GEN_PROMPT = """Read the image(s) at these exact paths with the Read tool (look at every one before you write):
 {images}
 
@@ -63,6 +82,11 @@ Each part must have:
 - face: "front", "right", "back", "left", "top", "all", or a list of those. Required on a feature.
 - where: one or two sentences naming the face or side, the height on that face, and the neighbours (above, below, beside, between).
 - notes: at most 15 words. Form, depth (set back / proud / open / outline) and how it meets its neighbours, as the pictures show. No colour-only notes ("a dark window" is not a note; "pointed opening set back with a ledge under it" is). Do not invent anything the pictures do not show.
+- type: one of {types}. Pick the closest; "other" if none fits.
+- level: where on its face it sits vertically: "ground", "lower", "middle", "upper", "top" or "all".
+- layout (features only, optional): {{"pattern": "single | row | pair | grid", "rows": 1, "per_row": 6, "symmetric": true, "lights": 5}} as the pictures show (lights = openings inside one arcade or window).
+- material: {{"name": "what it is made of in plain words (slate, sandy limestone, dark wood, stained glass, purple glazed tile ...)", "hex": "#rrggbb its colour in the photo as lit", "confidence": 0.0-1.0}}. Every mass needs one; a feature needs one only when it is not the same material as its parent.
+- photo_box: [x0, y0, x1, y1] rough box of the part in the photo as fractions of the image width/height (0,0 = top-left). Masses and big features only.
 - built_as: a non-empty list of one or more of:
   set_back — a recess in a wall: a window, a door, a portal, a niche, a panel. The wall face is in front of it, and its floor is deeper than the wall.
   open — a hole or gap you can see through or past (a see-through arch, an arcade passage).
@@ -70,11 +94,11 @@ Each part must have:
   outline — it changes the silhouette (a spire, a chimney, a gable, a roof, sails).
 
 A part that is only a colour, a dark patch, or a drawing on a flat wall is not a part and must not be listed.
-Do not emit voxels, coordinates, or dimensions.
+Colour goes ONLY in the material field, never in notes. Do not emit voxels or dimensions; photo_box is the only coordinate.
 
 Reply with ONLY a JSON object and nothing else:
 {{"subject": "{subject}", "organic": false, "symmetry": "bilateral, near or asymmetric", "summary": "one paragraph of what the finished building must still read as",
-  "parts": {{"part_id": {{"kind": "mass or feature", "count": 1, "parent": "mass_id (features only)", "face": "front", "where": "...", "notes": "...", "built_as": ["set_back"]}}}}}}
+  "parts": {{"part_id": {{"kind": "mass or feature", "type": "opening.lancet", "count": 1, "parent": "mass_id (features only)", "face": "front", "level": "middle", "layout": {{"pattern": "row", "per_row": 6}}, "where": "...", "notes": "...", "built_as": ["set_back"], "material": {{"name": "...", "hex": "#rrggbb", "confidence": 0.7}}, "photo_box": [0.1, 0.2, 0.5, 0.6]}}}}}}
 """
 
 VER_PROMPT = """Read the image(s) at these exact paths with the Read tool (look at every one before you judge):
@@ -153,10 +177,53 @@ def stamp_op(p, default=None):
         if kw in pid and op in b: return op
     return b[0]
 
+def infer_type(pid, p=None):
+    """v2 type for a part: a valid explicit type, else a keyword in the id, else in where/notes, else by kind"""
+    t = (p or {}).get("type")
+    if t in TYPES: return t
+    pid_l = (pid or "").lower()
+    for kw, ty in TYPE_KEYWORDS:
+        if kw in pid_l: return ty
+    txt = ((p or {}).get("notes") or "").lower()          # notes describe the part; 'where' names its neighbours
+    built = built_list(p or {}) if p else []
+    for kw, ty in TYPE_KEYWORDS:
+        if re.search(r"\b" + kw, txt):
+            if ty in OPENING_TYPES_PL and built and not (set(built) & {"set_back", "open"}): continue   # a proud ornament is not an opening
+            return ty
+    return "wall" if (p or {}).get("kind") == "mass" else ("proud.box" if "proud" in built else "other")
+
+def material_of(p):
+    """normalised part material {name, hex, confidence} or None (accepts a bare string name too)"""
+    m = (p or {}).get("material")
+    if not m: return None
+    if isinstance(m, str): m = {"name": m}
+    if not isinstance(m, dict) or not (m.get("name") or m.get("hex")): return None
+    hx = m.get("hex")
+    if not (isinstance(hx, str) and re.fullmatch(r"#?[0-9a-fA-F]{6}", hx.strip())): hx = None
+    else: hx = "#" + hx.strip().lstrip("#").lower()
+    try: conf = float(m.get("confidence", 0.6))
+    except Exception: conf = 0.6
+    return {"name": str(m.get("name") or ""), "hex": hx, "confidence": max(0.0, min(1.0, conf))}
+
+def level_of(p):
+    """(lo, hi) height band (fraction of the face's height) for matching; from level, else words in where/notes/id"""
+    lv = (p or {}).get("level")
+    bands = {"ground": (0.0, 0.32), "lower": (0.0, 0.5), "middle": (0.25, 0.8), "upper": (0.45, 1.0), "top": (0.7, 1.0), "all": (0.0, 1.0)}
+    if lv in bands: return bands[lv]
+    s = ((p or {}).get("id") or "") + " " + ((p or {}).get("where") or "")
+    s = s.lower()
+    if re.search(r"\b(ground level|ground floor|at ground|low on|doorway|entrance|portal)", s): return bands["ground"]
+    if re.search(r"\b(upper band|upper half|upper storey|upper story|clerestory|belfry|under the eave|below the roof|under the spire)", s): return bands["upper"]
+    return bands["all"]
+
 def iter_parts(P):
     """yield a legacy-shaped part dict (id, count, faces, built_as as a list, where, notes, ...) from either schema."""
     for pid, p in _as_dict((P or {}).get("parts")).items():
         q = dict(p); q["id"] = pid; q["faces"] = faces_of(q); q["built_as"] = built_list(q); q["count"] = int(q.get("count") or 1)
+        q["type"] = infer_type(pid, q)
+        both = re.search(r"\b(each|both) (side|sides|flank|flanks)\b", ((q.get("where") or "") + " " + (q.get("notes") or "")).lower())
+        if both and set(q["faces"]) & {"right", "left"} and not {"right", "left"} <= set(q["faces"]):
+            q["faces"] = sorted(set(q["faces"]) | {"right", "left"}, key=["front", "right", "back", "left", "top"].index)
         yield q
 
 def infer_built(pid, p=None):
@@ -234,8 +301,19 @@ def normalize(bp, subject):
         q["where"] = " ".join((q.get("where") or "").split())
         q["notes"] = " ".join((q.get("notes") or "").split())
         if q["kind"] != "feature": q.pop("parent", None)
+        q["type"] = infer_type(pid, q)
+        mt = material_of(q)
+        if mt: q["material"] = mt
+        else: q.pop("material", None)
+        if q.get("level") not in LEVELS: q.pop("level", None)
+        if not isinstance(q.get("layout"), dict): q.pop("layout", None)
+        pb = q.get("photo_box")
+        if not (isinstance(pb, (list, tuple)) and len(pb) == 4 and all(isinstance(v, (int, float)) for v in pb) and pb[2] > pb[0] and pb[3] > pb[1]):
+            q.pop("photo_box", None)
+        else: q["photo_box"] = [round(float(min(1, max(0, v))), 3) for v in pb]
         parts[str(pid)] = q
     bp["parts"] = {} if bp["organic"] else parts
+    bp["schema"] = 2
     bp["open"] = [k for k, p in parts.items() if "open" in built_list(p)] if not bp["organic"] else []
     return bp
 
@@ -270,7 +348,7 @@ def prompt_for(n):
 def generate(subject, images=None, model=None, force=False):
     images = find_images(subject, images)
     if not images: raise SystemExit(f"no reference image for {subject} (tried refs/{subject}.jpg, .png, .jpeg, then refs/{subject}_fal_in.png)")
-    text, cost, cached = _ask(GEN_PROMPT.format(subject=subject, images=_img_block(images)), images, model, force)
+    text, cost, cached = _ask(GEN_PROMPT.format(subject=subject, images=_img_block(images), types=", ".join(TYPES)), images, model, force)
     bp = normalize(_parse(text), subject)
     if not bp.get("parts") and not bp.get("organic"):
         raise SystemExit(f"parts_list generate({subject}) returned no JSON parts (usd {cost}): {text[:400]}")
@@ -331,7 +409,7 @@ def verify(subject, bp, images=None, model=None, force=False):
     issues = schema_issues(bp)
     schema = ("\nProgrammatic schema issues already found, please fix them in the patch:\n- " + "\n- ".join(issues) + "\n") if issues else ""
     slim = {k: bp[k] for k in ("subject", "summary", "organic") if k in bp}
-    slim["parts"] = {pid: {kk: vv for kk, vv in p.items() if kk in ("kind", "count", "parent", "face", "where", "notes", "built_as")}
+    slim["parts"] = {pid: {kk: vv for kk, vv in p.items() if kk in ("kind", "type", "count", "parent", "face", "level", "layout", "where", "notes", "built_as", "material")}
                      for pid, p in _as_dict(bp.get("parts")).items()}
     text, cost, cached = _ask(VER_PROMPT.format(images=_img_block(images), blueprint=json.dumps(slim, indent=1),
                                                 schema=schema), images, model, force)

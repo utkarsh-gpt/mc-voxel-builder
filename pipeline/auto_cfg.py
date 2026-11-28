@@ -27,18 +27,20 @@ ROLE_FAMS = {
     "window_dark": {"deepslate", "blackstone", "basalt", "concrete", "wool", "obsidian", "terracotta", "wood"},
 }
 
+GREEN_H = (95, 170)   # was 70-170: sandstone / limestone / tan (h 68-81) was classed as foliage (cathedral walls -> brown wool)
+
 def colour_fams(L, a, b):
     C = float(np.hypot(a, b)); h = float(np.degrees(np.arctan2(b, a)) % 360)
     if C < 10:
         if L >= 75: return {"quartz", "calcite", "wool", "concrete", "diorite", "snow", "end_stone"}
         if L <= 30: return {"deepslate", "blackstone", "basalt", "obsidian", "concrete"}
         return {"stone", "andesite", "tuff", "diorite", "concrete", "terracotta"}
-    if 70 <= h < 170: return {"moss", "organic", "terracotta", "wool", "concrete"}
+    if GREEN_H[0] <= h < GREEN_H[1]: return {"moss", "organic", "terracotta", "wool", "concrete"}
     if 170 <= h < 260: return {"prismarine", "concrete", "wool", "terracotta", "copper"}
     if 260 <= h < 330: return {"purpur", "terracotta", "wool", "concrete", "amethyst"}
     if h >= 330 or h < 20: return {"brick", "nether_brick", "terracotta", "red_sandstone", "wood", "granite"}
     if 20 <= h < 50: return {"wood", "terracotta", "mud", "brick", "granite", "soil"}
-    return {"sandstone", "end_stone", "terracotta", "wool", "concrete", "calcite"}
+    return {"sandstone", "end_stone", "terracotta", "wool", "concrete", "calcite", "mud"}
 
 def path_of(n): return f"{META}/{n}_autocfg.json"
 def load(n):
@@ -54,13 +56,27 @@ def _hex(lab):
     rgb = np.clip(skc.lab2rgb(np.asarray(lab, float).reshape(1, 1, 3))[0, 0], 0, 1)
     return "#%02x%02x%02x" % tuple((rgb * 255).round().astype(int))
 
+def _photo_and_mask(n):
+    """reference photo (RGB) + its subject mask: refs/<n>_mask.png when present (rembg cut-out), else scorer.ref_mask on the
+    file-backed image (it looks the mask up from the image's filename, which Image.convert() drops)"""
+    import scorer
+    raw = None
+    for p in (f"refs/{n}.jpg", f"refs/{n}.png"):
+        if os.path.exists(p): raw = Image.open(p); break
+    if raw is None: raise FileNotFoundError(f"no reference photo for {n}")
+    im = raw.convert("RGB"); mp = f"refs/{n}_mask.png"
+    if os.path.exists(mp):
+        mk = Image.open(mp).convert("L")
+        if mk.size != im.size: mk = mk.resize(im.size, Image.NEAREST)
+        m = np.asarray(mk) > 127
+    else:
+        m = np.asarray(scorer.ref_mask(raw), bool)
+        if m.shape != (im.size[1], im.size[0]): m = np.asarray(scorer.ref_mask(im), bool)
+    return im, m
+
 def _photo_lab(n):
     import scorer
-    im = None
-    for p in (f"refs/{n}.jpg", f"refs/{n}.png"):
-        if os.path.exists(p): im = Image.open(p).convert("RGB"); break
-    if im is None: raise FileNotFoundError(f"no reference photo for {n}")
-    m = scorer.ref_mask(im); a = np.asarray(im)
+    im, m = _photo_and_mask(n); a = np.asarray(im)
     lab = skc.rgb2lab(a.astype(float) / 255.0)
     ys, xs = np.nonzero(m)
     if len(ys) < 50:
@@ -144,7 +160,7 @@ def _voxel_stats(n, clusters):
 
 def _is_green(lab):
     L, a, b = lab; C = float(np.hypot(a, b)); h = float(np.degrees(np.arctan2(b, a)) % 360)
-    return C >= 12 and 70 <= h < 170
+    return C >= 12 and GREEN_H[0] <= h < GREEN_H[1]
 
 def _is_building(n):
     try:
@@ -173,6 +189,13 @@ def _name_roles(n, clusters, vox_stats, photo_h):
         sloped = (it["sl"] or 0) >= 0.25 or (it["up"] is not None and 0.25 <= it["up"] <= 0.9)
         if high and (sloped or vox_stats is None):
             roles[it["i"]] = "roof"; taken.add(it["i"]); break
+    if "roof" not in roles and vox_stats is not None:   # low roofs (a long nave at photo hfrac ~0.5): strongly sloped / up-facing
+        main_i = max(range(len(info)), key=lambda i: info[i]["share"])
+        cands = [it for it in info if it["i"] not in taken and it["i"] != main_i and (it["hf"] or 0) > 0.3
+                 and ((it["sl"] or 0) >= 0.4 or (it["up"] is not None and 0.35 <= it["up"] <= 0.9)) and it["share"] >= 0.04]
+        if cands:
+            it = max(cands, key=lambda x: (x["sl"] or 0) + (x["up"] or 0))
+            roles[it["i"]] = "roof"; taken.add(it["i"])
     if not building:
         for it in sorted(info, key=lambda x: (x["hf"] or 1)):
             if it["i"] in taken: continue
@@ -187,7 +210,11 @@ def _name_roles(n, clusters, vox_stats, photo_h):
         taken.add(it["i"])
     order = sorted(range(len(clusters)), key=lambda i: (0 if roles[i] in ("wall", "body", "roof") else 1, -clusters[i]["share"]))
     used, out = {}, []
-    for rank, i in enumerate(order[:5]):
+    keep = list(order[:5])
+    for i in order[5:]:
+        if len(keep) >= 7: break
+        if clusters[i]["share"] >= 0.05 and min(float(np.linalg.norm(clusters[i]["lab"] - clusters[j]["lab"])) for j in keep) > 15: keep.append(i)
+    for rank, i in enumerate(keep):
         role = roles[i] or body_role
         used[role] = used.get(role, 0) + 1
         name = role if used[role] == 1 else f"{role}_{used[role]-1}"
@@ -226,6 +253,110 @@ def _families_prefer(named):
         elif role in ("roof", "trim", "foliage"): prefer[name] = sorted(role_set)
     families["window_dark"] = sorted(ROLE_FAMS["window_dark"]); return families, prefer
 
+ROOF_TYPES = ("roof.", "dome", "spire")
+MASS_WALL_TYPES = ("wall", "tower", "plinth", "gable", "other", "chimney", "dormer")
+
+def _part_role(p, rec):
+    t = p.get("type") or ""
+    if rec.get("lex") == "glass": return "glass"
+    if t.startswith(ROOF_TYPES): return "roof"
+    if p.get("kind") == "mass":
+        if rec.get("role") in ("ground", "foliage"): return rec["role"]
+        return "wall"
+    return rec["role"] if rec.get("role") in ("trim", "roof", "foliage", "ground", "wall") else "trim"
+
+def part_materials(n, im=None, mask=None):
+    """parts list v2 materials -> {mat_name: record}, {part_id: mat_name}. Names are 'pm_<role>_<lexicon key>' so they never
+    collide with mc_map's hand FAMILIES entries. Glass parts map to window_dark. Empty when the list has no materials."""
+    import parts_list, materials as MT
+    P = parts_list.load(n)
+    if not P or P.get("organic"): return {}, {}
+    plist = [p for p in parts_list.iter_parts(P) if parts_list.material_of(p)]
+    if not plist: return {}, {}
+    if im is None:
+        try: im, mask = _photo_and_mask(n)
+        except Exception: im, mask = None, None
+    out, part_of = {}, {}
+    for p in plist:
+        mt = parts_list.material_of(p)
+        meas = MT.measure(im, mask, p["photo_box"]) if (im is not None and p.get("photo_box")) else None
+        rec = MT.reconcile(mt["name"], mt["hex"], meas, mt["confidence"])
+        if rec is None: continue
+        role = _part_role(p, rec); rec["role"] = role
+        if role == "glass": part_of[p["id"]] = "window_dark"; continue
+        base = f"pm_{role}_{rec['lex'] or MT.classify(MT.hex2lab(rec['hex']))}"
+        name = None
+        for k in [base] + [f"{base}_{i}" for i in range(2, 6)]:
+            if k not in out: name = k; break
+            if rec["lex"] or MT.dE(out[k]["hex"], rec["hex"]) <= 12: name = k; break   # one material per (role, lexicon entry)
+        if name is None: continue
+        pb = p.get("photo_box"); area = (pb[2] - pb[0]) * (pb[3] - pb[1]) if pb and rec.get("measured_hex") else 0.0
+        rank = (p.get("kind") == "mass", area)          # colour from the biggest measured mass part
+        if name in out:
+            out[name]["parts"].append(p["id"])
+            if rank > out[name]["_rank"]:
+                out[name].update({k: v for k, v in rec.items() if k != "parts"}); out[name]["_rank"] = rank
+        else:
+            out[name] = dict(rec, parts=[p["id"]], _rank=rank)
+        part_of[p["id"]] = name
+    import stamp_templates as ST
+    by_id = {p["id"]: p for p in plist}
+    for v in out.values():
+        v.pop("_rank", None)
+        # a material named only by openings (portal doors, window glass) is built by the feature pass (door / glass blocks);
+        # as a colour zone it would only catch shadowed wall (dark warm wood streaks over limestone)
+        v["zone"] = not all(by_id[q].get("kind") == "feature" and by_id[q].get("type") in ST.OPENING_TYPES for q in v["parts"])
+    return out, part_of
+
+def _same_material_lit(h1, h2, max_de=30.0):
+    """a photo cluster that is only a lighter/darker version of a named material (same hue family, same chroma class)"""
+    import materials as MT
+    L1, C1, a1 = MT.lch(MT.hex2lab(h1)); L2, C2, a2 = MT.lch(MT.hex2lab(h2))
+    if C1 >= 9 and C2 >= 9 and abs((a1 - a2 + 180) % 360 - 180) < 20: return True   # same hue at any lightness: shade / sun
+    if MT.dE(h1, h2) > max_de: return False
+    return C1 < 9 and C2 < 9
+
+def _merge_part_materials(n, rec, pm, part_of, clusters):
+    """part materials become the main materials (hint_only: the reconciled colour is the base); photo clusters they explain
+    (dE00 <= 15) are dropped, the rest stay as capped accents. A wall cluster survives only when no part names a wall."""
+    import materials as MT
+    allpm = pm; pm = {k: v for k, v in pm.items() if v.get("zone", True)}
+    mats, roles, fams, pref = rec["mats"], rec["roles"], rec["families"], rec["prefer"]
+    has_wall = any(v["role"] == "wall" for v in pm.values())
+    pm_hex = [v["hex"] for v in pm.values()]
+    for k in list(mats):
+        if k == "window_dark": continue
+        hx = mats[k]["hint"]; d = min((MT.dE(hx, h) for h in pm_hex), default=99)
+        if d <= 15 or any(_same_material_lit(hx, h) for h in pm_hex) or (has_wall and roles.get(k) in ("wall", "body")) or (mats[k].get("photo_share", 0) < 0.05 and d <= 25):
+            mats.pop(k); roles.pop(k, None); fams.pop(k, None); pref.pop(k, None)
+            if k in rec["hint_only"]: rec["hint_only"].remove(k)
+            rec["max_share"].pop(k, None)
+        else:
+            if k not in rec["hint_only"]: rec["hint_only"].append(k)
+            rec["max_share"][k] = min(rec["max_share"].get(k, 0.12), 0.12)
+    for name, v in pm.items():
+        lab = MT.hex2lab(v["hex"]); cl = {"lab": lab, "hex": v["hex"], "share": 0.0}
+        hx, ramp, kw, pl, pr = _mat_entry(cl, v["role"], None)
+        if v["role"] == "roof": pr = "slope"
+        mats[name] = {"hint": v["hex"], "ramp": list(ramp), "kw": kw, "placement": pl, "prior": pr, "role": v["role"], "photo_share": None,
+                      "part_material": True}
+        roles[name] = v["role"]; fams[name] = list(v["families"]); pref[name] = list(v["prefer"])
+        if name not in rec["hint_only"]: rec["hint_only"].append(name)
+    order = [k for k in mats if k in pm and pm[k]["role"] == "wall"] + [k for k in mats if not (k in pm and pm[k]["role"] == "wall")]
+    rec["mats"] = {k: mats[k] for k in order}
+    rec["strict"] = sorted(pm)
+    rec["classes"] = {k: {kk: v[kk] for kk in ("class", "L", "C", "hue")} for k, v in pm.items()}
+    rec["part_materials"] = {k: {kk: v.get(kk) for kk in ("name", "lex", "hex", "class", "role", "parts", "source", "conflict", "named_hex", "measured_hex", "zone")}
+                             for k, v in allpm.items()}
+    rec["part_of"] = {q: m for q, m in part_of.items() if m in pm or m == "window_dark"}
+    bases = [k for k, r in roles.items() if r in ("wall", "body")]
+    others = [k for k in rec["mats"] if k != "window_dark"]; crisp = [(a, "window_dark") for a in others]
+    for a in bases:
+        for b in others:
+            if b != a and roles[b] in ("roof", "trim", "accent", "foliage"): crisp.append((a, b))
+    rec["crisp"] = [list(p) for p in crisp]
+    return rec
+
 def prep(n):
     existing = load(n)
     if existing and existing.get("clusters"): return existing
@@ -241,6 +372,9 @@ def build(n, force=False):
         existing = load(n)
         if existing and existing.get("mats") and not existing.get("partial"): return existing
     lab, photo_hfrac, n_px = _photo_lab(n); clusters = _cluster(lab)
+    try: pm, part_of = part_materials(n)
+    except Exception as e:
+        print(f"  auto_cfg: part materials skipped ({type(e).__name__}: {e})"); pm, part_of = {}, {}
     vox_stats = _voxel_stats(n, clusters)
     centres = np.array([c["lab"] for c in clusters]); wt = np.array([1.0, 1.2, 1.2])
     idx = ((lab[:, None, :] - centres[None]) ** 2 * wt).sum(-1).argmin(1)
@@ -269,6 +403,7 @@ def build(n, force=False):
            "families": families, "prefer": prefer, "roles": roles,
            "clusters": [{"hex": c["hex"], "lab": [round(float(x), 2) for x in c["lab"]], "share": round(c["share"], 4)} for c in clusters],
            "voxel_roles": vox_stats is not None}
+    if pm: rec = _merge_part_materials(n, rec, pm, part_of, clusters)
     os.makedirs(META, exist_ok=True); json.dump(rec, open(path_of(n), "w"), indent=1)
     return rec
 

@@ -140,6 +140,7 @@ def run(n):
     for i, k in enumerate(names):   # geometric priors
         pr = mats[k][4]; bad = np.zeros(occ.shape, bool)
         if pr == "high": bad = hfrac < 0.35
+        if pr == "slope": bad = surf & (up < 0.1)   # a named roof material (parts list) never takes a vertical wall face, at any height
         if pr == "top": bad = ~(top_open | (up > 0.55)) | (hfrac < 0.5)
         if pr == "water": bad = (hfrac > 0.7) & ~(up < 0.3)
         if pr in ("foam", "near_water", "dark", "detail", "detail_top"): bad = np.ones(occ.shape, bool)   # assigned in the second pass
