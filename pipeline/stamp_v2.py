@@ -28,6 +28,7 @@ INWARD = {"front": "north", "back": "south", "right": "west", "left": "east"}   
 OPENING_KINDS = ("window", "door", "arcade", "arch", "open_arch")
 CAP = 1.25
 CLAIM_MIN = -0.5
+SIZED_TYPES = ("opening.lancet", "opening.rect", "belfry_opening", "niche")
 
 def _iou(a, b):
     ax0, ax1, ay0, ay1 = a; bx0, bx1, by0, by1 = b
@@ -105,6 +106,79 @@ def _merge_dets(dets):
         else: res.append(o)
     return res
 
+def _on_tower(o, fi, b_wall, tower_subject):
+    """belfry test (Opus Q6): the opening sits in a locally prominent column run (a tower rising above the wall top), or the whole
+    subject is a tower; either way it must sit high on its column"""
+    ct = fi.col_top(o["a0"], o["w"])
+    if ct < 0 or o["b0"] < fi.b_lo + 0.55 * (ct - fi.b_lo): return False
+    if tower_subject: return True
+    thr = o["b0"] + o["h"] + 3; A = len(fi.top); a, b = o["a0"], o["a0"] + o["w"] - 1
+    if not all(0 <= x < A and fi.top[x] >= thr for x in range(max(0, a), min(A, b + 1))): return False
+    while a - 1 >= 0 and fi.top[a - 1] >= thr: a -= 1
+    while b + 1 < A and fi.top[b + 1] >= thr: b += 1
+    run = b - a + 1
+    return (o["w"] + 2 <= run <= 0.45 * A) and ct >= fi.b_lo + 1.12 * (b_wall - fi.b_lo)
+
+def _assign(dets, pairs, oparts, cap, used, tiny):
+    """optimal detection -> part-slot assignment (Opus Q1): each part has ceil(1.25*count) slots, slots past count cost +0.5;
+    a detection may stay unclaimed at cost -CLAIM_MIN. Phase A big boxes, phase B tiny boxes into the free slots."""
+    from scipy.optimize import linear_sum_assignment
+    score = {(i, pid): sc for sc, i, pid in pairs}
+    claimed = {}
+    for phase in (False, True):
+        idx = sorted({i for _, i, _ in pairs if tiny(i) == phase})
+        slots = [(p["id"], k) for p in oparts for k in range(used[p["id"]], cap[p["id"]])]
+        if not idx or not slots: continue
+        n, m = len(idx), len(slots)
+        C = np.full((n, m + n), 1e6)
+        for r, i in enumerate(idx):
+            for c, (pid, k) in enumerate(slots):
+                sc = score.get((i, pid))
+                if sc is not None and sc >= CLAIM_MIN: C[r, c] = -sc + (0.5 if k >= next(p["count"] for p in oparts if p["id"] == pid) else 0) + 1e-6 * i
+            C[r, m + r] = -CLAIM_MIN
+        rows, cols = linear_sum_assignment(C)
+        for r, c in zip(rows, cols):
+            if c < m and C[r, c] < 1e5: pid = slots[c][0]; claimed[idx[r]] = pid; used[pid] += 1
+    return claimed
+
+def size_row(row, face, infos, p, rep):
+    """crisp openings from the bay rhythm (Opus Q8): detections give the centres and the count; width = largest odd <= period-2,
+    capped at max(3, 1.6 x median detected width); never 2 wide for a pointed type; height >= 2w+1 for lancets / belfries"""
+    t = p["type"]; pointed = t in ("opening.lancet", "belfry_opening")
+    fi = infos[face]; S = fi.S
+    row.sort(key=lambda o: o["a0"]); cs = [o["a0"] + o["w"] / 2.0 for o in row]
+    per = float(np.median(np.diff(cs))) if len(row) >= 3 else None
+    if per is None and (p.get("layout") or {}).get("per_row"):
+        live = np.nonzero(fi.top >= 0)[0]
+        if len(live): per = (live.max() - live.min() + 1) / max(1, int(p["layout"]["per_row"]))
+    mw = float(np.median([o["w"] for o in row])); mh = float(np.median([o["h"] for o in row]))
+    if per:
+        w = int(per - 2); w -= (1 - w % 2); w = min(w, max(3, int(round(1.6 * mw))))
+        if pointed and per >= 5: w = max(3, w)
+    else: w = 3 if mw >= 2 else 1
+    if w == 2: w = 3 if pointed else 2
+    w = max(1, w)
+    h = int(max(mh, 2 * w + 1)) if pointed else int(max(mh, min(w, mh + 2)))
+    b0 = int(np.median([o["b0"] for o in row]))
+    def fits(a0, ww, hh):
+        if not (a0 >= 0 and a0 + ww <= S.shape[0] and b0 + hh <= S.shape[1]): return False
+        P = S[a0:a0 + ww, max(0, b0 - 1):b0 + hh + 1]
+        if not (S[a0:a0 + ww, b0:b0 + hh] >= 0).all(): return False
+        for c in P:   # every column of the sized box must be a straight wall (no aisle step / ledge inside it)
+            c = c[c >= 0]
+            if len(c) and (np.abs(c - np.median(c)) <= 1).mean() < 0.8: return False
+        return True
+    grid0 = cs[0]
+    for o, c in zip(row, cs):
+        if per and per >= 3: c = grid0 + round((c - grid0) / per) * per
+        ww, hh = w, h
+        while hh > max(int(mh), 1) and not fits(int(round(c - ww / 2.0)), ww, hh): hh -= 1
+        while ww > 1 and not fits(int(round(c - ww / 2.0)), ww, hh): ww -= 2 if ww > 2 else 1
+        if not fits(int(round(c - ww / 2.0)), ww, hh): continue
+        if (ww, hh) != (o["w"], o["h"]): rep["row_sized"] += 1
+        o.update(a0=int(round(c - ww / 2.0)), w=ww, h=hh, b0=b0)
+    return per
+
 # ------------------------------------------------------------------ stamping helpers
 class Stamper:
     def __init__(s, occ):
@@ -137,36 +211,57 @@ class Stamper:
         if not len(ring): ring = P[P >= 0]
         if not len(ring): s.rep["skipped:no_wall"] += 1; return False
         ref = int(np.median(ring))
-        live = P >= 0; near = live & (np.abs(P - ref) <= 2)
-        if near.sum() < 0.6 * max(1, live.sum()) or not all(S[a, b] >= 0 for a, b in cut): return None   # curved / broken: legacy
+        foot = np.zeros_like(P, bool); foot[max(0, a0 - pa0):a0 - pa0 + st["w"], :] = True   # the stencil's own columns:
+        live = (P >= 0) & foot; near = live & (np.abs(P - ref) <= 1)                       # a buttress beside it is not curvature
+        if not all(S[a, b] >= 0 for a, b in cut): s.rep["legacy_why:hole_in_patch"] += 1; return None
+        refcol = None
+        if near.sum() < 0.8 * max(1, live.sum()):          # not planar: try a per-column reference (round / polygonal tower)
+            refcol = {}
+            for a in range(max(pa0, a0), min(pa1, a0 + st["w"])):
+                c = S[a, pb0:pb1]; c = c[c >= 0]
+                if not len(c): continue
+                ra = int(np.median(c))
+                if (np.abs(c - ra) <= 1).mean() < 0.8: s.rep["legacy_why:column_not_straight"] += 1; return None   # curved vertically too: legacy
+                refcol[a] = ra
+            stc = [refcol[a] for a in sorted({a for a, _ in allc}) if a in refcol]
+            if not stc: s.rep["legacy_why:no_columns"] += 1; return None
+            if max(stc) - min(stc) > 3: s.rep["curved_too_round"] += 1; return None
+            near = np.zeros_like(P, bool)
+            for a, ra in refcol.items(): near[a - pa0] = (P[a - pa0] >= 0) & (np.abs(P[a - pa0] - ra) <= 1)
+            s.rep["curved_columns"] += 1
         if s.owned_any(F, [(a, b, n) for a, b in allc for n in range(max(0, ref - 4), min(F.N, ref + 3))]):
             s.rep["skipped:owned"] += 1; return False
         # flatten the patch to the local plane (DEPTH relative to a flat wall, not to mesh bumps)
         fm = np.zeros((F.A, F.B), bool); fm[pa0:pa1, pb0:pb1] = near
-        F.flat(fm, ref)
+        if refcol is None: F.flat(fm, ref)
+        else:
+            for a, ra in refcol.items():
+                m1 = np.zeros((F.A, F.B), bool); m1[a] = fm[a]; F.flat(m1, ra)
+        rf = (lambda a: refcol.get(a, ref)) if refcol is not None else (lambda a: ref)
         glass, door, cut_cells, add_cells = [], [], [], []
         dmax_g = max((st["cut"][k] for k in st["glass"]), default=None)
         door_d = max((st["cut"][k] for k in st["door"]), default=None)
         for (a, b), d in cut.items():
-            keep_to = max(0, ref - d + 1)
+            ref_ = rf(a); keep_to = max(0, ref_ - d + 1)
             col = F.V[a, b]
             col[keep_to:] = False
             back = keep_to - 1
             if back >= 0:
                 col[back] = True
                 p = tuple(int(c) for c in F.xyz(a, b, back)); s.own[p] = part
-            for n in range(keep_to, ref + 1): cut_cells.append(tuple(int(c) for c in F.xyz(a, b, n)))
+            for n in range(keep_to, ref_ + 1): cut_cells.append(tuple(int(c) for c in F.xyz(a, b, n)))
         for (i, j) in st["glass"]:
-            a, b = a0 + i, b0 + j; back = ref - st["cut"][(i, j)]
+            a, b = a0 + i, b0 + j; back = rf(a) - st["cut"][(i, j)]
             if back >= 0: glass.append([int(c) for c in F.xyz(a, b, back)])
         for (i, j) in st["door"]:
-            a, b = a0 + i, b0 + j; back = ref - st["cut"][(i, j)]
+            a, b = a0 + i, b0 + j; back = rf(a) - st["cut"][(i, j)]
             if back >= 0: door.append((a, b, back))
         for (a, b), k in add.items():
-            if S[a, b] < 0 and not F.V[a, b, max(0, ref)]: continue          # nothing to stand on
-            for n in range(max(0, ref - 1), min(F.N, ref + k + 1)):
+            ref_ = rf(a)
+            if S[a, b] < 0 and not F.V[a, b, max(0, ref_)]: continue          # nothing to stand on
+            for n in range(max(0, ref_ - 1), min(F.N, ref_ + k + 1)):
                 q = s.set_cell(F, a, b, n, part)
-                if q and n > ref: add_cells.append(q)
+                if q and n > ref_: add_cells.append(q)
         s.checks.append({"part": part, "type": t, "face": o["face"], "cut": cut_cells, "add": add_cells, "lod": st["lod"]})
         ax = AXIS[o["face"]]
         def uv(a, b, n):
@@ -174,6 +269,8 @@ class Stamper:
         if glass:
             us = [uv(a0 + i, b0, 0)[0] for i in range(o["w"])]
             plane = uv(a0, b0, ref - dmax_g)[1]
+            if refcol is not None:   # per-column depths: the pane plane is where the panes actually are
+                pi = 0 if ax == "x" else 2; plane = int(np.median([g[pi] for g in glass]))
             ys = [g[1] for g in glass]
             s.feats.append({"kind": "window", "template": t, "lod": st["lod"], "view": o["face"], "out": list(OUT[o["face"]]),
                             "rect": {"axis": ax, "plane": int(plane), "u": [int(min(us)), int(max(us))], "y": [int(min(ys)), int(max(ys))]},
@@ -190,22 +287,30 @@ class Stamper:
 # ------------------------------------------------------------------ proud / outline
     def step_profile(s, F, a, half=1):
         """aisle / clerestory step at face column a: (b_lo, b_step, n_out, n_in) or None"""
-        S = F.surf()
+        S = s.S0.get(F.name) if getattr(s, "S0", None) else None
+        if S is None: S = F.surf()
         cols = [S[aa] for aa in range(max(0, a - half), min(F.A, a + half + 1))]
         p = np.median(np.array(cols, float), 0)
         live = np.nonzero(p >= 0)[0]
         if len(live) < 10: return None
-        b_lo, b_hi = int(live.min()), int(live.max())
-        s0 = b_lo + 3                                        # above a plinth / base course
-        low = p[s0:s0 + max(3, (b_hi - b_lo) // 6)]; low = low[low >= 0]
-        if not len(low): return None
-        n_out = int(np.median(low)); b = s0
-        while b + 1 <= b_hi and p[b + 1] >= n_out - 1: b += 1
-        b_step = b
-        above = p[b_step + 2:b_step + 2 + max(6, (b_hi - b_lo) // 3)]; above = above[above >= 0]
-        if len(above) < 4: return None
-        n_in = int(np.median(above))
-        if n_out - n_in < 3 or b_step - b_lo < 4: return None
+        b_lo, b_hi = int(live.min()), int(live.max()); Hh = b_hi - b_lo
+        def mode(v):
+            v = v[v >= 0].astype(int); return int(np.bincount(v).argmax()) if len(v) else None
+        n_out = mode(p[b_lo:b_lo + max(3, Hh // 3)])      # most common depth of the lower third (Opus Q5)
+        if n_out is None: return None
+        s0 = b_lo; lim = b_lo + max(2, int(0.08 * Hh))      # plinth: rows standing proud of n_out
+        while s0 < lim and p[s0] >= n_out + 1: s0 += 1
+        b = s0; gap = 0; b_step = s0
+        while b + 1 <= b_hi:
+            b += 1
+            if p[b] >= n_out - 1: b_step = b; gap = 0
+            else:
+                gap += 1
+                if gap > 3: break                           # window recesses (<= 3 rows) do not end the step
+        above = p[b_step + 2:b_step + 2 + max(6, Hh // 3)]
+        n_in = mode(above)
+        if n_in is None or (above >= 0).sum() < 4: return None
+        if n_out - n_in < max(3, round(0.03 * s.H)) or b_step - b_lo < max(4, 0.15 * Hh): return None
         if (p[b_step + 1:] >= 0).sum() < (n_out - n_in) + 3: return None
         return b_lo, b_step, n_out, n_in
 
@@ -300,6 +405,7 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
     occ = occ.copy(); S_ = Stamper(occ); rep = S_.rep
     P = parts or {}; plist = list(PL.iter_parts(P)) if not P.get("organic") else []
     infos = {nm: FaceInfo(S_.faces[nm]) for nm in FACES}
+    S_.S0 = {nm: infos[nm].S.copy() for nm in FACES}     # surface before any opening is cut (flyer profiles read this)
     # detections in face coordinates
     dets, others = [], []
     for f in features:
@@ -311,12 +417,20 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
                      "arch": bool(f.get("arch")), "round": bool(f.get("round")), "ring_dE": float((f.get("ring") or {}).get("dE") or 0),
                      "colour": f.get("colour"), "src": "det", "orig": f})
     b_wall = global_wall(infos)
+    xs, ys, zs = np.nonzero(occ); tower_subject = (np.ptp(ys) + 1) >= 2.0 * max(np.ptp(xs) + 1, np.ptp(zs) + 1) if len(xs) else False
     for o in dets:
         fi = infos[o["face"]]; o["bf"] = fi.hf(o["b0"])
     dets = _merge_dets(dets)
+    for o in dets:   # a merged box: its legacy / check rectangle is the merged one, not the larger part's (Opus bug 4)
+        if o.get("merged", 1) > 1 and o.get("orig") and (o["orig"].get("rect") or {}).get("axis"):
+            F = S_.faces[o["face"]]; r = dict(o["orig"]["rect"])
+            p0 = F.xyz(o["a0"], o["b0"], 0); p1 = F.xyz(o["a0"] + o["w"] - 1, o["b0"] + o["h"] - 1, 0)
+            ui = 2 if r["axis"] == "x" else 0
+            r["u"] = [int(min(p0[ui], p1[ui])), int(max(p0[ui], p1[ui]))]; r["y"] = [int(min(p0[1], p1[1])), int(max(p0[1], p1[1]))]
+            o["orig"] = dict(o["orig"], rect=r, cells=None, w=o["w"], h=o["h"])
     for o in dets:
         fi = infos[o["face"]]; o["hf"] = fi.hf(o["b0"] + o["h"] / 2.0); o["bf"] = fi.hf(o["b0"])
-        o["on_tower"] = fi.col_top(o["a0"], o["w"]) >= fi.b_lo + 1.12 * (b_wall - fi.b_lo)
+        o["on_tower"] = _on_tower(o, fi, b_wall, tower_subject)
     oparts = [p for p in plist if p["type"] in ST.OPENING_TYPES]
     cap = {p["id"]: math.ceil(p["count"] * CAP) for p in oparts}; used = collections.Counter()
     pairs = []
@@ -325,11 +439,8 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
         for p in oparts:
             sc = compat(o, p, PL)
             if sc is not None and sc >= CLAIM_MIN: pairs.append((sc, i, p["id"]))
-    claimed = {}
     tiny = lambda i: dets[i]["w"] * dets[i]["h"] <= 2
-    for sc, i, pid in sorted(pairs, key=lambda x: (tiny(x[1]), -x[0])):   # tiny boxes only fill what real boxes left
-        if i in claimed or used[pid] >= cap[pid]: continue
-        claimed[i] = pid; used[pid] += 1
+    claimed = _assign(dets, pairs, oparts, cap, used, tiny)   # optimal assignment, big boxes first, tiny boxes fill leftover slots
     byid = {p["id"]: p for p in plist}
     # size outliers: a claim more than 3x the median area of its part's claims (a shadow / bay box, not the opening)
     for pid in set(claimed.values()):
@@ -354,16 +465,16 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
     for o in openings:
         if o["part"]: groups[(o["part"], o["face"])].append(o)
     for (pid, face), os_ in groups.items():
-        if len(os_) < 2 or byid[pid]["type"] in ("opening.rose", "opening.round"): continue
+        if byid[pid]["type"] not in SIZED_TYPES: continue
         bands = collections.defaultdict(list)
         for o in os_: bands[min(bands, key=lambda b: abs(b - o["b0"])) if bands and min(abs(b - o["b0"]) for b in bands) <= 2 else o["b0"]].append(o)
         for _, row in bands.items():
-            if len(row) < 2: continue
+            if len(row) < 2: size_row(row, face, infos, byid[pid], rep); continue
             w = int(np.median([o["w"] for o in row])); h = int(np.median([o["h"] for o in row])); b0 = int(np.median([o["b0"] for o in row]))
             for o in row:
                 if abs(o["w"] - w) <= 2 and abs(o["h"] - h) <= 3:
                     o["a0"] += (o["w"] - w) // 2; o.update(w=w, h=h, b0=b0); rep["row_snapped"] += 1
-            row.sort(key=lambda o: o["a0"]); cs = [o["a0"] + o["w"] / 2 for o in row]; dif = np.diff(cs)
+            row.sort(key=lambda o: o["a0"]); cs = [o["a0"] + o["w"] / 2 for o in row]; dif = np.diff(cs); fills = []
             if len(row) >= 3:
                 per = float(np.median(dif))
                 if per >= w + 1:
@@ -375,7 +486,14 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
                                 a0 = int(round(cs[k] + t * per - w / 2.0))
                                 S = infos[face].S
                                 if a0 < 0 or a0 + w > S.shape[0] or (S[a0:a0 + w, b0:b0 + h] < 0).any(): continue
-                                openings.append(dict(row[0], a0=a0, src="row_fill", orig=None)); used[pid] += 1; rep["row_filled"] += 1
+                                fill = dict(row[0], a0=a0, src="row_fill", orig=None); openings.append(fill); fills.append(fill); used[pid] += 1; rep["row_filled"] += 1
+            size_row(row + fills, face, infos, byid[pid], rep)
+    seen_ = set(); dd = []   # bay-grid snapping can land two detections on one bay: keep one
+    for o in openings:
+        key = (o["face"], o["a0"], o["b0"])
+        if key in seen_ and o.get("part"): rep["dedup_same_bay"] += 1; used[o["part"]] -= 1; continue
+        seen_.add(key); dd.append(o)
+    openings[:] = dd
     # symmetry: right <-> left
     for p in oparts:
         fs = set(p.get("faces") or [])
@@ -388,7 +506,8 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
             a0 = A - (o["a0"] + o["w"])
             if a0 < 0 or a0 + o["w"] > A or (Sw[a0:a0 + o["w"], o["b0"]:o["b0"] + o["h"]] < 0).any(): continue
             if any(abs(q["a0"] - a0) < o["w"] and abs(q["b0"] - o["b0"]) < o["h"] for q in cnt[weak]): continue
-            openings.append(dict(o, face=weak, a0=a0, src="mirror", orig=None)); rep[f"mirrored:{p['id']}"] += 1
+            if used[p["id"]] >= cap[p["id"]]: rep[f"mirror_capped:{p['id']}"] += 1; break
+            openings.append(dict(o, face=weak, a0=a0, src="mirror", orig=None)); used[p["id"]] += 1; rep[f"mirrored:{p['id']}"] += 1
     # glass / door colours from the parts list materials
     for o in openings:
         p = byid.get(o["part"]) or {}

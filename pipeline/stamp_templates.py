@@ -40,7 +40,8 @@ def _new(t, lod, w, h):
 
 def lancet(w, h, depth=2, glass=True, mullion=True):
     w, h = max(1, int(w)), max(1, int(h))
-    if w <= 2:
+    if w <= 2 or h < 5:          # a pointed head needs >= 3x5 (Opus Q3); a 2-wide pointed type is narrowed to a 1-wide slot
+        w = 1 if w <= 2 else w
         s = _new("opening.lancet", "slot", w, h)
         for i in range(w):
             for j in range(h): s["cut"][(i, j)] = depth; glass and s["glass"].add((i, j))
