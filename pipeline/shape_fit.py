@@ -271,6 +271,25 @@ def mesh_occupancy(mesh, shape, R, close=2):
         sl = o[:, y, :]; o[:, y, :] = sl | ndimage.binary_erosion(ndimage.binary_fill_holes(ndimage.binary_dilation(sl, iterations=close)), iterations=close)
     return o
 
+SUBVOXEL_BUDGET = float(os.environ.get("SHAPE_SUBVOXEL_BUDGET", 4e7))
+
+def adaptive_R(size, R=8, budget=None):
+    """halve the sub-voxel resolution (8 -> 4 -> 2; R must divide 16) until W*H*D*R^3 <= budget cells, so memory stays
+    bounded (the full-grid passes cost ~10-20 bytes per cell) whatever the build size (ported from the bloxy-backend memfix)"""
+    W, H, D = size; budget = SUBVOXEL_BUDGET if budget is None else budget
+    while R > 2 and W * H * D * R**3 > budget: R //= 2
+    return R
+
+def drop_small_components(F, min_size, chunk=1 << 24):
+    """F & (face-connected component size >= min_size), without the int64 copy np.bincount makes of a full label grid"""
+    lab, k = ndimage.label(F)
+    flat = lab.reshape(-1); sz = np.zeros(k + 1, np.int64)
+    for c in range(0, flat.size, chunk): sz += np.bincount(flat[c:c + chunk], minlength=k + 1)
+    keep = sz >= min_size; keep[0] = False
+    out = np.empty(flat.size, bool)
+    for c in range(0, flat.size, chunk): out[c:c + chunk] = keep[flat[c:c + chunk]]
+    return out.reshape(F.shape)
+
 def regularise(O, prims, P, R, band=0.6, log=print):
     """replace the mesh occupancy by the snapped primitives inside their support bands; corners -> CSG op chosen by the mesh"""
     shape = np.array(O.shape); bc = int(math.ceil(band*R)); all_i, all_phi, all_p = [], [], []
@@ -283,13 +302,18 @@ def regularise(O, prims, P, R, band=0.6, log=print):
         ii, ph = ii[keep], ph[keep]
         all_i.append(np.ravel_multi_index(ii.T, O.shape)); all_phi.append(ph.astype(np.float32)); all_p.append(np.full(len(ii), k, np.int32))
     if not all_i: return O.copy(), {}
-    I = np.concatenate(all_i); PH = np.concatenate(all_phi); PI = np.concatenate(all_p)
-    o = np.lexsort((np.abs(PH), I)); I, PH, PI = I[o], PH[o], PI[o]
+    idt = np.int32 if O.size < 2**31 else np.int64                        # band arrays: 4-byte indices / phi
+    I = np.concatenate(all_i).astype(idt); del all_i
+    PH = np.concatenate(all_phi); del all_phi
+    PI = np.concatenate(all_p); del all_p
+    o = np.lexsort((np.abs(PH), I)); I, PH, PI = I[o], PH[o], PI[o]; del o
     first = np.r_[True, I[1:] != I[:-1]]; f_idx = np.flatnonzero(first)
     has2 = np.zeros(len(f_idx), bool); has2[:-1] = (f_idx[1:] - f_idx[:-1]) > 1
     if len(f_idx): has2[-1] = (len(I) - f_idx[-1]) > 1
     cell = I[f_idx]; ph1, p1 = PH[f_idx], PI[f_idx]
-    ph2 = np.where(has2, PH[np.minimum(f_idx + 1, len(I) - 1)], np.nan); p2 = np.where(has2, PI[np.minimum(f_idx + 1, len(I) - 1)], -1)
+    nxt = np.minimum(f_idx + 1, len(I) - 1)
+    ph2 = np.where(has2, PH[nxt], np.float32(np.nan)).astype(np.float32); p2 = np.where(has2, PI[nxt], np.int32(-1)).astype(np.int32)
+    del I, PH, PI, nxt, first, f_idx
     F = O.copy().ravel(); Of = O.ravel(); near = ndimage.binary_dilation(O, iterations=3).ravel()
     single = ~has2
     F[cell[single & (ph1 >= 0)]] = False                                   # carve mesh bulges
@@ -303,9 +327,8 @@ def regularise(O, prims, P, R, band=0.6, log=print):
         ag_i = np.bincount(inv, inter == truth, len(uk)); ag_u = np.bincount(inv, uni == truth, len(uk))
         use_inter = (ag_i >= ag_u)[inv]; F[cell[conf]] = np.where(use_inter, inter, uni)
         stats["corner_pairs"] = int(len(uk)); stats["corner_pairs_intersection"] = int((ag_i >= ag_u).sum())
-    F = F.reshape(O.shape)
-    lab, k = ndimage.label(F); sz = np.bincount(lab.ravel()); sz[0] = 0
-    F = F & (sz >= R**3)[lab]                                              # drop floaters smaller than one block
+    del near, cell, ph1, p1, ph2, p2, has2, single                        # free the band arrays before the full-grid label
+    F = drop_small_components(F.reshape(O.shape), R**3)                    # drop floaters smaller than one block
     log(f"  regularised: {stats}")
     return F, stats
 
@@ -657,20 +680,88 @@ def painted_colours(n_stem, mesh_path, ctr, rot, stretch, s, translate, path=Non
     k = si[:, j[:, 0], j[:, 1], j[:, 2]]
     return col48[k[0], k[1], k[2]].astype(float)
 
-def load_scale(n, mesh_ext):
-    """metres per mesh unit. meta/NAME_scale.json {"length_m": longest horizontal side} wins unchanged ("explicit").
-    Otherwise one general rule on the final (post-stretch) extents, H = max(x, z), V = y:
-        s = min(40/H, 64/V)                 40 m long side ("default_40w"), height capped at 64 ("cap_64h")
-        if s*V < 24 and s*H < 56: s = min(56/H, 24/V)   low wide subjects get up to 56 wide / 24 tall ("floor_24h")"""
+SCALE_MAX_H = float(os.environ.get("SCALE_MAX_H", 128))        # memory ceiling: tallest model in blocks
+SCALE_MAX_FOOT = float(os.environ.get("SCALE_MAX_FOOT", 128))  # memory ceiling: longest horizontal side in blocks
+SCALE_MAX_CELLS = float(os.environ.get("SCALE_MAX_CELLS", 1.5e6))   # memory ceiling: bounding-box cells (X*Y*Z)
+SCALE_HARD = float(os.environ.get("SCALE_HARD", 1.5))           # hard ceiling (x soft) that also clamps an explicit scale
+MIN_FEATURE_BLOCKS = float(os.environ.get("SCALE_MIN_FEATURE", 2))   # thinnest constant-width shaft must be >= this wide
+HAIKU_MIN_CONF = 0.4
+SHAFT_WORDS = r"\b(minaret|turret|shaft|tower|belfry)\b"     # constant-width shafts; spires / masts / antennas taper (excluded)
+
+def thinnest_part(P):
+    """(part_id, width fraction of the subject's front photo span) for the thinnest constant-width shaft, else None.
+    Spires, masts, antennas, needles and chimneys are excluded (they taper or are specks); boxes under 0.02 of the photo are
+    ignored as mislabelled; f is clamped to >= 0.04 (Opus S1)."""
+    import re as _re, parts_list as PL
+    parts = list(PL.iter_parts(P or {}))
+    boxed = [p for p in parts if isinstance(p.get("photo_box"), (list, tuple)) and len(p["photo_box"]) == 4]
+    if not boxed: return None
+    masses = [p for p in boxed if p.get("kind") == "mass"] or boxed
+    x0 = min(p["photo_box"][0] for p in masses); x1 = max(p["photo_box"][2] for p in masses)
+    span = max(1e-3, x1 - x0)
+    cand = []
+    for p in boxed:
+        if p["type"] in ("spire", "chimney", "pinnacle"): continue
+        txt = (p["id"] + " " + (p.get("notes") or "")).lower().replace("_", " ")
+        if _re.search(r"\b(spire|mast|antenna|needle|chimney|finial|column)\b", p["id"].lower().replace("_", " ")): continue
+        if p["type"] == "tower" or (p.get("kind") == "mass" and _re.search(SHAFT_WORDS, txt)):
+            b = p["photo_box"]; w = float(b[2]) - float(b[0]); h = float(b[3]) - float(b[1])
+            if w >= 0.02 and h >= 1.5 * w: cand.append((max(0.04, w / span), p["id"]))
+    if not cand: return None
+    f, pid = min(cand); return pid, round(f, 4)
+
+def load_scale(n, mesh_ext, bpm=1.0):
+    """metres per mesh unit (1 block = 1 m at bpm 1). Mesh frame: facade on +z, so the front width is x (mesh_ext[0]).
+       1. meta/NAME_scale.json {"length_m"} ("explicit"; the frontend's length_m arrives this way) - only the hard ceiling clamps it
+       2. Haiku size_estimate with confidence >= 0.4: height (s_h = h/V) preferred; with both, s_h unless s_h and s_w = w/X differ
+          by > 1.5x, then the one nearer the default rule ("haiku_height" / "haiku_width" / "+conflict"); width alone only for
+          subjects wider than tall or with no height
+       3. the default rule (s = min(40/H, 64/V), floor min(56/H, 24/V) when under 24 tall); low-confidence estimates fall here
+       then (2, 3) the minimum-feature floor (thinnest constant-width shaft >= MIN_FEATURE_BLOCKS, at most 2x the scale) and the
+       memory ceiling: per axis SCALE_MAX_H / SCALE_MAX_FOOT and SCALE_MAX_CELLS on the bounding box, all in blocks."""
     p = f"art/final/meta/{n}_scale.json"
-    H, V = float(max(mesh_ext[0], mesh_ext[2])), float(mesh_ext[1])
+    X, V, Z = float(mesh_ext[0]), float(mesh_ext[1]), float(mesh_ext[2]); H = max(X, Z)
+    def ceil_s(k=1.0):   # largest metres-per-unit allowed by the ceilings (k = 1 soft, SCALE_HARD hard)
+        cells = k ** 3 * SCALE_MAX_CELLS if k <= 1 else min(k ** 3 * SCALE_MAX_CELLS, max(SCALE_MAX_CELLS, SUBVOXEL_BUDGET / 8))
+        return min(k * SCALE_MAX_H / V, k * SCALE_MAX_FOOT / H, (cells / (X * V * Z)) ** (1 / 3.0)) / bpm   # hard: never past R=2 budget (Opus)
     if os.path.exists(p):
-        sc = dict(json.load(open(p))); sc["branch"] = "explicit"; return sc, sc["length_m"] / H
-    s = min(40.0 / H, 64.0 / V); branch = "default_40w" if 40.0 / H <= 64.0 / V else "cap_64h"
-    if s * V < 24.0 and s * H < 56.0:
-        s = min(56.0 / H, 24.0 / V); branch = "floor_24h"
-    sc = {"length_m": round(s * H, 2), "height_m": round(s * V, 2), "branch": branch,
-          "source": f"default rule ({branch}; no meta/NAME_scale.json): s=min(40/H, 64/V), floor min(56/H, 24/V) when under 24 tall"}
+        sc = dict(json.load(open(p))); sc["branch"] = "explicit"; s = sc["length_m"] / H
+        if s > ceil_s(SCALE_HARD):
+            s = ceil_s(SCALE_HARD); sc["branch"] = "explicit+hard_ceiling"; print(f"  WARN {n}: explicit scale clamped by the hard memory ceiling")
+        return sc, s
+    P = {}
+    pp = f"art/final/meta/{n}_parts.json"
+    if os.path.exists(pp):
+        try: P = json.load(open(pp))
+        except Exception: P = {}
+    se = (P or {}).get("size_estimate") or {}
+    s_def = min(40.0 / H, 64.0 / V); b_def = "default_40w" if 40.0 / H <= 64.0 / V else "cap_64h"
+    if s_def * V < 24.0 and s_def * H < 56.0: s_def = min(56.0 / H, 24.0 / V); b_def = "floor_24h"
+    conf = float(se.get("confidence") or 0) if se else 0.0
+    s_h = float(se["height_m"]) / V if se.get("height_m") else None
+    s_w = float(se["width_m"]) / X if se.get("width_m") else None
+    if se and conf < HAIKU_MIN_CONF: s, branch = s_def, b_def + "+haiku_low_conf"
+    elif s_h and s_w:
+        if max(s_h, s_w) / min(s_h, s_w) <= 1.5: s, branch = s_h, "haiku_height"
+        else:
+            s, branch = min(((s_h, "haiku_height+conflict"), (s_w, "haiku_width+conflict")), key=lambda t: abs(math.log(t[0] / s_def)))
+    elif s_h: s, branch = s_h, "haiku_height"
+    elif s_w and V < 0.6 * X: s, branch = s_w, "haiku_width"
+    else: s, branch = s_def, b_def
+    sc = {"branch": branch, "size_estimate": se or None, "haiku_scales": {"s_h": s_h, "s_w": s_w, "default": round(s_def, 4)}}
+    tp = thinnest_part(P) if P and not P.get("organic") else None
+    if tp:
+        pid, f = tp; need = MIN_FEATURE_BLOCKS / (f * X * bpm)
+        sc["thinnest_part"] = {"id": pid, "width_frac": f, "blocks_before": round(f * X * s * bpm, 2)}
+        if s < need:
+            if need > 2 * s: s = 2 * s; branch += "+min_feature_capped"
+            else: s = need; branch += "+min_feature"
+    cap = ceil_s(1.0)
+    if s > cap: s = cap; branch += "+ceiling"
+    if tp: sc["thinnest_part"]["blocks_after"] = round(tp[1] * X * s * bpm, 2)
+    sc.update({"length_m": round(s * H, 2), "height_m": round(s * V, 2), "branch": branch,
+               "ceiling": {"max_h": SCALE_MAX_H, "max_foot": SCALE_MAX_FOOT, "max_cells": SCALE_MAX_CELLS}, "min_feature_blocks": MIN_FEATURE_BLOCKS,
+               "source": "load_scale: explicit > Haiku size_estimate (conf >= 0.4) > default rule, then min-feature floor and memory ceiling"})
     return sc, s
 
 def run(n, mesh_path=None, bpm=1.0, R=8, fit=True, tag="shapefit", log=print, height=True, sym=True, sheet=None, facade=True):
@@ -695,7 +786,7 @@ def run(n, mesh_path=None, bpm=1.0, R=8, fit=True, tag="shapefit", log=print, he
     if sheet: kx, kz, aspect_diag = sheet_aspect_fix(mesh, n, sheet, log); stretch = (kx, kz)
     else: stretch = (1.0, 1.0)
     # 2. scale: metres -> blocks
-    scale_info, m_per_unit = load_scale(n, mesh.extents); s = m_per_unit*bpm
+    scale_info, m_per_unit = load_scale(n, mesh.extents, bpm); s = m_per_unit*bpm
     mesh.apply_scale(s); t1 = -mesh.bounds[0] + [1, 0, 1]; mesh.apply_translation(t1)
     log(f"{n}: rotate {math.degrees(rot):.1f} deg, scale branch {scale_info.get('branch')}: {scale_info['length_m']} m -> {s:.2f} blocks per mesh unit, extents {np.round(mesh.extents, 1)} blocks")
     sp, scol, fi = fal_shape.surface_colours(mesh, int(min(400000, 16*mesh.area)), seed=0)
@@ -712,6 +803,8 @@ def run(n, mesh_path=None, bpm=1.0, R=8, fit=True, tag="shapefit", log=print, he
         for p in prims: orient(p, sp[p.idx], N[p.idx])
         log(f"  grid offset {np.round(shift, 2)}; snapped {sum(p.snap is not None for p in prims)}/{len(prims)}")
     size = tuple(int(math.ceil(v)) + 1 for v in mesh.bounds[1])
+    R = adaptive_R(size, R)
+    log(f"  sub-voxel R={R}, grid {tuple(v*R for v in size)} = {size[0]*size[1]*size[2]*R**3/1e6:.1f}M cells")
     O = mesh_occupancy(mesh, tuple(v*R for v in size), R)
     F, rstats = regularise(O, prims, sp, R, log=log) if fit else (O, {})
     cells, size, frac = match_blocks(F, R)
@@ -759,7 +852,7 @@ def run(n, mesh_path=None, bpm=1.0, R=8, fit=True, tag="shapefit", log=print, he
            "occupancy_iou_vs_mesh": round(iou(G, O[:G.shape[0], :G.shape[1], :G.shape[2]]), 3),
            "occupancy_iou_vs_regularised": round(iou(G, F[:G.shape[0], :G.shape[1], :G.shape[2]]), 3),
            "surface_distance_m_vs_mesh": {k: round(v/bpm, 3) for k, v in chamfer(sp[np.random.default_rng(0).choice(len(sp), min(60000, len(sp)), replace=False)], Gs).items()},
-           "regularise": rstats, "heightfield": hstats, "symmetry": sym, "connectivity": conn_rec, "scale_branch": scale_info.get("branch"), "aspect": aspect_diag, "primitives": [p.desc() | {"support_pts": int(len(p.idx))} for p in prims], "seconds": round(time.time() - t0, 1)}
+           "regularise": rstats, "heightfield": hstats, "symmetry": sym, "connectivity": conn_rec, "scale_branch": scale_info.get("branch"), "subvoxel_R": R, "aspect": aspect_diag, "primitives": [p.desc() | {"support_pts": int(len(p.idx))} for p in prims], "seconds": round(time.time() - t0, 1)}
     json.dump(rep, open(f"out/{n}_{tag}_report.json", "w"), indent=1)
     log(f"  {len(cells)} blocks, size {size}, shaped {rep['pct_shaped']}%: {cnt}")
     log(f"  IoU vs mesh {rep['occupancy_iou_vs_mesh']}, surface distance (m) {rep['surface_distance_m_vs_mesh']}  [{rep['seconds']}s]")

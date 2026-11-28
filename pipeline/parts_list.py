@@ -101,8 +101,14 @@ Also:
 - "buttress" means a structural pier standing on the ground against a wall; small carved brackets / corbels under a ledge or balcony are "other". A doorway is "door" or "portal", whatever its arch shape.
 Colour goes ONLY in the material field, never in notes. Do not emit voxels or dimensions; photo_box is the only coordinate.
 
+Also estimate the real-world size of the whole subject in metres from scale cues in the photo (doors are about 2-2.5 m tall,
+a storey about 3-4 m, people about 1.7 m, cars about 4.5 m long, window rows, railings, trees). If you recognise a famous
+landmark, use its known size. Give "size_estimate": {{"height_m": number, "width_m": number (the visible front width),
+"depth_m": number or null, "cues": "which cues you used, briefly", "confidence": 0.0-1.0}}.
+
 Reply with ONLY a JSON object and nothing else:
 {{"subject": "{subject}", "organic": false, "symmetry": "bilateral, near or asymmetric", "summary": "one paragraph of what the finished building must still read as",
+  "size_estimate": {{"height_m": 30, "width_m": 20, "depth_m": 15, "cues": "...", "confidence": 0.5}},
   "parts": {{"part_id": {{"kind": "mass or feature", "type": "opening.lancet", "count": 1, "parent": "mass_id (features only)", "face": "front", "level": "middle", "layout": {{"pattern": "row", "per_row": 6}}, "where": "...", "notes": "...", "built_as": ["set_back"], "material": {{"name": "...", "hex": "#rrggbb", "confidence": 0.7}}, "photo_box": [0.1, 0.2, 0.5, 0.6]}}}}}}
 """
 
@@ -210,6 +216,20 @@ def material_of(p):
     except Exception: conf = 0.6
     return {"name": str(m.get("name") or ""), "hex": hx, "confidence": max(0.0, min(1.0, conf))}
 
+def size_estimate(bp):
+    """validated size_estimate {height_m, width_m, depth_m, cues, confidence} or None (needs a positive height or width)"""
+    se = (bp or {}).get("size_estimate")
+    if not isinstance(se, dict): return None
+    def num(k):
+        try:
+            v = float(se.get(k)); return round(v, 2) if 0.5 <= v <= 2000 else None
+        except (TypeError, ValueError): return None
+    out = {"height_m": num("height_m"), "width_m": num("width_m"), "depth_m": num("depth_m"),
+           "cues": " ".join(str(se.get("cues") or "").split())[:300]}
+    try: out["confidence"] = max(0.0, min(1.0, float(se.get("confidence"))))
+    except (TypeError, ValueError): out["confidence"] = 0.3
+    return out if (out["height_m"] or out["width_m"]) else None
+
 def level_of(p):
     """(lo, hi) height band (fraction of the face's height) for matching; from level, else words in where/notes/id"""
     lv = (p or {}).get("level")
@@ -308,6 +328,9 @@ def normalize(bp, subject):
     bp["subject"] = bp.get("subject") or subject
     bp["organic"] = bool(bp.get("organic"))
     bp["summary"] = " ".join((bp.get("summary") or "").split())
+    se = size_estimate(bp)
+    if se: bp["size_estimate"] = se
+    else: bp.pop("size_estimate", None)
     sym = str(bp.get("symmetry") or "").strip().lower()
     if sym in SYMMETRY: bp["symmetry"] = sym
     else: bp.pop("symmetry", None)          # unknown / missing: no veto (shape_fit uses it only to veto x mirroring)
@@ -449,6 +472,7 @@ def verify(subject, bp, images=None, model=None, force=False):
         bp["verified"] = True; bp["verify_notes"] = notes or "list matches the pictures"
     elif has_patch:
         rev = normalize(apply_patch(bp, data), subject)
+        if bp.get("size_estimate") and not rev.get("size_estimate"): rev["size_estimate"] = bp["size_estimate"]
         issues2 = schema_issues(rev)
         rev["verified"] = not issues2
         rev["verify_notes"] = notes or ("revised; schema still failing: " + "; ".join(issues2) if issues2 else "revised to match the pictures")
