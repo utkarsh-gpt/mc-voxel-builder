@@ -410,6 +410,132 @@ def finial(S_, ctx, part=None):
             n["rods"] += 1 if STC.apply(S_, st, guard=False)["written"] else 0
     return {"n": n["rods"] + n["bands"], "lod": "finial", **n}
 
+# ------------------------------------------------------------------ face helpers for courses (plinth / cornice / string course)
+def _faces_of(p):
+    fl = [f for f in (p.get("faces") or []) if f in ("front", "back", "right", "left")]
+    return fl or ["front", "back", "right", "left"]
+
+def _course(S_, p, face, rows, layer, lod, skip_a=()):
+    """a horizontal course on a face: rows {b: (k, Cell)}; only on columns whose surface is flat over the rows (S == ref) and
+    where the course cells are air (no overhang there already); ref = the column's surface at the first row"""
+    F = S_.faces[face]; S = F.surf(); st = STC.Stamp("volume", p["id"], layer, type=lod.split(":")[0], lod=lod)
+    bs = sorted(rows)
+    for a in range(F.A):
+        if a in skip_a or not all(0 <= b < F.B for b in bs): continue
+        r = int(S[a, bs[0]])
+        if r < 0 or any(S[a, b] != r for b in bs): continue
+        ok = True; cells = {}
+        for b, (k, cell) in rows.items():
+            n_ = r + k
+            if not (0 <= n_ < F.N): ok = False; break
+            if k > 0 and F.V[a, b, n_]: ok = False; break
+            cells[tuple(int(c) for c in F.xyz(a, b, n_))] = cell
+        if ok: st.cells.update(cells)
+    if not st.cells: return 0
+    return STC.apply(S_, st, guard=False)["written"]
+
+def wall_top(F):
+    """the face's wall top: per column the top of the contiguous run (from the lowest occupied row) at the column's base plane;
+    the median over columns (the roof / setbacks above it step in)"""
+    S = F.surf(); zs = []
+    for a in range(F.A):
+        col = S[a]; bs = np.nonzero(col >= 0)[0]
+        if len(bs) < 3: continue
+        b = int(bs[0]); r = col[b]
+        while b + 1 < F.B and col[b + 1] == r: b += 1
+        zs.append(b)
+    return int(np.median(zs)) if zs else 0
+
+def _door_cols(S_, face):
+    out = set()
+    for o in S_.stamped:
+        if o["face"] == face and o["type"] in ("door", "portal"):
+            out |= set(range(o["a0"] - 1, o["a0"] + o["w"] + 1))
+    return out
+
+# ------------------------------------------------------------------ 3. plinth (proud base course + water table)
+def plinth(S_, ctx, part=None):
+    """plinth parts: on every listed face, rows 0..h-1 get a proud course at n=+1 (role shadow) and row h a water table
+    (stairs half=bottom facing in, role trim) at n=+1; h = clamp(round(H/12), 1, 3); proud only when the wall is >= 8 tall,
+    otherwise a darker flush course (recolour n=0). Door columns are skipped."""
+    ps = [p for p in ctx["plist"] if p.get("vtype") == "plinth" or p["type"] == "plinth"]
+    if not ps: return {"n": 0}
+    Hb = ctx.get("b_wall", 8); h = int(np.clip(round(Hb / 12.0), 1, 3)); n = 0
+    from scipy import ndimage
+    lab, k = ndimage.label(S_.occ[:, 0, :])
+    if k:
+        big = lab == 1 + int(np.argmax(np.bincount(lab.ravel())[1:])); c = _roundish(big)
+        if c is not None and Hb >= 8:                                  # round host: a ring course + a water table facing the axis
+            p = ps[0]; st = STC.Stamp("volume", p["id"], STC.L_ARTIC, type="plinth", lod=f"ring:h{h}")
+            ring = ndimage.binary_dilation(big) & ~big
+            for x, z in zip(*np.nonzero(ring)):
+                for y in range(h): st.cells[(int(x), y, int(z))] = STC.solid(role="shadow")
+                dx, dz = x + 0.5 - c[0], z + 0.5 - c[1]
+                f = ("west" if dx > 0 else "east") if abs(dx) >= abs(dz) else ("north" if dz > 0 else "south")
+                if h < S_.occ.shape[1] and not S_.occ[x, h, z]: st.cells[(int(x), h, int(z))] = STC.solid("stairs", role="trim", facing=f, half="bottom")
+            return {"n": STC.apply(S_, st, guard=False)["written"], "lod": f"ring:h{h}"}
+    for p in ps[:1]:
+        for face in _faces_of(p):
+            rows = {b: (1, STC.solid(role="shadow")) for b in range(h)} if Hb >= 8 else {b: (0, STC.keep(role="shadow")) for b in range(h)}
+            if Hb >= 8: rows[h] = (1, STC.solid("stairs", role="trim", facing="in", half="bottom"))
+            rows = {b: (k, _face_cell(c, face)) for b, (k, c) in rows.items()}
+            n += _course(S_, p, face, rows, STC.L_ARTIC, f"plinth:h{h}", skip_a=_door_cols(S_, face))
+    return {"n": n, "lod": f"h{h}"}
+
+def _face_cell(c, face):
+    """face-relative facings resolved for a volume stamp"""
+    if c.shape in ("stairs", "trapdoor") and c.state.get("facing") in ("in", "out", "left", "right"):
+        st = dict(c.state, facing=STC.world_facing(face, c.state["facing"])); c2 = STC.Cell(c.op, c.shape, c.role, c.through, c.protect, **st); return c2
+    return c
+
+# ------------------------------------------------------------------ 4. cornice (+ string course)
+def cornice(S_, ctx, part=None):
+    """cornice parts: at the wall top z (the typical wall top) on every listed face, row z at n=+1 a full block and row z-1
+    at n=+1 stairs half=top facing in (role trim), when the wall is >= 12 tall; 6..11: one top slab at row z, n=+1.
+    String courses (type string_course / role string): a top slab at n=+1 on each storey line (one under each stamped
+    window row above the ground floor; else at mid-height). Only on flat columns where nothing already overhangs."""
+    ps = [p for p in ctx["plist"] if p.get("vtype") == "cornice" or p["type"] in ("cornice", "string_course")]
+    if not ps: return {"n": 0}
+    n = {"cornice": 0, "string": 0}
+    for p in ps:
+        string = p["type"] == "string_course" or (p.get("fields") or {}).get("role") == "string" or p.get("role") == "string"
+        for face in _faces_of(p):
+            z = wall_top(S_.faces[face])
+            if string:
+                lines = sorted({o["b0"] - 1 for o in S_.stamped if o["face"] == face and o["type"] in WINDOW_T and o["b0"] > 3}) or [z // 2]
+                skip = set()
+                for o in S_.stamped:
+                    if o["face"] == face: skip |= set(range(o["a0"] - 1, o["a0"] + o["w"] + 1))
+                for b in lines[:4]:
+                    n["string"] += _course(S_, p, face, {b: (1, STC.solid("slab", role="trim", half="top"))}, STC.L_TRIM, "string", skip_a=skip)
+            elif z >= 12:
+                rows = {z: (1, STC.solid(role="trim")), z - 1: (1, _face_cell(STC.solid("stairs", role="trim", facing="in", half="top"), face))}
+                n["cornice"] += _course(S_, p, face, rows, STC.L_TRIM, "cornice:2row")
+            elif z >= 6:
+                n["cornice"] += _course(S_, p, face, {z: (1, STC.solid("slab", role="trim", half="top"))}, STC.L_TRIM, "cornice:slab")
+    return {"n": n["cornice"] + n["string"], "lod": "cornice", **n}
+
+# ------------------------------------------------------------------ 11. chimney (cap on mesh stacks)
+def chimney(S_, ctx, part=None):
+    """chimney parts: mesh stacks = caps with R <= 2, 2 <= h, standing above the wall top (not the tallest mast); each gets a
+    cap: a top-half slab ring one cell wider at the top row (laterally attached, role trim) and the top centre cell role
+    shadow (the flue). No mesh stack -> journalled, nothing invented."""
+    ps = [p for p in ctx["plist"] if p.get("vtype") == "chimney" or p["type"] == "chimney"]
+    if not ps: return {"n": 0}
+    want = sum(p.get("count", 1) for p in ps); z = int(ctx.get("b_wall", 8))
+    cs = [c for c in caps(S_, z, min_h=2) if c["R"] <= 2.0 and c["h"] <= 12][:want]
+    n = 0
+    for i, c in enumerate(cs):
+        p = ps[min(i, len(ps) - 1)]; x0, y, z0 = c["apex"]
+        st = STC.Stamp("volume", p["id"], STC.L_TRIM, type="chimney", lod="cap")
+        top = [(x, z) for x in range(S_.W) for z in range(S_.D) if abs(x + 0.5 - c["cx"]) <= c["R"] + 0.5 and abs(z + 0.5 - c["cz"]) <= c["R"] + 0.5 and S_.occ[x, y, z]]
+        ring = {(x + dx, z + dz) for x, z in top for dx in (-1, 0, 1) for dz in (-1, 0, 1)} - set(top)
+        for x, z in ring:
+            if 0 <= x < S_.W and 0 <= z < S_.D and not S_.occ[x, y, z]: st.cells[(x, y, z)] = STC.solid("slab", role="trim", half="top")
+        st.cells[(x0, y, z0)] = STC.keep(role="shadow")
+        n += STC.apply(S_, st, guard=False)["written"]
+    return {"n": n, "lod": "cap", "stacks": len(cs)}
+
 # run order: openings-derived (layer 30/40) first, then the soft massing refits (they skip owned / shaped cells)
-REGISTRY = {"window_grid": window_grid, "opening_trim": opening_trim, "dome": dome, "finial": finial,
-            "roof_revolve": roof_revolve, "roof_skin": roof_skin}
+REGISTRY = {"window_grid": window_grid, "opening_trim": opening_trim, "plinth": plinth, "cornice": cornice, "chimney": chimney,
+            "dome": dome, "finial": finial, "roof_revolve": roof_revolve, "roof_skin": roof_skin}

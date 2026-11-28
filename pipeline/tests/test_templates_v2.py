@@ -83,3 +83,31 @@ def test_finial_cross_on_cone_apex():
     assert len(rods) == 5                                                           # 3-high rod + 2 arms
     from scipy import ndimage
     assert ndimage.label(occ2)[1] == 1
+
+def test_plinth_course_and_water_table():
+    occ = TG.flat_box(48); P = {"parts": {"b": {"kind": "mass", "type": "plinth", "count": 1, "face": ["front"], "notes": "base", "built_as": ["outline"]}}}
+    occ2, c, shapes, own, feats2, roles = _stamp(occ, P)
+    zf = TG.front_plane(occ) + 1
+    xs = range(5, occ.shape[0] - 5)
+    assert all(occ2[x, 0, zf] and roles.get((x, 0, zf)) == "shadow" for x in xs)
+    wt = [(x, y, z) for (x, y, z), s in shapes.items() if s.get("type") == "stairs" and z == zf]
+    assert wt and all(shapes[p]["facing"] == "north" and shapes[p]["half"] == "bottom" for p in wt)
+    from scipy import ndimage
+    assert ndimage.label(occ2)[1] == 1
+
+def test_cornice_two_rows_at_the_wall_top():
+    occ = TG.flat_box(48); P = {"parts": {"c": {"kind": "feature", "type": "cornice", "count": 1, "face": ["front"], "notes": "cornice", "built_as": ["proud"]}}}
+    occ2, c, shapes, own, feats2, roles = _stamp(occ, P)
+    zf = TG.front_plane(occ) + 1; top = int(np.nonzero(occ.any(axis=(0, 2)))[0].max())
+    row = [(x, top, zf) for x in range(5, occ.shape[0] - 5)]
+    assert all(occ2[p] and roles.get(p) == "trim" for p in row)
+    under = [p for p, s in shapes.items() if p[1] == top - 1 and p[2] == zf]
+    assert under and all(shapes[p]["type"] == "stairs" and shapes[p]["half"] == "top" and shapes[p]["facing"] == "north" for p in under)
+
+def test_chimney_cap_on_mesh_stack():
+    occ = TG.gable_box(24); top = int(np.nonzero(occ.any(axis=(0, 2)))[0].max())
+    occ[8:10, 10:top + 3, 8:10] = True                                              # a 2x2 stack through the roof
+    P = {"parts": {"ch": {"kind": "feature", "type": "chimney", "count": 1, "face": ["top"], "notes": "brick chimney", "built_as": ["outline"]}}}
+    occ2, c, shapes, own, feats2, roles = _stamp(occ, P)
+    cap = [p for p, s in shapes.items() if s.get("type") == "slab" and own.get(p) == "ch"]
+    assert len(cap) >= 8 and {p[1] for p in cap} == {top + 2}

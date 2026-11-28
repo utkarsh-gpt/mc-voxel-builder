@@ -104,6 +104,9 @@ CASES = {
     "dome": (("dome_drum",), lambda occ, L: ([], {"parts": {"d": dict(part("dome", faces=("top",), built_as=["outline"]), kind="mass"),
                                                           "f": part("pinnacle", faces=("top",), notes="crescent finial", built_as=["proud"])}})),
     "finial": (("cone_tower",), lambda occ, L: ([], {"parts": {"f": part("pinnacle", faces=("top",), notes="cross finial", built_as=["proud"])}})),
+    "plinth": (("flat_box", "tower"), lambda occ, L: ([], {"parts": {"b": dict(part("plinth", faces=("front", "right"), built_as=["outline"]), kind="mass")}})),
+    "cornice": (("flat_box", "gable_box"), lambda occ, L: ([], {"parts": {"c": part("cornice", faces=("front", "right"), built_as=["proud"])}})),
+    "string_course": (("flat_box",), lambda occ, L: ([], {"parts": {"s": part("string_course", faces=("front",), built_as=["proud"])}})),
     "roof_revolve": (("cone_tower",), lambda occ, L: ([], {"parts": {"r": dict(part("roof.cone", faces=("top",), built_as=["outline"]), kind="mass")}})),
     "roof_skin": (("gable_box", "cone_tower"), lambda occ, L: ([], {"parts": {"r": dict(part("roof.gable", faces=("top",), built_as=["outline"]), kind="mass")}})),
 }
