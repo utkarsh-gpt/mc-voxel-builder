@@ -114,7 +114,8 @@ def write_alias(n, a, T, L, N, occ2, feats2, fj, rep, organic, override=None, sh
             m = _owned_material(k, own[k], P or {}, part_of, Lidx, bases)
             if m and m in bases:
                 l["m"] = m; l["sh"] = 0; l.pop("blend", None); t["c"] = key_of(bases[m])
-            l["own"] = own[k]; omat[m] = omat.get(m, 0) + 1
+            l["own"] = own[k]
+            if m: omat[m] = omat.get(m, 0) + 1
         elif own and l["m"].startswith("window") and k not in keep_dark:
             m = _owned_material(k, None, {}, {}, Lidx, bases)   # a shadow speck painted as a pane: back to the local wall material
             if m and m in bases: l["m"] = m; l.pop("blend", None); t["c"] = key_of(bases[m]); relabel += 1
@@ -341,7 +342,7 @@ def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False)
     n_poles = drop_stray_poles(mapped)
     if n_poles: print(f"  dropped {n_poles} stray 1x1 pole voxels")
     import shade_gradient
-    w = {"cottage_v2": (0.25, 0.75)}.get(n, (0.5, 0.5))
+    w = (0.5, 0.5) if (P or {}).get("schema") == 2 else {"cottage_v2": (0.25, 0.75)}.get(n, (0.5, 0.5))
     shade_gradient.run(a, a, w[0], w[1], model=mapped, sheet_subject=n, sheet_tag=tag, auto=True)
     au = audit(a, feats2 if not organic else None)
     pc = part_checks(a, rep.get("checks") or [])

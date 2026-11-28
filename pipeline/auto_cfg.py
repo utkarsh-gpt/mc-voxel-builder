@@ -43,6 +43,13 @@ def colour_fams(L, a, b):
     return {"sandstone", "end_stone", "terracotta", "wool", "concrete", "calcite", "mud"}
 
 def path_of(n): return f"{META}/{n}_autocfg.json"
+def parts_hash(n):
+    """sha1 of the parts list + the materials lexicon: a changed list / lexicon rebuilds the cached record (Opus bug 1)"""
+    import hashlib
+    h = hashlib.sha1()
+    for p in (f"{META}/{n}_parts.json", os.path.join(os.path.dirname(os.path.abspath(__file__)), "materials_lexicon.json")):
+        if os.path.exists(p): h.update(open(p, "rb").read())
+    return h.hexdigest()[:16]
 def load(n):
     p = path_of(n)
     return json.load(open(p)) if os.path.exists(p) else None
@@ -312,9 +319,15 @@ def _same_material_lit(h1, h2, max_de=30.0):
     """a photo cluster that is only a lighter/darker version of a named material (same hue family, same chroma class)"""
     import materials as MT
     L1, C1, a1 = MT.lch(MT.hex2lab(h1)); L2, C2, a2 = MT.lch(MT.hex2lab(h2))
-    if C1 >= 9 and C2 >= 9 and abs((a1 - a2 + 180) % 360 - 180) < 20: return True   # same hue at any lightness: shade / sun
-    if MT.dE(h1, h2) > max_de: return False
-    return C1 < 9 and C2 < 9
+    # Opus Q7: shading keeps the hue AND the chroma/lightness ratio; neutral shading is an L shift only
+    if C1 >= 9 and C2 >= 9:
+        dh = abs((a1 - a2 + 180) % 360 - 180)
+        if dh < 15 and abs(C1 / max(L1, 1) - C2 / max(L2, 1)) <= 0.12 and abs(L1 - L2) <= 35: return True
+        # validation amendment: a deep shadow of a warm stone in the photo is darker AND no more saturated (C/L rises as L
+        # falls, so the ratio test alone keeps it as a fake brown material); h1 is the cluster, h2 the named material
+        return dh < 15 and L1 < L2 and C1 <= C2 + 3
+    if C1 < 9 and C2 < 9: return abs(L1 - L2) <= 35
+    return False
 
 def _merge_part_materials(n, rec, pm, part_of, clusters):
     """part materials become the main materials (hint_only: the reconciled colour is the base); photo clusters they explain
@@ -370,7 +383,7 @@ def prep(n):
 def build(n, force=False):
     if not force:
         existing = load(n)
-        if existing and existing.get("mats") and not existing.get("partial"): return existing
+        if existing and existing.get("mats") and not existing.get("partial") and existing.get("parts_hash") == parts_hash(n): return existing
     lab, photo_hfrac, n_px = _photo_lab(n); clusters = _cluster(lab)
     try: pm, part_of = part_materials(n)
     except Exception as e:
@@ -404,6 +417,7 @@ def build(n, force=False):
            "clusters": [{"hex": c["hex"], "lab": [round(float(x), 2) for x in c["lab"]], "share": round(c["share"], 4)} for c in clusters],
            "voxel_roles": vox_stats is not None}
     if pm: rec = _merge_part_materials(n, rec, pm, part_of, clusters)
+    rec["parts_hash"] = parts_hash(n)
     os.makedirs(META, exist_ok=True); json.dump(rec, open(path_of(n), "w"), indent=1)
     return rec
 

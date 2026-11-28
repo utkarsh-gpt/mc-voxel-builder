@@ -755,6 +755,9 @@ def run(n):
     rec = _auto(k)
     STRICT_NOW = set(STRICT_NOW) | set(rec.get("strict") or ())   # parts list v2 part materials: only their lexicon families
     CLASSES_NOW = dict(rec.get("classes") or {})
+    general = bool(CLASSES_NOW)   # parts list v2: general rules only, the subject-keyed hand tables are off (Opus bug 5)
+    if general:
+        STRICT_NOW = set(rec.get("strict") or ()); SAT_CAP = False; PREFER_NOW = dict(PREFER)
     if rec.get("prefer"):
         for m, pref in rec["prefer"].items():
             PREFER_NOW.setdefault(m, set(pref) if not isinstance(pref, set) else pref)
@@ -763,8 +766,9 @@ def run(n):
     albedo = json.load(open(f"art/final/meta/{n}_texture_labels.json")).get("colour_mode") == "albedo"
     maxb = 3 if albedo else MAX_BLOCKS_PER_MAT; accents = ACCENTS and not albedo; role_pools = ROLE_POOLS and not albedo
     T, F = mc_features.features(n)
-    if n not in WARM and k in WARM: WARM[n] = WARM[k]          # variant runs inherit the subject's warm shift
-    if n in ACCENT_ALL or k in ACCENT_ALL:
+    if n not in WARM and k in WARM and not general: WARM[n] = WARM[k]          # variant runs inherit the subject's warm shift
+    if general: WARM.pop(n, None)
+    if (n in ACCENT_ALL or k in ACCENT_ALL) and not general:
         bases = json.load(open(f"art/final/meta/{n}_texture_labels.json")).get("bases", {})
         WARM[n] = {}
         for mm, bhex in bases.items():
@@ -843,7 +847,7 @@ def run(n):
     # warm dither: no vanilla stone sits at the photo's warm-limestone tone, so sprinkle a family-legal warm accent through the
     # base block's plain/rough voxels (ordered 3D dither, fraction p) so the wall's average colour moves toward the photo tone
     warm_info = {}
-    acc_mats = list(WARM.get(n, {})) + ([mm for mm in base_of if any(v["m"] == mm and "accent_target" in v for v in F)] if (n in ACCENT_ALL or k in ACCENT_ALL) else [])
+    acc_mats = list(WARM.get(n, {})) + ([mm for mm in base_of if any(v["m"] == mm and "accent_target" in v for v in F)] if ((n in ACCENT_ALL or k in ACCENT_ALL) and not general) else [])
     if not accents: acc_mats = []
     for mm in acc_mats:
         vs = [v for v in F if v["m"] == mm and ("warm_shift" in v or "accent_target" in v)]

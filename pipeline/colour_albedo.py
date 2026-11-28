@@ -84,6 +84,63 @@ def toned_blocks(T, occ, toned, deshade, bases, info):
     out = np.full(occ.shape + (3,), np.nan); out[tuple(keys.T)] = skc.rgb2lab(col[None]/255.0)[0]
     return out
 
+def _part_bands(n, rec):
+    """height band (fraction of the model's height) for each part material: union of its parts' levels (parts list v2).
+    A plinth with no level sits low; masses with no level are unconstrained."""
+    try:
+        import parts_list as PL
+        P = json.load(open(f"art/final/meta/{n}_parts.json"))
+    except Exception: return {}
+    parts = {p["id"]: p for p in PL.iter_parts(P)}
+    out = {}
+    for m, v in (rec.get("part_materials") or {}).items():
+        if m not in (rec.get("classes") or {}): continue
+        bs = []
+        for pid in v.get("parts") or []:
+            p = parts.get(pid)
+            if not p: continue
+            if p.get("level") in (None, "", "all") and p["type"] == "plinth": bs.append((0.0, 0.3))
+            elif p.get("level") in (None, ""): bs.append((0.0, 1.0))
+            else: bs.append(PL.level_of(p))
+        if bs: out[m] = (min(b[0] for b in bs), max(b[1] for b in bs))
+    return {m: b for m, b in out.items() if b != (0.0, 1.0)}
+
+def _feature_only(rec):
+    try:
+        import parts_list as PL
+        P = json.load(open(f"art/final/meta/{rec.get('subject')}_parts.json")); kinds = {p["id"]: p.get("kind") for p in PL.iter_parts(P)}
+    except Exception: return set()
+    return {m for m, v in (rec.get("part_materials") or {}).items() if v.get("parts") and all(kinds.get(q) == "feature" for q in v["parts"])}
+
+def _cap_leftovers(A, dist, names, cls, surf, occ, rec, info, band_cap=0.35):
+    """Opus Q9.3/9.4: a leftover (unnamed) cluster holds at most max_share of the surface overall and at most 35% of any
+    10%-height slab; the excess goes to the best named material, cheapest switches first"""
+    fo = _feature_only(rec)   # a material only features carry (balcony wood, corbels) is capped like a leftover
+    left = [i for i, k in enumerate(names) if (k not in cls or k in fo) and not k.startswith("window") and k not in ("glass", "door")]
+    named = [i for i, k in enumerate(names) if k in cls and k not in fo]
+    if not left or not named: return A
+    A = A.copy(); best_named = np.array(named)[dist[..., named].argmin(-1)]
+    dn = np.take_along_axis(dist, best_named[..., None], -1)[..., 0]
+    ys = np.nonzero(occ)[1]; y_lo, Hy = int(ys.min()), max(1, int(np.ptp(ys)) + 1)
+    S = surf & occ; ntot = int(S.sum()); moved = 0
+    def shed(mask, keep):
+        nonlocal moved
+        idx = np.argwhere(mask)
+        if len(idx) <= keep: return
+        cost = dn[tuple(idx.T)] - dist[tuple(idx.T) + (A[tuple(idx.T)],)]
+        order = np.argsort(cost)[:len(idx) - keep]
+        sel = tuple(idx[order].T); A[sel] = best_named[sel]; moved += len(order)
+    for i in left:
+        ms = float((rec.get("max_share") or {}).get(names[i], 0.12))
+        shed(S & (A == i), int(ms * ntot))
+        for b in range(10):
+            y0 = y_lo + int(b * Hy / 10); y1 = y_lo + int((b + 1) * Hy / 10)
+            slab = np.zeros(occ.shape, bool); slab[:, y0:y1, :] = True
+            ns = int((S & slab).sum())
+            if ns >= 20: shed(S & slab & (A == i), int(band_cap * ns))
+    info["leftover_capped"] = moved
+    return A
+
 def build(n, sheet=None, deshade=True, toned=None, variant=None, mesh=None, dark_rules=False):
     sheet = sheet or json.load(open(f"art/final/meta/{n}_views.json"))["chosen"]
     T = json.load(open(f"art/final/{n}_voxels_textured.json")); Lb = json.load(open(f"art/final/meta/{n}_texture_labels.json"))
@@ -144,12 +201,33 @@ def build(n, sheet=None, deshade=True, toned=None, variant=None, mesh=None, dark
         if k in _cls: B[i] = _MT.clamp_rec(_cls[k], B[i])
     dist = np.linalg.norm(tgt[..., None, :] - B, axis=-1)
     if _cls:
-        Ct = np.hypot(tgt[..., 1], tgt[..., 2]); upn = nrm[..., 1]
+        Ct = np.hypot(tgt[..., 1], tgt[..., 2]); upn = nrm[..., 1]; ht = np.degrees(np.arctan2(tgt[..., 2], tgt[..., 1])) % 360
+        bands = _part_bands(n, _ar)
+        ys = np.nonzero(occ)[1]; y_lo, Hy = (int(ys.min()), max(1, int(np.ptp(ys)) + 1)) if len(ys) else (0, 1)
+        hf = ((np.arange(occ.shape[1]) - y_lo) / Hy)[None, :, None] * np.ones(occ.shape)
         for i, k in enumerate(names):
-            if k not in _cls: continue
-            dist[..., i] += 1.5 * np.maximum(0.0, np.abs(Ct - float(np.hypot(B[i][1], B[i][2]))) - 12.0)
-            if _roles.get(k) == "roof": dist[..., i] = np.where(surf & (upn < 0.1), dist[..., i] + 1e3, dist[..., i])
+            if k.startswith("window") or k in ("glass", "door"): continue
+            Cb = float(np.hypot(B[i][1], B[i][2]))
+            if k in _cls:
+                # Opus Q9.1: shading-tolerant distance for named materials (L weighted 0.5)
+                dl = tgt - B[i]; dist[..., i] = np.sqrt((0.5 * dl[..., 0]) ** 2 + dl[..., 1] ** 2 + dl[..., 2] ** 2)
+                slack = 8.0 if _cls[k].get("class") == "neutral" else 12.0          # Opus Q4
+                dist[..., i] += 1.5 * np.maximum(0.0, np.abs(Ct - Cb) - slack)
+                if _cls[k].get("class") != "neutral" and Cb >= 10:
+                    hb = float(np.degrees(np.arctan2(B[i][2], B[i][1])) % 360); dh = np.abs((ht - hb + 180) % 360 - 180)
+                    dist[..., i] += np.where(Ct >= 10, 0.3 * np.maximum(0.0, dh - 20.0), 0.0)
+                if _roles.get(k) == "roof": dist[..., i] = np.where(surf & (upn < 0.1), dist[..., i] + 1e3, dist[..., i])
+                if k in bands:   # Opus Q9.2: level prior from the parts list
+                    lo, hi = bands[k]; out = (hf < lo - 0.08) | (hf > hi + 0.08)
+                    role = _roles.get(k)
+                    pen = 1e3 if role in ("ground", "roof") else 20.0
+                    if role in ("ground", "roof"): out &= ~(upn >= 0.5)
+                    dist[..., i] = np.where(out, dist[..., i] + pen, dist[..., i])
+                    if role == "ground": dist[..., i] = np.where((np.abs(upn) < 0.3) & (hf > hi), dist[..., i] + 1e3, dist[..., i])
+            else:   # Opus Q4: leftover (unnamed) clusters pay the chroma term plus a flat tax
+                dist[..., i] += 1.5 * np.maximum(0.0, np.abs(Ct - Cb) - 12.0) + 6.0
         info["part_materials"] = {k: labhex(B[i]) for i, k in enumerate(names) if k in _cls}
+        info["part_bands"] = {k: [round(a, 2), round(b, 2)] for k, (a, b) in bands.items()}
     gi = len(names); si = names.index("siding") if "siding" in names else 0
     if dark_rules:   # v2 runs (--dark-rules): panes go to window_dark only, and only where the albedo really is dark
         wi = names.index("window_dark") if "window_dark" in names else None   # a lit-window hint never takes the panes
@@ -163,6 +241,7 @@ def build(n, sheet=None, deshade=True, toned=None, variant=None, mesh=None, dark
     if not (dark_rules and "siding" not in names):   # house rule (light grey = siding); with dark rules and no siding material
         dist[..., si] = np.where(A0 == gi + 1, -1, dist[..., si])   # the light grey goes to its nearest real material (was: names[0], which put mid-grey thatch on the cottage walls)
     M = np.full(occ.shape, "", object); A = dist.argmin(-1)
+    if _cls: A = _cap_leftovers(A, dist, names, _cls, surf, occ, _ar, info)
     for i, k in enumerate(names): M[occ & (A == i)] = k
     # 4 cleanup
     M = majority_guarded(M, surf, names, np.maximum(dist, 0), keep=dark)
@@ -173,10 +252,26 @@ def build(n, sheet=None, deshade=True, toned=None, variant=None, mesh=None, dark
             comp = lab_ == j; others = [i for i, q in enumerate(names) if q != k and q not in dark]
             alt = np.array(others)[dist[..., others].argmin(-1)]
             for i in others: M[comp & (alt == i)] = names[i]
+    # Opus bug 2 (v2 only): despeckle named materials. A component under 6 voxels (under 20 for a roof material) whose
+    # neighbourhood is >= 70% one other material takes that material: dark slate / earth specks on walls go back to the wall.
+    if _cls:
+        nd = 0; K = np.ones((3, 3, 3))
+        for k in names:
+            if k in dark or k not in _cls: continue
+            lim = 20 if _roles.get(k) == "roof" else 6
+            lab_, nl = ndimage.label((M == k) & surf, K); sz = np.bincount(lab_.ravel())
+            for j in np.flatnonzero(sz[1:] < lim) + 1:
+                comp = lab_ == j; ring = ndimage.binary_dilation(comp, K) & ~comp & surf
+                vals = collections.Counter(M[ring].tolist()); vals.pop("", None)
+                if not vals: continue
+                mm, c = vals.most_common(1)[0]
+                if mm != k and mm not in dark and c >= 0.7 * sum(vals.values()): M[comp] = mm; nd += int(comp.sum())
+        info["despeckled"] = nd
     # dark panes are small: a big connected dark patch is a drawn shadow (eave underside, roof in shade), not a window
     if dark_rules and wi is not None:
         others = [i for i, q in enumerate(names) if q not in dark]
         lab_, _ = ndimage.label((M == "window_dark") & surf, np.ones((3, 3, 3))); sz = np.bincount(lab_.ravel()); big = np.flatnonzero(sz[1:] > 12) + 1
+        if _cls: others = [i for i in others if names[i] in _cls] or others   # v2: a shadow patch goes back to a NAMED material
         comp = np.isin(lab_, big); alt = np.array(others)[np.maximum(dist[..., others], 0).argmin(-1)]
         for i in others: M[comp & (alt == i)] = names[i]
         info["dark_patches_reassigned"] = int(comp.sum())
