@@ -539,6 +539,44 @@ def chimney(S_, ctx, part=None):
         n += STC.apply(S_, st, guard=False)["written"]
     return {"n": n, "lod": "cap", "stacks": len(cs)}
 
+# ------------------------------------------------------------------ 18. wall_pattern (banding / timber frame), recolour only
+def wall_pattern(S_, ctx, part=None):
+    """wall_pattern parts (style field, else the notes: timber / half-timber / log -> timber, else banding): recolour the
+    surface cells (n = surf) of flat columns on the listed faces, protect, never an owned cell (openings keep theirs), net
+    cell change 0. banding: every 4th row (2 when the notes say stripes / ablaq / alternating) role accent. timber: posts at
+    every 3rd column + the last (log, axis y), beams on the bottom row, the wall top and each stamped window row's sill and
+    lintel line (log, axis u), role accent."""
+    ps = [p for p in ctx["plist"] if p.get("vtype") == "wall_pattern" or p["type"] == "wall_pattern"]
+    n = 0
+    for p in ps:
+        txt = ((p.get("notes") or "") + " " + p["id"]).lower(); style = p.get("style") or (p.get("fields") or {}).get("style")
+        if not style: style = "timber" if any(w in txt for w in ("timber", "fachwerk", "beam", "log")) else "banding"
+        period = 2 if any(w in txt for w in ("stripe", "ablaq", "alternat")) else 4
+        for face in _faces_of(p):
+            F = S_.faces[face]; S = F.surf(); z = wall_top(F)
+            st = STC.Stamp("volume", p["id"], STC.L_TRIM, type="wall_pattern", lod=style)
+            ys = np.nonzero((S >= 0).any(0))[0]
+            if not len(ys): continue
+            b_lo = int(ys.min()); cols = [a for a in range(F.A) if (S[a, b_lo:z + 1] >= 0).all()]
+            if len(cols) < 3: continue
+            lines = {b_lo, z} | {o["b0"] - 1 for o in S_.stamped if o["face"] == face} | {o["b0"] + o["h"] for o in S_.stamped if o["face"] == face}
+            for a in cols:
+                post = style == "timber" and ((a - cols[0]) % 3 == 0 or a == cols[-1])
+                for b in range(b_lo, z + 1):
+                    r = int(S[a, b]); q = tuple(int(c) for c in F.xyz(a, b, r))
+                    if r < 0 or q in S_.own: continue
+                    if style == "timber":
+                        if b in lines: st.cells[q] = STC.keep("log", role="accent", protect=True, axis="u")
+                        elif post: st.cells[q] = STC.keep("log", role="accent", protect=True, axis="y")
+                    elif (b - b_lo) % period == period - 1:
+                        st.cells[q] = STC.keep(role="accent", protect=True)
+            if st.cells:
+                for q, c in list(st.cells.items()):
+                    if c.shape == "log": c.state["axis"] = STC.world_axis(face, c.state["axis"])
+                n += STC.apply(S_, st, guard=False)["written"]
+    return {"n": n, "lod": "pattern"}
+
 # run order: openings-derived (layer 30/40) first, then the soft massing refits (they skip owned / shaped cells)
 REGISTRY = {"window_grid": window_grid, "opening_trim": opening_trim, "plinth": plinth, "cornice": cornice, "chimney": chimney,
+            "wall_pattern": wall_pattern,
             "dome": dome, "finial": finial, "roof_revolve": roof_revolve, "roof_skin": roof_skin}

@@ -111,3 +111,13 @@ def test_chimney_cap_on_mesh_stack():
     occ2, c, shapes, own, feats2, roles = _stamp(occ, P)
     cap = [p for p, s in shapes.items() if s.get("type") == "slab" and own.get(p) == "ch"]
     assert len(cap) >= 8 and {p[1] for p in cap} == {top + 2}
+
+def test_wall_pattern_timber_posts_and_no_cell_change():
+    occ = TG.flat_box(24); feats, P = TG.CASES["opening.rect"][1](occ, 24)
+    P["parts"]["t"] = {"kind": "feature", "type": "wall_pattern", "count": 1, "face": ["front"], "notes": "half-timbered frame", "built_as": ["proud"]}
+    occ2, c, shapes, own, feats2, roles = _stamp(occ, P, feats)
+    logs = {p: s for p, s in shapes.items() if s.get("type") == "log"}
+    assert len(logs) > 30 and all(own[p] == "t" for p in logs)
+    assert {s["axis"] for s in logs.values()} == {"x", "y"}                         # beams along the front (u = x), posts up
+    glass = {tuple(g) for f in feats2 if f.get("template") for g in f["glass_cells"]}
+    assert not set(logs) & glass and c.get("v2_docc:wall_pattern", 0) == 0

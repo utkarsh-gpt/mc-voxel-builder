@@ -14,9 +14,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stamp_v2 as SV
 
 PALETTES = {"stone": {"wall": "stone_bricks", "trim": "polished_andesite", "shadow": "cracked_stone_bricks", "smooth": "smooth_stone",
-                      "roof": "deepslate_tiles", "roof_trim": "polished_deepslate", "glass": "light_blue_stained_glass_pane", "door": "spruce_planks"},
+                      "roof": "deepslate_tiles", "roof_trim": "polished_deepslate", "glass": "light_blue_stained_glass_pane", "door": "spruce_planks",
+                      "accent": "dark_oak_log"},
             "terracotta": {"wall": "terracotta", "trim": "white_terracotta", "shadow": "brown_terracotta", "smooth": "smooth_sandstone",
-                           "roof": "red_terracotta", "roof_trim": "brown_terracotta", "glass": "glass_pane", "door": "dark_oak_planks"}}
+                           "roof": "red_terracotta", "roof_trim": "brown_terracotta", "glass": "glass_pane", "door": "dark_oak_planks",
+                           "accent": "stripped_spruce_log"}}
 
 # ------------------------------------------------------------------ hosts (occ, roof cells, description)
 def flat_wall(L):
@@ -107,6 +109,8 @@ CASES = {
     "plinth": (("flat_box", "tower"), lambda occ, L: ([], {"parts": {"b": dict(part("plinth", faces=("front", "right"), built_as=["outline"]), kind="mass")}})),
     "cornice": (("flat_box", "gable_box"), lambda occ, L: ([], {"parts": {"c": part("cornice", faces=("front", "right"), built_as=["proud"])}})),
     "string_course": (("flat_box",), lambda occ, L: ([], {"parts": {"s": part("string_course", faces=("front",), built_as=["proud"])}})),
+    "wall_pattern": (("flat_box", "tower"), lambda occ, L: ([], {"parts": {"t": part("wall_pattern", faces=("front", "right"), notes="half-timbered dark wood frame", built_as=["proud"]),
+                                                                          "b": part("wall_pattern", faces=("left", "back"), notes="horizontal bands", built_as=["proud"])}})),
     "roof_revolve": (("cone_tower",), lambda occ, L: ([], {"parts": {"r": dict(part("roof.cone", faces=("top",), built_as=["outline"]), kind="mass")}})),
     "roof_skin": (("gable_box", "cone_tower"), lambda occ, L: ([], {"parts": {"r": dict(part("roof.gable", faces=("top",), built_as=["outline"]), kind="mass")}})),
 }
@@ -120,7 +124,7 @@ def resolve(occ2, own, shapes, roles, feats, pal):
     for p in map(tuple, np.argwhere(occ2)):
         r = roles.get(p, "wall")
         if p in glass: G[p] = {"id": pal["glass"], "props": {}}; continue
-        base = {"trim": pal["trim"], "frame": pal["trim"], "ridge": pal["roof_trim"], "accent": pal["trim"], "shadow": pal["shadow"],
+        base = {"trim": pal["trim"], "frame": pal["trim"], "ridge": pal["roof_trim"], "accent": pal.get("accent", pal["trim"]), "shadow": pal["shadow"],
                 "deck": pal["smooth"], "roof": pal["roof"], "door": pal["door"]}.get(r, pal["wall"])
         bid, props, _ = MM._place(base, shapes.get(p), [base, pal["wall"]], lab(base))
         G[p] = {"id": bid, "props": dict(props)}
