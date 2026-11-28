@@ -205,3 +205,52 @@ def test_colour_words_steer_stone_class():
     assert M.lookup("tan rubble stone") == "limestone"
     assert M.lookup("rubble stone") == "grey_stone"
     assert M.lookup("grey sandstone") == "grey_stone"
+
+
+def test_assign_is_optimal_not_first_come():
+    import collections, stamp_v2 as SV
+    dets = [{"w": 3, "h": 6}, {"w": 3, "h": 6}]
+    oparts = [{"id": "a", "count": 1}, {"id": "b", "count": 1}]
+    # greedy would give det0 -> a (2.0) and leave det1 with nothing (a full); optimal: det0 -> b, det1 -> a
+    pairs = [(2.0, 0, "a"), (1.9, 0, "b"), (1.8, 1, "a")]
+    cap = {"a": 1, "b": 1}; used = collections.Counter()
+    got = SV._assign(dets, pairs, oparts, cap, used, lambda i: False)
+    assert got == {0: "b", 1: "a"}
+
+
+def test_pointed_types_are_never_two_wide():
+    import stamp_templates as ST
+    assert ST.lancet(2, 8)["w"] == 1 and ST.lancet(2, 8)["lod"] == "slot"
+    assert ST.lancet(3, 4)["lod"] == "slot"                      # a pointed head needs h >= 5
+    assert ST.lancet(3, 7)["lod"].startswith("pointed")
+
+
+def test_size_row_uses_bay_period():
+    import collections, numpy as np, stamp_v2 as SV
+    class FI: pass
+    fi = FI(); fi.S = np.full((40, 30), 5); fi.top = np.full(40, 29)
+    row = [{"a0": 4 + 6 * k, "b0": 5, "w": 2, "h": 2} for k in range(5)]
+    rep = collections.Counter()
+    SV.size_row(row, "right", {"right": fi}, {"type": "opening.lancet"}, rep)
+    assert all(o["w"] == 3 and o["h"] >= 7 for o in row)         # period 6 -> 3 wide (odd, <= period-2), h >= 2w+1
+    cs = [o["a0"] + o["w"] / 2 for o in row]; assert len(set(np.diff(cs))) == 1
+
+
+def test_parse_closes_truncated_json():
+    import parts_list as PL
+    assert PL._parse('{"parts": {"a": {"count": 1}}')["parts"]["a"]["count"] == 1
+
+
+def test_lookup_head_noun_and_colour_words():
+    import materials as M
+    assert M.lookup("dark glazed glass") == "glass"
+    assert M.lookup("lavender purple slate") == "painted"
+    assert M.lookup("dark blue-grey slate") == "slate"
+    assert M.lookup("light stone with dark wood trim") != "wood"
+
+
+def test_bilateral_side_features_get_both_flanks():
+    import parts_list as PL
+    P = {"symmetry": "near", "parts": {"nave": {"kind": "mass"}, "win": {"kind": "feature", "parent": "nave", "face": "right", "built_as": ["set_back"], "notes": "pointed window"}}}
+    q = {p["id"]: p for p in PL.iter_parts(P)}
+    assert q["win"]["faces"] == ["right", "left"] and q["win"]["count"] == 2

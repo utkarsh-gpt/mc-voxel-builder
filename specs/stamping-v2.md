@@ -55,3 +55,19 @@ Tests: `python -m pytest pipeline/tests/test_stamping_v2.py -q`.
   matched after every larger box (they only fill remaining capacity); the size-outlier median ignores them.
 - With part materials present, the free dark-grey `window_dark` slot only takes dark *neutral* voxels
   (C < 10); dark warm patches are shaded masonry and stay with the wall material.
+
+## Opus review round (see stamping-v2-opus-review.md)
+
+Implemented:
+- Q1 optimal assignment (`stamp_v2._assign`, scipy `linear_sum_assignment`), two phases (big, then 1–2 cell boxes), overflow slots past `count` cost +0.5; mirror pass respects the cap.
+- Q2 planar test at ±1 covering ≥ 80%; else per-column reference depth (vertical cylinders / polygonal towers, spread ≤ 3); else legacy (listed) / drop (unlisted).
+- Q3 pointed heads need ≥ 3×5; a 2-wide pointed type becomes a 1-wide slot (after Q8 sizing it is widened to 3 when the bay allows).
+- Q4 named-material chroma slack 8 (neutral) / 12 (warm, chromatic) plus a hue term 0.3·max(0, Δh−20°); leftover clusters pay the chroma term and +6; `block_ok` neutral C ≤ Cmax+3, chromatic C ≥ max(6, Cmin−3), hue ±8; lexicon grey_stone C ≤ 10.
+- Q5 flying-buttress profile from the pre-cut surface, mode depths, detected plinth, recess-tolerant step, scale-aware acceptance.
+- Q6 belfry: local prominence run (w+2 … 0.45·A) above the wall top, or a tower subject (H ≥ 2·max(W, D)); opening in the upper 45% of its column.
+- Q7 shading = same hue (< 15°) and C/L within 0.12 and |ΔL| ≤ 35; neutral: |ΔL| ≤ 35. (Spatial photo_box evidence not yet implemented.)
+- Q8 `size_row`: width from the bay period (largest odd ≤ period−2, capped at max(3, 1.6·median w)), height ≥ 2w+1 for pointed types, centres snapped to the row grid.
+- Q9 named materials use an L-weight of 0.5; level bands from the parts list (+20 wall, +1e3 ground/roof outside the band except on top faces; ground never on vertical faces above its band); leftover clusters capped at max_share overall and 35% per 10%-height slab.
+- Bugs: autocfg cache keyed by a parts+lexicon hash; despeckle of small named-material components (< 6, roofs < 20) inside another material; merged detections carry the merged rectangle to legacy cuts; per-subject hand tables (STRICT, ACCENT_ALL, WARM, PREFER_SUBJ, shade weights) are off when the parts list is v2; no "None" owned material.
+
+Parts list prompt / parsing (from the live Haiku diff): one dominant material per part, colour word first; ground/mound listed as a plinth; side features on both flanks; walls/roofs are outline; corbels are not buttresses; doorways are door/portal. `_parse` closes a reply that lost its final brace(s). `materials.lookup` reads the head noun (text before "with/and/,") and prefers the alias at its end; a chromatic colour word turns a neutral stone/slate into "painted". A symmetric ("bilateral"/"near") subject's one-flank feature is given both flanks.
