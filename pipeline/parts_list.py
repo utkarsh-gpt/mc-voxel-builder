@@ -85,7 +85,7 @@ Each part must have:
 - type: one of {types}. Pick the closest; "other" if none fits.
 - level: where on its face it sits vertically: "ground", "lower", "middle", "upper", "top" or "all".
 - layout (features only, optional): {{"pattern": "single | row | pair | grid", "rows": 1, "per_row": 6, "symmetric": true, "lights": 5}} as the pictures show (lights = openings inside one arcade or window).
-- material: {{"name": "what it is made of in plain words (slate, sandy limestone, dark wood, stained glass, purple glazed tile ...)", "hex": "#rrggbb its colour in the photo as lit", "confidence": 0.0-1.0}}. Every mass needs one; a feature needs one only when it is not the same material as its parent.
+- material: {{"name": "what it is made of in plain words (slate, sandy limestone, dark wood, stained glass, purple glazed tile ...)", "hex": "#rrggbb its colour in the photo as lit", "confidence": 0.0-1.0}}. Every mass needs one; a feature needs one only when it is not the same material as its parent. Name ONE dominant material, colour word first ("tan rubble stone", "dark slate"), never a mixture ("stone with wood trim", "ivy-covered ..."): trim, ivy or a second material is its own part. Windows and portals with glass or doors give the glass / door material.
 - photo_box: [x0, y0, x1, y1] rough box of the part in the photo as fractions of the image width/height (0,0 = top-left). Masses and big features only.
 - built_as: a non-empty list of one or more of:
   set_back — a recess in a wall: a window, a door, a portal, a niche, a panel. The wall face is in front of it, and its floor is deeper than the wall.
@@ -94,6 +94,11 @@ Each part must have:
   outline — it changes the silhouette (a spire, a chimney, a gable, a roof, sails).
 
 A part that is only a colour, a dark patch, or a drawing on a flat wall is not a part and must not be listed.
+Also:
+- List the ground the building stands on (a rock mound, a grassy base, a stepped plinth) as a mass of type "plinth" with its own material when the photo shows one.
+- A feature repeated on both sides of a symmetric building gets face ["right", "left"] (or "all") even when only one side is visible; give count per listed face set as the total.
+- Walls, towers, roofs and domes are built_as ["outline"]; only openings are set_back / open.
+- "buttress" means a structural pier standing on the ground against a wall; small carved brackets / corbels under a ledge or balcony are "other". A doorway is "door" or "portal", whatever its arch shape.
 Colour goes ONLY in the material field, never in notes. Do not emit voxels or dimensions; photo_box is the only coordinate.
 
 Reply with ONLY a JSON object and nothing else:
@@ -218,9 +223,12 @@ def level_of(p):
 
 def iter_parts(P):
     """yield a legacy-shaped part dict (id, count, faces, built_as as a list, where, notes, ...) from either schema."""
+    sym = ((P or {}).get("symmetry") or "").split(",")[0].strip().lower()
     for pid, p in _as_dict((P or {}).get("parts")).items():
         q = dict(p); q["id"] = pid; q["faces"] = faces_of(q); q["built_as"] = built_list(q); q["count"] = int(q.get("count") or 1)
         q["type"] = infer_type(pid, q)
+        if sym in ("bilateral", "near") and q.get("kind") == "feature" and q["faces"] in (["right"], ["left"]):
+            q["faces"] = ["right", "left"]; q["count"] *= 2   # a symmetric building: a side feature seen on one flank repeats on the other
         both = re.search(r"\b(each|both) (side|sides|flank|flanks)\b", ((q.get("where") or "") + " " + (q.get("notes") or "")).lower())
         if both and set(q["faces"]) & {"right", "left"} and not {"right", "left"} <= set(q["faces"]):
             q["faces"] = sorted(set(q["faces"]) | {"right", "left"}, key=["front", "right", "back", "left", "top"].index)
@@ -242,6 +250,23 @@ def _parse(text):
     i, j = t.find("{"), t.rfind("}")
     if i < 0 or j <= i: return {}
     try: return json.loads(t[i:j + 1])
+    except Exception: pass
+    return _balanced(t[i:])
+
+def _balanced(t):
+    """a reply that lost its last closing brace(s): close the open objects / arrays (outside strings) and retry"""
+    stack, ins, esc = [], False, False
+    for ch in t:
+        if ins:
+            if esc: esc = False
+            elif ch == "\\": esc = True
+            elif ch == '"': ins = False
+            continue
+        if ch == '"': ins = True
+        elif ch in "{[": stack.append("}" if ch == "{" else "]")
+        elif ch in "}]" and stack: stack.pop()
+    if ins or not stack or len(stack) > 4: return {}
+    try: return json.loads(t.rstrip().rstrip(",") + "".join(reversed(stack)))
     except Exception: return {}
 
 def _ask(prompt, images, model, force=False):

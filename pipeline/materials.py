@@ -45,15 +45,21 @@ def _norm(s): return re.sub(r"[^a-z ]+", " ", (s or "").lower()).strip()
 
 def lookup(name):
     """lexicon key for a material name: the longest alias found as whole words in the name (None if nothing matches)"""
-    s = " " + _norm(name) + " "
+    head = re.split(r",|;|\(|\bwith\b|\band\b|\bin\b|\bunder\b|\bover\b", (name or "").lower())[0]   # "light stone with dark wood trim" -> "light stone"
+    s = " " + _norm(head if _norm(head).strip() else name) + " "
     if not s.strip(): return None
     best = None
     for key, e in lexicon().items():
         for al in e["aliases"] + [key.replace("_", " ")]:
             a = " " + _norm(al) + " "
-            if a in s and (best is None or len(a) > best[0]): best = (len(a), key)
+            if a in s:
+                sc = (s.rstrip().endswith(a.rstrip()), len(a))     # the head noun ("dark glazed GLASS") beats a modifier
+                if best is None or sc > best[0]: best = (sc, key)
     if not best: return None
     key = best[1]
+    chroma = re.search(r"\b(purple|lavender|violet|lilac|mauve|blue|red|green|orange|pink|teal|turquoise|yellow)\b", s)
+    if key in ("slate", "lead", "grey_stone", "white_stone", "iron_dark") and chroma and not re.search(r"\b(grey|gray)\b|-grey|-gray", s):
+        key = "painted"        # "lavender purple slate": a coloured roof, not a grey one (the colour word wins over the noun's class)
     warm = re.search(r"\b(tan|sandy|honey|golden|buff|ochre|beige|brown|yellow|cream|warm)\b", s)
     grey = re.search(r"\b(grey|gray|ashen|slate grey|slate gray)\b", s)
     if key == "grey_stone" and warm: key = "limestone"          # "tan rubble stone" is a warm stone, not grey masonry
@@ -173,7 +179,7 @@ def measure(photo_rgb, mask, box=None):
 def block_ok(rec, block_lab):
     """colour-family guard for one candidate block colour (Lab) against a part material record"""
     L, C, h = lch(block_lab)
-    if rec["class"] == "neutral": return C <= max(10.0, rec["C"][1] + 3)
-    if C < 6: return False                         # never grey out a coloured material
-    if rec.get("hue"): return hue_in(h, (rec["hue"][0] - 12, rec["hue"][1] + 12))
+    if rec["class"] == "neutral": return C <= rec["C"][1] + 3          # Opus Q4: the max(10, ...) floor never bound
+    if C < max(6.0, rec["C"][0] - 3): return False   # never grey out a coloured material
+    if rec.get("hue"): return hue_in(h, (rec["hue"][0] - 8, rec["hue"][1] + 8))
     return True

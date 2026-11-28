@@ -1,51 +1,603 @@
 {
  "_doc": "Generic material lexicon (no subjects). class: neutral | warm | chromatic. L: CIE L* range. C: [min, max] chroma. hue: [lo, hi] degrees (only checked when chroma >= 8; lo > hi wraps). families: block families a part of this material may use; prefer: families a builder picks first. role: default role in auto_cfg (wall | roof | trim | glass | foliage | metal | ground). hex: fallback colour when neither Haiku nor the photo gives one.",
- "slate":        {"aliases": ["slate", "dark slate", "grey slate", "gray slate", "dark grey roof", "dark gray roof", "asphalt", "shingle dark", "bitumen"],
-                  "class": "neutral", "L": [12, 52], "C": [0, 9], "hue": null, "hex": "#3c3f44", "role": "roof",
-                  "families": ["deepslate", "blackstone", "basalt", "tuff"], "prefer": ["deepslate", "blackstone"]},
- "lead":         {"aliases": ["lead", "zinc", "grey metal", "gray metal", "tin roof", "pewter", "concrete", "cement", "grey render", "gray render"],
-                  "class": "neutral", "L": [40, 78], "C": [0, 10], "hue": null, "hex": "#8e9497", "role": "roof",
-                  "families": ["stone", "andesite", "tuff", "deepslate", "calcite", "diorite"], "prefer": ["stone", "andesite", "tuff"]},
- "grey_stone":   {"aliases": ["grey stone", "gray stone", "stone", "granite", "cobblestone", "fieldstone", "rubble", "masonry", "rock", "castle stone", "flint", "basalt stone"],
-                  "class": "neutral", "L": [30, 82], "C": [0, 13], "hue": null, "hex": "#8a8780", "role": "wall",
-                  "families": ["stone", "andesite", "tuff", "diorite", "calcite", "deepslate", "basalt"], "prefer": ["stone", "andesite", "tuff"]},
- "limestone":    {"aliases": ["limestone", "sandstone", "honey stone", "honey-coloured stone", "buff stone", "sandy stone", "golden stone", "ochre stone", "tan stone", "travertine", "adobe", "sandy-gold limestone", "sandy limestone"],
-                  "class": "warm", "L": [45, 92], "C": [8, 42], "hue": [50, 98], "hex": "#c49a62", "role": "wall",
-                  "families": ["sandstone", "end_stone", "mud", "terracotta", "calcite", "dripstone"], "prefer": ["sandstone", "end_stone"]},
- "white_stone":  {"aliases": ["marble", "white stone", "plaster", "whitewash", "stucco", "render", "cream", "cream stone", "pale stone", "ivory", "white", "chalk", "lime render", "white plaster"],
-                  "class": "neutral", "L": [72, 99], "C": [0, 20], "hue": null, "hex": "#e8e1d0", "role": "wall",
-                  "families": ["quartz", "calcite", "diorite", "concrete", "wool", "end_stone", "sandstone", "snow"], "prefer": ["quartz", "calcite", "end_stone"]},
- "brick":        {"aliases": ["brick", "red brick", "brickwork"],
-                  "class": "warm", "L": [25, 65], "C": [12, 45], "hue": [10, 55], "hex": "#9a5040", "role": "wall",
-                  "families": ["brick", "mud", "terracotta", "granite", "nether_brick"], "prefer": ["brick", "terracotta"]},
- "clay_tile":    {"aliases": ["terracotta", "clay tile", "roof tile", "red tile", "orange tile", "pantile", "clay"],
-                  "class": "warm", "L": [30, 70], "C": [15, 55], "hue": [15, 65], "hex": "#a85a3a", "role": "roof",
-                  "families": ["terracotta", "brick", "granite", "mud", "red_sandstone"], "prefer": ["terracotta", "brick"]},
- "wood":         {"aliases": ["wood", "timber", "oak", "wooden", "dark wood", "plank", "planks", "beam", "half-timber", "log", "door wood", "dark wooden"],
-                  "class": "warm", "L": [15, 72], "C": [6, 45], "hue": [25, 90], "hex": "#6b4a2e", "role": "trim",
-                  "families": ["wood", "terracotta", "mud", "soil"], "prefer": ["wood"]},
- "thatch":       {"aliases": ["thatch", "straw", "reed", "hay"],
-                  "class": "warm", "L": [40, 80], "C": [12, 45], "hue": [55, 95], "hex": "#b08a4a", "role": "roof",
-                  "families": ["wood", "organic", "terracotta", "mud", "sandstone"], "prefer": ["wood", "organic"]},
- "copper_green": {"aliases": ["copper", "verdigris", "patina", "oxidised copper", "oxidized copper", "green copper"],
-                  "class": "chromatic", "L": [35, 80], "C": [8, 45], "hue": [140, 215], "hex": "#5aa58a", "role": "roof",
-                  "families": ["copper", "prismarine", "concrete", "terracotta", "wool"], "prefer": ["copper", "prismarine"]},
- "gold":         {"aliases": ["gold", "gilded", "golden", "brass"],
-                  "class": "chromatic", "L": [55, 92], "C": [25, 80], "hue": [70, 100], "hex": "#d8b040", "role": "trim",
-                  "families": ["wool", "concrete", "terracotta", "sandstone"], "prefer": ["concrete", "wool"]},
- "iron_dark":    {"aliases": ["iron", "black metal", "wrought iron", "cast iron", "black", "charcoal"],
-                  "class": "neutral", "L": [5, 35], "C": [0, 8], "hue": null, "hex": "#2b2b2e", "role": "trim",
-                  "families": ["blackstone", "deepslate", "basalt", "obsidian", "concrete"], "prefer": ["blackstone", "deepslate"]},
- "foliage":      {"aliases": ["ivy", "moss", "grass", "foliage", "leaves", "hedge", "vines", "vegetation", "turf"],
-                  "class": "chromatic", "L": [20, 75], "C": [10, 70], "hue": [95, 170], "hex": "#5a7a3a", "role": "foliage",
-                  "families": ["moss", "organic", "wool", "concrete", "terracotta", "soil"], "prefer": ["moss", "organic"]},
- "earth":        {"aliases": ["earth", "soil", "dirt", "mud", "rocky mound"],
-                  "class": "warm", "L": [20, 60], "C": [5, 35], "hue": [30, 90], "hex": "#6e5a40", "role": "ground",
-                  "families": ["soil", "mud", "terracotta", "stone", "dripstone"], "prefer": ["soil", "mud"]},
- "glass":        {"aliases": ["glass", "stained glass", "window glass", "glazing", "pane", "panes", "leaded glass"],
-                  "class": "neutral", "L": [10, 60], "C": [0, 40], "hue": null, "hex": "#2a3550", "role": "glass",
-                  "families": ["deepslate", "blackstone", "basalt", "concrete", "wool", "obsidian"], "prefer": ["deepslate"]},
- "painted":      {"aliases": ["painted", "paint", "tile", "tiles", "glazed", "enamel", "coloured", "colored", "scalloped tile", "fish-scale tile"],
-                  "class": "chromatic", "L": [10, 95], "C": [10, 90], "hue": null, "hex": null, "role": "roof",
-                  "families": ["terracotta", "concrete", "wool", "purpur", "copper", "prismarine", "brick", "amethyst"], "prefer": ["terracotta", "concrete"]}
+ "slate": {
+  "aliases": [
+   "slate",
+   "dark slate",
+   "grey slate",
+   "gray slate",
+   "dark grey roof",
+   "dark gray roof",
+   "asphalt",
+   "shingle dark",
+   "bitumen"
+  ],
+  "class": "neutral",
+  "L": [
+   12,
+   52
+  ],
+  "C": [
+   0,
+   9
+  ],
+  "hue": null,
+  "hex": "#3c3f44",
+  "role": "roof",
+  "families": [
+   "deepslate",
+   "blackstone",
+   "basalt",
+   "tuff"
+  ],
+  "prefer": [
+   "deepslate",
+   "blackstone"
+  ]
+ },
+ "lead": {
+  "aliases": [
+   "lead",
+   "zinc",
+   "grey metal",
+   "gray metal",
+   "tin roof",
+   "pewter",
+   "concrete",
+   "cement",
+   "grey render",
+   "gray render"
+  ],
+  "class": "neutral",
+  "L": [
+   40,
+   78
+  ],
+  "C": [
+   0,
+   10
+  ],
+  "hue": null,
+  "hex": "#8e9497",
+  "role": "roof",
+  "families": [
+   "stone",
+   "andesite",
+   "tuff",
+   "deepslate",
+   "calcite",
+   "diorite"
+  ],
+  "prefer": [
+   "stone",
+   "andesite",
+   "tuff"
+  ]
+ },
+ "grey_stone": {
+  "aliases": [
+   "grey stone",
+   "gray stone",
+   "stone",
+   "granite",
+   "cobblestone",
+   "fieldstone",
+   "rubble",
+   "masonry",
+   "rock",
+   "castle stone",
+   "flint",
+   "basalt stone"
+  ],
+  "class": "neutral",
+  "L": [
+   30,
+   82
+  ],
+  "C": [
+   0,
+   10
+  ],
+  "hue": null,
+  "hex": "#8a8780",
+  "role": "wall",
+  "families": [
+   "stone",
+   "andesite",
+   "tuff",
+   "diorite",
+   "calcite",
+   "deepslate",
+   "basalt"
+  ],
+  "prefer": [
+   "stone",
+   "andesite",
+   "tuff"
+  ]
+ },
+ "limestone": {
+  "aliases": [
+   "limestone",
+   "sandstone",
+   "honey stone",
+   "honey-coloured stone",
+   "buff stone",
+   "sandy stone",
+   "golden stone",
+   "ochre stone",
+   "tan stone",
+   "travertine",
+   "adobe",
+   "sandy-gold limestone",
+   "sandy limestone"
+  ],
+  "class": "warm",
+  "L": [
+   45,
+   92
+  ],
+  "C": [
+   8,
+   42
+  ],
+  "hue": [
+   50,
+   98
+  ],
+  "hex": "#c49a62",
+  "role": "wall",
+  "families": [
+   "sandstone",
+   "end_stone",
+   "mud",
+   "terracotta",
+   "calcite",
+   "dripstone"
+  ],
+  "prefer": [
+   "sandstone",
+   "end_stone"
+  ]
+ },
+ "white_stone": {
+  "aliases": [
+   "marble",
+   "white stone",
+   "plaster",
+   "whitewash",
+   "stucco",
+   "render",
+   "cream",
+   "cream stone",
+   "pale stone",
+   "ivory",
+   "white",
+   "chalk",
+   "lime render",
+   "white plaster"
+  ],
+  "class": "neutral",
+  "L": [
+   72,
+   99
+  ],
+  "C": [
+   0,
+   20
+  ],
+  "hue": null,
+  "hex": "#e8e1d0",
+  "role": "wall",
+  "families": [
+   "quartz",
+   "calcite",
+   "diorite",
+   "concrete",
+   "wool",
+   "end_stone",
+   "sandstone",
+   "snow"
+  ],
+  "prefer": [
+   "quartz",
+   "calcite",
+   "end_stone"
+  ]
+ },
+ "brick": {
+  "aliases": [
+   "brick",
+   "red brick",
+   "brickwork"
+  ],
+  "class": "warm",
+  "L": [
+   25,
+   65
+  ],
+  "C": [
+   12,
+   45
+  ],
+  "hue": [
+   10,
+   55
+  ],
+  "hex": "#9a5040",
+  "role": "wall",
+  "families": [
+   "brick",
+   "mud",
+   "terracotta",
+   "granite",
+   "nether_brick"
+  ],
+  "prefer": [
+   "brick",
+   "terracotta"
+  ]
+ },
+ "clay_tile": {
+  "aliases": [
+   "terracotta",
+   "clay tile",
+   "roof tile",
+   "red tile",
+   "orange tile",
+   "pantile",
+   "clay"
+  ],
+  "class": "warm",
+  "L": [
+   30,
+   70
+  ],
+  "C": [
+   15,
+   55
+  ],
+  "hue": [
+   15,
+   65
+  ],
+  "hex": "#a85a3a",
+  "role": "roof",
+  "families": [
+   "terracotta",
+   "brick",
+   "granite",
+   "mud",
+   "red_sandstone"
+  ],
+  "prefer": [
+   "terracotta",
+   "brick"
+  ]
+ },
+ "wood": {
+  "aliases": [
+   "wood",
+   "timber",
+   "oak",
+   "wooden",
+   "dark wood",
+   "plank",
+   "planks",
+   "beam",
+   "half-timber",
+   "log",
+   "door wood",
+   "dark wooden"
+  ],
+  "class": "warm",
+  "L": [
+   15,
+   72
+  ],
+  "C": [
+   6,
+   45
+  ],
+  "hue": [
+   25,
+   90
+  ],
+  "hex": "#6b4a2e",
+  "role": "trim",
+  "families": [
+   "wood",
+   "terracotta",
+   "mud",
+   "soil"
+  ],
+  "prefer": [
+   "wood"
+  ]
+ },
+ "thatch": {
+  "aliases": [
+   "thatch",
+   "straw",
+   "reed",
+   "hay"
+  ],
+  "class": "warm",
+  "L": [
+   40,
+   80
+  ],
+  "C": [
+   12,
+   45
+  ],
+  "hue": [
+   55,
+   95
+  ],
+  "hex": "#b08a4a",
+  "role": "roof",
+  "families": [
+   "wood",
+   "organic",
+   "terracotta",
+   "mud",
+   "sandstone"
+  ],
+  "prefer": [
+   "wood",
+   "organic"
+  ]
+ },
+ "copper_green": {
+  "aliases": [
+   "copper",
+   "verdigris",
+   "patina",
+   "oxidised copper",
+   "oxidized copper",
+   "green copper"
+  ],
+  "class": "chromatic",
+  "L": [
+   35,
+   80
+  ],
+  "C": [
+   8,
+   45
+  ],
+  "hue": [
+   140,
+   215
+  ],
+  "hex": "#5aa58a",
+  "role": "roof",
+  "families": [
+   "copper",
+   "prismarine",
+   "concrete",
+   "terracotta",
+   "wool"
+  ],
+  "prefer": [
+   "copper",
+   "prismarine"
+  ]
+ },
+ "gold": {
+  "aliases": [
+   "gold",
+   "gilded",
+   "golden",
+   "brass"
+  ],
+  "class": "chromatic",
+  "L": [
+   55,
+   92
+  ],
+  "C": [
+   25,
+   80
+  ],
+  "hue": [
+   70,
+   100
+  ],
+  "hex": "#d8b040",
+  "role": "trim",
+  "families": [
+   "wool",
+   "concrete",
+   "terracotta",
+   "sandstone"
+  ],
+  "prefer": [
+   "concrete",
+   "wool"
+  ]
+ },
+ "iron_dark": {
+  "aliases": [
+   "iron",
+   "black metal",
+   "wrought iron",
+   "cast iron",
+   "black",
+   "charcoal"
+  ],
+  "class": "neutral",
+  "L": [
+   5,
+   35
+  ],
+  "C": [
+   0,
+   8
+  ],
+  "hue": null,
+  "hex": "#2b2b2e",
+  "role": "trim",
+  "families": [
+   "blackstone",
+   "deepslate",
+   "basalt",
+   "obsidian",
+   "concrete"
+  ],
+  "prefer": [
+   "blackstone",
+   "deepslate"
+  ]
+ },
+ "foliage": {
+  "aliases": [
+   "ivy",
+   "moss",
+   "grass",
+   "foliage",
+   "leaves",
+   "hedge",
+   "vines",
+   "vegetation",
+   "turf"
+  ],
+  "class": "chromatic",
+  "L": [
+   20,
+   75
+  ],
+  "C": [
+   10,
+   70
+  ],
+  "hue": [
+   95,
+   170
+  ],
+  "hex": "#5a7a3a",
+  "role": "foliage",
+  "families": [
+   "moss",
+   "organic",
+   "wool",
+   "concrete",
+   "terracotta",
+   "soil"
+  ],
+  "prefer": [
+   "moss",
+   "organic"
+  ]
+ },
+ "earth": {
+  "aliases": [
+   "earth",
+   "soil",
+   "dirt",
+   "mud",
+   "rocky mound"
+  ],
+  "class": "warm",
+  "L": [
+   20,
+   60
+  ],
+  "C": [
+   5,
+   35
+  ],
+  "hue": [
+   30,
+   90
+  ],
+  "hex": "#6e5a40",
+  "role": "ground",
+  "families": [
+   "soil",
+   "mud",
+   "terracotta",
+   "stone",
+   "dripstone"
+  ],
+  "prefer": [
+   "soil",
+   "mud"
+  ]
+ },
+ "glass": {
+  "aliases": [
+   "glass",
+   "stained glass",
+   "window glass",
+   "glazing",
+   "pane",
+   "panes",
+   "leaded glass"
+  ],
+  "class": "neutral",
+  "L": [
+   10,
+   60
+  ],
+  "C": [
+   0,
+   40
+  ],
+  "hue": null,
+  "hex": "#2a3550",
+  "role": "glass",
+  "families": [
+   "deepslate",
+   "blackstone",
+   "basalt",
+   "concrete",
+   "wool",
+   "obsidian"
+  ],
+  "prefer": [
+   "deepslate"
+  ]
+ },
+ "painted": {
+  "aliases": [
+   "painted",
+   "paint",
+   "tile",
+   "tiles",
+   "glazed",
+   "enamel",
+   "coloured",
+   "colored",
+   "scalloped tile",
+   "fish-scale tile"
+  ],
+  "class": "chromatic",
+  "L": [
+   10,
+   95
+  ],
+  "C": [
+   10,
+   90
+  ],
+  "hue": null,
+  "hex": null,
+  "role": "roof",
+  "families": [
+   "terracotta",
+   "concrete",
+   "wool",
+   "purpur",
+   "copper",
+   "prismarine",
+   "brick",
+   "amethyst"
+  ],
+  "prefer": [
+   "terracotta",
+   "concrete"
+  ]
+ }
 }
