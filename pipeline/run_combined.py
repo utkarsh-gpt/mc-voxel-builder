@@ -397,6 +397,8 @@ def run(n, organic_flag=False, orient_apply=False, detect=False, no_peaks=False)
             "stamper": "v2" if (not organic and use_v2) else ("v1" if not organic else "none"), "stencil_path": rep.get("stencil_path"), "canvas": rep.get("canvas"), "owned_cells": len(own),
             "owned_materials": rep.get("owned_materials"), "openings": rep.get("openings"), "part_checks": pc}
     json.dump(info, open(f"out/combined/{a}_report.json", "w"), indent=1); print("  audit", au)
+    vc = rep.get("v2_cells") if isinstance(rep, dict) else None
+    if vc is not None: json.dump(vc, open(f"out/combined/{a}_v2_cells.json", "w"))   # per-template cells (accept_checks.py)
     return info
 
 if __name__ == "__main__":

@@ -253,7 +253,17 @@ class Stamper:
             for a, ra in refcol.items(): near[a - pa0] = (P[a - pa0] >= 0) & (np.abs(P[a - pa0] - ra) <= 1)
             s.rep["curved_columns"] += 1
         if s.owned_any(F, [(a, b, n) for a, b in allc for n in range(max(0, ref - 4), min(F.N, ref + 3))]):
-            s.rep["skipped:owned"] += 1; return False
+            # a box overlapping a stamped neighbour at its edge columns is narrowed away from it (once), else skipped
+            hit = sorted({a for a, b in allc if s.owned_any(F, [(a, b, n) for n in range(max(0, ref - 4), min(F.N, ref + 3))])})
+            lo, hi = o["a0"], o["a0"] + o["w"] - 1
+            if not o.get("_narrowed") and hit:
+                if hit[0] <= lo + 1 and hit[-1] < hi - 1: o2 = dict(o, a0=hit[-1] + 2, w=hi - hit[-1] - 1, _narrowed=True)
+                elif hit[-1] >= hi - 1 and hit[0] > lo + 1: o2 = dict(o, w=hit[0] - 1 - lo, _narrowed=True)
+                else: o2 = None
+                if o2 is not None and o2["w"] >= 1:
+                    r2 = s.stamp_opening(o2); s.rep["narrowed"] += 1
+                    if r2 is True: o["path_note"] = "narrowed"; return True
+            s.rep["skipped:owned"] += 1; o["why"] = "overlap"; return False   # another stamped opening already holds these cells
         # flatten the patch to the local plane (DEPTH relative to a flat wall, not to mesh bumps)
         fm = np.zeros((F.A, F.B), bool); fm[pa0:pa1, pb0:pb1] = near
         if refcol is None: F.flat(fm, ref)
@@ -715,8 +725,9 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
     legacy = []
     for o in sorted(openings, key=lambda o: (pri.get(o["type"], 2), -(o["w"] * o["h"]))):
         ok = S_.stamp_opening(o); o["stamped"] = ok is True
+        o["path"] = "v2" if ok is True else (("overlap" if o.get("why") == "overlap" else "skipped") if ok is False else "dropped")
         if ok is None:
-            if o.get("orig") is not None and o.get("part"): legacy.append(o["orig"]); rep["legacy_curved"] += 1   # a listed opening on a round wall
+            if o.get("orig") is not None and o.get("part"): legacy.append(o["orig"]); rep["legacy_curved"] += 1; o["path"] = "legacy"   # a listed opening on a round wall
             else: rep["dropped_curved_unlisted"] += 1
     # proud / outline parts
     proud_log = collections.Counter()
@@ -819,14 +830,22 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
         if p["type"] in ("gable", "balcony") and not rep.get(f"outline:{p['id']}") and not rep.get(f"proud:{p['id']}"):
             rep[f"not_built:{p['id']}:{p['type']}"] += 1
     # stencil v2 Tier-1 templates (templates_v2.py); STENCIL_V1=1 skips them
+    v2_cells = {}
     if not S_.v1:
         ctx = {"infos": infos, "b_wall": b_wall, "roof_ymin": int(0.5 * b_wall), "plist": plist, "P": P}
         skip = set(filter(None, os.environ.get("STENCIL_SKIP", "").split(",")))   # debugging: template names to leave out
+        on = TV.enabled()
         for name, fn in TV.REGISTRY.items():
-            if name in skip: rep[f"v2_skipped:{name}"] += 1; continue
+            if name in skip or name not in on: rep[f"v2_skipped:{name}"] += 1; continue
+            o0 = S_.occ.copy(); snap = (dict(S_.shapes), dict(S_.soft), dict(S_.cv.writer), dict(S_.cv.role))
             n0 = int(S_.occ.sum()); r = fn(S_, ctx)
             if r and r.get("n"):
                 rep[f"v2:{name}:{r.get('lod', '')}"] += int(r["n"]); rep[f"v2_docc:{name}"] += int(S_.occ.sum()) - n0
+            ch = {tuple(int(c) for c in q) for q in np.argwhere(o0 != S_.occ)}
+            for d0, d1 in zip(snap, (S_.shapes, S_.soft, S_.cv.writer, S_.cv.role)):
+                ch |= {q for q, v in d1.items() if d0.get(q) != v}
+            v2_cells[name] = {"cells": [[*q, S_.cv.writer.get(q) or S_.own.get(q), S_.shapes.get(q) or S_.soft.get(q), bool(S_.occ[q])]
+                                        for q in sorted(ch)], "tried": sorted(TV.tried(name, ctx, S_)), "hit": list((r or {}).get("hit") or []), "result": {k: v for k, v in (r or {}).items() if isinstance(v, (int, float, str))}}
         n_orph = drop_orphans(S_, occ_in)
         if n_orph: rep["v2_orphans_dropped"] += n_orph
     # legacy depth-1 cut for openings on curved walls (round towers): the previous behaviour, unowned
@@ -837,9 +856,9 @@ def stamp(occ, features, parts=None, log=print, glass_hex=None, door_hex=None):
         for k, v in lrep["counts"].items(): rep[f"legacy:{k}"] += v
     counts = dict(rep); counts.update({f"proud_log:{k}": v for k, v in proud_log.items()})
     log("stamp_v2", json.dumps(counts))
-    ops = [{k: o.get(k) for k in ("face", "a0", "b0", "w", "h", "type", "part", "src", "stamped")} for o in openings]
+    ops = [{k: o.get(k) for k in ("face", "a0", "b0", "w", "h", "type", "part", "src", "stamped", "path")} for o in openings]
     shapes_out = dict(S_.shapes)
     for p, sd in S_.soft.items():
         if p not in shapes_out and occ2[p]: shapes_out[p] = dict(sd, soft=True)   # soft: only where shape_fit left a full block
     return occ2, {"counts": counts, "parts": [], "checks": S_.checks, "openings": ops, "stencil_path": "v1" if S_.v1 else "v2",
-                  "canvas": dict(S_.cv.log)}, feats2, S_.own, shapes_out, ({} if S_.v1 else dict(S_.cv.role))
+                  "canvas": dict(S_.cv.log), "v2_cells": v2_cells}, feats2, S_.own, shapes_out, ({} if S_.v1 else dict(S_.cv.role))

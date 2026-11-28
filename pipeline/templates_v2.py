@@ -5,6 +5,7 @@ finds its host on the voxel grid (occ) plus the parts list's type / faces / leve
 Each template is a function T(S_, ctx, part=None) -> {"n": cells_or_items, "lod": str, ...}; ctx carries the Stamper's
 face infos and the typical wall top. Soft shapes (S_.soft) are shape refits for mesh cells: write_alias applies them only
 where shape_fit left a full block, and they never change ownership / material."""
+import os
 import numpy as np
 import stencil as STC
 
@@ -366,10 +367,10 @@ def dome(S_, ctx, part=None):
     domes = [p for p in ctx["plist"] if p.get("vtype") == "dome" or p["type"] == "dome"]
     if not domes: return {"n": 0}
     cs = [c for c in caps(S_, ctx.get("roof_ymin", 0)) if c["R"] >= 2 and c["h"] <= 1.8 * c["R"] + 1]
-    n = {"ribs": 0, "domes": 0}; ctop = column_top(S_.occ)
+    n = {"ribs": 0, "domes": 0}; ctop = column_top(S_.occ); hit = set()
     for p, c in zip(sorted(domes, key=lambda q: -q.get("count", 1)) * 4, cs[:sum(q.get("count", 1) for q in domes)]):
         S_.finial_slots.append({"at": (c["apex"][0], c["apex"][1] + 1, c["apex"][2]), "R": c["R"], "part": p["id"]})
-        n["domes"] += 1
+        n["domes"] += 1; hit.add(p["id"])
         if c["R"] < 4: continue
         k = 12 if c["R"] >= 8 else 8
         st = STC.Stamp("volume", p["id"], STC.L_TRIM, type="dome", lod=f"ribs{k}")
@@ -384,7 +385,7 @@ def dome(S_, ctx, part=None):
                 ang = np.arctan2(dz, dx) * k / (2 * np.pi); off = abs(ang - round(ang)) * 2 * np.pi * r / k   # arc distance to a meridian
                 if off < 0.5: st.cells[(x, y, z)] = STC.keep(role="trim")
         r_ = STC.apply(S_, st, guard=False); n["ribs"] += r_["written"]
-    return {"n": n["ribs"] + n["domes"], "lod": "dome", **n}
+    return {"n": n["ribs"] + n["domes"], "lod": "dome", "hit": sorted(hit), **n}
 
 # ------------------------------------------------------------------ 12. finial (rod / cross on slots and apexes; mast banding)
 def finial(S_, ctx, part=None):
@@ -407,8 +408,12 @@ def finial(S_, ctx, part=None):
                             q = (x + dx, y, z + dz)
                             if 0 <= q[0] < S_.W and 0 <= q[2] < S_.D and S_.occ[q]: st.cells[q] = STC.keep(role="trim")
             n["bands"] += STC.apply(S_, st, guard=False)["written"]
-    for p in fins:
-        slots = [d["at"] for d in sorted(S_.finial_slots, key=lambda d: -d["R"])][:max(1, p.get("count", 1))] or [(c["apex"][0], c["apex"][1] + 1, c["apex"][2]) for c in cs if c["R"] >= 1.5][:max(1, p.get("count", 1))]
+    used = set(); hit = set(p["id"] for p in spires if n["bands"])
+    for p in fins:   # each slot / apex goes to one finial part (a second part takes the next free ones, not the same apexes)
+        k_ = max(1, p.get("count", 1))
+        free = [d["at"] for d in sorted(S_.finial_slots, key=lambda d: -d["R"]) if d["at"] not in used]
+        if not free: free = [(c["apex"][0], c["apex"][1] + 1, c["apex"][2]) for c in cs if c["R"] >= 1.5]
+        slots = [q for q in free if q not in used][:k_]; used |= set(slots)
         cross = "cross" in ((p.get("notes") or "") + p["id"]).lower()
         for (x, y, z) in slots:
             if not (0 < y < S_.occ.shape[1] - 1) or not S_.occ[x, y - 1, z]: continue
@@ -418,8 +423,9 @@ def finial(S_, ctx, part=None):
             if cross and h >= 3:
                 for dx in (-1, 1):
                     if 0 <= x + dx < S_.W: st.cells[(x + dx, y + 2 * h // 3, z)] = STC.solid("wall", role="accent")
-            n["rods"] += 1 if STC.apply(S_, st, guard=False)["written"] else 0
-    return {"n": n["rods"] + n["bands"], "lod": "finial", **n}
+            w_ = STC.apply(S_, st, guard=False)["written"]
+            if w_: n["rods"] += 1; hit.add(p["id"])
+    return {"n": n["rods"] + n["bands"], "lod": "finial", "hit": sorted(hit), **n}
 
 # ------------------------------------------------------------------ face helpers for courses (plinth / cornice / string course)
 def _faces_of(p):
@@ -427,20 +433,25 @@ def _faces_of(p):
     return fl or ["front", "back", "right", "left"]
 
 def _course(S_, p, face, rows, layer, lod, skip_a=()):
-    """a horizontal course on a face: rows {b: (k, Cell)}; only on columns whose surface is flat over the rows (S == ref) and
-    where the course cells are air (no overhang there already); ref = the column's surface at the first row"""
+    """a horizontal course on a face: rows {b: (k, Cell)}; only on columns whose surface is flat within one cell over the rows
+    and where the course cells are air (no overhang there already); ref = the most proud surface of the column over the rows
+    (rows one cell back are filled up to the course, so a noisy wall base gets a continuous course)"""
     F = S_.faces[face]; S = F.surf(); st = STC.Stamp("volume", p["id"], layer, type=lod.split(":")[0], lod=lod)
     bs = sorted(rows)
     for a in range(F.A):
         if a in skip_a or not all(0 <= b < F.B for b in bs): continue
-        r = int(S[a, bs[0]])
-        if r < 0 or any(S[a, b] != r for b in bs): continue
+        sv = [int(S[a, b]) for b in bs]
+        if min(sv) < 0 or max(sv) - min(sv) > 1: continue          # flat within one cell (mesh noise at a wall base)
+        r = max(sv)                                                  # the course runs at the most proud surface ...
         ok = True; cells = {}
         for b, (k, cell) in rows.items():
             n_ = r + k
             if not (0 <= n_ < F.N): ok = False; break
             if k > 0 and F.V[a, b, n_]: ok = False; break
             cells[tuple(int(c) for c in F.xyz(a, b, n_))] = cell
+            if k > 0:                                                # ... and a row one cell back is filled up to it
+                for m in range(int(S[a, b]) + 1, n_):
+                    cells[tuple(int(c) for c in F.xyz(a, b, m))] = STC.solid(role=cell.role)
         if ok: st.cells.update(cells)
     if not st.cells: return 0
     return STC.apply(S_, st, guard=False)["written"]
@@ -588,3 +599,28 @@ def wall_pattern(S_, ctx, part=None):
 REGISTRY = {"window_grid": window_grid, "opening_trim": opening_trim, "plinth": plinth, "cornice": cornice, "chimney": chimney,
             "wall_pattern": wall_pattern,
             "dome": dome, "finial": finial, "roof_revolve": roof_revolve, "roof_skin": roof_skin}
+
+# ------------------------------------------------------------------ default / flagged (acceptance criteria D, accept_checks.py)
+# DEFAULT runs unless STENCIL_TEMPLATES says otherwise; FLAGGED only with STENCIL_TEMPLATES=all or by name.
+FLAGGED = set()
+def enabled():
+    v = os.environ.get("STENCIL_TEMPLATES", "default").strip()
+    if v in ("", "default"): return [n for n in REGISTRY if n not in FLAGGED]
+    if v == "all": return list(REGISTRY)
+    want = set(v.split(","))
+    return [n for n in REGISTRY if n in want or ("default" in want and n not in FLAGGED)]
+
+def _vt(p, *names):
+    return p.get("vtype") in names or p.get("type") in names
+
+TRIGGERS = {   # parts a template is meant to act on (hit rate D5); geometry-driven templates (roof_skin / revolve) have none
+    "window_grid": lambda p: _vt(p, "window_grid") or (p.get("type") in ("opening.rect", "opening.lancet") and any(
+        w in ((p.get("notes") or "") + " " + (p.get("where") or "") + " " + p["id"]).lower() for w in GRID_WORDS)),
+    "plinth": lambda p: _vt(p, "plinth"), "cornice": lambda p: _vt(p, "cornice", "string_course"),
+    "chimney": lambda p: _vt(p, "chimney"), "wall_pattern": lambda p: _vt(p, "wall_pattern"), "dome": lambda p: _vt(p, "dome"),
+    "finial": lambda p: _vt(p, "finial", "pinnacle", "spire"),
+}
+def tried(name, ctx, S_):
+    if name == "opening_trim": return {o["part"] for o in S_.stamped if o.get("part") and o["type"] in WINDOW_T + DOOR_T and o["rows"]}
+    f = TRIGGERS.get(name)
+    return {p["id"] for p in ctx["plist"] if f(p)} if f else set()

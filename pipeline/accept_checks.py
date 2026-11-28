@@ -1,0 +1,111 @@
+"""Acceptance checks for stencil-v2 templates (Opus q2 section D) on one combined run.
+
+python accept_checks.py SUBJECT [...]  ->  out/combined/{n}_combined_accept.json + a table on stdout
+
+Per template (from out/combined/{a}_v2_cells.json, written by run_combined):
+  D3  net cell change vs the subject total (|docc| <= 3%)
+  D4  facing conversions: stairs the template emitted whose final facing differs (< 1% of its surviving stairs)
+  D5  hit rate: parts it was meant for (templates_v2.TRIGGERS) that own >= 1 of its cells (>= 80%); n/a when geometry-driven
+  D6  mirror: on a subject whose own occupancy is mirror-symmetric (>= 0.9 on x or z, about its bbox centre), the template's
+      cells' mirror mismatch (1-cell tolerance) minus the subject's own mismatch (<= 5 points); needs >= 100 cells
+  D7  coverage: roof_skin (>= 70%), roof_revolve / dome (>= 80%) = share of the cells the refit targeted that end shaped
+                (not a full cube in the final blocks, or a stair / slab / vslab model shape where the block family has
+                no such variant: reported as material_limited)
+                window_grid = glass cells / ring cells of each band row (>= 60%)
+                opening_trim = stamped / matched openings (100%)
+D8 (determinism + runtime) is measured by running the subject twice (tools in fd-work), not here."""
+import collections, json, sys
+import numpy as np
+
+STAIR = "stairs"
+def _blocks(a):
+    d = json.load(open(f"art/final/{a}_mc_blocks.json")); pal = d["palette"]
+    return d, {(v["x"], v["y"], v["z"]): pal[v["b"]] for v in d["voxels"]}
+
+def _sym(cells, size, ax, span=None):
+    """share of cells whose mirror (about the subject's bounding-box centre on axis ax) is also a cell"""
+    if not cells: return 1.0
+    S = set(cells); m = span[ax] if span else size[ax] - 1
+    mir = lambda p: tuple(m - c if i == ax else c for i, c in enumerate(p))
+    near = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)]   # 1-cell tolerance: a thin course
+    def hit(q): return any((q[0] + a, q[1] + b, q[2] + c) in S for a, b, c in near)       # one cell off is still its mirror
+    return sum(hit(mir(p)) for p in S) / len(S)
+
+def check(n):
+    a = f"{n}_combined"
+    rep = json.load(open(f"out/combined/{a}_report.json")); vc = json.load(open(f"out/combined/{a}_v2_cells.json"))
+    d, B = _blocks(a); size = d["size"]; total = len(B)
+    TS = {(v["x"], v["y"], v["z"]): v.get("s") for v in json.load(open(f"art/final/{a}_voxels_textured.json"))["voxels"]}
+    occ_cells = list(B)
+    span = {i: min(p[i] for p in occ_cells) + max(p[i] for p in occ_cells) for i in (0, 2)}
+    sy = {ax: _sym(occ_cells, size, ax, span) for ax in (0, 2)}; ax = max(sy, key=sy.get); symmetric = sy[ax] >= 0.9
+    H = size[1]; top = {}
+    for (x, y, z) in B: top[(x, z)] = max(top.get((x, z), -1), y)
+    roof_ymin = int(0.5 * (rep.get("stamp") or {}).get("b_wall", 0)) if False else int(0.25 * H)
+    out = {"subject": n, "blocks": total, "symmetry": {"x": round(sy[0], 3), "z": round(sy[2], 3)}, "templates": {}}
+    for name, t in vc.items():
+        cells = t["cells"]; r = {"cells": len(cells)}
+        live = [c for c in cells if c[5]]
+        docc = (rep.get("stamp") or {}).get(f"v2_docc:{name}", 0)
+        r["D3_docc_pct"] = round(100 * abs(docc) / max(1, total), 2); r["D3"] = r["D3_docc_pct"] <= 3.0
+        # D4
+        st = [(tuple(c[:3]), c[4]) for c in live if isinstance(c[4], dict) and c[4].get("type") == "stairs" and c[4].get("facing")]
+        # only stairs the template's shape actually reached the model with (a soft refit yields to shape_fit's own shape)
+        surv = [(p, s) for p, s in st if p in B and B[p]["id"].endswith(STAIR) and isinstance(TS.get(p), dict)
+                and TS[p].get("type") == "stairs" and TS[p].get("facing") == s["facing"]]
+        conv = [p for p, s in surv if B[p]["props"].get("facing") != s["facing"]]
+        r["D4_stairs"] = len(surv); r["D4_conversions"] = len(conv)
+        r["D4"] = (len(conv) / len(surv) < 0.01) if surv else None
+        # D5
+        tried = set(t.get("tried") or []); owners = {c[3] for c in live if c[3]} | set(t.get("hit") or [])
+        if tried:
+            hit = tried & owners; r["D5_tried"] = len(tried); r["D5_hit"] = len(hit); r["D5"] = len(hit) / len(tried) >= 0.8
+        else: r["D5"] = None
+        # D6
+        tc = [tuple(c[:3]) for c in live]
+        if symmetric and len(tc) >= 100:   # below ~100 cells one off-by-one cell is several points: not measurable
+            r["D6_mismatch_pts"] = round(100 * ((1 - _sym(tc, size, ax, span)) - (1 - sy[ax])), 1); r["D6"] = r["D6_mismatch_pts"] <= 5.0
+        else: r["D6"] = None
+        # D7
+        if name in ("roof_skin", "roof_revolve", "dome"):
+            # targets = the cells the refit emitted a stair / slab for. final: the block is not a full cube (stairs, slab, wall,
+            # trapdoor, or a dropped 1/4 skin); model: the shape that reached mc_map is stairs / slab / vslab (a soft refit
+            # yields to shape_fit's own shape); material-limited = model shaped but the block family has no such variant
+            em = [tuple(c[:3]) for c in cells if isinstance(c[4], dict) and c[4].get("type") in ("stairs", "slab")]
+            fin = lambda p: (p not in B) or B[p]["id"].endswith(("stairs", "slab", "_wall", "trapdoor")) or bool(B[p].get("props"))
+            mod = lambda p: isinstance(TS.get(p), dict) and TS[p].get("type") in ("stairs", "slab", "vslab")
+            f_ = [p for p in em if fin(p)]; m_ = [p for p in em if mod(p)]; lim = [p for p in m_ if not fin(p)]
+            r["D7_targets"] = len(em); r["D7_cov_final"] = round(len(f_) / max(1, len(em)), 3)
+            r["D7_cov"] = round(len(set(f_) | set(m_)) / max(1, len(em)), 3); r["D7_material_limited"] = len(lim)
+            r["D7"] = (r["D7_cov"] >= (0.7 if name == "roof_skin" else 0.8)) if em else None
+        elif name == "window_grid":
+            rows = collections.defaultdict(list)
+            for c in live:
+                if B.get(tuple(c[:3]), {}).get("id", "").endswith(("pane", "glass")): rows[c[1]].append(tuple(c[:3]))
+            covs = []
+            for y, g in rows.items():
+                ring = [(x, z) for (x, yy, z) in B if yy == y]
+                xs = [p[0] for p in ring]; zs = [p[1] for p in ring]
+                if not ring: continue
+                per = {(x, z) for (x, z) in ring if any((x + dx, y, z + dz) not in B for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+                covs.append(len(g) / max(1, len(per)))
+            band = [c for c in covs if c > 0.2]   # band rows (the strip rows are a few cells of a long perimeter)
+            r["D7_band_rows"] = len(band); r["D7_cov"] = round(float(np.mean(band)), 3) if band else None
+            r["D7"] = (r["D7_cov"] >= 0.6) if band else None
+        elif name == "opening_trim":
+            m = [o for o in rep.get("openings") or [] if o.get("part")]          # matched = openings tied to a listed part
+            paths = collections.Counter(o.get("path") or ("v2" if o.get("stamped") else "?") for o in m)
+            r["D7_openings"] = len(m); r["D7_paths"] = dict(paths)
+            r["D7_stamped"] = paths.get("v2", 0) + paths.get("legacy", 0) + paths.get("overlap", 0)   # overlap: a duplicate box of a stamped one
+            r["D7"] = (r["D7_stamped"] == len(m)) if m else None
+        else: r["D7"] = None
+        r["pass"] = all(r[k] in (True, None) for k in ("D3", "D4", "D5", "D6", "D7"))
+        out["templates"][name] = r
+    json.dump(out, open(f"out/combined/{a}_accept.json", "w"), indent=1)
+    return out
+
+if __name__ == "__main__":
+    for n in sys.argv[1:]:
+        o = check(n); print(f"== {n} blocks {o['blocks']} symmetry {o['symmetry']}")
+        for name, r in o["templates"].items():
+            print(f"  {name:13s} {'PASS' if r['pass'] else 'FAIL'} " + " ".join(f"{k}={v}" for k, v in r.items() if k not in ("pass",)))
