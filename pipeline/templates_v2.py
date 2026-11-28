@@ -303,5 +303,113 @@ def _flat_grid(S_, p, prow, bay=3, storey=4):
         total += len(res["glass"])
     return total
 
+# ------------------------------------------------------------------ caps (apex-down stacks of round slices): domes, cones, spires, masts
+def caps(S_, ymin=0, min_h=3):
+    """every local apex (a column-top cell no 8-neighbour column rises above) above ymin, descended while its slice component
+    stays round (or tiny) and grows by <= 2.5x per row: {apex, base_y, R, cx, cz, h}. Sorted by R desc."""
+    from scipy import ndimage
+    occ = S_.occ; H = occ.shape[1]; has = occ.any(1); ytop = np.where(has, H - 1 - np.argmax(occ[:, ::-1, :], 1), -1)
+    mx = ndimage.maximum_filter(ytop, size=3, mode="constant", cval=-1)
+    out, seen, LC = [], set(), {}
+    def L(yy):
+        if yy not in LC:
+            lab, _ = ndimage.label(occ[:, yy, :]); LC[yy] = (lab, np.bincount(lab.ravel()))
+        return LC[yy]
+    for x, z in zip(*np.nonzero((ytop == mx) & (ytop >= max(ymin, 1)))):
+        y = int(ytop[x, z])
+        if (x, z) in seen: continue
+        lab, cnt = L(y); a0 = cnt[lab[x, z]]
+        if a0 > 9:                                                       # a flat top / ridge is not an apex: it must narrow upward
+            if y < 3: continue
+            lb3, cn3 = L(y - 3)
+            if not lb3[x, z] or a0 > 0.6 * cn3[lb3[x, z]]: continue
+        prev = 0; base = y; c = (x + 0.5, z + 0.5); area = 0; flat = 0; ctop = None
+        for yy in range(y, -1, -1):
+            lab, cnt = L(yy)
+            if not lab[x, z]: break
+            a = int(cnt[lab[x, z]])
+            if prev and a > 2.5 * prev + 12: break
+            if a >= 16: rr = _roundish(lab == lab[x, z])
+            else: xs_, zs_ = np.nonzero(lab == lab[x, z]); rr = (xs_.mean() + 0.5, zs_.mean() + 0.5)   # small rows: no shape test
+            if rr is None: break
+            flat = flat + 1 if (prev and a <= 1.05 * prev) else 0
+            if flat >= 3: break                                          # a vertical drum / shaft below the cap
+            if ctop is None: ctop = rr
+            prev, base, c, area = a, yy, rr, a
+        if flat >= 3: base += 2
+        h = y - base + 1
+        if h < min_h: continue
+        R = float(np.sqrt(area / np.pi))
+        for xx in range(int(c[0] - R) - 1, int(c[0] + R) + 2):
+            for zz in range(int(c[1] - R) - 1, int(c[1] + R) + 2): seen.add((xx, zz))
+        ax_, az_ = (int(ctop[0]), int(ctop[1])) if ctop is not None else (int(x), int(z))
+        if not occ[ax_, y, az_]: ax_, az_ = int(x), int(z)
+        out.append({"apex": (ax_, y, az_), "base_y": base, "R": R, "cx": c[0], "cz": c[1], "h": h})
+    return sorted(out, key=lambda d: -d["R"])
+
+# ------------------------------------------------------------------ 13. dome (ribs + crown slot; the ring stairs come from roof.revolve)
+def dome(S_, ctx, part=None):
+    """for every dome part: the largest caps with R >= 2 and h <= 1.8 R (a dome, not a spire) get meridian ribs on their
+    sky-exposed surface (8 meridians, 12 when R >= 8; role trim, owned by the dome part) when R >= 4, and a finial slot at
+    apex + 1 (template 12). The profile itself stays the mesh's; roof.revolve puts the ring stairs on it."""
+    domes = [p for p in ctx["plist"] if p.get("vtype") == "dome" or p["type"] == "dome"]
+    if not domes: return {"n": 0}
+    cs = [c for c in caps(S_, ctx.get("roof_ymin", 0)) if c["R"] >= 2 and c["h"] <= 1.8 * c["R"] + 1]
+    n = {"ribs": 0, "domes": 0}; ctop = column_top(S_.occ)
+    for p, c in zip(sorted(domes, key=lambda q: -q.get("count", 1)) * 4, cs[:sum(q.get("count", 1) for q in domes)]):
+        S_.finial_slots.append({"at": (c["apex"][0], c["apex"][1] + 1, c["apex"][2]), "R": c["R"], "part": p["id"]})
+        n["domes"] += 1
+        if c["R"] < 4: continue
+        k = 12 if c["R"] >= 8 else 8
+        st = STC.Stamp("volume", p["id"], STC.L_TRIM, type="dome", lod=f"ribs{k}")
+        R = int(np.ceil(c["R"])) + 1
+        for x in range(int(c["cx"]) - R, int(c["cx"]) + R + 1):
+            for z in range(int(c["cz"]) - R, int(c["cz"]) + R + 1):
+                if not (0 <= x < S_.W and 0 <= z < S_.D): continue
+                ys = np.nonzero(ctop[x, c["base_y"]:c["apex"][1] + 1, z])[0]
+                if not len(ys): continue
+                y = c["base_y"] + int(ys[0]); dx, dz = x + 0.5 - c["cx"], z + 0.5 - c["cz"]; r = np.hypot(dx, dz)
+                if r < 1.0: continue
+                ang = np.arctan2(dz, dx) * k / (2 * np.pi); off = abs(ang - round(ang)) * 2 * np.pi * r / k   # arc distance to a meridian
+                if off < 0.5: st.cells[(x, y, z)] = STC.keep(role="trim")
+        r_ = STC.apply(S_, st, guard=False); n["ribs"] += r_["written"]
+    return {"n": n["ribs"] + n["domes"], "lod": "dome", **n}
+
+# ------------------------------------------------------------------ 12. finial (rod / cross on slots and apexes; mast banding)
+def finial(S_, ctx, part=None):
+    """finial parts (vtype finial / pinnacle key, or a spire part): a 1x1 rod (wall shape, role accent) of h = 2 (R < 4) or
+    3 on every finial slot (domes) or, when there are no slots, on the apex of the tallest caps (count of the part); a cross
+    when the notes say cross (arms at 2h/3 along x). A spire part whose cap is a thin mast (R <= 1.5, h >= 12) gets bands:
+    every 4th row of the mast recoloured (role trim). Rods only stand on solid cells and stay inside the grid."""
+    fins = [p for p in ctx["plist"] if p.get("vtype") == "finial" or p["type"] == "pinnacle"]
+    spires = [p for p in ctx["plist"] if p.get("vtype") == "spire" or p["type"] == "spire"]
+    if not fins and not spires: return {"n": 0}
+    n = {"rods": 0, "bands": 0}; cs = caps(S_, ctx.get("roof_ymin", 0))
+    for p in spires:
+        for c in [c for c in cs if c["R"] <= 1.5 and c["h"] >= 12][:max(1, p.get("count", 1))]:
+            st = STC.Stamp("volume", p["id"], STC.L_TRIM, type="finial", lod="mast_bands")
+            x, y0, z = c["apex"]
+            for y in range(c["base_y"], y0 + 1):
+                if (y - c["base_y"]) % 4 == 3:
+                    for dx in (-1, 0, 1):
+                        for dz in (-1, 0, 1):
+                            q = (x + dx, y, z + dz)
+                            if 0 <= q[0] < S_.W and 0 <= q[2] < S_.D and S_.occ[q]: st.cells[q] = STC.keep(role="trim")
+            n["bands"] += STC.apply(S_, st, guard=False)["written"]
+    for p in fins:
+        slots = [d["at"] for d in S_.finial_slots] or [(c["apex"][0], c["apex"][1] + 1, c["apex"][2]) for c in cs if c["R"] >= 1.5][:max(1, p.get("count", 1))]
+        cross = "cross" in ((p.get("notes") or "") + p["id"]).lower()
+        for (x, y, z) in slots:
+            if not (0 < y < S_.occ.shape[1] - 1) or not S_.occ[x, y - 1, z]: continue
+            h = min(3, S_.occ.shape[1] - 1 - y)
+            st = STC.Stamp("volume", p["id"], STC.L_ADDON, type="finial", lod="cross" if cross else "rod")
+            for k in range(h): st.cells[(x, y + k, z)] = STC.solid("wall", role="accent")
+            if cross and h >= 3:
+                for dx in (-1, 1):
+                    if 0 <= x + dx < S_.W: st.cells[(x + dx, y + 2 * h // 3, z)] = STC.solid("wall", role="accent")
+            n["rods"] += 1 if STC.apply(S_, st, guard=False)["written"] else 0
+    return {"n": n["rods"] + n["bands"], "lod": "finial", **n}
+
 # run order: openings-derived (layer 30/40) first, then the soft massing refits (they skip owned / shaped cells)
-REGISTRY = {"window_grid": window_grid, "opening_trim": opening_trim, "roof_revolve": roof_revolve, "roof_skin": roof_skin}
+REGISTRY = {"window_grid": window_grid, "opening_trim": opening_trim, "dome": dome, "finial": finial,
+            "roof_revolve": roof_revolve, "roof_skin": roof_skin}

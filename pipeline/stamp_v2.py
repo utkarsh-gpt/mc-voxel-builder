@@ -196,7 +196,7 @@ class Stamper:
         s.faces = {nm: SG.Face(occ, nm) for nm in FACES}
         s.own = {}; s.shapes = {}; s.checks = []; s.feats = []
         s.rep = collections.Counter()
-        s.v1 = STC.v1(); s.cv = STC.Canvas(s); s.cur = (STC.L_ARTIC, "wall"); s.soft = {}; s.stamped = []   # stencil v2 bookkeeping (layer, role of set_cell writes)
+        s.v1 = STC.v1(); s.cv = STC.Canvas(s); s.cur = (STC.L_ARTIC, "wall"); s.soft = {}; s.stamped = []; s.finial_slots = []   # stencil v2 bookkeeping (layer, role of set_cell writes)
     def at(s, layer, role="wall"):
         """set the layer / role procedural templates' set_cell writes are recorded with"""
         s.cur = (layer, role); return s

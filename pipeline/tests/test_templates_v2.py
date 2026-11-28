@@ -65,3 +65,21 @@ def test_window_grid_flat_curtain_wall():
     occ2, c, shapes, own, feats2, roles = _stamp(occ, P)
     glass = [g for f in feats2 if f.get("template") == "window_grid" for g in f["glass_cells"]]
     assert len(glass) > 50 and any(r == "frame" for r in roles.values())
+
+def test_dome_ribs_and_finial_slot():
+    occ = TG.dome_drum(96); feats, P = TG.CASES["dome"][1](occ, 96)
+    occ2, c, shapes, own, feats2, roles = _stamp(occ, P, feats)
+    assert c.get("v2:dome:dome", 0) > 8
+    ribs = [p for p, r in roles.items() if r == "trim" and own.get(p) == "d"]
+    assert len(ribs) >= 16
+    rods = sorted(p for p, s in shapes.items() if s.get("type") == "wall" and own.get(p) == "f")
+    assert len(rods) == 3 and all(occ2[x, y - 1, z] for x, y, z in rods[:1])      # the rod stands on the crown
+    xs = {p[0] for p in rods}; zs = {p[2] for p in rods}; assert len(xs) == 1 and len(zs) == 1
+
+def test_finial_cross_on_cone_apex():
+    occ = TG.cone_tower(48); feats, P = TG.CASES["finial"][1](occ, 48)
+    occ2, c, shapes, own, feats2, roles = _stamp(occ, P, feats)
+    rods = [p for p, s in shapes.items() if s.get("type") == "wall" and own.get(p) == "f"]
+    assert len(rods) == 5                                                           # 3-high rod + 2 arms
+    from scipy import ndimage
+    assert ndimage.label(occ2)[1] == 1

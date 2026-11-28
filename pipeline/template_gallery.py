@@ -50,7 +50,14 @@ def pod_tower(L):
     x, z = np.meshgrid(np.arange(W2) + 0.5, np.arange(W2) + 0.5, indexing="ij"); r2 = (x - W2 / 2.0) ** 2 + (z - W2 / 2.0) ** 2
     for y in range(int(0.6 * H), int(0.7 * H)): big[:, y, :] |= r2 <= (d / 2.0 + 3) ** 2
     return big
-HOSTS = {"pod_tower": pod_tower, "wall": flat_wall, "tower": round_tower, "gable_box": gable_box, "flat_box": flat_box, "cone_tower": cone_tower}
+def dome_drum(L):
+    R = 3 if L <= 24 else (7 if L <= 48 else 14); W = 2 * R + 10; Hd = max(4, L // 3); H = Hd + R + 6
+    occ = np.zeros((W, H, W), bool); c = W / 2.0
+    x, z = np.meshgrid(np.arange(W) + 0.5, np.arange(W) + 0.5, indexing="ij"); r2 = (x - c) ** 2 + (z - c) ** 2
+    occ[:, :Hd, :] = (r2 <= (R + 0.5) ** 2)[:, None, :]
+    for k in range(R + 1): occ[:, Hd + k, :] = r2 <= (R + 0.5) ** 2 - k * k
+    return occ
+HOSTS = {"dome_drum": dome_drum, "pod_tower": pod_tower, "wall": flat_wall, "tower": round_tower, "gable_box": gable_box, "flat_box": flat_box, "cone_tower": cone_tower}
 
 def front_plane(occ):
     zs = np.nonzero(occ.any(axis=(0, 1)))[0]; return int(zs.max())
@@ -94,6 +101,9 @@ CASES = {
         "pod": {"kind": "mass", "type": "other", "count": 1, "face": "all", "notes": "disc pod", "built_as": ["outline"], "photo_box": [0.2, 0.3, 0.8, 0.4]},
         "glz": dict(part("opening.rect", faces=("front",), notes="continuous glazed ring under the rim"), parent="pod", photo_box=[0.25, 0.31, 0.75, 0.36]),
         "grid": dict(part("window_grid", faces=("right",), notes="curtain wall grid"), parent="body")}})),
+    "dome": (("dome_drum",), lambda occ, L: ([], {"parts": {"d": dict(part("dome", faces=("top",), built_as=["outline"]), kind="mass"),
+                                                          "f": part("pinnacle", faces=("top",), notes="crescent finial", built_as=["proud"])}})),
+    "finial": (("cone_tower",), lambda occ, L: ([], {"parts": {"f": part("pinnacle", faces=("top",), notes="cross finial", built_as=["proud"])}})),
     "roof_revolve": (("cone_tower",), lambda occ, L: ([], {"parts": {"r": dict(part("roof.cone", faces=("top",), built_as=["outline"]), kind="mass")}})),
     "roof_skin": (("gable_box", "cone_tower"), lambda occ, L: ([], {"parts": {"r": dict(part("roof.gable", faces=("top",), built_as=["outline"]), kind="mass")}})),
 }
