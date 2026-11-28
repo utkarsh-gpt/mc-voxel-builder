@@ -270,7 +270,7 @@ def test_load_scale_haiku_height_then_ceiling(tmp_path, monkeypatch):
     assert sc["branch"] == "haiku_height+conflict" or sc["branch"].startswith("haiku_height")
     _scale_env(tmp_path / "b", monkeypatch, {"size_estimate": {"height_m": 553, "confidence": 0.8}, "parts": {}})
     sc, s = SF.load_scale("s", (1.0, 10.0, 1.0))
-    assert sc["branch"].endswith("+ceiling") and abs(s * 10.0 - SF.SCALE_MAX_H) < 1e-6
+    assert sc["branch"].endswith("+ceiling") and abs(s * 10.0 - (SF.SCALE_MAX_H - 1)) < 1e-6
 
 
 def test_load_scale_min_feature_floor(tmp_path, monkeypatch):
@@ -331,3 +331,35 @@ def test_low_confidence_estimate_falls_back_to_default(tmp_path, monkeypatch):
     _scale_env(tmp_path, monkeypatch, {"size_estimate": {"height_m": 300, "confidence": 0.2}, "parts": {}})
     sc, s = SF.load_scale("s", (1.0, 1.0, 1.0))
     assert "haiku_low_conf" in sc["branch"] and s * 1.0 <= 64
+
+
+def test_scale_height_rule_slender_tower(tmp_path, monkeypatch):
+    """round 4 (Opus A2): a slender 553 m landmark is limited by the world height, not a flat 128"""
+    import shape_fit as SF
+    _scale_env(tmp_path, monkeypatch, {"size_estimate": {"height_m": 553, "width_m": 46, "confidence": 0.8}, "parts": {}})
+    sc, s = SF.load_scale("s", (1.0, 12.0, 1.0), fill=0.02)
+    assert sc["binding"] == "height" and abs(s * 12.0 - (SF.H_WORLD - 1)) < 1e-6 and SF.H_WORLD == 320
+    assert sc["est_filled"] < SF.SCALE_MAX_FILLED
+
+
+def test_scale_filled_budget_binds_dense_blocks(tmp_path, monkeypatch):
+    import shape_fit as SF
+    _scale_env(tmp_path, monkeypatch, {"size_estimate": {"height_m": 100, "width_m": 100, "confidence": 0.8}, "parts": {}})
+    sc, s = SF.load_scale("s", (1.0, 1.0, 1.0), fill=0.9)
+    assert sc["binding"] == "filled" and sc["est_filled"] <= SF.SCALE_MAX_FILLED * 1.001
+
+
+def test_explicit_scale_hard_height(tmp_path, monkeypatch):
+    import json, shape_fit as SF
+    _scale_env(tmp_path, monkeypatch, {"parts": {}})
+    (tmp_path / "art/final/meta/s_scale.json").write_text(json.dumps({"length_m": 100}))
+    sc, s = SF.load_scale("s", (1.0, 20.0, 1.0), fill=0.01)
+    assert sc["branch"] == "explicit+hard_ceiling" and abs(s * 20 - (SF.H_WORLD - 1)) < 1e-6
+
+
+def test_fill_fraction_anisotropic():
+    import trimesh, shape_fit as SF
+    m = trimesh.creation.box((1.0, 12.0, 1.0))
+    assert SF.fill_fraction(m) > 0.8
+    c = trimesh.creation.cylinder(radius=0.5, height=12.0, sections=32); c.apply_transform(trimesh.transformations.rotation_matrix(1.5708, [1, 0, 0]))
+    assert 0.6 < SF.fill_fraction(c) < 0.95

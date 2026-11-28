@@ -680,10 +680,13 @@ def painted_colours(n_stem, mesh_path, ctr, rot, stretch, s, translate, path=Non
     k = si[:, j[:, 0], j[:, 1], j[:, 2]]
     return col48[k[0], k[1], k[2]].astype(float)
 
-SCALE_MAX_H = float(os.environ.get("SCALE_MAX_H", 128))        # memory ceiling: tallest model in blocks
-SCALE_MAX_FOOT = float(os.environ.get("SCALE_MAX_FOOT", 128))  # memory ceiling: longest horizontal side in blocks
-SCALE_MAX_CELLS = float(os.environ.get("SCALE_MAX_CELLS", 1.5e6))   # memory ceiling: bounding-box cells (X*Y*Z)
-SCALE_HARD = float(os.environ.get("SCALE_HARD", 1.5))           # hard ceiling (x soft) that also clamps an explicit scale
+MC_BASE_Y = float(os.environ.get("MC_BASE_Y", -60))                     # paste height of the build's y=0 (superflat -60)
+H_WORLD = min(320.0, 319.0 - MC_BASE_Y - 2.0)                            # Minecraft Java build limit y <= 319, 2 rows margin
+SCALE_MAX_H = float(os.environ.get("SCALE_MAX_H", H_WORLD))             # height ceiling in blocks (soft = hard: the world limit is physical)
+SCALE_MAX_FOOT = float(os.environ.get("SCALE_MAX_FOOT", 128))           # longest horizontal side in blocks (hard 192)
+SCALE_MAX_CELLS = float(os.environ.get("SCALE_MAX_CELLS", 1.5e6))       # bounding-box cells X*Y*Z (hard 2.25e6)
+SCALE_MAX_FILLED = float(os.environ.get("SCALE_MAX_FILLED", 3e5))       # estimated filled cells f*X*Y*Z (hard 4.5e5; ~2 KB per cell downstream)
+SCALE_HARD = float(os.environ.get("SCALE_HARD", 1.5))                   # hard / soft for the footprint, bbox and filled ceilings
 MIN_FEATURE_BLOCKS = float(os.environ.get("SCALE_MIN_FEATURE", 2))   # thinnest constant-width shaft must be >= this wide
 HAIKU_MIN_CONF = 0.4
 SHAFT_WORDS = r"\b(minaret|turret|shaft|tower|belfry)\b"     # constant-width shafts; spires / masts / antennas taper (excluded)
@@ -710,24 +713,53 @@ def thinnest_part(P):
     if not cand: return None
     f, pid = min(cand); return pid, round(f, 4)
 
-def load_scale(n, mesh_ext, bpm=1.0):
+def fill_fraction(mesh, n=64):
+    """solid fraction of the mesh's bounding box, voxelised on an ANISOTROPIC n^3 grid over the bbox (Opus A3: a 553 x 46 m
+    tower keeps a resolved footprint; volume fraction is invariant under per-axis scaling; coarse cells over-count = safe)"""
+    m = mesh.copy(); ext = np.maximum(m.extents, 1e-6)
+    m.apply_translation(-m.bounds[0])
+    m.vertices = m.vertices / ext * (n - 1)
+    try: G = m.voxelized(1.0).fill().matrix
+    except Exception: G = m.voxelized(1.0).matrix
+    return float(G.sum()) / max(1, G.size)
+
+def scale_ceilings(ext, bpm=1.0, fill=None, hard=False):
+    """blocks-per-unit ceilings {name: s} (Opus A2): world height, footprint, bbox cells, estimated filled cells.
+    hard (explicit scales): height = the world limit itself (physical), others x SCALE_HARD (bbox never past SUBVOXEL_BUDGET/8)"""
+    X, V, Z = (max(1e-6, float(e)) for e in ext); Hh = max(X, Z); k = SCALE_HARD if hard else 1.0
+    cells = min(k * SCALE_MAX_CELLS, max(SCALE_MAX_CELLS, SUBVOXEL_BUDGET / 8)) if hard else SCALE_MAX_CELLS
+    c = {"height": (SCALE_MAX_H - 1) / V, "footprint": k * SCALE_MAX_FOOT / Hh, "bbox": (cells / (X * V * Z)) ** (1 / 3.0)}
+    # height: (max - 1) because the grid is ceil(extent) + 1 rows
+    if fill: c["filled"] = (k * SCALE_MAX_FILLED / (max(1e-4, fill) * X * V * Z)) ** (1 / 3.0)
+    return {kk: v / bpm for kk, v in c.items()}
+
+def load_scale(n, mesh_ext, bpm=1.0, fill=None):
     """metres per mesh unit (1 block = 1 m at bpm 1). Mesh frame: facade on +z, so the front width is x (mesh_ext[0]).
-       1. meta/NAME_scale.json {"length_m"} ("explicit"; the frontend's length_m arrives this way) - only the hard ceiling clamps it
+       1. meta/NAME_scale.json {"length_m"} ("explicit"; the frontend's length_m arrives this way) - only the hard ceilings clamp it
        2. Haiku size_estimate with confidence >= 0.4: height (s_h = h/V) preferred; with both, s_h unless s_h and s_w = w/X differ
           by > 1.5x, then the one nearer the default rule ("haiku_height" / "haiku_width" / "+conflict"); width alone only for
           subjects wider than tall or with no height
        3. the default rule (s = min(40/H, 64/V), floor min(56/H, 24/V) when under 24 tall); low-confidence estimates fall here
        then (2, 3) the minimum-feature floor (thinnest constant-width shaft >= MIN_FEATURE_BLOCKS, at most 2x the scale) and the
-       memory ceiling: per axis SCALE_MAX_H / SCALE_MAX_FOOT and SCALE_MAX_CELLS on the bounding box, all in blocks."""
+       ceilings (Opus round 4, A2): s = min(s_floor, s_H, s_F, s_B, s_N) with s_H = H_WORLD / V (world build height, 320 at
+       MC_BASE_Y -60), s_F = 128 / max(x, z), s_B = cbrt(1.5e6 / XVZ) and s_N = cbrt(3e5 / (f XVZ)), f = fill_fraction();
+       the ceilings beat the floor; `binding` names the ceiling that won."""
     p = f"art/final/meta/{n}_scale.json"
     X, V, Z = float(mesh_ext[0]), float(mesh_ext[1]), float(mesh_ext[2]); H = max(X, Z)
-    def ceil_s(k=1.0):   # largest metres-per-unit allowed by the ceilings (k = 1 soft, SCALE_HARD hard)
-        cells = k ** 3 * SCALE_MAX_CELLS if k <= 1 else min(k ** 3 * SCALE_MAX_CELLS, max(SCALE_MAX_CELLS, SUBVOXEL_BUDGET / 8))
-        return min(k * SCALE_MAX_H / V, k * SCALE_MAX_FOOT / H, (cells / (X * V * Z)) ** (1 / 3.0)) / bpm   # hard: never past R=2 budget (Opus)
+    def apply_ceil(sc, s, hard):
+        cs = scale_ceilings(mesh_ext, bpm, fill, hard); name = min(cs, key=cs.get)
+        sc["ceilings_blocks"] = {kk: round(v * bpm * (V if kk == "height" else H if kk == "footprint" else 1), 3) for kk, v in cs.items()}
+        sc["ceilings_s"] = {kk: round(v, 5) for kk, v in cs.items()}
+        sc["binding"] = name if s > cs[name] else None
+        if s > cs[name]: s = cs[name]
+        return s, sc["binding"]
+    rec = {"H_WORLD": H_WORLD, "MC_BASE_Y": MC_BASE_Y, "f_coarse": None if fill is None else round(fill, 4)}
     if os.path.exists(p):
-        sc = dict(json.load(open(p))); sc["branch"] = "explicit"; s = sc["length_m"] / H
-        if s > ceil_s(SCALE_HARD):
-            s = ceil_s(SCALE_HARD); sc["branch"] = "explicit+hard_ceiling"; print(f"  WARN {n}: explicit scale clamped by the hard memory ceiling")
+        sc = dict(json.load(open(p))); sc["branch"] = "explicit"; sc["scale_source"] = "explicit"; s = sc["length_m"] / H; sc["s_req"] = s
+        s, bind = apply_ceil(sc, s, True)
+        if bind: sc["branch"] = "explicit+hard_ceiling"; print(f"  WARN {n}: explicit scale clamped by the hard {bind} ceiling")
+        sc.update(rec); sc["est_filled"] = None if fill is None else int(fill * X * V * Z * (s * bpm) ** 3)
+        sc.update({"length_m": round(s * H, 2), "height_m": round(s * V, 2)})
         return sc, s
     P = {}
     pp = f"art/final/meta/{n}_parts.json"
@@ -748,7 +780,8 @@ def load_scale(n, mesh_ext, bpm=1.0):
     elif s_h: s, branch = s_h, "haiku_height"
     elif s_w and V < 0.6 * X: s, branch = s_w, "haiku_width"
     else: s, branch = s_def, b_def
-    sc = {"branch": branch, "size_estimate": se or None, "haiku_scales": {"s_h": s_h, "s_w": s_w, "default": round(s_def, 4)}}
+    sc = {"branch": branch, "scale_source": "haiku" if branch.startswith("haiku") else "default", "s_req": s,
+          "size_estimate": se or None, "haiku_scales": {"s_h": s_h, "s_w": s_w, "default": round(s_def, 4)}}
     tp = thinnest_part(P) if P and not P.get("organic") else None
     if tp:
         pid, f = tp; need = MIN_FEATURE_BLOCKS / (f * X * bpm)
@@ -756,15 +789,18 @@ def load_scale(n, mesh_ext, bpm=1.0):
         if s < need:
             if need > 2 * s: s = 2 * s; branch += "+min_feature_capped"
             else: s = need; branch += "+min_feature"
-    cap = ceil_s(1.0)
-    if s > cap: s = cap; branch += "+ceiling"
+    sc["s_floor"] = s
+    s, bind = apply_ceil(sc, s, False)
+    if bind: branch += "+ceiling"
     if tp: sc["thinnest_part"]["blocks_after"] = round(tp[1] * X * s * bpm, 2)
+    sc.update(rec); sc["est_filled"] = None if fill is None else int(fill * X * V * Z * (s * bpm) ** 3)
     sc.update({"length_m": round(s * H, 2), "height_m": round(s * V, 2), "branch": branch,
-               "ceiling": {"max_h": SCALE_MAX_H, "max_foot": SCALE_MAX_FOOT, "max_cells": SCALE_MAX_CELLS}, "min_feature_blocks": MIN_FEATURE_BLOCKS,
-               "source": "load_scale: explicit > Haiku size_estimate (conf >= 0.4) > default rule, then min-feature floor and memory ceiling"})
+               "ceiling": {"max_h": SCALE_MAX_H, "max_foot": SCALE_MAX_FOOT, "max_cells": SCALE_MAX_CELLS, "max_filled": SCALE_MAX_FILLED},
+               "min_feature_blocks": MIN_FEATURE_BLOCKS,
+               "source": "load_scale: explicit > Haiku size_estimate (conf >= 0.4) > default rule, then min-feature floor and the height/footprint/bbox/filled ceilings"})
     return sc, s
 
-def run(n, mesh_path=None, bpm=1.0, R=8, fit=True, tag="shapefit", log=print, height=True, sym=True, sheet=None, facade=True):
+def run(n, mesh_path=None, bpm=1.0, R=8, fit=True, tag="shapefit", log=print, height=True, sym=True, sheet=None, facade=True, _fill=None):
     t0 = time.time(); mesh_path = mesh_path or f"out/{n}_lowpoly.glb"
     if not os.path.exists(mesh_path) and os.path.exists(f"art/final/meta/{n}_mesh.json"):   # re-download the recorded mesh (no new generation)
         import urllib.request; os.makedirs(os.path.dirname(mesh_path) or ".", exist_ok=True)
@@ -786,7 +822,8 @@ def run(n, mesh_path=None, bpm=1.0, R=8, fit=True, tag="shapefit", log=print, he
     if sheet: kx, kz, aspect_diag = sheet_aspect_fix(mesh, n, sheet, log); stretch = (kx, kz)
     else: stretch = (1.0, 1.0)
     # 2. scale: metres -> blocks
-    scale_info, m_per_unit = load_scale(n, mesh.extents, bpm); s = m_per_unit*bpm
+    fill = _fill if _fill is not None else fill_fraction(mesh)
+    scale_info, m_per_unit = load_scale(n, mesh.extents, bpm, fill); s = m_per_unit*bpm
     mesh.apply_scale(s); t1 = -mesh.bounds[0] + [1, 0, 1]; mesh.apply_translation(t1)
     log(f"{n}: rotate {math.degrees(rot):.1f} deg, scale branch {scale_info.get('branch')}: {scale_info['length_m']} m -> {s:.2f} blocks per mesh unit, extents {np.round(mesh.extents, 1)} blocks")
     sp, scol, fi = fal_shape.surface_colours(mesh, int(min(400000, 16*mesh.area)), seed=0)
@@ -808,6 +845,14 @@ def run(n, mesh_path=None, bpm=1.0, R=8, fit=True, tag="shapefit", log=print, he
     O = mesh_occupancy(mesh, tuple(v*R for v in size), R)
     F, rstats = regularise(O, prims, sp, R, log=log) if fit else (O, {})
     cells, size, frac = match_blocks(F, R)
+    scale_info["actual_filled"] = len(cells); scale_info["subvoxel_R"] = R
+    est = scale_info.get("est_filled")
+    if est and len(cells) > 1.25 * est: log(f"  WARN {n}: filled {len(cells)} > 1.25x the estimate {est} (calibrate fill_fraction)")
+    if _fill is None and len(cells) > 1.25 * SCALE_MAX_FILLED * (SCALE_HARD if scale_info.get("scale_source") == "explicit" else 1):
+        f_meas = len(cells) / float(np.prod(mesh.extents) * s ** 3)           # Opus A3 back-check: redo once with the measured fill
+        log(f"  {n}: {len(cells)} filled cells over the budget: refitting with the measured fill {f_meas:.4f}")
+        del O, F, cells, frac
+        return run(n, mesh_path, bpm, 8, fit, tag, log, height, sym, sheet, facade, _fill=max(f_meas, fill))
     hstats = {}
     if fit:
         if height: cells, hstats = heightfield_pass(cells, frac, prims, sp, N, log=log)

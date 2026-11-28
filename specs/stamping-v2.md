@@ -134,3 +134,17 @@ Report keys: `outline:<id>` (gables), `proud:<id>` (balconies), `proud_log:<id>:
   L96 test; Haiku's estimate (conf 0.3) would have fallen to the default rule.
 - Offline reruns must not set `V2_NO_LLM=1` when the geometry is unchanged. The feature-detect Haiku calls then hit the
   cache for $0, while `--no-llm` switches to the image-only detector and loses windows (CN pod glazing 58 -> 1 glass).
+
+## Round 4: template catalog implementation (see /workspace/fd-work/templates-catalog/CATALOG.md, specs/stamping-v2-opus-review-r4.md)
+### M0 height rule (Opus A2-A5)
+The flat 128 height cap is replaced by four ceilings in blocks per mesh unit; `s = min(s_floor, s_H, s_F, s_B, s_N)`:
+- `s_H = (H_WORLD - 1) / V`, `H_WORLD = min(320, 319 - MC_BASE_Y - 2)` (env `MC_BASE_Y`, default -60 superflat -> 320;
+  `SCALE_MAX_H` overrides). The grid is ceil(extent)+1 rows, hence the -1.
+- `s_F = 128 / max(x, z)` (`SCALE_MAX_FOOT`), `s_B = cbrt(1.5e6 / XYZ)` (`SCALE_MAX_CELLS`).
+- `s_N = cbrt(3e5 / (f XYZ))` (`SCALE_MAX_FILLED`), f = `fill_fraction(mesh)`: solid fraction on an anisotropic 64^3 grid
+  over the bbox (a 553 x 46 m tower keeps a resolved footprint).
+- Explicit scales skip the soft ceilings; hard = the world height itself, footprint / bbox / filled x `SCALE_HARD` (1.5).
+- Back-check: if the fitted model has > 1.25 x the filled budget, shape_fit refits once with the measured fill.
+- Recorded in the scale meta: `scale_source`, `s_req`, `s_floor`, `ceilings_blocks`, `binding`, `f_coarse`, `est_filled`,
+  `actual_filled`, `subvoxel_R`, `H_WORLD`, `MC_BASE_Y`.
+CN Tower (Haiku 553 m): 15x129x15 -> 35x321x35 (height binds; 47.6k filled vs 50.4k estimated, R=4), peak RSS 589 MB.
