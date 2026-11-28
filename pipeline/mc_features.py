@@ -7,8 +7,8 @@ from scipy import ndimage
 SUN = np.array([-0.5, 1.0, 0.6]); SUN /= np.linalg.norm(SUN)
 def features(n):
     T = json.load(open(f"art/final/{n}_voxels_textured.json")); Lb = json.load(open(f"art/final/meta/{n}_texture_labels.json")); Nz = json.load(open(f"art/final/meta/{n}_noise.json"))
-    mats0 = {(v["x"], v["y"], v["z"]): v["m"] for v in Lb["voxels"]}
-    T["stairs_added"] = subblock.stairify(T["voxels"], mats0, STAIR_SKIP)   # sub-block stair pass (block grid)
+    mats0 = {(v["x"], v["y"], v["z"]): ("__owned__" if v.get("own") else v["m"]) for v in Lb["voxels"]}   # stamped (owned) cells keep their template shape
+    T["stairs_added"] = subblock.stairify(T["voxels"], mats0, set(STAIR_SKIP) | {"__owned__"})   # sub-block stair pass (block grid)
     W, H, D = T["size"]; occ = np.zeros((W, H, D), bool); occw = np.zeros((W, H, D)); mat = np.full((W, H, D), "", object)
     for v in T["voxels"]:
         occ[v["x"], v["y"], v["z"]] = True; s = v.get("s"); occw[v["x"], v["y"], v["z"]] = s.get("size", 1.0) if s else 1.0
@@ -30,5 +30,5 @@ def features(n):
         out.append({"x": x, "y": y, "z": z, "s": v.get("s"), "hex": T["palette"][v["c"]], "m": L["m"], "sh": L["sh"], "surf": L["surf"], "blend": L.get("blend"),
                     "noise": nz.get((x, y, z)), "open": float(openness[x, y, z]), "up": float(max(0, Nrm[x, y, z, 1])), "sun": float(Nrm[x, y, z] @ SUN),
                     "n_exposed": len(ex), "edge": len(axes) >= 2, "corner": len(axes) >= 3, "boundary": sorted(others),
-                    "under_open": bool((1, -1) in ex), "top_open": bool((1, 1) in ex)})
+                    "under_open": bool((1, -1) in ex), "top_open": bool((1, 1) in ex), "own": L.get("own")})
     return T, out

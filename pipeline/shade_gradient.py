@@ -131,7 +131,7 @@ AUTO_TERRAIN = {"soil", "organic", "moss", "mushroom"}   # auto ladders: terrain
 AUTO_FLOOR = 0.75   # auto ladders: darkest step >= 0.75 x base L*
 AUTO_SKIP = PROTECT | {"window_dark", "window_lit", "glass", "glass_dark", ""}
 
-def auto_zones(d, log=print):
+def auto_zones(d, log=print, subject=None):
     """SME-15: any material without a curated ZONES entry (house siding, turtle shell, cathedral limestone ...) gets a
     data-driven ladder around its own base block: 2 shadow + 2 highlight steps of 6 L*, within 12 a*b* of the base, from the
     base's family first (no curated list; any family within 12 a*b*). Windows / doors / frames / glass stay protected."""
@@ -141,9 +141,16 @@ def auto_zones(d, log=print):
         if m in AUTO_SKIP or m in ZONES or "pane" in q["id"] or "glass" in q["id"]: continue
         if MM.BL.get(q["id"], {}).get("shape") == "full_block" and q["id"] != BACKING: c[m][q["id"]] += 1
     added = {}; ALL_FAMS = {b["family"] for b in MM.CAND}
+    strict = {}
+    if subject:   # parts list v2 materials: their ladder stays inside the lexicon families (a slate roof never gets wool)
+        try:
+            import auto_cfg
+            rec = auto_cfg.load(subject) or {}
+            strict = {m: set(rec["families"][m]) for m in rec.get("strict") or () if m in (rec.get("families") or {})}
+        except Exception: strict = {}
     for m, cnt in c.items():
         base = cnt.most_common(1)[0][0]; fam = MM.BL[base]["family"]
-        ZONES[m] = ("auto", 2, 2, 6.0, 12.0, ALL_FAMS); added[m] = base   # any family within 12 a*b* (same family preferred)
+        ZONES[m] = ("auto", 2, 2, 6.0, 12.0, (strict[m] | {fam}) if m in strict else ALL_FAMS); added[m] = base   # any family within 12 a*b* (same family preferred)
     CURATED.setdefault("auto", [])
     if added: log("auto zones", added)
     return added
@@ -164,7 +171,12 @@ def run(src, out, w_tex=0.5, w_geo=0.5, log=print, photo=None, eyebrows=None, mo
     # (a) texture: shaded sheet lightness per block (best-facing sample, no de-shade)
     ss = sheet_subject or src                     # whose ortho sheets to sample (a variant run samples its subject's sheets)
     tag = sheet_tag if sheet_tag is not None else json.load(open(f"art/final/meta/{ss}_views.json"))["chosen"]
-    if auto: auto_zones(d, log)
+    if auto: auto_zones(d, log, subject=sheet_subject or src)
+    OWN = set()   # stamp_v2 owned cells (alias labels "own"): one clean block each, no smoothing / dither / ladder shift
+    lp = f"art/final/meta/{src}_texture_labels.json"
+    if os.path.exists(lp):
+        try: OWN = {(v["x"], v["y"], v["z"]) for v in json.load(open(lp))["voxels"] if v.get("own")}
+        except Exception: OWN = set()
     g = ndimage.gaussian_filter(occ.astype(float), 1.0); nrm = -np.stack(np.gradient(g), -1); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True) + 1e-9
     Lsh = np.full(occ.shape, np.nan); best = np.full(occ.shape, -1.0)
     for r in CA.samples(ss, tag, occ, nrm):
@@ -214,8 +226,12 @@ def run(src, out, w_tex=0.5, w_geo=0.5, log=print, photo=None, eyebrows=None, mo
     Lph, front = (photo_front_L(occ, photo) if photo else (np.full(occ.shape, np.nan), np.zeros(occ.shape, bool)))
     if photo: report["photo"] = {k: v for k, v in photo.items()}; report["photo"]["front_blocks_sampled"] = int(front.sum())
     S = np.zeros(occ.shape)
+    OWNM = np.zeros(occ.shape, bool)
+    for c in OWN:
+        if 0 <= c[0] < W and 0 <= c[1] < H and 0 <= c[2] < D: OWNM[c] = True
     for m in ZONES:
         zm = (M == m) & surf
+        if OWN: zm &= ~OWNM
         if not zm.any(): continue
         tex = np.zeros(occ.shape); have = zm & ~np.isnan(Lsh)
         if have.any():
@@ -253,7 +269,7 @@ def run(src, out, w_tex=0.5, w_geo=0.5, log=print, photo=None, eyebrows=None, mo
         ladders[m] = {"base": base, "ladder_dark_to_light": lad, "L": [round(float(L_of(b)[0]), 1) for b in lad], "base_index": bi}
     for v in d["voxels"]:
         q = pal[v["b"]]; m = q.get("material"); x, y, z = v["x"], v["y"], v["z"]; bid, props = q["id"], q.get("props", {})
-        if m in ladders and m not in PROTECT and bid != BACKING and surf[x, y, z]:
+        if m in ladders and m not in PROTECT and bid != BACKING and surf[x, y, z] and (x, y, z) not in OWN:
             lad, bi = ladders[m]["ladder_dark_to_light"], ladders[m]["base_index"]; s = S[x, y, z]
             nsd, nhl = bi, len(lad) - 1 - bi
             t = dith(x, y, z)
@@ -274,7 +290,7 @@ def run(src, out, w_tex=0.5, w_geo=0.5, log=print, photo=None, eyebrows=None, mo
             else: band = "kept"
             stats[m][band] += 1; stats[m]["block:" + bid] += 1
         elif m in ladders:
-            stats[m]["interior" if not surf[x, y, z] else "kept"] += 1
+            stats[m]["interior" if not surf[x, y, z] else ("owned" if (x, y, z) in OWN else "kept")] += 1
         st = "minecraft:" + bid + ("[" + ",".join(f"{a}={b}" for a, b in sorted(props.items())) + "]" if props else "")
         sk = (st, m)                                                                             # same block, own material
         if sk not in states:
