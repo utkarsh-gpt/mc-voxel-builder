@@ -210,8 +210,8 @@ class Stamper:
         """world-cell write for procedural templates (v2: honours higher layers / protect, records layer + role)"""
         if not s.v1:
             L0 = s.cv.layer.get(p)
-            if L0 is not None and s.own.get(p) != part and (L0 > s.cur[0] or p in s.cv.protect): s.cv.log["conflicts"] += 1; return None
-            s.cv.layer[p] = s.cur[0]; s.cv.role[p] = role or s.cur[1]
+            if L0 is not None and s.cv.writer.get(p, s.own.get(p)) != part and (L0 > s.cur[0] or p in s.cv.protect): s.cv.log["conflicts"] += 1; return None
+            s.cv.layer[p] = s.cur[0]; s.cv.role[p] = role or s.cur[1]; s.cv.writer[p] = part
         s.occ[p] = True; s.own[p] = part
         if shape: s.shapes[p] = shape
         return p

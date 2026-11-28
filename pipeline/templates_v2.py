@@ -141,4 +141,167 @@ def opening_trim(S_, ctx, part=None):
             if r["written"]: n["openings"] += 1
     return {"n": n["sill"] + n["lintel"] + n["head"], "lod": "trim", **n}
 
-REGISTRY = {"roof_revolve": roof_revolve, "roof_skin": roof_skin, "opening_trim": opening_trim}
+# ------------------------------------------------------------------ shared: photo_box -> voxel rows / columns
+def _union_box(plist):
+    mb = [q["photo_box"] for q in plist if isinstance(q.get("photo_box"), (list, tuple)) and len(q["photo_box"]) == 4]
+    if not mb: return None
+    return min(b[0] for b in mb), min(b[1] for b in mb), max(b[2] for b in mb), max(b[3] for b in mb)
+
+def photo_rows(S_, plist, box):
+    """photo_box y-range -> voxel rows (y_lo, y_hi), against the union of all parts' boxes = the subject's height"""
+    U = _union_box(plist)
+    if not U or not box: return None
+    ys = np.nonzero(S_.occ.any(axis=(0, 2)))[0]
+    if not len(ys): return None
+    H0, H1 = int(ys.min()), int(ys.max()); span = max(1e-3, U[3] - U[1])
+    y = lambda f: H0 + (1.0 - (f - U[1]) / span) * (H1 - H0)
+    return int(round(y(box[3]))), int(round(y(box[1])))
+
+def photo_cols(S_, plist, box):
+    U = _union_box(plist)
+    if not U or not box: return None
+    xs = np.nonzero(S_.occ.any(axis=(1, 2)))[0]; W0, W1 = int(xs.min()), int(xs.max()); span = max(1e-3, U[2] - U[0])
+    x = lambda f: W0 + (f - U[0]) / span * (W1 - W0)
+    return int(round(x(box[0]))), int(round(x(box[2])))
+
+# ------------------------------------------------------------------ 17. window_grid (+ pod ring, + vertical strip)
+GRID_WORDS = ("ring", "continuous", "band", "ribbon", "grid", "curtain", "glazed", "glazing", "strip")
+
+def _ring_cells(m):
+    """boundary cells of a 2-D mask (a 4-neighbour is outside)"""
+    p = np.pad(m, 1)
+    inner = p[2:, 1:-1] & p[:-2, 1:-1] & p[1:-1, 2:] & p[1:-1, :-2]
+    return m & ~inner
+
+def window_grid(S_, ctx, part=None):
+    """glazed hosts the detector cannot box (a continuous ring, a ribbon, a strip, a curtain wall). Triggered by vtype
+    window_grid, or by an opening part (window / opening.rect) whose notes say ring / continuous / band / ribbon / grid / strip
+    and that no detected opening claimed. Branches:
+      pod ring (round host rows): band = k rows directly below the widest row of the parent's photo rows (k = the part's photo
+        rows, 2..6); per row the outer ring becomes air and the cell behind it glass (set back 1), every 3rd ring cell (by angle)
+        stays as a frame mullion.
+      strip (notes say strip / vertical, narrow photo box): a 1-2 wide vertical glass strip on the listed face, set back 1.
+      flat grid (vtype window_grid on a flat face): glass at n=-1 except mullion columns (every 3) and spandrel rows (every 4).
+    Every glass cell is registered as a template window (one feature per facing plane); the connectivity guard applies."""
+    plist = ctx["plist"]; byid = {q["id"]: q for q in plist}; claimed = {o["part"] for o in S_.stamped}
+    n = {"glass": 0, "bands": 0, "strips": 0, "grids": 0}
+    for p in plist:
+        txt = ((p.get("notes") or "") + " " + (p.get("where") or "") + " " + p["id"]).lower()
+        grid = p.get("vtype") == "window_grid" or p["type"] == "window_grid"
+        if not grid and not (p["type"] in ("opening.rect", "opening.lancet") and any(w in txt for w in GRID_WORDS)): continue
+        if p["id"] in claimed: continue
+        par = byid.get(p.get("parent")) or {}
+        prow = photo_rows(S_, plist, p.get("photo_box")); parrow = photo_rows(S_, plist, par.get("photo_box"))
+        if ("strip" in txt or "vertical" in txt) and prow:
+            n["glass"] += _strip(S_, p, plist, prow); n["strips"] += 1; continue
+        rows = parrow or prow
+        if rows and _round_rows(S_, rows):
+            g = _pod_ring(S_, p, rows, prow)
+            if g: n["glass"] += g; n["bands"] += 1; continue
+        if grid or rows:
+            n["glass"] += _flat_grid(S_, p, prow); n["grids"] += 1
+    return {"n": n["glass"], "lod": "grid", **n}
+
+def _round_rows(S_, rows):
+    """the widest slice inside the rows is round (fill / aspect test of roof.revolve)"""
+    from scipy import ndimage
+    best = None
+    for y in range(max(0, rows[0]), min(S_.occ.shape[1], rows[1] + 1)):
+        lab, k = ndimage.label(S_.occ[:, y, :])
+        if not k: continue
+        c = np.bincount(lab.ravel()); c[0] = 0; i = int(np.argmax(c))
+        if best is None or c[i] > best[0]: best = (c[i], lab == i)
+    return best is not None and _roundish(best[1]) is not None
+
+def _pod_ring(S_, p, rows, prow):
+    from scipy import ndimage
+    occ = S_.occ; lo, hi = max(1, rows[0]), min(occ.shape[1] - 2, rows[1])
+    if hi <= lo: return 0
+    areas = []
+    for y in range(lo, hi + 1):
+        lab, k = ndimage.label(occ[:, y, :])
+        areas.append(max(np.bincount(lab.ravel())[1:]) if k else 0)
+    amax = max(areas); run = [lo + i for i, a in enumerate(areas) if a >= 0.9 * amax]
+    top = run[-1]; i = len(run) - 1
+    while i > 0 and run[i - 1] == run[i] - 1: i -= 1
+    bot = run[i]                                                       # the contiguous widest run ending at the top-most widest row
+    k = int(np.clip((prow[1] - prow[0] + 1) if prow else 3, 2, 6))
+    if top - bot >= 2: band = list(range(max(bot, top - k), top))       # under the rim (the run's top row stays)
+    else: band = [y for y in range(bot - k, bot) if y >= 1]            # a thin rim: the k rows directly below it
+    st = STC.Stamp("volume", p["id"], STC.L_OPEN, type="window_grid", lod="pod")
+    for y in band:
+        lab, kk = ndimage.label(occ[:, y, :])
+        if not kk: continue
+        big = 1 + int(np.argmax(np.bincount(lab.ravel())[1:])); m = lab == big
+        xs, zs = np.nonzero(m)
+        if len(xs) < 9: continue
+        cx, cz = xs.mean() + 0.5, zs.mean() + 0.5
+        ring = _ring_cells(m); inner = _ring_cells(m & ~ring)
+        rc = list(zip(*np.nonzero(ring))); ang = sorted(rc, key=lambda q: np.arctan2(q[1] + 0.5 - cz, q[0] + 0.5 - cx))
+        for i, (x, z) in enumerate(ang):
+            st.cells[(int(x), y, int(z))] = STC.solid(role="frame") if (i % 3 == 0 and len(ang) >= 12) else STC.air()
+        for x, z in zip(*np.nonzero(inner)): st.cells[(int(x), y, int(z))] = STC.solid(role="glass")
+    if not st.cells: return 0
+    r = STC.apply(S_, st)
+    if r["rolled_back"]: return 0
+    g = [c for c in r["glass"] if any(not S_.occ[c[0] + dx, c[1], c[2] + dz] for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                                      if 0 <= c[0] + dx < S_.W and 0 <= c[2] + dz < S_.D)]
+    STC.register_glass_by_face(S_, g, p["id"], (p.get("material") or {}).get("hex"), template="window_grid", lod="pod")
+    return len(g)
+
+def _strip(S_, p, plist, prow):
+    cols = photo_cols(S_, plist, p.get("photo_box"))
+    face = (p.get("faces") or ["front"])[0]
+    if face not in S_.faces or not cols: return 0
+    F = S_.faces[face]; S = F.surf()
+    xs = range(cols[0], cols[1] + 1)
+    a_of = (lambda x: x) if face == "front" else ((lambda x: F.A - 1 - x) if face == "back" else None)
+    if a_of is None: return 0
+    acols = sorted({a_of(x) for x in xs if 0 <= a_of(x) < F.A})
+    if len(acols) > 2: c = acols[len(acols) // 2]; acols = [c - 1, c] if len(acols) >= 4 else [c]
+    st = STC.Stamp("face", p["id"], STC.L_OPEN, face=face, a0=0, b0=0, ref=0, type="window_grid", lod="strip")
+    cells = []
+    for a in acols:
+        for b in range(max(1, prow[0]), min(F.B - 1, prow[1]) + 1):
+            r = int(S[a, b])
+            if r < 2 or not F.V[a, b, r - 1]: continue
+            cells.append((a, b, r))
+    if not cells: return 0
+    st.ref = {}   # per-cell planes: write world cells through a volume stamp instead
+    vs = STC.Stamp("volume", p["id"], STC.L_OPEN, type="window_grid", lod="strip")
+    for a, b, r in cells:
+        vs.cells[tuple(int(c) for c in F.xyz(a, b, r))] = STC.air()
+        vs.cells[tuple(int(c) for c in F.xyz(a, b, r - 1))] = STC.solid(role="glass")
+    res = STC.apply(S_, vs)
+    if res["rolled_back"]: return 0
+    STC.register_glass_by_face(S_, res["glass"], p["id"], (p.get("material") or {}).get("hex"), template="window_grid", lod="strip")
+    return len(res["glass"])
+
+def _flat_grid(S_, p, prow, bay=3, storey=4):
+    total = 0
+    for face in [f for f in (p.get("faces") or ["front"]) if f in S_.faces]:
+        F = S_.faces[face]; S = F.surf()
+        ys = np.nonzero((S >= 0).any(0))[0]
+        if not len(ys): continue
+        b0, b1 = (max(1, prow[0]), prow[1]) if prow else (int(ys.min()) + 2, int(ys.max()) - 2)
+        ref = int(np.median(S[S >= 0]))
+        cols = [a for a in range(F.A) if (S[a, b0:b1 + 1] == ref).mean() > 0.8] if b1 > b0 else []
+        if len(cols) < 4: continue
+        a_lo, a_hi = cols[0] + 1, cols[-1] - 1                        # corner columns stay solid
+        vs = STC.Stamp("volume", p["id"], STC.L_OPEN, type="window_grid", lod="grid")
+        for a in range(a_lo, a_hi + 1):
+            if a not in cols: continue
+            for b in range(b0, b1 + 1):
+                if S[a, b] != ref or ref < 2: continue
+                q0 = tuple(int(c) for c in F.xyz(a, b, ref)); q1 = tuple(int(c) for c in F.xyz(a, b, ref - 1))
+                if (a - a_lo) % bay == 0: vs.cells[q0] = STC.keep(role="frame")
+                elif (b - b0) % storey == 0: vs.cells[q0] = STC.keep(role="shadow")
+                else: vs.cells[q0] = STC.air(); vs.cells[q1] = STC.solid(role="glass")
+        res = STC.apply(S_, vs)
+        if res["rolled_back"]: continue
+        STC.register_glass_by_face(S_, res["glass"], p["id"], (p.get("material") or {}).get("hex"), template="window_grid", lod="grid")
+        total += len(res["glass"])
+    return total
+
+# run order: openings-derived (layer 30/40) first, then the soft massing refits (they skip owned / shaped cells)
+REGISTRY = {"window_grid": window_grid, "opening_trim": opening_trim, "roof_revolve": roof_revolve, "roof_skin": roof_skin}

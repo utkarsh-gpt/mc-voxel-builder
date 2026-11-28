@@ -41,3 +41,27 @@ def test_opening_trim_sill_and_head_stairs():
     cx = (f["rect"]["u"][0] + f["rect"]["u"][1]) / 2.0
     for (x, y, z), s in heads: assert s["facing"] == ("east" if x > cx else "west")   # away from the axis
     assert not set(map(tuple, f["glass_cells"])) & set(sills)
+
+def test_window_grid_pod_ring_glass_is_registered_and_set_back():
+    occ = TG.pod_tower(48); feats, P = TG.CASES["window_grid"][1](occ, 48)
+    P["parts"].pop("grid")
+    occ2, c, shapes, own, feats2, roles = _stamp(occ, P, feats)
+    wins = [f for f in feats2 if f.get("template") == "window_grid"]
+    glass = {tuple(g) for f in wins for g in f["glass_cells"]}
+    assert len(glass) >= 40
+    from scipy import ndimage
+    lab, k = ndimage.label(occ2); assert k == 1                    # nothing detached
+    for (x, y, z) in glass:                                        # every pane looks out through an air cell (the removed ring)
+        assert occ2[x, y, z] and any(not occ2[x + dx, y, z + dz] for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    for f in wins:
+        r = f["rect"]
+        for x, y, z in f["glass_cells"]:
+            u, pl = (x, z) if r["axis"] == "z" else (z, x)
+            assert r["u"][0] <= u <= r["u"][1] and r["y"][0] <= y <= r["y"][1] and abs(pl - r["plane"]) <= 3
+
+def test_window_grid_flat_curtain_wall():
+    occ = TG.flat_box(24)
+    P = {"parts": {"cw": {"kind": "feature", "type": "window_grid", "count": 1, "face": ["front"], "notes": "curtain wall", "built_as": ["set_back"]}}}
+    occ2, c, shapes, own, feats2, roles = _stamp(occ, P)
+    glass = [g for f in feats2 if f.get("template") == "window_grid" for g in f["glass_cells"]]
+    assert len(glass) > 50 and any(r == "frame" for r in roles.values())

@@ -87,7 +87,7 @@ def shape_dict(cell, face=None, mirror=False):
 class Canvas:
     """layers / protect / stamp roles / journal on top of a Stamper's occ, own and shapes"""
     def __init__(s, S_):
-        s.S = S_; s.layer = {}; s.protect = set(); s.role = {}; s.log = {"conflicts": 0, "rollbacks": 0, "guarded": 0, "backing": 0}
+        s.S = S_; s.layer = {}; s.protect = set(); s.role = {}; s.writer = {}; s.log = {"conflicts": 0, "rollbacks": 0, "guarded": 0, "backing": 0}
     def detached(s):
         occ = s.S.occ
         lab, k = ndimage.label(occ)
@@ -124,11 +124,11 @@ def apply(S_, st, guard=None):
     before = cv.detached() if need_guard else 0
     journal = []
     def write(p, cell, owner):
-        prev = (bool(occ[p]), S_.own.get(p), S_.shapes.get(p), cv.role.get(p), cv.layer.get(p))
-        L0 = cv.layer.get(p)
-        if L0 is not None and S_.own.get(p) != owner:
-            if L0 > st.layer or (L0 == st.layer) or (p in cv.protect and L0 >= st.layer): cv.log["conflicts"] += 1; return False
-        if p in cv.protect and (L0 is None or L0 >= st.layer) and S_.own.get(p) != owner: cv.log["conflicts"] += 1; return False
+        prev = (bool(occ[p]), S_.own.get(p), S_.shapes.get(p), cv.role.get(p), cv.layer.get(p), cv.writer.get(p))
+        L0 = cv.layer.get(p); w0 = cv.writer.get(p, S_.own.get(p))
+        if L0 is not None and w0 != owner:
+            if L0 >= st.layer: cv.log["conflicts"] += 1; return False
+        if p in cv.protect and (L0 is None or L0 >= st.layer) and w0 != owner: cv.log["conflicts"] += 1; return False
         journal.append((p, prev))
         if cell.op == "air":
             occ[p] = False; S_.own.pop(p, None); S_.shapes.pop(p, None); cv.role.pop(p, None)
@@ -139,7 +139,7 @@ def apply(S_, st, guard=None):
             if sd: S_.shapes[p] = sd
             else: S_.shapes.pop(p, None)
             cv.role[p] = cell.role
-        cv.layer[p] = st.layer
+        cv.layer[p] = st.layer; cv.writer[p] = owner
         if cell.protect: cv.protect.add(p)
         return True
     for key, p, cell in plan:
@@ -164,7 +164,8 @@ def apply(S_, st, guard=None):
     if need_guard:
         cv.log["guarded"] += 1
         if cv.detached() - before > GUARD_MAX:
-            for p, (o, ow, sh, ro, la) in reversed(journal):
+            for p, (o, ow, sh, ro, la, wr) in reversed(journal):
+                (cv.writer.__setitem__(p, wr) if wr is not None else cv.writer.pop(p, None))
                 occ[p] = o
                 (S_.own.__setitem__(p, ow) if ow is not None else S_.own.pop(p, None))
                 (S_.shapes.__setitem__(p, sh) if sh is not None else S_.shapes.pop(p, None))
