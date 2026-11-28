@@ -78,3 +78,59 @@ Deviations from the Opus verdicts found in validation:
 - Q2/Q8: the planar / per-column tests read only the stencil's own columns (a buttress beside a window is not curvature), and
   `size_row` only grows a window over straight wall (no aisle step inside the box); two detections snapped to one bay are deduplicated.
 - Bilateral flank completion doubles the part count (Haiku counts what one flank shows).
+
+## Round 3: Haiku scale estimate, gable and balcony templates (see stamping-v2-opus-review-r3.md)
+### Scale (`shape_fit.load_scale`, 1 block = 1 m at bpm 1)
+The parts list (step 1) now also returns `size_estimate {height_m, width_m, depth_m?, cues, confidence}` read from scale
+cues (doors 2-2.5 m, storeys 3-4 m, people 1.7 m, cars 4.5 m; the known size for a famous landmark). `parts_list.size_estimate`
+checks it (0.5-2000 m, confidence clamped, default 0.3). The scale is chosen in this order:
+1. `art/final/meta/NAME_scale.json {"length_m"}` (the frontend's length_m arrives here) -> `explicit`. Only the hard
+   ceiling clamps it (`explicit+hard_ceiling`).
+2. Haiku estimate with confidence >= 0.4. Height is preferred (s_h = h/V). If width is also given and s_w = w/X (X = front
+   width = mesh x) differs from s_h by more than 1.5x, the one nearer the default rule wins (`+conflict`). Width alone is
+   used only when V < 0.6 X.
+3. The default rule (`default_40w` / `cap_64h` / `floor_24h`). An estimate under 0.4 confidence falls here (`+haiku_low_conf`).
+Then, for branches 2 and 3:
+- **Minimum-feature floor.** The thinnest constant-width shaft must be >= `SCALE_MIN_FEATURE` (2) blocks wide.
+  - Candidates are type tower, or a mass named or described as a minaret, turret, shaft, tower or belfry.
+  - Spires, masts, antennas, needles, chimneys, finials and columns are excluded.
+  - f = photo_box width / front photo span, clamped >= 0.04; boxes under 0.02 wide are ignored.
+  - The floor raises the scale by at most 2x (`+min_feature` / `+min_feature_capped`).
+- **Memory ceiling.** `SCALE_MAX_H` 128, `SCALE_MAX_FOOT` 128 and `SCALE_MAX_CELLS` 1.5e6 (bounding-box blocks), all
+  env-configurable and in blocks (bpm-aware) -> `+ceiling`. The hard ceiling (explicit) is `SCALE_HARD` 1.5x the soft
+  one, and its cell term never passes `SHAPE_SUBVOXEL_BUDGET/8`.
+The record (`branch`, `size_estimate`, `haiku_scales`, `thinnest_part` with blocks before/after, `ceiling`) is written to
+`art/NAME_shapefit.json` and copied into the combined report as `scale`.
+
+Shape-stage memory: the bloxy-backend memfix is ported. The sub-voxel R is adaptive (8 -> 4 -> 2 until W*H*D*R^3 <=
+`SHAPE_SUBVOXEL_BUDGET`, 4e7), `drop_small_components` is chunked, and regularise uses int32/float32 band arrays.
+cathedral_l96 at 96 m: peak RSS 5669 -> 959 MB. Subjects under the budget keep R=8, so their output is unchanged.
+
+### Templates
+A template is a code stencil or procedure keyed by the part's `type`. It is sized from the voxel model and positioned by
+the part's `level` / `faces` / `photo_box` / `parent`, and its cells are owned by the part, so they take the part's material
+colour. Nothing is per subject.
+- **gable** (`Stamper.gable`):
+  - Finds the widest flat wall-top run (+-1) inside the part's (or parent's) photo x-range whose top lies within 2 of the
+    face's wall plane, and needs w >= 5.
+  - Builds a 45 deg stepped (or stairs-sloped) triangle, height <= 0.6 w, extruded back through the mass depth (cap w).
+  - The top cells are the coping (`coping` part material when given).
+  - Faces: at most one opposite pair. With no face given, the short sides; mirrored only when bilateral.
+  - Skipped when >30% of the triangle is already mesh, or when the wall top in range already rises to an apex >= 3 above
+    both ends (`mesh_has_gable`).
+- **balcony** (`Stamper.balcony`):
+  - The shaft is a slice component <= 35% of the footprint, or any component when the subject is tall (V >= 2 x footprint)
+    or the parent is a tower. Several shafts are resolved by photo x.
+  - If a row in the band is already a pod (>= 1.5x the median slice), only a railing goes on the pod top.
+  - Otherwise a ring at the narrowest row near the level, needing the shaft >= 3 rows above and 2 rows of headroom. The
+    ring is full 3x3 dilation, r=2 when the shaft is >= 3 across: top-slab walkway, wall-post railing at y+1, and
+    upside-down corbel stairs at y-1.
+  - Works on round or polygonal sections. `count` = shafts when that many exist, else tiers. `faces` limit the ring to
+    half-planes.
+Report keys: `outline:<id>` (gables), `proud:<id>` (balconies), `proud_log:<id>:<reason>`, `not_built:<id>:<type>`.
+
+### Round-3 deviations
+- cathedral_l96 runs at its explicit 96 m. `meta/cathedral_l96_scale.json` restores the frontend length of the original
+  L96 test; Haiku's estimate (conf 0.3) would have fallen to the default rule.
+- Offline reruns must not set `V2_NO_LLM=1` when the geometry is unchanged. The feature-detect Haiku calls then hit the
+  cache for $0, while `--no-llm` switches to the image-only detector and loses windows (CN pod glazing 58 -> 1 glass).

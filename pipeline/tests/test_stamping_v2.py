@@ -254,3 +254,80 @@ def test_bilateral_side_features_get_both_flanks():
     P = {"symmetry": "near", "parts": {"nave": {"kind": "mass"}, "win": {"kind": "feature", "parent": "nave", "face": "right", "built_as": ["set_back"], "notes": "pointed window"}}}
     q = {p["id"]: p for p in PL.iter_parts(P)}
     assert q["win"]["faces"] == ["right", "left"] and q["win"]["count"] == 2
+
+
+def _scale_env(tmp_path, monkeypatch, parts):
+    import json, os
+    (tmp_path / "art/final/meta").mkdir(parents=True)
+    if parts is not None: (tmp_path / "art/final/meta/s_parts.json").write_text(json.dumps(parts))
+    monkeypatch.chdir(tmp_path)
+
+
+def test_load_scale_haiku_height_then_ceiling(tmp_path, monkeypatch):
+    import shape_fit as SF
+    _scale_env(tmp_path, monkeypatch, {"size_estimate": {"height_m": 60, "width_m": 30, "confidence": 0.8}, "parts": {}})
+    sc, s = SF.load_scale("s", (1.0, 2.0, 1.0))
+    assert sc["branch"] == "haiku_height+conflict" or sc["branch"].startswith("haiku_height")
+    _scale_env(tmp_path / "b", monkeypatch, {"size_estimate": {"height_m": 553, "confidence": 0.8}, "parts": {}})
+    sc, s = SF.load_scale("s", (1.0, 10.0, 1.0))
+    assert sc["branch"].endswith("+ceiling") and abs(s * 10.0 - SF.SCALE_MAX_H) < 1e-6
+
+
+def test_load_scale_min_feature_floor(tmp_path, monkeypatch):
+    import shape_fit as SF
+    parts = {"size_estimate": {"height_m": 10, "confidence": 0.8}, "parts": {
+        "body": {"kind": "mass", "type": "wall", "photo_box": [0.0, 0.5, 1.0, 1.0]},
+        "minaret": {"kind": "mass", "type": "tower", "photo_box": [0.9, 0.0, 1.0, 0.6]},
+        "antenna": {"kind": "feature", "type": "spire", "photo_box": [0.5, 0.0, 0.505, 0.4]}}}
+    _scale_env(tmp_path, monkeypatch, parts)
+    sc, s = SF.load_scale("s", (10.0, 10.0, 10.0))
+    assert "min_feature" in sc["branch"] and sc["thinnest_part"]["blocks_after"] >= 2 - 1e-6
+
+
+def test_explicit_scale_wins(tmp_path, monkeypatch):
+    import json, shape_fit as SF
+    _scale_env(tmp_path, monkeypatch, {"size_estimate": {"height_m": 999}, "parts": {}})
+    (tmp_path / "art/final/meta/s_scale.json").write_text(json.dumps({"length_m": 30}))
+    sc, s = SF.load_scale("s", (2.0, 1.0, 1.0))
+    assert sc["branch"] == "explicit" and abs(s - 15) < 1e-6
+
+
+def test_balcony_rings_a_round_shaft():
+    import numpy as np, stamp_v2 as SV
+    occ = np.zeros((21, 40, 21), bool)
+    X, Z = np.meshgrid(np.arange(21), np.arange(21), indexing="ij")
+    disc = (X - 10) ** 2 + (Z - 10) ** 2 <= 9
+    for y in range(40): occ[:, y, :] |= disc
+    occ[:, 0, :] = True   # a base plate so the shaft is under 35% of the footprint
+    S_ = SV.Stamper(occ); S_.S0 = {}
+    n, why = S_.balcony("bal", (0.45, 1.0), ["front", "right", "back", "left"])
+    assert n == 1 and why == "ok"
+    ring = [p for p, k in S_.own.items() if k == "bal" and S_.shapes.get(p, {}).get("type") == "slab"]
+    rail = [p for p, k in S_.own.items() if k == "bal" and S_.shapes.get(p, {}).get("type") == "wall"]
+    assert len(ring) >= 12 and len(rail) >= 8 and len({p[1] for p in ring}) == 1
+
+
+def test_gable_on_flat_wall_top():
+    import numpy as np, stamp_v2 as SV
+    occ = np.zeros((20, 20, 12), bool); occ[2:17, 0:10, 3:9] = True
+    S_ = SV.Stamper(occ); S_.S0 = {}
+    r = S_.gable(S_.faces["front"], "wall", check_id="gable")
+    assert r == "ok"
+    added = [p for p, k in S_.own.items() if k == "wall"]
+    assert max(p[1] for p in added) >= 15        # apex ~ half the 15-wide wall above the top (y=9)
+
+
+def test_gable_skipped_when_mesh_already_peaked():
+    import numpy as np, stamp_v2 as SV
+    occ = np.zeros((20, 24, 12), bool); occ[2:17, 0:10, 3:9] = True
+    for x in range(2, 17):                                   # an existing stepped gable on the wall top
+        occ[x, 10:10 + min(x - 2, 16 - x), 3:9] = True
+    S_ = SV.Stamper(occ); S_.S0 = {}
+    assert S_.gable(S_.faces["front"], "wall", check_id="gable") == "mesh_has_gable" and not S_.own
+
+
+def test_low_confidence_estimate_falls_back_to_default(tmp_path, monkeypatch):
+    import shape_fit as SF
+    _scale_env(tmp_path, monkeypatch, {"size_estimate": {"height_m": 300, "confidence": 0.2}, "parts": {}})
+    sc, s = SF.load_scale("s", (1.0, 1.0, 1.0))
+    assert "haiku_low_conf" in sc["branch"] and s * 1.0 <= 64
