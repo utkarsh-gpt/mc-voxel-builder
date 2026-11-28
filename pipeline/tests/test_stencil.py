@@ -143,3 +143,8 @@ def test_bridge_mast_gaps():
     o[0, 30:33, 0] = True                                                                                       # off to the side: kept as is
     out, n = RC.bridge_mast_gaps(o)
     assert n == 5 and out[4, 25:30, 4].all() and not out[0, 0:30, 0].any()
+
+def test_bridge_skips_flat_pieces():
+    import numpy as np, run_combined as RC
+    o = np.zeros((9, 30, 9), bool); o[2:7, 0:20, 2:7] = True; o[3:6, 23, 3:5] = True   # a flat 3x2 slab 3 rows above: not a mast
+    assert RC.bridge_mast_gaps(o)[1] == 0

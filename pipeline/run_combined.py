@@ -201,6 +201,7 @@ def bridge_mast_gaps(occ, max_gap=8, max_frac=0.05):
     for c in range(1, k + 1):
         if c == main or sz[c] > max_frac * sz[main]: continue
         xs, ys, zs = np.nonzero(lab == c); y0 = ys.min(); best = None
+        if ys.max() - y0 + 1 < 3 or xs.max() - xs.min() > 2 or zs.max() - zs.min() > 2: continue   # mast-like only: >= 3 tall, <= 3x3
         for x, z in {(int(a), int(b)) for a, b, yy in zip(xs, zs, ys) if yy == y0}:
             for dx, dz in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
                 xx, zz = x + dx, z + dz

@@ -589,7 +589,8 @@ def drop_orphans(S_, occ_in, max_cells=8):
     sz = np.bincount(lab.ravel()); sz[0] = 0; n = 0
     for c in np.nonzero((sz > 0) & (sz <= max_cells))[0]:
         cells = np.argwhere(lab == c)
-        if all(lab0[tuple(q)] == main0 for q in cells):
+        thin = lambda q: (S_.shapes.get(q) or {}).get("type") in ("rod", "wall", "fence", "chain", "bars", "cross")
+        if all(lab0[tuple(q)] == main0 and not thin(tuple(q)) for q in cells):   # never a finial rod / cross tip
             for q in map(tuple, cells): S_.occ[q] = False; S_.own.pop(q, None); S_.shapes.pop(q, None); n += 1
     return n
 
