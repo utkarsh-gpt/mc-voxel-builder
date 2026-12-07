@@ -1,0 +1,442 @@
+{
+ "castle": {
+  "dims": [
+   38,
+   31,
+   40
+  ],
+  "frame": 0.785,
+  "thin_own": 0.62,
+  "match_own": 0.908,
+  "thin_orig": 0.494,
+  "match_orig": 0.767,
+  "iou": 0.644,
+  "ghost": 23.3,
+  "clean": 0.61,
+  "blocks": 14278,
+  "model": "/workspace/bloxy-meshfree-exp/v15/results/p15off_castle__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.981
+   ],
+   [
+    "+ see-through hole carve",
+    0.981
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.981
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.822
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.62
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.835
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.683
+   ],
+   [
+    "thin add-back + thin fill",
+    0.748
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.62
+   ]
+  ]
+ },
+ "tavern": {
+  "dims": [
+   40,
+   37,
+   33
+  ],
+  "frame": 0.968,
+  "thin_own": 0.968,
+  "match_own": 0.987,
+  "thin_orig": 0.371,
+  "match_orig": 0.838,
+  "iou": 0.592,
+  "ghost": 0.0,
+  "clean": 0.02,
+  "blocks": 10696,
+  "model": "/workspace/bloxy-meshfree-exp/v15/results/p15off_tavern__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.896
+   ],
+   [
+    "+ see-through hole carve",
+    0.896
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.896
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.907
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.968
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.907
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.907
+   ],
+   [
+    "thin add-back + thin fill",
+    0.968
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.968
+   ]
+  ]
+ },
+ "fox": {
+  "dims": [
+   20,
+   32,
+   32
+  ],
+  "frame": 0.931,
+  "thin_own": 0.931,
+  "match_own": 0.943,
+  "thin_orig": 0.62,
+  "match_orig": 0.773,
+  "iou": 0.415,
+  "ghost": 7.2,
+  "clean": 2.49,
+  "blocks": 3671,
+  "model": "/workspace/bloxy-meshfree-exp/v15/results/p15off_fox__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.969
+   ],
+   [
+    "+ see-through hole carve",
+    0.969
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.969
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.839
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.927
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.666
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.777
+   ],
+   [
+    "thin add-back + thin fill",
+    0.931
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.931
+   ]
+  ]
+ },
+ "bus": {
+  "dims": [
+   14,
+   21,
+   40
+  ],
+  "frame": 0.823,
+  "thin_own": 0.823,
+  "match_own": 0.976,
+  "thin_orig": 0.699,
+  "match_orig": 0.941,
+  "iou": 0.539,
+  "ghost": 0.5,
+  "clean": 0.07,
+  "blocks": 4865,
+  "model": "/workspace/bloxy-meshfree-exp/v15/results/p15off_bus__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.807
+   ],
+   [
+    "+ see-through hole carve",
+    0.807
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.807
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.824
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.823
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.824
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.824
+   ],
+   [
+    "thin add-back + thin fill",
+    0.823
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.823
+   ]
+  ]
+ },
+ "pagoda": {
+  "dims": [
+   37,
+   64,
+   36
+  ],
+  "frame": 0.857,
+  "thin_own": 0.885,
+  "match_own": 0.944,
+  "thin_orig": 0.815,
+  "match_orig": 0.917,
+  "iou": 0.629,
+  "ghost": 2.0,
+  "clean": 5.0,
+  "blocks": 18968,
+  "model": "/workspace/bloxy-meshfree-exp/v15/results/p15off_pagoda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.955
+   ],
+   [
+    "+ see-through hole carve",
+    0.955
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.955
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.808
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.864
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.808
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.808
+   ],
+   [
+    "thin add-back + thin fill",
+    0.864
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.885
+   ]
+  ]
+ },
+ "santorini_chapel": {
+  "dims": [
+   34,
+   30,
+   40
+  ],
+  "frame": 0.801,
+  "thin_own": 0.773,
+  "match_own": 0.857,
+  "thin_orig": 0.844,
+  "match_orig": 0.722,
+  "iou": 0.468,
+  "ghost": 2.5,
+  "clean": -0.23,
+  "blocks": 8607,
+  "model": "/workspace/bloxy-meshfree-exp/v15/results/p15off_santorini_chapel__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.899
+   ],
+   [
+    "+ see-through hole carve",
+    0.899
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.899
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.819
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.773
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.819
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.819
+   ],
+   [
+    "thin add-back + thin fill",
+    0.773
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.773
+   ]
+  ]
+ },
+ "onion_church": {
+  "dims": [
+   40,
+   35,
+   33
+  ],
+  "frame": 0.812,
+  "thin_own": 0.812,
+  "match_own": 0.963,
+  "thin_orig": 0.551,
+  "match_orig": 0.851,
+  "iou": 0.493,
+  "ghost": 7.4,
+  "clean": -1.34,
+  "blocks": 11742,
+  "model": "/workspace/bloxy-meshfree-exp/v15/results/p15off_onion_church__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.731
+   ],
+   [
+    "+ see-through hole carve",
+    0.731
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.731
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.746
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.82
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.746
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.746
+   ],
+   [
+    "thin add-back + thin fill",
+    0.82
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.812
+   ]
+  ]
+ },
+ "panda": {
+  "dims": [
+   30,
+   42,
+   32
+  ],
+  "frame": 0.746,
+  "thin_own": 0.746,
+  "match_own": 0.954,
+  "thin_orig": 0.486,
+  "match_orig": 0.909,
+  "iou": 0.595,
+  "ghost": 0.0,
+  "clean": 1.8,
+  "blocks": 9053,
+  "model": "/workspace/bloxy-meshfree-exp/v15/results/p15off_panda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.653
+   ],
+   [
+    "+ see-through hole carve",
+    0.653
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.653
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.457
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.805
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.479
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.645
+   ],
+   [
+    "thin add-back + thin fill",
+    0.805
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.746
+   ]
+  ]
+ }
+}

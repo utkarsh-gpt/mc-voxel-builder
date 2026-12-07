@@ -1,0 +1,144 @@
+{
+ "pagoda": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/pagoda/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v13/views/o1_pagoda/right.png",
+   "top": "/workspace/bloxy-meshfree-exp/v13/views/o5_pagoda/top.png"
+  },
+  "a": 0.576171875,
+  "rho": 1.0469401097830773,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.712,
+   "rho": 1.047,
+   "sources_in_cluster": [
+    "o1_pagoda",
+    "o5_pagoda"
+   ],
+   "n_sources": 2,
+   "cluster_score": 2.39,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_pagoda.right": 1.0,
+    "o1_pagoda.right": 1.09,
+    "o5_pagoda.top": "1.05/0.95"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o1_pagoda.right (width-anch, rho 1.09, w 0.99)",
+   "top": "o5_pagoda.top (rho 1.05)",
+   "back": "none agrees (>=0.85)"
+  }
+ },
+ "santorini_chapel": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/santorini_chapel/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v13/views/o1_santorini_chapel/right.png",
+   "top": "/workspace/bloxy-meshfree-exp/v13/views/o5_santorini_chapel/top.png"
+  },
+  "a": 1.141304347826087,
+  "rho": 0.9950921120437635,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.979,
+   "rho": 0.995,
+   "sources_in_cluster": [
+    "o1_santorini_chapel",
+    "o5_santorini_chapel"
+   ],
+   "n_sources": 2,
+   "cluster_score": 1.31,
+   "runner_up": {
+    "rho": 1.39,
+    "score": 0.66,
+    "sources": [
+     "o5_santorini_chapel"
+    ]
+   },
+   "confidence": 1.99,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_santorini_chapel.right": 1.39,
+    "o1_santorini_chapel.right": 0.99,
+    "o5_santorini_chapel.top": "1.00/1.00"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o1_santorini_chapel.right (width-anch, rho 0.99, w 0.91)",
+   "top": "o5_santorini_chapel.top (rho 1.00)",
+   "back": "none agrees (>=0.85)"
+  }
+ },
+ "onion_church": {
+  "views": {
+   "front": "/workspace/fd-work/onion-church/job/ortho/onion_church_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v13/views/o1_onion_church/right.png",
+   "top": "/workspace/bloxy-meshfree-exp/v13/views/onion_church/top_rot_o5_onion_church.png",
+   "back": "/workspace/bloxy-meshfree-exp/v13/views/o5_onion_church/back.png"
+  },
+  "a": 1.138671875,
+  "rho": 1.0737934077786937,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 1.0,
+   "rho": 1.074,
+   "sources_in_cluster": [
+    "o1_onion_church",
+    "o5_onion_church"
+   ],
+   "n_sources": 2,
+   "cluster_score": 2.07,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_onion_church.right": 1.03,
+    "o1_onion_church.right": 1.04,
+    "o5_onion_church.top": "0.86/1.17"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o1_onion_church.right (width-anch, rho 1.04, w 0.95)",
+   "top": "o5_onion_church.top rotated (rho 1.17)",
+   "back": "o5_onion_church (IoU vs mirrored user front 0.92)"
+  }
+ },
+ "panda": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/panda_s/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v13/views/o5_panda/right.png",
+   "left": "/workspace/bloxy-meshfree-exp/v13/views/panda/left_mirrored.png",
+   "top": "/workspace/bloxy-meshfree-exp/v13/views/o5_panda/top.png",
+   "back": "/workspace/bloxy-meshfree-exp/v13/views/o5_panda/back.png"
+  },
+  "a": 0.724609375,
+  "rho": 1.0382973338140784,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.927,
+   "rho": 1.038,
+   "sources_in_cluster": [
+    "o1_panda",
+    "o5_panda"
+   ],
+   "n_sources": 2,
+   "cluster_score": 2.38,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_panda.right": 1.05,
+    "o1_panda.right": 1.01,
+    "o5_panda.top": "1.05/0.95"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_panda.right (width-anch, rho 1.05, w 0.99)",
+   "left": "o1_panda.right (IoU 0.91)",
+   "top": "o5_panda.top (rho 1.05)",
+   "back": "o5_panda (IoU vs mirrored user front 0.92)"
+  }
+ }
+}

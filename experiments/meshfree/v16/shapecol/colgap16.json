@@ -1,0 +1,26 @@
+{
+ "fox": {
+  "v8": {
+   "dE_between": 5.0,
+   "L_v8col": 58.8,
+   "L_p14col": 60.7
+  },
+  "P14": {
+   "dE_between": 3.2,
+   "L_v8col": 60.8,
+   "L_p14col": 61.2
+  }
+ },
+ "tavern": {
+  "v8": {
+   "dE_between": 21.2,
+   "L_v8col": 60.1,
+   "L_p14col": 54.9
+  },
+  "P14": {
+   "dE_between": 21.7,
+   "L_v8col": 60.5,
+   "L_p14col": 54.2
+  }
+ }
+}

@@ -1,0 +1,793 @@
+[
+ {
+  "subject": "castle",
+  "variant": "P12",
+  "input": "P12_castle",
+  "views_used": "front,right,left,top",
+  "rho": 0.992,
+  "sel": {
+   "low_trust": true,
+   "front_flat12": 0.308,
+   "rho": 0.992,
+   "sources_in_cluster": [
+    "o1_castle",
+    "o4_castle",
+    "o4r_castle",
+    "o5_castle"
+   ],
+   "n_sources": 4,
+   "cluster_score": 4.4,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_castle.right": 0.97,
+    "o4_castle.right": 1.05,
+    "o4_castle.left": 1.05,
+    "o4r_castle.right": 1.05,
+    "o5_castle.top": "1.02/0.98",
+    "o4_castle.top": "1.02/0.98",
+    "o4r_castle.top": "0.96/1.04",
+    "o1_castle.top": "1.14/0.88"
+   },
+   "rejected": {
+    "o1_castle": [
+     "right flat12 0.45",
+     "back flat12 0.39"
+    ]
+   },
+   "front": "LOW-TRUST: o5 back elevation mirrored",
+   "right": "o4r_castle.right (height-anch (fit), rho 1.05, w 1.00)",
+   "left": "o4_castle.right (IoU 0.93)",
+   "top": "o5_castle.top (rho 1.02)",
+   "back": "became the front"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 23.9,
+  "pair_fb": null,
+  "pair_rl": 0.929,
+  "match_orig4": 0.785,
+  "thin_orig4": 0.532,
+  "iou_tripo": 0.722,
+  "fullness": 1.21,
+  "clean": 0.72,
+  "dims": [
+   40,
+   32,
+   40
+  ],
+  "ref_dims": [
+   38,
+   31,
+   40
+  ],
+  "aspect_err_pct": 3,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p1212_castle__V8/model.json"
+ },
+ {
+  "subject": "castle",
+  "variant": "P12n",
+  "input": "P12n_castle",
+  "views_used": "front,right,left",
+  "rho": 0.992,
+  "sel": {
+   "note": "P12 without top"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 23.0,
+  "pair_fb": null,
+  "pair_rl": 0.929,
+  "match_orig4": 0.785,
+  "thin_orig4": 0.532,
+  "iou_tripo": 0.644,
+  "fullness": 1.38,
+  "clean": 0.88,
+  "dims": [
+   40,
+   32,
+   40
+  ],
+  "ref_dims": [
+   38,
+   31,
+   40
+  ],
+  "aspect_err_pct": 3,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12n12_castle__V8/model.json"
+ },
+ {
+  "subject": "castle",
+  "variant": "P12L",
+  "input": "P12L_castle",
+  "views_used": "front,right,top",
+  "rho": 0.992,
+  "sel": {
+   "low_trust": true,
+   "front_flat12": 0.308,
+   "rho": 0.992,
+   "sources_in_cluster": [
+    "o1_castle",
+    "o4_castle",
+    "o4r_castle",
+    "o5_castle"
+   ],
+   "n_sources": 4,
+   "cluster_score": 4.4,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_castle.right": 0.97,
+    "o4_castle.right": 1.05,
+    "o4_castle.left": 1.05,
+    "o4r_castle.right": 1.05,
+    "o5_castle.top": "1.02/0.98",
+    "o4_castle.top": "1.02/0.98",
+    "o4r_castle.top": "0.96/1.04",
+    "o1_castle.top": "1.14/0.88"
+   },
+   "rejected": {
+    "o1_castle": [
+     "right flat12 0.45",
+     "back flat12 0.39"
+    ]
+   },
+   "front": "LOW-TRUST: o5 back elevation mirrored",
+   "right": "o4r_castle.right (height-anch (fit), rho 1.05, w 1.00)",
+   "top": "o5_castle.top (rho 1.02)",
+   "back": "became the front"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 24.7,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.781,
+  "thin_orig4": 0.54,
+  "iou_tripo": 0.716,
+  "fullness": 1.22,
+  "clean": 0.49,
+  "dims": [
+   40,
+   32,
+   40
+  ],
+  "ref_dims": [
+   38,
+   31,
+   40
+  ],
+  "aspect_err_pct": 3,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12l12_castle__V8/model.json"
+ },
+ {
+  "subject": "castle",
+  "variant": "P12Ln",
+  "input": "P12Ln_castle",
+  "views_used": "front,right",
+  "rho": 0.992,
+  "sel": {
+   "note": "P12L without top"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 23.7,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.78,
+  "thin_orig4": 0.542,
+  "iou_tripo": 0.637,
+  "fullness": 1.4,
+  "clean": 0.61,
+  "dims": [
+   40,
+   32,
+   40
+  ],
+  "ref_dims": [
+   38,
+   31,
+   40
+  ],
+  "aspect_err_pct": 3,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12ln12_castle__V8/model.json"
+ },
+ {
+  "subject": "tavern",
+  "variant": "P12",
+  "input": "P12_tavern",
+  "views_used": "front,right,left,top,back",
+  "rho": 0.842,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.943,
+   "rho": 0.842,
+   "sources_in_cluster": [
+    "o1_tavern",
+    "o4_tavern",
+    "o4r_tavern",
+    "o5_tavern"
+   ],
+   "n_sources": 4,
+   "cluster_score": 3.87,
+   "runner_up": {
+    "rho": 1.41,
+    "score": 0.73,
+    "sources": [
+     "o4_tavern",
+     "o5_tavern"
+    ]
+   },
+   "confidence": 5.29,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_tavern.right": 0.82,
+    "o4_tavern.right": 0.9,
+    "o4r_tavern.right": 0.92,
+    "o1_tavern.right": 0.76,
+    "o5_tavern.top": "0.71/1.41",
+    "o4_tavern.top": "0.75/1.33",
+    "o4r_tavern.top": "0.94/1.06"
+   },
+   "rejected": {
+    "o1_tavern": [
+     "top dropped by split8: looks like an elevation (front: IoU 0.83)"
+    ]
+   },
+   "front": "user's original front",
+   "right": "o5_tavern.right (width-anch, rho 0.82, w 0.97)",
+   "left": "o1_tavern.right (IoU 0.88)",
+   "top": "o4_tavern.top (rho 0.75)",
+   "back": "o5_tavern (IoU vs mirrored user front 0.98)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.983,
+  "pair_rl": 0.876,
+  "match_orig4": 0.835,
+  "thin_orig4": 0.333,
+  "iou_tripo": 0.577,
+  "fullness": 1.33,
+  "clean": 0.5,
+  "dims": [
+   40,
+   37,
+   34
+  ],
+  "ref_dims": [
+   40,
+   38,
+   38
+  ],
+  "aspect_err_pct": 9,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p1212_tavern__V8/model.json"
+ },
+ {
+  "subject": "tavern",
+  "variant": "P12n",
+  "input": "P12n_tavern",
+  "views_used": "front,right,left,back",
+  "rho": 0.842,
+  "sel": {
+   "note": "P12 without top"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.983,
+  "pair_rl": 0.876,
+  "match_orig4": 0.835,
+  "thin_orig4": 0.333,
+  "iou_tripo": 0.572,
+  "fullness": 1.35,
+  "clean": 0.55,
+  "dims": [
+   40,
+   37,
+   34
+  ],
+  "ref_dims": [
+   40,
+   38,
+   38
+  ],
+  "aspect_err_pct": 9,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12n12_tavern__V8/model.json"
+ },
+ {
+  "subject": "tavern",
+  "variant": "P12L",
+  "input": "P12L_tavern",
+  "views_used": "front,right,top,back",
+  "rho": 0.842,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.943,
+   "rho": 0.842,
+   "sources_in_cluster": [
+    "o1_tavern",
+    "o4_tavern",
+    "o4r_tavern",
+    "o5_tavern"
+   ],
+   "n_sources": 4,
+   "cluster_score": 3.87,
+   "runner_up": {
+    "rho": 1.41,
+    "score": 0.73,
+    "sources": [
+     "o4_tavern",
+     "o5_tavern"
+    ]
+   },
+   "confidence": 5.29,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_tavern.right": 0.82,
+    "o4_tavern.right": 0.9,
+    "o4r_tavern.right": 0.92,
+    "o1_tavern.right": 0.76,
+    "o5_tavern.top": "0.71/1.41",
+    "o4_tavern.top": "0.75/1.33",
+    "o4r_tavern.top": "0.94/1.06"
+   },
+   "rejected": {
+    "o1_tavern": [
+     "top dropped by split8: looks like an elevation (front: IoU 0.83)"
+    ]
+   },
+   "front": "user's original front",
+   "right": "o5_tavern.right (width-anch, rho 0.82, w 0.97)",
+   "top": "o4_tavern.top (rho 0.75)",
+   "back": "o5_tavern (IoU vs mirrored user front 0.98)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.983,
+  "pair_rl": null,
+  "match_orig4": 0.839,
+  "thin_orig4": 0.362,
+  "iou_tripo": 0.616,
+  "fullness": 1.47,
+  "clean": 0.64,
+  "dims": [
+   40,
+   37,
+   34
+  ],
+  "ref_dims": [
+   40,
+   38,
+   38
+  ],
+  "aspect_err_pct": 9,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12l12_tavern__V8/model.json"
+ },
+ {
+  "subject": "tavern",
+  "variant": "P12Ln",
+  "input": "P12Ln_tavern",
+  "views_used": "front,right,back",
+  "rho": 0.842,
+  "sel": {
+   "note": "P12L without top"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.983,
+  "pair_rl": null,
+  "match_orig4": 0.839,
+  "thin_orig4": 0.362,
+  "iou_tripo": 0.614,
+  "fullness": 1.5,
+  "clean": 0.44,
+  "dims": [
+   40,
+   37,
+   34
+  ],
+  "ref_dims": [
+   40,
+   38,
+   38
+  ],
+  "aspect_err_pct": 9,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12ln12_tavern__V8/model.json"
+ },
+ {
+  "subject": "fox",
+  "variant": "P12",
+  "input": "P12_fox",
+  "views_used": "front,right,top,back",
+  "rho": 0.937,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.918,
+   "rho": 0.937,
+   "sources_in_cluster": [
+    "o1_fox"
+   ],
+   "n_sources": 1,
+   "cluster_score": 1.38,
+   "runner_up": {
+    "rho": 1.69,
+    "score": 1.02,
+    "sources": [
+     "o4_fox"
+    ]
+   },
+   "confidence": 1.35,
+   "supported_cross_source": false,
+   "estimates": {
+    "o5_fox.right": 2.04,
+    "o4_fox.right": 1.69,
+    "o4_fox.left": 1.68,
+    "o1_fox.right": 0.89,
+    "o4_fox.top": "1.59/0.63",
+    "o1_fox.top": "1.00/1.00"
+   },
+   "rejected": {
+    "o5_fox": [
+     "top dropped by split8: footprint aspect off (0.62x)"
+    ]
+   },
+   "front": "user's original front",
+   "right": "o1_fox.right (width-anch, rho 0.89, w 0.98)",
+   "top": "o1_fox.top (rho 1.00)",
+   "back": "o1_fox (IoU vs mirrored user front 0.94)"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.943,
+  "pair_rl": null,
+  "match_orig4": 0.843,
+  "thin_orig4": 0.638,
+  "iou_tripo": 0.497,
+  "fullness": 1.13,
+  "clean": 7.08,
+  "dims": [
+   28,
+   44,
+   26
+  ],
+  "ref_dims": [
+   28,
+   44,
+   31
+  ],
+  "aspect_err_pct": 19,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p1212_fox__V8/model.json"
+ },
+ {
+  "subject": "fox",
+  "variant": "P12n",
+  "input": "P12n_fox",
+  "views_used": "front,right,back",
+  "rho": 0.937,
+  "sel": {
+   "note": "P12 without top"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.1,
+  "pair_fb": 0.943,
+  "pair_rl": null,
+  "match_orig4": 0.842,
+  "thin_orig4": 0.62,
+  "iou_tripo": 0.514,
+  "fullness": 1.21,
+  "clean": 5.77,
+  "dims": [
+   28,
+   44,
+   26
+  ],
+  "ref_dims": [
+   28,
+   44,
+   31
+  ],
+  "aspect_err_pct": 19,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12n12_fox__V8/model.json"
+ },
+ {
+  "subject": "fox",
+  "variant": "P12L",
+  "input": "P12L_fox",
+  "views_used": "front,right,top,back",
+  "rho": 0.937,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.918,
+   "rho": 0.937,
+   "sources_in_cluster": [
+    "o1_fox"
+   ],
+   "n_sources": 1,
+   "cluster_score": 1.38,
+   "runner_up": {
+    "rho": 1.69,
+    "score": 1.02,
+    "sources": [
+     "o4_fox"
+    ]
+   },
+   "confidence": 1.35,
+   "supported_cross_source": false,
+   "estimates": {
+    "o5_fox.right": 2.04,
+    "o4_fox.right": 1.69,
+    "o4_fox.left": 1.68,
+    "o1_fox.right": 0.89,
+    "o4_fox.top": "1.59/0.63",
+    "o1_fox.top": "1.00/1.00"
+   },
+   "rejected": {
+    "o5_fox": [
+     "top dropped by split8: footprint aspect off (0.62x)"
+    ]
+   },
+   "front": "user's original front",
+   "right": "o1_fox.right (width-anch, rho 0.89, w 0.98)",
+   "top": "o1_fox.top (rho 1.00)",
+   "back": "o1_fox (IoU vs mirrored user front 0.94)"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.943,
+  "pair_rl": null,
+  "match_orig4": 0.843,
+  "thin_orig4": 0.638,
+  "iou_tripo": 0.497,
+  "fullness": 1.13,
+  "clean": 7.08,
+  "dims": [
+   28,
+   44,
+   26
+  ],
+  "ref_dims": [
+   28,
+   44,
+   31
+  ],
+  "aspect_err_pct": 19,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12l12_fox__V8/model.json"
+ },
+ {
+  "subject": "fox",
+  "variant": "P12Ln",
+  "input": "P12Ln_fox",
+  "views_used": "front,right,back",
+  "rho": 0.937,
+  "sel": {
+   "note": "P12L without top"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.1,
+  "pair_fb": 0.943,
+  "pair_rl": null,
+  "match_orig4": 0.842,
+  "thin_orig4": 0.62,
+  "iou_tripo": 0.514,
+  "fullness": 1.21,
+  "clean": 5.77,
+  "dims": [
+   28,
+   44,
+   26
+  ],
+  "ref_dims": [
+   28,
+   44,
+   31
+  ],
+  "aspect_err_pct": 19,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12ln12_fox__V8/model.json"
+ },
+ {
+  "subject": "bus",
+  "variant": "P12",
+  "input": "P12_bus",
+  "views_used": "front,right,left,top,back",
+  "rho": 2.632,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.861,
+   "rho": 2.632,
+   "sources_in_cluster": [
+    "o4_bus",
+    "o5_bus"
+   ],
+   "n_sources": 2,
+   "cluster_score": 1.84,
+   "runner_up": {
+    "rho": 1.74,
+    "score": 0.79,
+    "sources": [
+     "o1_bus"
+    ]
+   },
+   "confidence": 2.34,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_bus.right": 2.62,
+    "o4_bus.right": 2.35,
+    "o4_bus.left": 2.37,
+    "o1_bus.right": 1.74,
+    "o5_bus.top": "0.31/3.23",
+    "o4_bus.top": "0.35/2.86"
+   },
+   "rejected": {
+    "o1_bus": [
+     "top dropped by split8: looks like an elevation (front: IoU 0.71)"
+    ]
+   },
+   "front": "user's original front",
+   "right": "o5_bus.right (width-anch, rho 2.62, w 1.00)",
+   "left": "o4_bus.right (IoU 0.95)",
+   "top": "o4_bus.top rotated (rho 2.86)",
+   "back": "o5_bus (IoU vs mirrored user front 0.93)"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.929,
+  "pair_rl": 0.957,
+  "match_orig4": 0.947,
+  "thin_orig4": 0.684,
+  "iou_tripo": 0.554,
+  "fullness": 1.74,
+  "clean": 0.1,
+  "dims": [
+   15,
+   23,
+   40
+  ],
+  "ref_dims": [
+   13,
+   21,
+   40
+  ],
+  "aspect_err_pct": 10,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p1212_bus__V8/model.json"
+ },
+ {
+  "subject": "bus",
+  "variant": "P12n",
+  "input": "P12n_bus",
+  "views_used": "front,right,left,back",
+  "rho": 2.632,
+  "sel": {
+   "note": "P12 without top"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.929,
+  "pair_rl": 0.957,
+  "match_orig4": 0.947,
+  "thin_orig4": 0.684,
+  "iou_tripo": 0.553,
+  "fullness": 1.75,
+  "clean": 0.09,
+  "dims": [
+   15,
+   23,
+   40
+  ],
+  "ref_dims": [
+   13,
+   21,
+   40
+  ],
+  "aspect_err_pct": 10,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12n12_bus__V8/model.json"
+ },
+ {
+  "subject": "bus",
+  "variant": "P12L",
+  "input": "P12L_bus",
+  "views_used": "front,right,top,back",
+  "rho": 2.632,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.861,
+   "rho": 2.632,
+   "sources_in_cluster": [
+    "o4_bus",
+    "o5_bus"
+   ],
+   "n_sources": 2,
+   "cluster_score": 1.84,
+   "runner_up": {
+    "rho": 1.74,
+    "score": 0.79,
+    "sources": [
+     "o1_bus"
+    ]
+   },
+   "confidence": 2.34,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_bus.right": 2.62,
+    "o4_bus.right": 2.35,
+    "o4_bus.left": 2.37,
+    "o1_bus.right": 1.74,
+    "o5_bus.top": "0.31/3.23",
+    "o4_bus.top": "0.35/2.86"
+   },
+   "rejected": {
+    "o1_bus": [
+     "top dropped by split8: looks like an elevation (front: IoU 0.71)"
+    ]
+   },
+   "front": "user's original front",
+   "right": "o5_bus.right (width-anch, rho 2.62, w 1.00)",
+   "top": "o4_bus.top rotated (rho 2.86)",
+   "back": "o5_bus (IoU vs mirrored user front 0.93)"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 0.4,
+  "pair_fb": 0.929,
+  "pair_rl": null,
+  "match_orig4": 0.946,
+  "thin_orig4": 0.799,
+  "iou_tripo": 0.541,
+  "fullness": 1.79,
+  "clean": 0.02,
+  "dims": [
+   15,
+   23,
+   40
+  ],
+  "ref_dims": [
+   13,
+   21,
+   40
+  ],
+  "aspect_err_pct": 10,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12l12_bus__V8/model.json"
+ },
+ {
+  "subject": "bus",
+  "variant": "P12Ln",
+  "input": "P12Ln_bus",
+  "views_used": "front,right,back",
+  "rho": 2.632,
+  "sel": {
+   "note": "P12L without top"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 0.4,
+  "pair_fb": 0.929,
+  "pair_rl": null,
+  "match_orig4": 0.946,
+  "thin_orig4": 0.799,
+  "iou_tripo": 0.54,
+  "fullness": 1.79,
+  "clean": 0.08,
+  "dims": [
+   15,
+   23,
+   40
+  ],
+  "ref_dims": [
+   13,
+   21,
+   40
+  ],
+  "aspect_err_pct": 10,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p12ln12_bus__V8/model.json"
+ }
+]

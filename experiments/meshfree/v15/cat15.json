@@ -1,0 +1,114 @@
+{
+ "v8_castle": {
+  "covered": 0.669,
+  "subblock": 0.072,
+  "no_support": 0.0,
+  "lost": 0.259,
+  "thin_px": 3308
+ },
+ "P14_castle": {
+  "covered": 0.785,
+  "subblock": 0.045,
+  "no_support": 0.0,
+  "lost": 0.17,
+  "thin_px": 986
+ },
+ "v8_tavern": {
+  "covered": 0.815,
+  "subblock": 0.027,
+  "no_support": 0.151,
+  "lost": 0.007,
+  "thin_px": 1280
+ },
+ "P14_tavern": {
+  "covered": 0.968,
+  "subblock": 0.032,
+  "no_support": 0.0,
+  "lost": 0.0,
+  "thin_px": 663
+ },
+ "v8_fox": {
+  "covered": 0.861,
+  "subblock": 0.044,
+  "no_support": 0.0,
+  "lost": 0.094,
+  "thin_px": 1281
+ },
+ "P14_fox": {
+  "covered": 0.931,
+  "subblock": 0.061,
+  "no_support": 0.0,
+  "lost": 0.008,
+  "thin_px": 1583
+ },
+ "v8_bus": {
+  "covered": 0.775,
+  "subblock": 0.0,
+  "no_support": 0.069,
+  "lost": 0.156,
+  "thin_px": 231
+ },
+ "P14_bus": {
+  "covered": 0.823,
+  "subblock": 0.0,
+  "no_support": 0.177,
+  "lost": 0.0,
+  "thin_px": 254
+ },
+ "v8_pagoda": {
+  "covered": 0.876,
+  "subblock": 0.062,
+  "no_support": 0.032,
+  "lost": 0.03,
+  "thin_px": 9820
+ },
+ "P14_pagoda": {
+  "covered": 0.858,
+  "subblock": 0.073,
+  "no_support": 0.0,
+  "lost": 0.069,
+  "thin_px": 4543
+ },
+ "v8_santorini_chapel": {
+  "covered": 0.931,
+  "subblock": 0.045,
+  "no_support": 0.0,
+  "lost": 0.025,
+  "thin_px": 1543
+ },
+ "P14_santorini_chapel": {
+  "covered": 0.807,
+  "subblock": 0.098,
+  "no_support": 0.0,
+  "lost": 0.095,
+  "thin_px": 326
+ },
+ "v8_onion_church": {
+  "covered": 0.824,
+  "subblock": 0.084,
+  "no_support": 0.039,
+  "lost": 0.053,
+  "thin_px": 5038
+ },
+ "P14_onion_church": {
+  "covered": 0.815,
+  "subblock": 0.068,
+  "no_support": 0.099,
+  "lost": 0.018,
+  "thin_px": 3637
+ },
+ "v8_panda": {
+  "covered": 0.542,
+  "subblock": 0.034,
+  "no_support": 0.301,
+  "lost": 0.123,
+  "thin_px": 804
+ },
+ "P14_panda": {
+  "covered": 0.746,
+  "subblock": 0.034,
+  "no_support": 0.12,
+  "lost": 0.101,
+  "thin_px": 507
+ }
+}

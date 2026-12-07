@@ -1,0 +1,114 @@
+{
+ "v8_castle": {
+  "covered": 0.787,
+  "no_support": 0.018,
+  "lost_blocks": 0.059,
+  "lost_frag": 0.137,
+  "thin_px": 3265
+ },
+ "P14_castle": {
+  "covered": 0.62,
+  "no_support": 0.011,
+  "lost_blocks": 0.242,
+  "lost_frag": 0.127,
+  "thin_px": 984
+ },
+ "v8_tavern": {
+  "covered": 0.815,
+  "no_support": 0.145,
+  "lost_blocks": 0.04,
+  "lost_frag": 0.0,
+  "thin_px": 1280
+ },
+ "P14_tavern": {
+  "covered": 0.968,
+  "no_support": 0.014,
+  "lost_blocks": 0.018,
+  "lost_frag": 0.0,
+  "thin_px": 663
+ },
+ "v8_fox": {
+  "covered": 0.861,
+  "no_support": 0.015,
+  "lost_blocks": 0.124,
+  "lost_frag": 0.0,
+  "thin_px": 1281
+ },
+ "P14_fox": {
+  "covered": 0.931,
+  "no_support": 0.009,
+  "lost_blocks": 0.06,
+  "lost_frag": 0.0,
+  "thin_px": 1583
+ },
+ "v8_bus": {
+  "covered": 0.775,
+  "no_support": 0.225,
+  "lost_blocks": 0.0,
+  "lost_frag": 0.0,
+  "thin_px": 231
+ },
+ "P14_bus": {
+  "covered": 0.823,
+  "no_support": 0.177,
+  "lost_blocks": 0.0,
+  "lost_frag": 0.0,
+  "thin_px": 254
+ },
+ "v8_pagoda": {
+  "covered": 0.876,
+  "no_support": 0.077,
+  "lost_blocks": 0.046,
+  "lost_frag": 0.002,
+  "thin_px": 9820
+ },
+ "P14_pagoda": {
+  "covered": 0.885,
+  "no_support": 0.017,
+  "lost_blocks": 0.076,
+  "lost_frag": 0.022,
+  "thin_px": 5676
+ },
+ "v8_santorini_chapel": {
+  "covered": 0.976,
+  "no_support": 0.002,
+  "lost_blocks": 0.022,
+  "lost_frag": 0.0,
+  "thin_px": 1599
+ },
+ "P14_santorini_chapel": {
+  "covered": 0.773,
+  "no_support": 0.019,
+  "lost_blocks": 0.208,
+  "lost_frag": 0.0,
+  "thin_px": 269
+ },
+ "v8_onion_church": {
+  "covered": 0.898,
+  "no_support": 0.062,
+  "lost_blocks": 0.04,
+  "lost_frag": 0.0,
+  "thin_px": 4780
+ },
+ "P14_onion_church": {
+  "covered": 0.815,
+  "no_support": 0.148,
+  "lost_blocks": 0.035,
+  "lost_frag": 0.002,
+  "thin_px": 3637
+ },
+ "v8_panda": {
+  "covered": 0.542,
+  "no_support": 0.347,
+  "lost_blocks": 0.071,
+  "lost_frag": 0.04,
+  "thin_px": 804
+ },
+ "P14_panda": {
+  "covered": 0.746,
+  "no_support": 0.205,
+  "lost_blocks": 0.043,
+  "lost_frag": 0.006,
+  "thin_px": 507
+ }
+}

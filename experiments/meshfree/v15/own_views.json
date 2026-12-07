@@ -1,0 +1,74 @@
+{
+ "castle": {
+  "v8_orig": 0.787,
+  "p14_orig": 0.494,
+  "p14_orig_match": 0.767,
+  "p14_own": 0.62,
+  "p14_own_match": 0.908,
+  "v8_on_p14panels": 0.647,
+  "v8_on_p14panels_match": 0.785
+ },
+ "tavern": {
+  "v8_orig": 0.815,
+  "p14_orig": 0.371,
+  "p14_orig_match": 0.838,
+  "p14_own": 0.968,
+  "p14_own_match": 0.987,
+  "v8_on_p14panels": 0.549,
+  "v8_on_p14panels_match": 0.856
+ },
+ "fox": {
+  "v8_orig": 0.861,
+  "p14_orig": 0.62,
+  "p14_orig_match": 0.773,
+  "p14_own": 0.931,
+  "p14_own_match": 0.942,
+  "v8_on_p14panels": 0.705,
+  "v8_on_p14panels_match": 0.794
+ },
+ "bus": {
+  "v8_orig": 0.775,
+  "p14_orig": 0.699,
+  "p14_orig_match": 0.941,
+  "p14_own": 0.823,
+  "p14_own_match": 0.976,
+  "v8_on_p14panels": 0.936,
+  "v8_on_p14panels_match": 0.944
+ },
+ "pagoda": {
+  "v8_orig": 0.876,
+  "p14_orig": 0.815,
+  "p14_orig_match": 0.916,
+  "p14_own": 0.885,
+  "p14_own_match": 0.943,
+  "v8_on_p14panels": 0.84,
+  "v8_on_p14panels_match": 0.948
+ },
+ "santorini_chapel": {
+  "v8_orig": 0.976,
+  "p14_orig": 0.844,
+  "p14_orig_match": 0.722,
+  "p14_own": 0.773,
+  "p14_own_match": 0.855,
+  "v8_on_p14panels": 0.781,
+  "v8_on_p14panels_match": 0.784
+ },
+ "onion_church": {
+  "v8_orig": 0.898,
+  "p14_orig": 0.557,
+  "p14_orig_match": 0.852,
+  "p14_own": 0.815,
+  "p14_own_match": 0.963,
+  "v8_on_p14panels": 0.876,
+  "v8_on_p14panels_match": 0.837
+ },
+ "panda": {
+  "v8_orig": 0.542,
+  "p14_orig": 0.519,
+  "p14_orig_match": 0.91,
+  "p14_own": 0.746,
+  "p14_own_match": 0.955,
+  "v8_on_p14panels": 0.729,
+  "v8_on_p14panels_match": 0.917
+ }
+}

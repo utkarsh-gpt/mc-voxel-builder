@@ -1,0 +1,893 @@
+[
+ {
+  "subject": "castle",
+  "variant": "P14a",
+  "input": "P14a_castle",
+  "views_used": "front,right",
+  "rho": 1.012,
+  "sel": {
+   "low_trust": true,
+   "front_flat12": 0.308,
+   "rho": 1.012,
+   "sources_in_cluster": [
+    "o4_castle",
+    "o4r_castle",
+    "o5_castle"
+   ],
+   "n_sources": 3,
+   "cluster_score": 4.0,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_castle.right": 0.97,
+    "o4_castle.right": 1.05,
+    "o4_castle.left": 1.05,
+    "o4r_castle.right": 1.05,
+    "o5_castle.top": "1.02/0.98",
+    "o4_castle.top": "1.02/0.98",
+    "o4r_castle.top": "0.96/1.04"
+   },
+   "rejected": {},
+   "front": "LOW-TRUST: o5 back elevation mirrored",
+   "right": "o4r_castle.right (height-anch (fit), rho 1.05, w 1.00)",
+   "top": "removed (variant)",
+   "back": "became the front"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 23.7,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.78,
+  "thin_orig4": 0.542,
+  "iou_tripo": 0.637,
+  "fullness": 1.4,
+  "clean": 0.61,
+  "dims": [
+   40,
+   32,
+   40
+  ],
+  "ref_dims": [
+   38,
+   31,
+   40
+  ],
+  "aspect_err_pct": 3,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14ax_castle__V8/model.json"
+ },
+ {
+  "subject": "castle",
+  "variant": "P14",
+  "input": "P14_castle",
+  "views_used": "front,right",
+  "rho": 1.04,
+  "sel": {
+   "low_trust": true,
+   "front_flat12": 0.308,
+   "rho": 1.04,
+   "centre": 1.039,
+   "n_sheets": 3,
+   "sheets_in_cluster": [
+    "o4_castle",
+    "o4r_castle",
+    "o5_castle"
+   ],
+   "single_sheet": false,
+   "estimators": [
+    "o5_castle.side=0.97(w0.97)*",
+    "o5_castle.profile=1.09(w0.80)*",
+    "o4_castle.side=1.05(w0.83)*",
+    "o4_castle.profile=1.18(w0.80)*",
+    "o4r_castle.side=1.05(w1.00)*",
+    "o4r_castle.profile=0.96(w0.80)*",
+    "o5_castle.top=1.02(w0.80)*",
+    "o4_castle.top=1.02(w0.80)*",
+    "o4r_castle.top=1.04(w0.80)*"
+   ],
+   "rejected": {},
+   "front": "LOW-TRUST: sheet back elevation mirrored",
+   "right": "o4_castle.right (own extent rho 1.05 vs consensus 1.04)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "became the front"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 23.4,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.767,
+  "thin_orig4": 0.494,
+  "iou_tripo": 0.644,
+  "fullness": 1.36,
+  "clean": 0.63,
+  "dims": [
+   38,
+   31,
+   40
+  ],
+  "ref_dims": [
+   38,
+   31,
+   40
+  ],
+  "aspect_err_pct": 0,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14x_castle__V8/model.json"
+ },
+ {
+  "subject": "tavern",
+  "variant": "P14a",
+  "input": "P14a_tavern",
+  "views_used": "front,right,back",
+  "rho": 0.861,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.943,
+   "rho": 0.861,
+   "sources_in_cluster": [
+    "o4_tavern",
+    "o4r_tavern",
+    "o5_tavern"
+   ],
+   "n_sources": 3,
+   "cluster_score": 3.03,
+   "runner_up": {
+    "rho": 1.41,
+    "score": 0.73,
+    "sources": [
+     "o4_tavern",
+     "o5_tavern"
+    ]
+   },
+   "confidence": 4.14,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_tavern.right": 0.82,
+    "o4_tavern.right": 0.9,
+    "o4r_tavern.right": 0.92,
+    "o5_tavern.top": "0.71/1.41",
+    "o4_tavern.top": "0.75/1.33",
+    "o4r_tavern.top": "0.94/1.06"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_tavern.right (width-anch, rho 0.82, w 0.97)",
+   "top": "removed (variant)",
+   "back": "o5_tavern (IoU vs mirrored user front 0.98)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.983,
+  "pair_rl": null,
+  "match_orig4": 0.839,
+  "thin_orig4": 0.362,
+  "iou_tripo": 0.614,
+  "fullness": 1.5,
+  "clean": 0.44,
+  "dims": [
+   40,
+   37,
+   34
+  ],
+  "ref_dims": [
+   40,
+   38,
+   38
+  ],
+  "aspect_err_pct": 9,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14ax_tavern__V8/model.json"
+ },
+ {
+  "subject": "tavern",
+  "variant": "P14",
+  "input": "P14_tavern",
+  "views_used": "front,right,back",
+  "rho": 0.837,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.943,
+   "rho": 0.837,
+   "centre": 0.827,
+   "n_sheets": 3,
+   "sheets_in_cluster": [
+    "o4_tavern",
+    "o4r_tavern",
+    "o5_tavern"
+   ],
+   "single_sheet": false,
+   "estimators": [
+    "o5_tavern.side=0.82(w0.97)*",
+    "o5_tavern.profile=0.74(w0.80)*",
+    "o4_tavern.side=0.90(w0.72)*",
+    "o4_tavern.profile=0.83(w0.66)*",
+    "o4r_tavern.side=0.92(w0.68)*",
+    "o4r_tavern.profile=0.97(w0.64) OUT",
+    "o5_tavern.top=0.71(w0.80) OUT",
+    "o4_tavern.top=0.75(w0.66)*",
+    "o4r_tavern.top=0.94(w0.64)*"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_tavern.right (own extent rho 0.82 vs consensus 0.84)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "o5_tavern (IoU vs mirrored user front 0.98)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.983,
+  "pair_rl": null,
+  "match_orig4": 0.838,
+  "thin_orig4": 0.371,
+  "iou_tripo": 0.6,
+  "fullness": 1.48,
+  "clean": 0.41,
+  "dims": [
+   40,
+   37,
+   33
+  ],
+  "ref_dims": [
+   40,
+   38,
+   38
+  ],
+  "aspect_err_pct": 12,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14x_tavern__V8/model.json"
+ },
+ {
+  "subject": "fox",
+  "variant": "P14a",
+  "input": "P14a_fox",
+  "views_used": "front,right",
+  "rho": 1.64,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.918,
+   "rho": 1.64,
+   "sources_in_cluster": [
+    "o4_fox"
+   ],
+   "n_sources": 1,
+   "cluster_score": 1.02,
+   "runner_up": {
+    "rho": 0.63,
+    "score": 0.33,
+    "sources": [
+     "o4_fox"
+    ]
+   },
+   "confidence": 3.05,
+   "supported_cross_source": false,
+   "estimates": {
+    "o5_fox.right": 2.04,
+    "o4_fox.right": 1.69,
+    "o4_fox.left": 1.68,
+    "o4_fox.top": "1.59/0.63"
+   },
+   "rejected": {
+    "o5_fox": [
+     "top dropped by split8: footprint aspect off (0.62x)"
+    ]
+   },
+   "front": "user's original front",
+   "right": "o4_fox.right (width-anch, rho 1.69, w 0.69)",
+   "top": "removed (variant)",
+   "back": "none agrees (>=0.85)"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 6.0,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.764,
+  "thin_orig4": 0.482,
+  "iou_tripo": 0.411,
+  "fullness": 0.95,
+  "clean": 3.66,
+  "dims": [
+   20,
+   30,
+   32
+  ],
+  "ref_dims": [
+   28,
+   44,
+   31
+  ],
+  "aspect_err_pct": 51,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14ax_fox__V8/model.json"
+ },
+ {
+  "subject": "fox",
+  "variant": "P14",
+  "input": "P14_fox",
+  "views_used": "front,right",
+  "rho": 1.565,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.918,
+   "rho": 1.565,
+   "centre": 1.592,
+   "n_sheets": 2,
+   "sheets_in_cluster": [
+    "o4_fox"
+   ],
+   "single_sheet": false,
+   "estimators": [
+    "o5_fox.side=2.04(w0.96) OUT",
+    "o5_fox.profile=1.15(w0.80) OUT",
+    "o4_fox.side=1.69(w0.69)*",
+    "o4_fox.profile=1.42(w0.67)*",
+    "o4_fox.top=1.59(w0.67)*"
+   ],
+   "rejected": {
+    "o5_fox": [
+     "top dropped by split8: footprint aspect off (0.62x)"
+    ]
+   },
+   "front": "user's original front",
+   "right": "o4_fox.left (own extent rho 1.68 vs consensus 1.57)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "none agrees (>=0.85)"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 5.6,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.773,
+  "thin_orig4": 0.62,
+  "iou_tripo": 0.416,
+  "fullness": 0.96,
+  "clean": 3.1,
+  "dims": [
+   20,
+   32,
+   32
+  ],
+  "ref_dims": [
+   28,
+   44,
+   31
+  ],
+  "aspect_err_pct": 42,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14x_fox__V8/model.json"
+ },
+ {
+  "subject": "bus",
+  "variant": "P14a",
+  "input": "P14a_bus",
+  "views_used": "front,right,back",
+  "rho": 2.632,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.861,
+   "rho": 2.632,
+   "sources_in_cluster": [
+    "o4_bus",
+    "o5_bus"
+   ],
+   "n_sources": 2,
+   "cluster_score": 1.84,
+   "runner_up": {
+    "rho": 0.31,
+    "score": 0.76,
+    "sources": [
+     "o4_bus",
+     "o5_bus"
+    ]
+   },
+   "confidence": 2.41,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_bus.right": 2.62,
+    "o4_bus.right": 2.35,
+    "o4_bus.left": 2.37,
+    "o5_bus.top": "0.31/3.23",
+    "o4_bus.top": "0.35/2.86"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_bus.right (width-anch, rho 2.62, w 1.00)",
+   "top": "removed (variant)",
+   "back": "o5_bus (IoU vs mirrored user front 0.93)"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 0.4,
+  "pair_fb": 0.929,
+  "pair_rl": null,
+  "match_orig4": 0.946,
+  "thin_orig4": 0.799,
+  "iou_tripo": 0.54,
+  "fullness": 1.79,
+  "clean": 0.08,
+  "dims": [
+   15,
+   23,
+   40
+  ],
+  "ref_dims": [
+   13,
+   21,
+   40
+  ],
+  "aspect_err_pct": 10,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14ax_bus__V8/model.json"
+ },
+ {
+  "subject": "bus",
+  "variant": "P14",
+  "input": "P14_bus",
+  "views_used": "front,right,back",
+  "rho": 2.864,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.861,
+   "rho": 2.864,
+   "centre": 2.857,
+   "n_sheets": 2,
+   "sheets_in_cluster": [
+    "o4_bus",
+    "o5_bus"
+   ],
+   "single_sheet": false,
+   "estimators": [
+    "o5_bus.side=2.62(w1.00)*",
+    "o5_bus.profile=3.04(w0.80)*",
+    "o4_bus.side=2.35(w0.48) OUT",
+    "o4_bus.profile=2.67(w0.73)*",
+    "o5_bus.top=3.23(w0.80)*",
+    "o4_bus.top=2.86(w0.73)*"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_bus.right (own extent rho 2.62 vs consensus 2.86)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "o5_bus (IoU vs mirrored user front 0.93)"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 0.5,
+  "pair_fb": 0.94,
+  "pair_rl": null,
+  "match_orig4": 0.941,
+  "thin_orig4": 0.699,
+  "iou_tripo": 0.54,
+  "fullness": 1.81,
+  "clean": 0.19,
+  "dims": [
+   14,
+   21,
+   40
+  ],
+  "ref_dims": [
+   13,
+   21,
+   40
+  ],
+  "aspect_err_pct": 8,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14x_bus__V8/model.json"
+ },
+ {
+  "subject": "pagoda",
+  "variant": "P14a",
+  "input": "P14a_pagoda",
+  "views_used": "front,right",
+  "rho": 1.023,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.712,
+   "rho": 1.023,
+   "sources_in_cluster": [
+    "o5_pagoda"
+   ],
+   "n_sources": 1,
+   "cluster_score": 1.39,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": false,
+   "estimates": {
+    "o5_pagoda.right": 1.0,
+    "o5_pagoda.top": "1.05/0.95"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_pagoda.right (width-anch, rho 1.00, w 0.99)",
+   "top": "removed (variant)",
+   "back": "none agrees (>=0.85)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 2.0,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.953,
+  "thin_orig4": 0.845,
+  "iou_tripo": 0.635,
+  "fullness": 1.42,
+  "clean": 5.99,
+  "dims": [
+   37,
+   64,
+   38
+  ],
+  "ref_dims": [
+   37,
+   64,
+   36
+  ],
+  "aspect_err_pct": 6,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14ax_pagoda__V8/model.json"
+ },
+ {
+  "subject": "pagoda",
+  "variant": "P14",
+  "input": "P14_pagoda",
+  "views_used": "front,right",
+  "rho": 0.984,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.712,
+   "rho": 0.984,
+   "centre": 1.0,
+   "n_sheets": 1,
+   "sheets_in_cluster": [
+    "o5_pagoda"
+   ],
+   "single_sheet": true,
+   "estimators": [
+    "o5_pagoda.side=1.00(w0.99)*",
+    "o5_pagoda.profile=1.00(w0.80)*",
+    "o5_pagoda.top=0.95(w0.80)*"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_pagoda.right (own extent rho 1.00 vs consensus 0.98)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "none agrees (>=0.85)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 2.0,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.916,
+  "thin_orig4": 0.815,
+  "iou_tripo": 0.64,
+  "fullness": 1.42,
+  "clean": 6.01,
+  "dims": [
+   37,
+   64,
+   36
+  ],
+  "ref_dims": [
+   37,
+   64,
+   36
+  ],
+  "aspect_err_pct": 0,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14x_pagoda__V8/model.json"
+ },
+ {
+  "subject": "santorini_chapel",
+  "variant": "P14a",
+  "input": "P14a_santorini_chapel",
+  "views_used": "front,right",
+  "rho": 1.387,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.979,
+   "rho": 1.387,
+   "sources_in_cluster": [
+    "o5_santorini_chapel"
+   ],
+   "n_sources": 1,
+   "cluster_score": 0.66,
+   "runner_up": {
+    "rho": 1.0,
+    "score": 0.4,
+    "sources": [
+     "o5_santorini_chapel"
+    ]
+   },
+   "confidence": 1.65,
+   "supported_cross_source": false,
+   "estimates": {
+    "o5_santorini_chapel.right": 1.39,
+    "o5_santorini_chapel.top": "1.00/1.00"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_santorini_chapel.right (width-anch, rho 1.39, w 0.66)",
+   "top": "removed (variant)",
+   "back": "none agrees (>=0.85)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 1.8,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.724,
+  "thin_orig4": 0.887,
+  "iou_tripo": 0.487,
+  "fullness": 1.99,
+  "clean": -0.23,
+  "dims": [
+   29,
+   25,
+   40
+  ],
+  "ref_dims": [
+   40,
+   33,
+   40
+  ],
+  "aspect_err_pct": 32,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14ax_santorini_chapel__V8/model.json"
+ },
+ {
+  "subject": "santorini_chapel",
+  "variant": "P14",
+  "input": "P14_santorini_chapel",
+  "views_used": "front,right",
+  "rho": 1.179,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.979,
+   "rho": 1.179,
+   "centre": 1.179,
+   "n_sheets": 1,
+   "sheets_in_cluster": [
+    "o5_santorini_chapel"
+   ],
+   "single_sheet": true,
+   "estimators": [
+    "o5_santorini_chapel.side=1.39(w0.66) OUT",
+    "o5_santorini_chapel.profile=1.18(w0.80)*",
+    "o5_santorini_chapel.top=1.00(w0.80) OUT"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_santorini_chapel.right (own extent rho 1.39 vs consensus 1.18)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "none agrees (>=0.85)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 2.7,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.722,
+  "thin_orig4": 0.844,
+  "iou_tripo": 0.481,
+  "fullness": 1.99,
+  "clean": -0.19,
+  "dims": [
+   34,
+   30,
+   40
+  ],
+  "ref_dims": [
+   40,
+   33,
+   40
+  ],
+  "aspect_err_pct": 10,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14x_santorini_chapel__V8/model.json"
+ },
+ {
+  "subject": "onion_church",
+  "variant": "P14a",
+  "input": "P14a_onion_church",
+  "views_used": "front,right,back",
+  "rho": 1.099,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 1.0,
+   "rho": 1.099,
+   "sources_in_cluster": [
+    "o5_onion_church"
+   ],
+   "n_sources": 1,
+   "cluster_score": 1.11,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": false,
+   "estimates": {
+    "o5_onion_church.right": 1.03,
+    "o5_onion_church.top": "0.86/1.17"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_onion_church.right (width-anch, rho 1.03, w 0.71)",
+   "top": "removed (variant)",
+   "back": "o5_onion_church (IoU vs mirrored user front 0.92)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 7.7,
+  "pair_fb": 0.917,
+  "pair_rl": null,
+  "match_orig4": 0.838,
+  "thin_orig4": 0.583,
+  "iou_tripo": 0.51,
+  "fullness": 1.68,
+  "clean": -0.09,
+  "dims": [
+   36,
+   32,
+   40
+  ],
+  "ref_dims": [
+   40,
+   34,
+   40
+  ],
+  "aspect_err_pct": 6,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14ax_onion_church__V8/model.json"
+ },
+ {
+  "subject": "onion_church",
+  "variant": "P14",
+  "input": "P14_onion_church",
+  "views_used": "front,right,back",
+  "rho": 0.826,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 1.0,
+   "rho": 0.826,
+   "centre": 0.855,
+   "n_sheets": 1,
+   "sheets_in_cluster": [
+    "o5_onion_church"
+   ],
+   "single_sheet": true,
+   "estimators": [
+    "o5_onion_church.side=1.03(w0.71) OUT",
+    "o5_onion_church.profile=0.80(w0.80)*",
+    "o5_onion_church.top=0.86(w0.80)*"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_onion_church.right (own extent rho 1.03 vs consensus 0.83)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "o5_onion_church (IoU vs mirrored user front 0.92)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 7.6,
+  "pair_fb": 0.917,
+  "pair_rl": null,
+  "match_orig4": 0.852,
+  "thin_orig4": 0.557,
+  "iou_tripo": 0.499,
+  "fullness": 1.74,
+  "clean": -1.41,
+  "dims": [
+   40,
+   35,
+   33
+  ],
+  "ref_dims": [
+   40,
+   34,
+   40
+  ],
+  "aspect_err_pct": 25,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14x_onion_church__V8/model.json"
+ },
+ {
+  "subject": "panda",
+  "variant": "P14a",
+  "input": "P14a_panda",
+  "views_used": "front,right,back",
+  "rho": 1.052,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.927,
+   "rho": 1.052,
+   "sources_in_cluster": [
+    "o5_panda"
+   ],
+   "n_sources": 1,
+   "cluster_score": 1.39,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": false,
+   "estimates": {
+    "o5_panda.right": 1.05,
+    "o5_panda.top": "1.05/0.95"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_panda.right (width-anch, rho 1.05, w 0.99)",
+   "top": "removed (variant)",
+   "back": "o5_panda (IoU vs mirrored user front 0.92)"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.918,
+  "pair_rl": null,
+  "match_orig4": 0.91,
+  "thin_orig4": 0.519,
+  "iou_tripo": 0.595,
+  "fullness": 1.32,
+  "clean": 1.78,
+  "dims": [
+   30,
+   42,
+   32
+  ],
+  "ref_dims": [
+   30,
+   41,
+   32
+  ],
+  "aspect_err_pct": 2,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14ax_panda__V8/model.json"
+ },
+ {
+  "subject": "panda",
+  "variant": "P14",
+  "input": "P14_panda",
+  "views_used": "front,right,back",
+  "rho": 1.051,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.927,
+   "rho": 1.051,
+   "centre": 1.052,
+   "n_sheets": 1,
+   "sheets_in_cluster": [
+    "o5_panda"
+   ],
+   "single_sheet": true,
+   "estimators": [
+    "o5_panda.side=1.05(w0.99)*",
+    "o5_panda.profile=1.05(w0.80)*",
+    "o5_panda.top=1.05(w0.80)*"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_panda.right (own extent rho 1.05 vs consensus 1.05)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "o5_panda (IoU vs mirrored user front 0.92)"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.918,
+  "pair_rl": null,
+  "match_orig4": 0.91,
+  "thin_orig4": 0.519,
+  "iou_tripo": 0.595,
+  "fullness": 1.32,
+  "clean": 1.78,
+  "dims": [
+   30,
+   42,
+   32
+  ],
+  "ref_dims": [
+   30,
+   41,
+   32
+  ],
+  "aspect_err_pct": 2,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p14x_panda__V8/model.json"
+ }
+]

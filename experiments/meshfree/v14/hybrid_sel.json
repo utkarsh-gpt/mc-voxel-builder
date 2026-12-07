@@ -1,0 +1,272 @@
+{
+ "castle": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v14/views/castle/front_from_back_mirrored.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o4_castle/right.png"
+  },
+  "a": 1.2372881355932204,
+  "rho": 1.0397341350783287,
+  "sel": {
+   "low_trust": true,
+   "front_flat12": 0.308,
+   "rho": 1.04,
+   "centre": 1.039,
+   "n_sheets": 3,
+   "sheets_in_cluster": [
+    "o4_castle",
+    "o4r_castle",
+    "o5_castle"
+   ],
+   "single_sheet": false,
+   "estimators": [
+    "o5_castle.side=0.97(w0.97)*",
+    "o5_castle.profile=1.09(w0.80)*",
+    "o4_castle.side=1.05(w0.83)*",
+    "o4_castle.profile=1.18(w0.80)*",
+    "o4r_castle.side=1.05(w1.00)*",
+    "o4r_castle.profile=0.96(w0.80)*",
+    "o5_castle.top=1.02(w0.80)*",
+    "o4_castle.top=1.02(w0.80)*",
+    "o4r_castle.top=1.04(w0.80)*"
+   ],
+   "rejected": {},
+   "front": "LOW-TRUST: sheet back elevation mirrored",
+   "right": "o4_castle.right (own extent rho 1.05 vs consensus 1.04)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "became the front"
+  }
+ },
+ "tavern": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/tavern/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v11/views/o5_tavern/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v11/views/o5_tavern/back.png"
+  },
+  "a": 1.075812274368231,
+  "rho": 0.8367030187498014,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.943,
+   "rho": 0.837,
+   "centre": 0.827,
+   "n_sheets": 3,
+   "sheets_in_cluster": [
+    "o4_tavern",
+    "o4r_tavern",
+    "o5_tavern"
+   ],
+   "single_sheet": false,
+   "estimators": [
+    "o5_tavern.side=0.82(w0.97)*",
+    "o5_tavern.profile=0.74(w0.80)*",
+    "o4_tavern.side=0.90(w0.72)*",
+    "o4_tavern.profile=0.83(w0.66)*",
+    "o4r_tavern.side=0.92(w0.68)*",
+    "o4r_tavern.profile=0.97(w0.64) OUT",
+    "o5_tavern.top=0.71(w0.80) OUT",
+    "o4_tavern.top=0.75(w0.66)*",
+    "o4r_tavern.top=0.94(w0.64)*"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_tavern.right (own extent rho 0.82 vs consensus 0.84)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "o5_tavern (IoU vs mirrored user front 0.98)"
+  }
+ },
+ "fox": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/fox_f/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v14/views/fox/right_mirrored.png"
+  },
+  "a": 0.642578125,
+  "rho": 1.5652879434740898,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.918,
+   "rho": 1.565,
+   "centre": 1.592,
+   "n_sheets": 2,
+   "sheets_in_cluster": [
+    "o4_fox"
+   ],
+   "single_sheet": false,
+   "estimators": [
+    "o5_fox.side=2.04(w0.96) OUT",
+    "o5_fox.profile=1.15(w0.80) OUT",
+    "o4_fox.side=1.69(w0.69)*",
+    "o4_fox.profile=1.42(w0.67)*",
+    "o4_fox.top=1.59(w0.67)*"
+   ],
+   "rejected": {
+    "o5_fox": [
+     "top dropped by split8: footprint aspect off (0.62x)"
+    ]
+   },
+   "front": "user's original front",
+   "right": "o4_fox.left (own extent rho 1.68 vs consensus 1.57)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "none agrees (>=0.85)"
+  }
+ },
+ "bus": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/double_decker/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v11/views/o5_bus/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v11/views/o5_bus/back.png"
+  },
+  "a": 0.6523929471032746,
+  "rho": 2.8641947881986853,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.861,
+   "rho": 2.864,
+   "centre": 2.857,
+   "n_sheets": 2,
+   "sheets_in_cluster": [
+    "o4_bus",
+    "o5_bus"
+   ],
+   "single_sheet": false,
+   "estimators": [
+    "o5_bus.side=2.62(w1.00)*",
+    "o5_bus.profile=3.04(w0.80)*",
+    "o4_bus.side=2.35(w0.48) OUT",
+    "o4_bus.profile=2.67(w0.73)*",
+    "o5_bus.top=3.23(w0.80)*",
+    "o4_bus.top=2.86(w0.73)*"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_bus.right (own extent rho 2.62 vs consensus 2.86)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "o5_bus (IoU vs mirrored user front 0.93)"
+  }
+ },
+ "pagoda": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/pagoda/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v13/views/o5_pagoda/right.png"
+  },
+  "a": 0.576171875,
+  "rho": 0.9843895993738575,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.712,
+   "rho": 0.984,
+   "centre": 1.0,
+   "n_sheets": 1,
+   "sheets_in_cluster": [
+    "o5_pagoda"
+   ],
+   "single_sheet": true,
+   "estimators": [
+    "o5_pagoda.side=1.00(w0.99)*",
+    "o5_pagoda.profile=1.00(w0.80)*",
+    "o5_pagoda.top=0.95(w0.80)*"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_pagoda.right (own extent rho 1.00 vs consensus 0.98)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "none agrees (>=0.85)"
+  }
+ },
+ "santorini_chapel": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/santorini_chapel/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v13/views/o5_santorini_chapel/right.png"
+  },
+  "a": 1.141304347826087,
+  "rho": 1.1785714285714286,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.979,
+   "rho": 1.179,
+   "centre": 1.179,
+   "n_sheets": 1,
+   "sheets_in_cluster": [
+    "o5_santorini_chapel"
+   ],
+   "single_sheet": true,
+   "estimators": [
+    "o5_santorini_chapel.side=1.39(w0.66) OUT",
+    "o5_santorini_chapel.profile=1.18(w0.80)*",
+    "o5_santorini_chapel.top=1.00(w0.80) OUT"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_santorini_chapel.right (own extent rho 1.39 vs consensus 1.18)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "none agrees (>=0.85)"
+  }
+ },
+ "onion_church": {
+  "views": {
+   "front": "/workspace/fd-work/onion-church/job/ortho/onion_church_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v13/views/o5_onion_church/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v13/views/o5_onion_church/back.png"
+  },
+  "a": 1.138671875,
+  "rho": 0.8262353959749325,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 1.0,
+   "rho": 0.826,
+   "centre": 0.855,
+   "n_sheets": 1,
+   "sheets_in_cluster": [
+    "o5_onion_church"
+   ],
+   "single_sheet": true,
+   "estimators": [
+    "o5_onion_church.side=1.03(w0.71) OUT",
+    "o5_onion_church.profile=0.80(w0.80)*",
+    "o5_onion_church.top=0.86(w0.80)*"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_onion_church.right (own extent rho 1.03 vs consensus 0.83)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "o5_onion_church (IoU vs mirrored user front 0.92)"
+  }
+ },
+ "panda": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/panda_s/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v13/views/o5_panda/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v13/views/o5_panda/back.png"
+  },
+  "a": 0.724609375,
+  "rho": 1.0505877524285603,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.927,
+   "rho": 1.051,
+   "centre": 1.052,
+   "n_sheets": 1,
+   "sheets_in_cluster": [
+    "o5_panda"
+   ],
+   "single_sheet": true,
+   "estimators": [
+    "o5_panda.side=1.05(w0.99)*",
+    "o5_panda.profile=1.05(w0.80)*",
+    "o5_panda.top=1.05(w0.80)*"
+   ],
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_panda.right (own extent rho 1.05 vs consensus 1.05)",
+   "top": "removed (no top carve)",
+   "left": "removed (no second-source carve)",
+   "back": "o5_panda (IoU vs mirrored user front 0.92)"
+  }
+ }
+}

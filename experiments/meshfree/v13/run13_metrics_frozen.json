@@ -1,0 +1,476 @@
+[
+ {
+  "subject": "pagoda",
+  "variant": "S13",
+  "input": "S13_pagoda",
+  "views_used": "front,right,top",
+  "rho": null,
+  "sel": {
+   "note": "NB2 sheet as parsed by split8 + user front + default dims"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 2.0,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.957,
+  "thin_orig4": 0.863,
+  "iou_tripo": 0.622,
+  "fullness": 1.42,
+  "clean": 5.54,
+  "dims": [
+   37,
+   64,
+   37
+  ],
+  "ref_dims": [
+   37,
+   64,
+   36
+  ],
+  "aspect_err_pct": 3,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/s1313_pagoda__V8/model.json"
+ },
+ {
+  "subject": "pagoda",
+  "variant": "P13",
+  "input": "P13_pagoda",
+  "views_used": "front,right,top",
+  "rho": 1.047,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.712,
+   "rho": 1.047,
+   "sources_in_cluster": [
+    "o1_pagoda",
+    "o5_pagoda"
+   ],
+   "n_sources": 2,
+   "cluster_score": 2.39,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_pagoda.right": 1.0,
+    "o1_pagoda.right": 1.09,
+    "o5_pagoda.top": "1.05/0.95"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o1_pagoda.right (width-anch, rho 1.09, w 0.99)",
+   "top": "o5_pagoda.top (rho 1.05)",
+   "back": "none agrees (>=0.85)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 1.6,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.906,
+  "thin_orig4": 0.649,
+  "iou_tripo": 0.643,
+  "fullness": 1.29,
+  "clean": 4.32,
+  "dims": [
+   37,
+   64,
+   39
+  ],
+  "ref_dims": [
+   37,
+   64,
+   36
+  ],
+  "aspect_err_pct": 8,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p1313_pagoda__V8/model.json"
+ },
+ {
+  "subject": "pagoda",
+  "variant": "P13n",
+  "input": "P13n_pagoda",
+  "views_used": "front,right",
+  "rho": 1.047,
+  "sel": {
+   "note": "P13 without top"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 1.6,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.905,
+  "thin_orig4": 0.649,
+  "iou_tripo": 0.646,
+  "fullness": 1.29,
+  "clean": 4.11,
+  "dims": [
+   37,
+   64,
+   39
+  ],
+  "ref_dims": [
+   37,
+   64,
+   36
+  ],
+  "aspect_err_pct": 8,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p13n13_pagoda__V8/model.json"
+ },
+ {
+  "subject": "santorini_chapel",
+  "variant": "S13",
+  "input": "S13_santorini_chapel",
+  "views_used": "front,right,back,top",
+  "rho": null,
+  "sel": {
+   "note": "NB2 sheet as parsed by split8 + user front + default dims"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 3.4,
+  "pair_fb": 0.768,
+  "pair_rl": null,
+  "match_orig4": 0.704,
+  "thin_orig4": 0.527,
+  "iou_tripo": 0.385,
+  "fullness": 2.56,
+  "clean": 1.07,
+  "dims": [
+   31,
+   32,
+   40
+  ],
+  "ref_dims": [
+   40,
+   33,
+   40
+  ],
+  "aspect_err_pct": 25,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/s1313_santorini_chapel__V8/model.json"
+ },
+ {
+  "subject": "santorini_chapel",
+  "variant": "P13",
+  "input": "P13_santorini_chapel",
+  "views_used": "front,right,top",
+  "rho": 0.995,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.979,
+   "rho": 0.995,
+   "sources_in_cluster": [
+    "o1_santorini_chapel",
+    "o5_santorini_chapel"
+   ],
+   "n_sources": 2,
+   "cluster_score": 1.31,
+   "runner_up": {
+    "rho": 1.39,
+    "score": 0.66,
+    "sources": [
+     "o5_santorini_chapel"
+    ]
+   },
+   "confidence": 1.99,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_santorini_chapel.right": 1.39,
+    "o1_santorini_chapel.right": 0.99,
+    "o5_santorini_chapel.top": "1.00/1.00"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o1_santorini_chapel.right (width-anch, rho 0.99, w 0.91)",
+   "top": "o5_santorini_chapel.top (rho 1.00)",
+   "back": "none agrees (>=0.85)"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 3.8,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.745,
+  "thin_orig4": 0.718,
+  "iou_tripo": 0.433,
+  "fullness": 1.92,
+  "clean": 2.9,
+  "dims": [
+   40,
+   35,
+   40
+  ],
+  "ref_dims": [
+   40,
+   33,
+   40
+  ],
+  "aspect_err_pct": 6,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p1313_santorini_chapel__V8/model.json"
+ },
+ {
+  "subject": "santorini_chapel",
+  "variant": "P13n",
+  "input": "P13n_santorini_chapel",
+  "views_used": "front,right",
+  "rho": 0.995,
+  "sel": {
+   "note": "P13 without top"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 3.8,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.745,
+  "thin_orig4": 0.718,
+  "iou_tripo": 0.433,
+  "fullness": 1.92,
+  "clean": 2.9,
+  "dims": [
+   40,
+   35,
+   40
+  ],
+  "ref_dims": [
+   40,
+   33,
+   40
+  ],
+  "aspect_err_pct": 6,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p13n13_santorini_chapel__V8/model.json"
+ },
+ {
+  "subject": "onion_church",
+  "variant": "S13",
+  "input": "S13_onion_church",
+  "views_used": "front,right,back,top",
+  "rho": null,
+  "sel": {
+   "note": "NB2 sheet as parsed by split8 + user front + default dims"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 8.1,
+  "pair_fb": 0.918,
+  "pair_rl": null,
+  "match_orig4": 0.826,
+  "thin_orig4": 0.641,
+  "iou_tripo": 0.51,
+  "fullness": 1.7,
+  "clean": 0.08,
+  "dims": [
+   40,
+   36,
+   34
+  ],
+  "ref_dims": [
+   40,
+   34,
+   40
+  ],
+  "aspect_err_pct": 25,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/s1313_onion_church__V8/model.json"
+ },
+ {
+  "subject": "onion_church",
+  "variant": "P13",
+  "input": "P13_onion_church",
+  "views_used": "front,right,top,back",
+  "rho": 1.074,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 1.0,
+   "rho": 1.074,
+   "sources_in_cluster": [
+    "o1_onion_church",
+    "o5_onion_church"
+   ],
+   "n_sources": 2,
+   "cluster_score": 2.07,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_onion_church.right": 1.03,
+    "o1_onion_church.right": 1.04,
+    "o5_onion_church.top": "0.86/1.17"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o1_onion_church.right (width-anch, rho 1.04, w 0.95)",
+   "top": "o5_onion_church.top rotated (rho 1.17)",
+   "back": "o5_onion_church (IoU vs mirrored user front 0.92)"
+  },
+  "route": "animal",
+  "llm": false,
+  "ghost_pct": 5.3,
+  "pair_fb": 0.916,
+  "pair_rl": null,
+  "match_orig4": 0.827,
+  "thin_orig4": 0.495,
+  "iou_tripo": 0.392,
+  "fullness": 1.48,
+  "clean": 0.67,
+  "dims": [
+   37,
+   33,
+   40
+  ],
+  "ref_dims": [
+   40,
+   34,
+   40
+  ],
+  "aspect_err_pct": 5,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p1313_onion_church__V8/model.json"
+ },
+ {
+  "subject": "onion_church",
+  "variant": "P13n",
+  "input": "P13n_onion_church",
+  "views_used": "front,right,back",
+  "rho": 1.074,
+  "sel": {
+   "note": "P13 without top"
+  },
+  "route": "animal",
+  "llm": false,
+  "ghost_pct": 5.3,
+  "pair_fb": 0.916,
+  "pair_rl": null,
+  "match_orig4": 0.827,
+  "thin_orig4": 0.495,
+  "iou_tripo": 0.392,
+  "fullness": 1.48,
+  "clean": 0.69,
+  "dims": [
+   37,
+   33,
+   40
+  ],
+  "ref_dims": [
+   40,
+   34,
+   40
+  ],
+  "aspect_err_pct": 5,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p13n13_onion_church__V8/model.json"
+ },
+ {
+  "subject": "panda",
+  "variant": "S13",
+  "input": "S13_panda",
+  "views_used": "front,right,back,top",
+  "rho": null,
+  "sel": {
+   "note": "NB2 sheet as parsed by split8 + user front + default dims"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.921,
+  "pair_rl": null,
+  "match_orig4": 0.911,
+  "thin_orig4": 0.497,
+  "iou_tripo": 0.599,
+  "fullness": 1.31,
+  "clean": 2.55,
+  "dims": [
+   31,
+   42,
+   32
+  ],
+  "ref_dims": [
+   30,
+   41,
+   32
+  ],
+  "aspect_err_pct": 2,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/s1313_panda__V8/model.json"
+ },
+ {
+  "subject": "panda",
+  "variant": "P13",
+  "input": "P13_panda",
+  "views_used": "front,right,top,back",
+  "rho": 1.038,
+  "sel": {
+   "low_trust": false,
+   "front_flat12": 0.927,
+   "rho": 1.038,
+   "sources_in_cluster": [
+    "o1_panda",
+    "o5_panda"
+   ],
+   "n_sources": 2,
+   "cluster_score": 2.38,
+   "runner_up": null,
+   "confidence": null,
+   "supported_cross_source": true,
+   "estimates": {
+    "o5_panda.right": 1.05,
+    "o1_panda.right": 1.01,
+    "o5_panda.top": "1.05/0.95"
+   },
+   "rejected": {},
+   "front": "user's original front",
+   "right": "o5_panda.right (width-anch, rho 1.05, w 0.99)",
+   "top": "o5_panda.top (rho 1.05)",
+   "back": "o5_panda (IoU vs mirrored user front 0.92)"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.92,
+  "pair_rl": null,
+  "match_orig4": 0.91,
+  "thin_orig4": 0.402,
+  "iou_tripo": 0.602,
+  "fullness": 1.31,
+  "clean": 2.22,
+  "dims": [
+   31,
+   43,
+   32
+  ],
+  "ref_dims": [
+   30,
+   41,
+   32
+  ],
+  "aspect_err_pct": 5,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p1313_panda__V8/model.json"
+ },
+ {
+  "subject": "panda",
+  "variant": "P13n",
+  "input": "P13n_panda",
+  "views_used": "front,right,back",
+  "rho": 1.038,
+  "sel": {
+   "note": "P13 without top"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.92,
+  "pair_rl": null,
+  "match_orig4": 0.909,
+  "thin_orig4": 0.402,
+  "iou_tripo": 0.598,
+  "fullness": 1.33,
+  "clean": 2.21,
+  "dims": [
+   31,
+   43,
+   32
+  ],
+  "ref_dims": [
+   30,
+   41,
+   32
+  ],
+  "aspect_err_pct": 5,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/p13n13_panda__V8/model.json"
+ }
+]

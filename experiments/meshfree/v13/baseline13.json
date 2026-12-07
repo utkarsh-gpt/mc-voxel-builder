@@ -1,0 +1,82 @@
+{
+ "pagoda": {
+  "route": "building",
+  "dims": [
+   37,
+   64,
+   36
+  ],
+  "ghost_pct": 5.0,
+  "match": 0.962,
+  "thin": 0.876,
+  "iou": 0.639,
+  "fullness": 1.31,
+  "clean": 1.96,
+  "llm": false,
+  "tripo_dims": [
+   16,
+   26,
+   15
+  ]
+ },
+ "santorini_chapel": {
+  "route": "building",
+  "dims": [
+   40,
+   33,
+   40
+  ],
+  "ghost_pct": 0.3,
+  "match": 0.763,
+  "thin": 0.976,
+  "iou": 0.355,
+  "fullness": 3.02,
+  "clean": 0.66,
+  "llm": false,
+  "tripo_dims": [
+   12,
+   9,
+   11
+  ]
+ },
+ "onion_church": {
+  "route": "building",
+  "dims": [
+   40,
+   34,
+   40
+  ],
+  "ghost_pct": 8.8,
+  "match": 0.881,
+  "thin": 0.898,
+  "iou": 0.429,
+  "fullness": 2.19,
+  "clean": 9.97,
+  "llm": false,
+  "tripo_dims": [
+   42,
+   37,
+   42
+  ]
+ },
+ "panda": {
+  "route": "animal",
+  "dims": [
+   30,
+   41,
+   32
+  ],
+  "ghost_pct": 0.0,
+  "match": 0.921,
+  "thin": 0.542,
+  "iou": 0.565,
+  "fullness": 1.36,
+  "clean": 5.77,
+  "llm": true,
+  "tripo_dims": [
+   34,
+   42,
+   34
+  ]
+ }
+}

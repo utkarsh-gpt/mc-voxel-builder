@@ -1,0 +1,253 @@
+{
+ "fox_try1": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v7/sheet/views/fox_try1/front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v7/sheet/views/fox_try1/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v7/sheet/views/fox_try1/back.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v7/sheet/views/fox_try1/iso.png",
+  "checks": {
+   "left": {
+    "iou_vs_mirrored_right": 0.358,
+    "iou_vs_front": 0.588,
+    "aspect_vs_right": 0.617,
+    "kept": false
+   },
+   "top": {
+    "iou_vs_elevation": 0.639,
+    "aspect_vs_expected": 0.52,
+    "kept": false
+   },
+   "front_back_iou_mirrored": 1.0
+  }
+ },
+ "fox_try2": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v7/sheet/views/fox_try2/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v7/sheet/views/fox_try2/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v7/sheet/views/fox_try2/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v7/sheet/views/fox_try2/right.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v7/sheet/views/fox_try2/iso.png",
+  "checks": {
+   "left": {
+    "iou_vs_mirrored_right": 0.392,
+    "iou_vs_front": 0.544,
+    "aspect_vs_right": 1.0,
+    "kept": false
+   },
+   "top": {
+    "iou_vs_elevation": 0.797,
+    "aspect_vs_expected": 0.756,
+    "kept": true
+   },
+   "front_back_iou_mirrored": 0.712
+  }
+ },
+ "panda_try1": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v7/sheet/views/panda_try1/front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v7/sheet/views/panda_try1/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v7/sheet/views/panda_try1/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v7/sheet/views/panda_try1/top.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v7/sheet/views/panda_try1/iso.png",
+  "checks": {
+   "left": {
+    "iou_vs_mirrored_right": 0.602,
+    "iou_vs_front": 0.978,
+    "aspect_vs_right": 1.138,
+    "kept": false
+   },
+   "top": {
+    "iou_vs_elevation": 0.606,
+    "aspect_vs_expected": 0.862,
+    "kept": true
+   },
+   "front_back_iou_mirrored": 0.479
+  }
+ },
+ "panda_try2": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v7/sheet/views/panda_try2/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v7/sheet/views/panda_try2/back.png",
+   "right": "/workspace/bloxy-meshfree-exp/v7/sheet/views/panda_try2/right.png",
+   "left": "/workspace/bloxy-meshfree-exp/v7/sheet/views/panda_try2/left.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v7/sheet/views/panda_try2/iso.png",
+  "checks": {
+   "left": {
+    "iou_vs_mirrored_right": 0.965,
+    "iou_vs_front": 0.528,
+    "aspect_vs_right": 0.983,
+    "kept": true
+   },
+   "top": {
+    "iou_vs_elevation": 0.985,
+    "aspect_vs_expected": 1.063,
+    "kept": false
+   },
+   "front_back_iou_mirrored": 0.367
+  }
+ },
+ "castle_try1": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v7/sheet/views/castle_try1/front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v7/sheet/views/castle_try1/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v7/sheet/views/castle_try1/back.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v7/sheet/views/castle_try1/iso.png",
+  "checks": {
+   "left": {
+    "iou_vs_mirrored_right": 0.687,
+    "iou_vs_front": 0.911,
+    "aspect_vs_right": 0.909,
+    "kept": false
+   },
+   "top": {
+    "iou_vs_elevation": 0.712,
+    "aspect_vs_expected": 1.379,
+    "kept": false
+   },
+   "front_back_iou_mirrored": 0.662
+  }
+ },
+ "castle_try2": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v7/sheet/views/castle_try2/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v7/sheet/views/castle_try2/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v7/sheet/views/castle_try2/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v7/sheet/views/castle_try2/right.png",
+   "left": "/workspace/bloxy-meshfree-exp/v7/sheet/views/castle_try2/left.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v7/sheet/views/castle_try2/iso.png",
+  "checks": {
+   "left": {
+    "iou_vs_mirrored_right": 0.966,
+    "iou_vs_front": 0.917,
+    "aspect_vs_right": 0.998,
+    "kept": true
+   },
+   "top": {
+    "iou_vs_elevation": 0.647,
+    "aspect_vs_expected": 1.317,
+    "kept": true
+   },
+   "front_back_iou_mirrored": 0.909
+  }
+ },
+ "tavern_try1": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v7/sheet/views/tavern_try1/front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v7/sheet/views/tavern_try1/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v7/sheet/views/tavern_try1/back.png",
+   "left": "/workspace/bloxy-meshfree-exp/v7/sheet/views/tavern_try1/left.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v7/sheet/views/tavern_try1/iso.png",
+  "checks": {
+   "left": {
+    "iou_vs_mirrored_right": 0.767,
+    "iou_vs_front": 0.68,
+    "aspect_vs_right": 0.998,
+    "kept": true
+   },
+   "top": {
+    "iou_vs_elevation": 0.864,
+    "aspect_vs_expected": 1.038,
+    "kept": false
+   },
+   "front_back_iou_mirrored": 0.862
+  }
+ },
+ "clock_tower_try1": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v7/sheet/views/clock_tower_try1/front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v7/sheet/views/clock_tower_try1/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v7/sheet/views/clock_tower_try1/back.png",
+   "left": "/workspace/bloxy-meshfree-exp/v7/sheet/views/clock_tower_try1/left.png",
+   "top": "/workspace/bloxy-meshfree-exp/v7/sheet/views/clock_tower_try1/top.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v7/sheet/views/clock_tower_try1/iso.png",
+  "checks": {
+   "left": {
+    "iou_vs_mirrored_right": 0.977,
+    "iou_vs_front": 0.977,
+    "aspect_vs_right": 1.009,
+    "kept": true
+   },
+   "top": {
+    "iou_vs_elevation": 0.724,
+    "aspect_vs_expected": 1.034,
+    "kept": true
+   },
+   "front_back_iou_mirrored": 0.975
+  }
+ },
+ "bus_try1": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v7/sheet/views/bus_try1/front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v7/sheet/views/bus_try1/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v7/sheet/views/bus_try1/back.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v7/sheet/views/bus_try1/iso.png",
+  "checks": {
+   "left": {
+    "iou_vs_mirrored_right": 0.806,
+    "iou_vs_front": 0.583,
+    "aspect_vs_right": 0.382,
+    "kept": false
+   },
+   "top": {
+    "iou_vs_elevation": 0.619,
+    "aspect_vs_expected": 0.482,
+    "kept": false
+   },
+   "front_back_iou_mirrored": 0.585
+  }
+ },
+ "bus_try2": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v7/sheet/views/bus_try2/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v7/sheet/views/bus_try2/back.png",
+   "right": "/workspace/bloxy-meshfree-exp/v7/sheet/views/bus_try2/right.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v7/sheet/views/bus_try2/iso.png",
+  "checks": {
+   "left": {
+    "iou_vs_mirrored_right": 0.866,
+    "iou_vs_front": 0.868,
+    "aspect_vs_right": 0.867,
+    "kept": false
+   },
+   "top": {
+    "iou_vs_elevation": 0.965,
+    "aspect_vs_expected": 0.393,
+    "kept": false
+   },
+   "front_back_iou_mirrored": 0.863
+  }
+ },
+ "cottage_try1": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v7/sheet/views/cottage_try1/front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v7/sheet/views/cottage_try1/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v7/sheet/views/cottage_try1/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v7/sheet/views/cottage_try1/top.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v7/sheet/views/cottage_try1/iso.png",
+  "checks": {
+   "left": {
+    "iou_vs_mirrored_right": 0.71,
+    "iou_vs_front": 0.977,
+    "aspect_vs_right": 1.098,
+    "kept": false
+   },
+   "top": {
+    "iou_vs_elevation": 0.765,
+    "aspect_vs_expected": 1.311,
+    "kept": true
+   },
+   "front_back_iou_mirrored": 0.704
+  }
+ }
+}

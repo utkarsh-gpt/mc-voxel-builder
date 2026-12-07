@@ -1,0 +1,537 @@
+[
+ {
+  "subject": "castle",
+  "variant": "S11",
+  "input": "S11_castle",
+  "views_used": "front,right,top",
+  "rho": null,
+  "sel": {
+   "note": "sheet as parsed, user front, default dims"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 18.6,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.801,
+  "thin_orig4": 0.719,
+  "iou_tripo": 0.405,
+  "fullness": 0.87,
+  "clean": 1.52,
+  "dims": [
+   37,
+   33,
+   40
+  ],
+  "ref_dims": [
+   38,
+   31,
+   40
+  ],
+  "aspect_err_pct": 9,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/s1111_castle__V8/model.json"
+ },
+ {
+  "subject": "castle",
+  "variant": "H11",
+  "input": "H11_castle",
+  "views_used": "front,right,top",
+  "rho": 0.993,
+  "sel": {
+   "low_trust": true,
+   "front_flat": 0.308,
+   "ref": "back",
+   "front": "LOW-TRUST: user front is elevated (flat 0.31) -> sheet back elevation mirrored becomes the front",
+   "right": "width-anch rho 0.97, rh 0.98, flat 0.97",
+   "top": "used",
+   "back": "not used (became the front)",
+   "rho": 0.993
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 29.0,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.807,
+  "thin_orig4": 0.525,
+  "iou_tripo": 0.687,
+  "fullness": 1.26,
+  "clean": 0.52,
+  "dims": [
+   40,
+   32,
+   40
+  ],
+  "ref_dims": [
+   38,
+   31,
+   40
+  ],
+  "aspect_err_pct": 3,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/h1111_castle__V8/model.json"
+ },
+ {
+  "subject": "castle",
+  "variant": "H11n",
+  "input": "H11n_castle",
+  "views_used": "front,right",
+  "rho": 0.993,
+  "sel": {
+   "note": "H11 without top"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 28.9,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.803,
+  "thin_orig4": 0.506,
+  "iou_tripo": 0.615,
+  "fullness": 1.47,
+  "clean": 0.74,
+  "dims": [
+   40,
+   32,
+   40
+  ],
+  "ref_dims": [
+   38,
+   31,
+   40
+  ],
+  "aspect_err_pct": 3,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/h11n11_castle__V8/model.json"
+ },
+ {
+  "subject": "castle",
+  "variant": "H11nl",
+  "input": "H11nl_castle",
+  "views_used": "front,right",
+  "rho": 1.358,
+  "sel": {
+   "low_trust": false,
+   "front_flat": 0.308,
+   "ref": "front",
+   "front": "user's original front",
+   "right": "width-anch rho 1.36, rh 1.25, flat 0.97",
+   "top": "dropped: rho 1.02/0.98 disagrees with right 1.36",
+   "back": "not used",
+   "rho": 1.358
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 17.5,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.797,
+  "thin_orig4": 0.787,
+  "iou_tripo": 0.376,
+  "fullness": 1.11,
+  "clean": 2.87,
+  "dims": [
+   29,
+   26,
+   40
+  ],
+  "ref_dims": [
+   38,
+   31,
+   40
+  ],
+  "aspect_err_pct": 19,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/h11nl11_castle__V8/model.json"
+ },
+ {
+  "subject": "tavern",
+  "variant": "S11",
+  "input": "S11_tavern",
+  "views_used": "front,right,back,top",
+  "rho": null,
+  "sel": {
+   "note": "sheet as parsed, user front, default dims"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.983,
+  "pair_rl": null,
+  "match_orig4": 0.848,
+  "thin_orig4": 0.355,
+  "iou_tripo": 0.609,
+  "fullness": 1.47,
+  "clean": 1.43,
+  "dims": [
+   40,
+   37,
+   32
+  ],
+  "ref_dims": [
+   40,
+   38,
+   38
+  ],
+  "aspect_err_pct": 16,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/s1111_tavern__V8/model.json"
+ },
+ {
+  "subject": "tavern",
+  "variant": "H11",
+  "input": "H11_tavern",
+  "views_used": "front,right,back",
+  "rho": 0.825,
+  "sel": {
+   "low_trust": false,
+   "front_flat": 0.943,
+   "ref": "front",
+   "front": "user's original front",
+   "right": "width-anch rho 0.82, rh 1.02, flat 0.85",
+   "top": "dropped: rho 0.71/1.41 disagrees with right 0.82",
+   "back": "used (IoU vs mirrored user front 0.98)",
+   "rho": 0.825
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.983,
+  "pair_rl": null,
+  "match_orig4": 0.838,
+  "thin_orig4": 0.371,
+  "iou_tripo": 0.6,
+  "fullness": 1.48,
+  "clean": 0.41,
+  "dims": [
+   40,
+   37,
+   33
+  ],
+  "ref_dims": [
+   40,
+   38,
+   38
+  ],
+  "aspect_err_pct": 12,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/h1111_tavern__V8/model.json"
+ },
+ {
+  "subject": "tavern",
+  "variant": "H11r",
+  "input": "H11r_tavern",
+  "views_used": "front,right,top,back",
+  "rho": 0.782,
+  "sel": {
+   "low_trust": false,
+   "front_flat": 0.943,
+   "ref": "front",
+   "front": "user's original front",
+   "right": "width-anch rho 0.82, rh 1.02, flat 0.85",
+   "top": "used",
+   "back": "used (IoU vs mirrored user front 0.98)",
+   "rho": 0.782,
+   "reasks_accepted": [
+    "top"
+   ]
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.983,
+  "pair_rl": null,
+  "match_orig4": 0.847,
+  "thin_orig4": 0.37,
+  "iou_tripo": 0.61,
+  "fullness": 1.46,
+  "clean": 1.23,
+  "dims": [
+   40,
+   37,
+   31
+  ],
+  "ref_dims": [
+   40,
+   38,
+   38
+  ],
+  "aspect_err_pct": 19,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/h11r11_tavern__V8/model.json"
+ },
+ {
+  "subject": "tavern",
+  "variant": "H11n",
+  "input": "H11n_tavern",
+  "views_used": "front,right,back",
+  "rho": 0.782,
+  "sel": {
+   "note": "H11r without top"
+  },
+  "route": "building",
+  "llm": false,
+  "ghost_pct": 0.0,
+  "pair_fb": 0.983,
+  "pair_rl": null,
+  "match_orig4": 0.847,
+  "thin_orig4": 0.37,
+  "iou_tripo": 0.602,
+  "fullness": 1.51,
+  "clean": 0.95,
+  "dims": [
+   40,
+   37,
+   31
+  ],
+  "ref_dims": [
+   40,
+   38,
+   38
+  ],
+  "aspect_err_pct": 19,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/h11n11_tavern__V8/model.json"
+ },
+ {
+  "subject": "fox",
+  "variant": "S11",
+  "input": "S11_fox",
+  "views_used": "front,right,back",
+  "rho": null,
+  "sel": {
+   "note": "sheet as parsed, user front, default dims"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.1,
+  "pair_fb": 0.855,
+  "pair_rl": null,
+  "match_orig4": 0.711,
+  "thin_orig4": 0.802,
+  "iou_tripo": 0.442,
+  "fullness": 0.88,
+  "clean": 5.83,
+  "dims": [
+   16,
+   25,
+   32
+  ],
+  "ref_dims": [
+   28,
+   44,
+   31
+  ],
+  "aspect_err_pct": 82,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/s1111_fox__V8/model.json"
+ },
+ {
+  "subject": "fox",
+  "variant": "H11",
+  "input": "H11_fox",
+  "views_used": "front,right",
+  "rho": 2.045,
+  "sel": {
+   "low_trust": false,
+   "front_flat": 0.918,
+   "ref": "front",
+   "front": "user's original front",
+   "right": "width-anch rho 2.04, rh 1.03, flat 0.85",
+   "top": "dropped: rho 0.31/3.21 disagrees with right 2.04",
+   "back": "not used",
+   "rho": 2.045
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.1,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.717,
+  "thin_orig4": 0.805,
+  "iou_tripo": 0.429,
+  "fullness": 0.91,
+  "clean": 5.62,
+  "dims": [
+   16,
+   24,
+   32
+  ],
+  "ref_dims": [
+   28,
+   44,
+   31
+  ],
+  "aspect_err_pct": 89,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/h1111_fox__V8/model.json"
+ },
+ {
+  "subject": "fox",
+  "variant": "H11r",
+  "input": "H11r_fox",
+  "views_used": "front,right,top",
+  "rho": 2.032,
+  "sel": {
+   "low_trust": false,
+   "front_flat": 0.918,
+   "ref": "front",
+   "front": "user's original front",
+   "right": "width-anch rho 2.04, rh 1.03, flat 0.85",
+   "top": "used",
+   "back": "not used",
+   "rho": 2.032,
+   "reasks_accepted": [
+    "top"
+   ]
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.1,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.713,
+  "thin_orig4": 0.804,
+  "iou_tripo": 0.43,
+  "fullness": 0.87,
+  "clean": 4.8,
+  "dims": [
+   16,
+   25,
+   32
+  ],
+  "ref_dims": [
+   28,
+   44,
+   31
+  ],
+  "aspect_err_pct": 82,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/h11r11_fox__V8/model.json"
+ },
+ {
+  "subject": "fox",
+  "variant": "H11n",
+  "input": "H11n_fox",
+  "views_used": "front,right",
+  "rho": 2.032,
+  "sel": {
+   "note": "H11r without top"
+  },
+  "route": "animal",
+  "llm": true,
+  "ghost_pct": 0.1,
+  "pair_fb": null,
+  "pair_rl": null,
+  "match_orig4": 0.713,
+  "thin_orig4": 0.804,
+  "iou_tripo": 0.43,
+  "fullness": 0.91,
+  "clean": 4.95,
+  "dims": [
+   16,
+   25,
+   32
+  ],
+  "ref_dims": [
+   28,
+   44,
+   31
+  ],
+  "aspect_err_pct": 82,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/h11n11_fox__V8/model.json"
+ },
+ {
+  "subject": "bus",
+  "variant": "S11",
+  "input": "S11_bus",
+  "views_used": "front,right,back,top",
+  "rho": null,
+  "sel": {
+   "note": "sheet as parsed, user front, default dims"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 0.4,
+  "pair_fb": 0.929,
+  "pair_rl": null,
+  "match_orig4": 0.946,
+  "thin_orig4": 0.799,
+  "iou_tripo": 0.555,
+  "fullness": 1.77,
+  "clean": 0.1,
+  "dims": [
+   15,
+   23,
+   40
+  ],
+  "ref_dims": [
+   13,
+   21,
+   40
+  ],
+  "aspect_err_pct": 10,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/s1111_bus__V8/model.json"
+ },
+ {
+  "subject": "bus",
+  "variant": "H11",
+  "input": "H11_bus",
+  "views_used": "front,right,back",
+  "rho": 2.617,
+  "sel": {
+   "low_trust": false,
+   "front_flat": 0.861,
+   "ref": "front",
+   "front": "user's original front",
+   "right": "width-anch rho 2.62, rh 1.00, flat 1.00",
+   "top": "dropped: rho 0.31/3.23 disagrees with right 2.62",
+   "back": "used (IoU vs mirrored user front 0.93)",
+   "rho": 2.617
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 0.4,
+  "pair_fb": 0.929,
+  "pair_rl": null,
+  "match_orig4": 0.946,
+  "thin_orig4": 0.799,
+  "iou_tripo": 0.54,
+  "fullness": 1.79,
+  "clean": 0.08,
+  "dims": [
+   15,
+   23,
+   40
+  ],
+  "ref_dims": [
+   13,
+   21,
+   40
+  ],
+  "aspect_err_pct": 10,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/h1111_bus__V8/model.json"
+ },
+ {
+  "subject": "bus",
+  "variant": "H11n",
+  "input": "H11n_bus",
+  "views_used": "front,right,back",
+  "rho": 2.617,
+  "sel": {
+   "note": "H11 without top"
+  },
+  "route": "building",
+  "llm": true,
+  "ghost_pct": 0.4,
+  "pair_fb": 0.929,
+  "pair_rl": null,
+  "match_orig4": 0.946,
+  "thin_orig4": 0.799,
+  "iou_tripo": 0.54,
+  "fullness": 1.79,
+  "clean": 0.08,
+  "dims": [
+   15,
+   23,
+   40
+  ],
+  "ref_dims": [
+   13,
+   21,
+   40
+  ],
+  "aspect_err_pct": 10,
+  "model": "/workspace/bloxy-meshfree-exp/v8/results/h11n11_bus__V8/model.json"
+ }
+]

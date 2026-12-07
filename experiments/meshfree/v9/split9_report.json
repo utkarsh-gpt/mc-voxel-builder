@@ -1,0 +1,2722 @@
+{
+ "o1_castle": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/castle_s/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o1_castle/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o1_castle/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o1_castle/top.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": []
+    },
+    "right": {
+     "clean": []
+    },
+    "back": {
+     "clean": []
+    },
+    "top": {
+     "clean": []
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.749,
+     "iou": 0.912
+    },
+    "back~right": {
+     "ncc": 0.606,
+     "iou": 0.746
+    },
+    "right~front": {
+     "ncc": 0.58,
+     "iou": 0.698
+    },
+    "right~back": {
+     "ncc": 0.606,
+     "iou": 0.746
+    },
+    "top~front": {
+     "ncc": 0.472,
+     "iou": 0.589
+    },
+    "top~back": {
+     "ncc": 0.481,
+     "iou": 0.591
+    },
+    "top~right": {
+     "ncc": 0.49,
+     "iou": 0.648
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.853,
+    "aspect_diff": 1.007,
+    "iou_vs_side": 0.689
+   },
+   "top": {
+    "iou_vs_elevation": 0.648,
+    "ncc_vs_elevation": 0.49,
+    "footprint_aspect_vs_expected": 1.048
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 0.918,
+     "top_aspect": 0.876,
+     "ok": true
+    }
+   },
+   "elevation_heights_px": {
+    "front": 660,
+    "right": 654,
+    "back": 661
+   },
+   "bottom_flatness": {
+    "front": 0.209,
+    "right": 0.208,
+    "back": 0.212
+   },
+   "dropped": {},
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "usable": true
+  }
+ },
+ "o1_tavern": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/tavern/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o1_tavern/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o1_tavern/back.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": []
+    },
+    "right": {
+     "clean": []
+    },
+    "back": {
+     "clean": []
+    },
+    "top": {
+     "clean": []
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.374,
+     "iou": 0.728
+    },
+    "back~right": {
+     "ncc": 0.341,
+     "iou": 0.539
+    },
+    "right~front": {
+     "ncc": 0.497,
+     "iou": 0.57
+    },
+    "right~back": {
+     "ncc": 0.341,
+     "iou": 0.539
+    },
+    "top~front": {
+     "ncc": 0.656,
+     "iou": 0.829
+    },
+    "top~back": {
+     "ncc": 0.398,
+     "iou": 0.72
+    },
+    "top~right": {
+     "ncc": 0.402,
+     "iou": 0.535
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.918,
+    "aspect_diff": 1.032,
+    "iou_vs_side": 0.582
+   },
+   "top": {
+    "iou_vs_elevation": 0.829,
+    "ncc_vs_elevation": 0.656
+   },
+   "elevation_heights_px": {
+    "front": 697,
+    "right": 775,
+    "back": 731
+   },
+   "bottom_flatness": {
+    "front": 0.752,
+    "right": 0.395,
+    "back": 0.5
+   },
+   "dropped": {
+    "top": "looks like an elevation (front: IoU 0.83)"
+   },
+   "kept": [
+    "front",
+    "right",
+    "back"
+   ],
+   "usable": true
+  }
+ },
+ "o1_fox": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/fox_f/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o1_fox/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o1_fox/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o1_fox/top.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": []
+    },
+    "right": {
+     "clean": []
+    },
+    "back": {
+     "clean": []
+    },
+    "top": {
+     "clean": []
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 0.75, widest empty runs 0.75",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.14,
+     "iou": 0.462
+    },
+    "back~right": {
+     "ncc": 0.396,
+     "iou": 0.59
+    },
+    "right~front": {
+     "ncc": 0.381,
+     "iou": 0.653
+    },
+    "right~back": {
+     "ncc": 0.396,
+     "iou": 0.59
+    },
+    "top~front": {
+     "ncc": 0.278,
+     "iou": 0.488
+    },
+    "top~back": {
+     "ncc": 0.046,
+     "iou": 0.453
+    },
+    "top~right": {
+     "ncc": 0.163,
+     "iou": 0.418
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.94,
+    "aspect_diff": 1.002,
+    "iou_vs_side": 0.637
+   },
+   "top": {
+    "iou_vs_elevation": 0.488,
+    "ncc_vs_elevation": 0.278,
+    "footprint_aspect_vs_expected": 0.876
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 0.873,
+     "top_aspect": 0.996,
+     "ok": true
+    }
+   },
+   "elevation_heights_px": {
+    "front": 747,
+    "right": 758,
+    "back": 753
+   },
+   "bottom_flatness": {
+    "front": 0.55,
+    "right": 0.722,
+    "back": 0.391
+   },
+   "dropped": {},
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "usable": true
+  }
+ },
+ "o1_bus": {
+  "views": {
+   "front": "/workspace/bloxy-seed/run/double_decker/ortho/input_w1_front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o1_bus/right.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o1_bus/back.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": []
+    },
+    "right": {
+     "clean": []
+    },
+    "back": {
+     "clean": []
+    },
+    "top": {
+     "clean": []
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.744,
+     "iou": 0.916
+    },
+    "back~right": {
+     "ncc": 0.449,
+     "iou": 0.502
+    },
+    "right~front": {
+     "ncc": 0.445,
+     "iou": 0.493
+    },
+    "right~back": {
+     "ncc": 0.449,
+     "iou": 0.502
+    },
+    "top~front": {
+     "ncc": 0.697,
+     "iou": 0.708
+    },
+    "top~back": {
+     "ncc": 0.616,
+     "iou": 0.678
+    },
+    "top~right": {
+     "ncc": 0.337,
+     "iou": 0.372
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.924,
+    "aspect_diff": 1.017,
+    "iou_vs_side": 0.503
+   },
+   "top": {
+    "iou_vs_elevation": 0.708,
+    "ncc_vs_elevation": 0.697
+   },
+   "elevation_heights_px": {
+    "front": 750,
+    "right": 652,
+    "back": 752
+   },
+   "bottom_flatness": {
+    "front": 0.488,
+    "right": 0.881,
+    "back": 0.913
+   },
+   "dropped": {
+    "top": "looks like an elevation (front: IoU 0.71)"
+   },
+   "kept": [
+    "front",
+    "right",
+    "back"
+   ],
+   "usable": true
+  }
+ },
+ "o2_castle": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o2_castle/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o2_castle/back.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o2_castle/right.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o2_castle/top.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o2_castle/iso.png",
+  "checks": {
+   "layout": "3x2",
+   "panels": {
+    "front": {
+     "clean": [
+      "caption",
+      "caption",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "caption",
+      "caption",
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "caption",
+      "caption",
+      "caption"
+     ]
+    },
+    "left": {
+     "clean": [
+      "caption",
+      "caption",
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame component",
+      "frame rows 48",
+      "frame cols 2"
+     ]
+    },
+    "iso": {
+     "clean": [
+      "frame component",
+      "frame component",
+      "frame rows 27",
+      "frame cols 1"
+     ]
+    }
+   },
+   "cells": "widest empty runs; quality v7 gutters 0.33, widest empty runs 0.83",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.769,
+     "iou": 0.74
+    },
+    "back~right": {
+     "ncc": 0.752,
+     "iou": 0.708
+    },
+    "back~left": {
+     "ncc": 0.851,
+     "iou": 0.848
+    },
+    "right~front": {
+     "ncc": 0.977,
+     "iou": 0.948
+    },
+    "right~back": {
+     "ncc": 0.752,
+     "iou": 0.708
+    },
+    "right~left": {
+     "ncc": 0.807,
+     "iou": 0.765
+    },
+    "left~front": {
+     "ncc": 0.814,
+     "iou": 0.795
+    },
+    "left~back": {
+     "ncc": 0.851,
+     "iou": 0.848
+    },
+    "left~right": {
+     "ncc": 0.807,
+     "iou": 0.765
+    },
+    "top~front": {
+     "ncc": 0.429,
+     "iou": 0.629
+    },
+    "top~back": {
+     "ncc": 0.314,
+     "iou": 0.572
+    },
+    "top~right": {
+     "ncc": 0.428,
+     "iou": 0.614
+    },
+    "top~left": {
+     "ncc": 0.362,
+     "iou": 0.61
+    },
+    "iso~front": {
+     "ncc": 0.454,
+     "iou": 0.643
+    },
+    "iso~back": {
+     "ncc": 0.416,
+     "iou": 0.612
+    },
+    "iso~right": {
+     "ncc": 0.464,
+     "iou": 0.644
+    },
+    "iso~left": {
+     "ncc": 0.456,
+     "iou": 0.673
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.733,
+    "aspect_diff": 1.093,
+    "iou_vs_side": 0.709,
+    "flag": "front/back disagree (perspective or redraw) -> kept; pair check b decides"
+   },
+   "top": {
+    "iou_vs_elevation": 0.629,
+    "ncc_vs_elevation": 0.429,
+    "footprint_aspect_vs_expected": 1.036
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 1.028,
+     "top_aspect": 0.915,
+     "ok": true
+    },
+    "left": {
+     "depth_over_width_side": 0.948,
+     "top_aspect": 0.915,
+     "ok": true
+    }
+   },
+   "left": {
+    "iou_vs_front": 0.795,
+    "iou_vs_mirrored_right": 0.768,
+    "aspect_diff": 1.085
+   },
+   "elevation_heights_px": {
+    "front": 448,
+    "right": 438,
+    "back": 454,
+    "left": 439
+   },
+   "bottom_flatness": {
+    "front": 0.834,
+    "right": 0.835,
+    "back": 0.909,
+    "left": 0.907
+   },
+   "dropped": {
+    "right_note": "similar to front but top footprint is square -> kept",
+    "left": "not the mirror of right (IoU 0.77 vs front 0.80, aspect x1.08)"
+   },
+   "kept": [
+    "front",
+    "back",
+    "right",
+    "top"
+   ],
+   "usable": true
+  }
+ },
+ "o2_tavern": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o2_tavern/front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o2_tavern/right.png",
+   "left": "/workspace/bloxy-meshfree-exp/v9/views/o2_tavern/left.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o2_tavern/top.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o2_tavern/iso.png",
+  "checks": {
+   "layout": "3x2",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame rows 6",
+      "frame cols 5",
+      "caption",
+      "caption",
+      "caption",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 6",
+      "frame cols 5",
+      "caption",
+      "caption",
+      "caption",
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame component",
+      "frame component",
+      "caption"
+     ]
+    },
+    "left": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame component",
+      "shadow 0.07"
+     ]
+    },
+    "iso": {
+     "clean": [
+      "frame component"
+     ]
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 0.83, widest empty runs 0.17",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.636,
+     "iou": 0.718
+    },
+    "back~right": {
+     "ncc": 0.581,
+     "iou": 0.867
+    },
+    "back~left": {
+     "ncc": 0.904,
+     "iou": 0.975
+    },
+    "right~front": {
+     "ncc": 0.565,
+     "iou": 0.806
+    },
+    "right~back": {
+     "ncc": 0.581,
+     "iou": 0.867
+    },
+    "right~left": {
+     "ncc": 0.633,
+     "iou": 0.854
+    },
+    "left~front": {
+     "ncc": 0.648,
+     "iou": 0.704
+    },
+    "left~back": {
+     "ncc": 0.904,
+     "iou": 0.975
+    },
+    "left~right": {
+     "ncc": 0.633,
+     "iou": 0.854
+    },
+    "top~front": {
+     "ncc": 0.231,
+     "iou": 0.658
+    },
+    "top~back": {
+     "ncc": 0.188,
+     "iou": 0.535
+    },
+    "top~right": {
+     "ncc": 0.164,
+     "iou": 0.602
+    },
+    "top~left": {
+     "ncc": 0.19,
+     "iou": 0.529
+    },
+    "iso~front": {
+     "ncc": 0.759,
+     "iou": 0.881
+    },
+    "iso~back": {
+     "ncc": 0.506,
+     "iou": 0.682
+    },
+    "iso~right": {
+     "ncc": 0.469,
+     "iou": 0.767
+    },
+    "iso~left": {
+     "ncc": 0.495,
+     "iou": 0.675
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.717,
+    "aspect_diff": 1.202,
+    "iou_vs_side": 0.975
+   },
+   "top": {
+    "iou_vs_elevation": 0.658,
+    "ncc_vs_elevation": 0.231,
+    "footprint_aspect_vs_expected": 1.01
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 0.852,
+     "top_aspect": 1.186,
+     "ok": true
+    },
+    "left": {
+     "depth_over_width_side": 0.786,
+     "top_aspect": 1.186,
+     "ok": true
+    }
+   },
+   "left": {
+    "iou_vs_front": 0.704,
+    "iou_vs_mirrored_right": 0.857,
+    "aspect_diff": 1.084
+   },
+   "elevation_heights_px": {
+    "front": 504,
+    "right": 465,
+    "back": 502,
+    "left": 508
+   },
+   "bottom_flatness": {
+    "front": 0.857,
+    "right": 0.855,
+    "back": 0.833,
+    "left": 0.856
+   },
+   "dropped": {
+    "back": "is a side view, not the back (IoU vs mirrored front 0.72 < vs side 0.98)"
+   },
+   "kept": [
+    "front",
+    "right",
+    "left",
+    "top"
+   ],
+   "usable": true
+  }
+ },
+ "o2_fox": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o2_fox/front.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o2_fox/right.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o2_fox/iso.png",
+  "checks": {
+   "layout": "3x2",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame rows 7",
+      "frame cols 6",
+      "caption",
+      "caption",
+      "caption",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 7",
+      "frame cols 6",
+      "caption",
+      "caption",
+      "caption",
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame component",
+      "caption",
+      "caption"
+     ]
+    },
+    "left": {
+     "clean": [
+      "frame component"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame rows 6",
+      "frame cols 4"
+     ]
+    },
+    "iso": {
+     "clean": []
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 0.33, widest empty runs 0.33",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.555,
+     "iou": 0.599
+    },
+    "back~right": {
+     "ncc": 0.049,
+     "iou": 0.259
+    },
+    "back~left": {
+     "ncc": 0.124,
+     "iou": 0.297
+    },
+    "right~front": {
+     "ncc": 0.15,
+     "iou": 0.267
+    },
+    "right~back": {
+     "ncc": 0.049,
+     "iou": 0.259
+    },
+    "right~left": {
+     "ncc": 0.926,
+     "iou": 0.897
+    },
+    "left~front": {
+     "ncc": 0.16,
+     "iou": 0.301
+    },
+    "left~back": {
+     "ncc": 0.124,
+     "iou": 0.297
+    },
+    "left~right": {
+     "ncc": 0.926,
+     "iou": 0.897
+    },
+    "top~front": {
+     "ncc": 0.091,
+     "iou": 0.054
+    },
+    "top~back": {
+     "ncc": -0.096,
+     "iou": 0.066
+    },
+    "top~right": {
+     "ncc": 0.289,
+     "iou": 0.219
+    },
+    "top~left": {
+     "ncc": 0.287,
+     "iou": 0.202
+    },
+    "iso~front": {
+     "ncc": 0.196,
+     "iou": 0.141
+    },
+    "iso~back": {
+     "ncc": 0.177,
+     "iou": 0.119
+    },
+    "iso~right": {
+     "ncc": 0.255,
+     "iou": 0.277
+    },
+    "iso~left": {
+     "ncc": 0.277,
+     "iou": 0.256
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.011,
+    "aspect_diff": 1.119,
+    "iou_vs_side": 0.228
+   },
+   "top": {
+    "iou_vs_elevation": 0.219,
+    "ncc_vs_elevation": 0.289,
+    "footprint_aspect_vs_expected": 2.116,
+    "side_vs_front_iou": 0.267
+   },
+   "left": {
+    "iou_vs_front": 0.301,
+    "iou_vs_mirrored_right": 0.426,
+    "aspect_diff": 1.057
+   },
+   "elevation_heights_px": {
+    "front": 511,
+    "right": 519,
+    "back": 508,
+    "left": 519
+   },
+   "bottom_flatness": {
+    "front": 0.975,
+    "right": 0.749,
+    "back": 1.0,
+    "left": 0.788
+   },
+   "dropped": {
+    "back": "is a side view, not the back (IoU vs mirrored front 0.01 < vs side 0.23)",
+    "top": "footprint aspect off (2.12x)",
+    "left": "not the mirror of right (IoU 0.43 vs front 0.30, aspect x1.06)"
+   },
+   "kept": [
+    "front",
+    "right"
+   ],
+   "usable": true
+  }
+ },
+ "o2_bus": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o2_bus/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o2_bus/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o2_bus/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o2_bus/right.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o2_bus/iso.png",
+  "checks": {
+   "layout": "3x2",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame component",
+      "frame component",
+      "frame rows 30",
+      "caption",
+      "shadow 0.65"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame component",
+      "frame component",
+      "frame rows 30",
+      "caption",
+      "shadow 0.64"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame rows 7",
+      "frame cols 5",
+      "caption",
+      "caption",
+      "shadow 0.71"
+     ]
+    },
+    "left": {
+     "clean": [
+      "frame rows 7",
+      "frame cols 5",
+      "caption",
+      "caption",
+      "shadow 0.71"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame component",
+      "frame component",
+      "frame rows 15",
+      "shadow 0.03"
+     ]
+    },
+    "iso": {
+     "clean": [
+      "frame component",
+      "frame component",
+      "frame component",
+      "frame rows 45",
+      "shadow 0.39"
+     ]
+    }
+   },
+   "cells": "widest empty runs; quality v7 gutters 0.33, widest empty runs 0.67",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.627,
+     "iou": 0.922
+    },
+    "back~right": {
+     "ncc": 0.604,
+     "iou": 0.915
+    },
+    "back~left": {
+     "ncc": 0.942,
+     "iou": 0.988
+    },
+    "right~front": {
+     "ncc": 0.986,
+     "iou": 0.987
+    },
+    "right~back": {
+     "ncc": 0.604,
+     "iou": 0.915
+    },
+    "right~left": {
+     "ncc": 0.599,
+     "iou": 0.907
+    },
+    "left~front": {
+     "ncc": 0.602,
+     "iou": 0.913
+    },
+    "left~back": {
+     "ncc": 0.942,
+     "iou": 0.988
+    },
+    "left~right": {
+     "ncc": 0.599,
+     "iou": 0.907
+    },
+    "top~front": {
+     "ncc": 0.194,
+     "iou": 0.504
+    },
+    "top~back": {
+     "ncc": 0.188,
+     "iou": 0.471
+    },
+    "top~right": {
+     "ncc": 0.173,
+     "iou": 0.502
+    },
+    "top~left": {
+     "ncc": 0.179,
+     "iou": 0.472
+    },
+    "iso~front": {
+     "ncc": 0.464,
+     "iou": 0.583
+    },
+    "iso~back": {
+     "ncc": 0.37,
+     "iou": 0.605
+    },
+    "iso~right": {
+     "ncc": 0.48,
+     "iou": 0.583
+    },
+    "iso~left": {
+     "ncc": 0.376,
+     "iou": 0.606
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.923,
+    "aspect_diff": 1.053,
+    "iou_vs_side": 0.987
+   },
+   "top": {
+    "iou_vs_elevation": 0.504,
+    "ncc_vs_elevation": 0.194
+   },
+   "elevation_heights_px": {
+    "front": 468,
+    "right": 468,
+    "back": 460,
+    "left": 458
+   },
+   "bottom_flatness": {
+    "front": 0.309,
+    "right": 0.19,
+    "back": 0.426,
+    "left": 0.432
+   },
+   "dropped": {
+    "left": "copy of back (ncc 0.942, iou 0.988)",
+    "right": "copy of front (ncc 0.986, iou 0.987) and top footprint is not square",
+    "right_restored": "no other side panel survived -> kept (flagged low trust)"
+   },
+   "kept": [
+    "front",
+    "back",
+    "top",
+    "right"
+   ],
+   "usable": true
+  }
+ },
+ "o3_castle": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o3_castle/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o3_castle/back.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o3_castle/right.png",
+   "left": "/workspace/bloxy-meshfree-exp/v9/views/o3_castle/left.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o3_castle/iso.png",
+  "checks": {
+   "layout": "2x3",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame rows 10",
+      "frame cols 18",
+      "caption",
+      "caption",
+      "caption",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 8",
+      "caption",
+      "caption",
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": []
+    },
+    "right": {
+     "clean": []
+    },
+    "left": {
+     "clean": []
+    },
+    "iso": {
+     "clean": []
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 0.83, widest empty runs 0.33",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.229,
+     "iou": 0.79
+    },
+    "back~right": {
+     "ncc": 0.255,
+     "iou": 0.676
+    },
+    "back~left": {
+     "ncc": 0.288,
+     "iou": 0.695
+    },
+    "right~front": {
+     "ncc": 0.829,
+     "iou": 0.754
+    },
+    "right~back": {
+     "ncc": 0.255,
+     "iou": 0.676
+    },
+    "right~left": {
+     "ncc": 0.934,
+     "iou": 0.885
+    },
+    "left~front": {
+     "ncc": 0.797,
+     "iou": 0.734
+    },
+    "left~back": {
+     "ncc": 0.288,
+     "iou": 0.695
+    },
+    "left~right": {
+     "ncc": 0.934,
+     "iou": 0.885
+    },
+    "top~front": {
+     "ncc": 0.071,
+     "iou": 0.861
+    },
+    "top~back": {
+     "ncc": 0.317,
+     "iou": 0.833
+    },
+    "top~right": {
+     "ncc": 0.103,
+     "iou": 0.67
+    },
+    "top~left": {
+     "ncc": 0.07,
+     "iou": 0.697
+    },
+    "iso~front": {
+     "ncc": 0.329,
+     "iou": 0.756
+    },
+    "iso~back": {
+     "ncc": 0.216,
+     "iou": 0.69
+    },
+    "iso~right": {
+     "ncc": 0.418,
+     "iou": 0.689
+    },
+    "iso~left": {
+     "ncc": 0.484,
+     "iou": 0.726
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.79,
+    "aspect_diff": 1.134,
+    "iou_vs_side": 0.694,
+    "flag": "front/back disagree (perspective or redraw) -> kept; pair check b decides"
+   },
+   "top": {
+    "iou_vs_elevation": 0.861,
+    "ncc_vs_elevation": 0.317
+   },
+   "left": {
+    "iou_vs_front": 0.734,
+    "iou_vs_mirrored_right": 0.886,
+    "aspect_diff": 1.044
+   },
+   "elevation_heights_px": {
+    "front": 839,
+    "right": 911,
+    "back": 840,
+    "left": 910
+   },
+   "bottom_flatness": {
+    "front": 0.039,
+    "right": 0.009,
+    "back": 0.023,
+    "left": 0.008
+   },
+   "dropped": {
+    "top": "looks like an elevation (front: IoU 0.86)"
+   },
+   "kept": [
+    "front",
+    "back",
+    "right",
+    "left"
+   ],
+   "usable": true
+  }
+ },
+ "o3_tavern": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o3_tavern/front.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o3_tavern/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o3_tavern/right.png",
+   "left": "/workspace/bloxy-meshfree-exp/v9/views/o3_tavern/left.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o3_tavern/iso.png",
+  "checks": {
+   "layout": "2x3",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame rows 19",
+      "frame cols 6"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 20",
+      "frame cols 6"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame component"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame rows 6",
+      "frame cols 6",
+      "shadow 0.40"
+     ]
+    },
+    "left": {
+     "clean": [
+      "frame rows 6",
+      "frame cols 6",
+      "shadow 0.41"
+     ]
+    },
+    "iso": {
+     "clean": [
+      "frame component"
+     ]
+    }
+   },
+   "cells": "widest empty runs; quality v7 gutters 0.67, widest empty runs 0.83",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.328,
+     "iou": 0.439
+    },
+    "back~right": {
+     "ncc": 0.261,
+     "iou": 0.647
+    },
+    "back~left": {
+     "ncc": 0.277,
+     "iou": 0.66
+    },
+    "right~front": {
+     "ncc": 0.263,
+     "iou": 0.474
+    },
+    "right~back": {
+     "ncc": 0.261,
+     "iou": 0.647
+    },
+    "right~left": {
+     "ncc": 0.951,
+     "iou": 0.949
+    },
+    "left~front": {
+     "ncc": 0.267,
+     "iou": 0.467
+    },
+    "left~back": {
+     "ncc": 0.277,
+     "iou": 0.66
+    },
+    "left~right": {
+     "ncc": 0.951,
+     "iou": 0.949
+    },
+    "top~front": {
+     "ncc": -0.025,
+     "iou": 0.754
+    },
+    "top~back": {
+     "ncc": -0.048,
+     "iou": 0.438
+    },
+    "top~right": {
+     "ncc": -0.032,
+     "iou": 0.448
+    },
+    "top~left": {
+     "ncc": -0.023,
+     "iou": 0.451
+    },
+    "iso~front": {
+     "ncc": 0.48,
+     "iou": 0.854
+    },
+    "iso~back": {
+     "ncc": 0.029,
+     "iou": 0.408
+    },
+    "iso~right": {
+     "ncc": 0.176,
+     "iou": 0.458
+    },
+    "iso~left": {
+     "ncc": 0.175,
+     "iou": 0.454
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.439,
+    "aspect_diff": 1.1,
+    "iou_vs_side": 0.662
+   },
+   "top": {
+    "iou_vs_elevation": 0.754,
+    "ncc_vs_elevation": -0.023,
+    "footprint_aspect_vs_expected": 1.213
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 0.934,
+     "top_aspect": 0.77,
+     "ok": true
+    },
+    "left": {
+     "depth_over_width_side": 0.92,
+     "top_aspect": 0.77,
+     "ok": true
+    }
+   },
+   "left": {
+    "iou_vs_front": 0.467,
+    "iou_vs_mirrored_right": 0.642,
+    "aspect_diff": 1.015
+   },
+   "elevation_heights_px": {
+    "front": 806,
+    "right": 781,
+    "back": 718,
+    "left": 779
+   },
+   "bottom_flatness": {
+    "front": 1.0,
+    "right": 0.19,
+    "back": 1.0,
+    "left": 0.175
+   },
+   "dropped": {
+    "back": "is a side view, not the back (IoU vs mirrored front 0.44 < vs side 0.66)"
+   },
+   "kept": [
+    "front",
+    "top",
+    "right",
+    "left"
+   ],
+   "usable": true
+  }
+ },
+ "o3_fox": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o3_fox/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o3_fox/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o3_fox/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o3_fox/right.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o3_fox/iso.png",
+  "checks": {
+   "layout": "2x3",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame component"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame component"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame component"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame component"
+     ]
+    },
+    "left": {
+     "clean": [
+      "frame component"
+     ]
+    },
+    "iso": {
+     "clean": [
+      "frame component"
+     ]
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 0.67",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.424,
+     "iou": 0.786
+    },
+    "back~right": {
+     "ncc": 0.183,
+     "iou": 0.561
+    },
+    "back~left": {
+     "ncc": 0.077,
+     "iou": 0.556
+    },
+    "right~front": {
+     "ncc": 0.221,
+     "iou": 0.621
+    },
+    "right~back": {
+     "ncc": 0.183,
+     "iou": 0.561
+    },
+    "right~left": {
+     "ncc": 0.451,
+     "iou": 0.6
+    },
+    "left~front": {
+     "ncc": 0.174,
+     "iou": 0.561
+    },
+    "left~back": {
+     "ncc": 0.077,
+     "iou": 0.556
+    },
+    "left~right": {
+     "ncc": 0.451,
+     "iou": 0.6
+    },
+    "top~front": {
+     "ncc": 0.205,
+     "iou": 0.506
+    },
+    "top~back": {
+     "ncc": 0.291,
+     "iou": 0.458
+    },
+    "top~right": {
+     "ncc": 0.693,
+     "iou": 0.699
+    },
+    "top~left": {
+     "ncc": 0.286,
+     "iou": 0.525
+    },
+    "iso~front": {
+     "ncc": 0.247,
+     "iou": 0.338
+    },
+    "iso~back": {
+     "ncc": 0.323,
+     "iou": 0.303
+    },
+    "iso~right": {
+     "ncc": 0.27,
+     "iou": 0.405
+    },
+    "iso~left": {
+     "ncc": 0.241,
+     "iou": 0.39
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.787,
+    "aspect_diff": 1.125,
+    "iou_vs_side": 0.563,
+    "flag": "front/back disagree (perspective or redraw) -> kept; pair check b decides"
+   },
+   "top": {
+    "iou_vs_elevation": 0.699,
+    "ncc_vs_elevation": 0.693,
+    "footprint_aspect_vs_expected": 1.284
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 1.645,
+     "top_aspect": 0.781,
+     "ok": true
+    },
+    "left": {
+     "depth_over_width_side": 1.312,
+     "top_aspect": 0.781,
+     "ok": true
+    }
+   },
+   "left": {
+    "iou_vs_front": 0.561,
+    "iou_vs_mirrored_right": 0.432,
+    "aspect_diff": 1.254
+   },
+   "elevation_heights_px": {
+    "front": 771,
+    "right": 828,
+    "back": 793,
+    "left": 886
+   },
+   "bottom_flatness": {
+    "front": 0.56,
+    "right": 0.726,
+    "back": 0.277,
+    "left": 0.397
+   },
+   "dropped": {
+    "left": "not the mirror of right (IoU 0.43 vs front 0.56, aspect x1.25)"
+   },
+   "kept": [
+    "front",
+    "back",
+    "top",
+    "right"
+   ],
+   "usable": true
+  }
+ },
+ "o3_bus": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o3_bus/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o3_bus/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o3_bus/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o3_bus/right.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o3_bus/iso.png",
+  "checks": {
+   "layout": "2x3",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame rows 16"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 16"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame rows 16"
+     ]
+    },
+    "right": {
+     "clean": []
+    },
+    "left": {
+     "clean": [
+      "caption"
+     ]
+    },
+    "iso": {
+     "clean": []
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 0.50",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.78,
+     "iou": 0.957
+    },
+    "back~right": {
+     "ncc": 0.444,
+     "iou": 0.494
+    },
+    "back~left": {
+     "ncc": 0.476,
+     "iou": 0.409
+    },
+    "right~front": {
+     "ncc": 0.414,
+     "iou": 0.486
+    },
+    "right~back": {
+     "ncc": 0.444,
+     "iou": 0.494
+    },
+    "right~left": {
+     "ncc": 0.202,
+     "iou": 0.258
+    },
+    "left~front": {
+     "ncc": 0.487,
+     "iou": 0.423
+    },
+    "left~back": {
+     "ncc": 0.476,
+     "iou": 0.409
+    },
+    "left~right": {
+     "ncc": 0.202,
+     "iou": 0.258
+    },
+    "top~front": {
+     "ncc": 0.581,
+     "iou": 0.624
+    },
+    "top~back": {
+     "ncc": 0.537,
+     "iou": 0.603
+    },
+    "top~right": {
+     "ncc": 0.363,
+     "iou": 0.344
+    },
+    "top~left": {
+     "ncc": 0.362,
+     "iou": 0.678
+    },
+    "iso~front": {
+     "ncc": 0.419,
+     "iou": 0.502
+    },
+    "iso~back": {
+     "ncc": 0.386,
+     "iou": 0.513
+    },
+    "iso~right": {
+     "ncc": 0.211,
+     "iou": 0.752
+    },
+    "iso~left": {
+     "ncc": 0.307,
+     "iou": 0.256
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.957,
+    "aspect_diff": 1.004,
+    "iou_vs_side": 0.494
+   },
+   "top": {
+    "iou_vs_elevation": 0.678,
+    "ncc_vs_elevation": 0.581,
+    "footprint_aspect_vs_expected": 1.126
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 2.547,
+     "top_aspect": 0.442,
+     "ok": true
+    },
+    "left": {
+     "depth_over_width_side": 0.431,
+     "top_aspect": 0.442,
+     "ok": true
+    }
+   },
+   "left": {
+    "iou_vs_front": 0.423,
+    "iou_vs_mirrored_right": 0.258,
+    "aspect_diff": 5.911
+   },
+   "elevation_heights_px": {
+    "front": 760,
+    "right": 646,
+    "back": 760,
+    "left": 595
+   },
+   "bottom_flatness": {
+    "front": 0.327,
+    "right": 0.996,
+    "back": 0.381,
+    "left": 0.988
+   },
+   "dropped": {
+    "left": "not the mirror of right (IoU 0.26 vs front 0.42, aspect x5.91)"
+   },
+   "kept": [
+    "front",
+    "back",
+    "top",
+    "right"
+   ],
+   "usable": true
+  }
+ },
+ "o4_castle": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o4_castle/front.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o4_castle/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o4_castle/right.png",
+   "left": "/workspace/bloxy-meshfree-exp/v9/views/o4_castle/left.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o4_castle/iso.png",
+  "checks": {
+   "layout": "2x3",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    },
+    "left": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    },
+    "iso": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.955,
+     "iou": 0.926
+    },
+    "back~right": {
+     "ncc": 0.336,
+     "iou": 0.54
+    },
+    "back~left": {
+     "ncc": 0.34,
+     "iou": 0.541
+    },
+    "right~front": {
+     "ncc": 0.368,
+     "iou": 0.527
+    },
+    "right~back": {
+     "ncc": 0.336,
+     "iou": 0.54
+    },
+    "right~left": {
+     "ncc": 0.646,
+     "iou": 0.773
+    },
+    "left~front": {
+     "ncc": 0.363,
+     "iou": 0.526
+    },
+    "left~back": {
+     "ncc": 0.34,
+     "iou": 0.541
+    },
+    "left~right": {
+     "ncc": 0.646,
+     "iou": 0.773
+    },
+    "top~front": {
+     "ncc": 0.127,
+     "iou": 0.488
+    },
+    "top~back": {
+     "ncc": 0.085,
+     "iou": 0.483
+    },
+    "top~right": {
+     "ncc": 0.084,
+     "iou": 0.527
+    },
+    "top~left": {
+     "ncc": 0.08,
+     "iou": 0.527
+    },
+    "iso~front": {
+     "ncc": 0.42,
+     "iou": 0.596
+    },
+    "iso~back": {
+     "ncc": 0.395,
+     "iou": 0.593
+    },
+    "iso~right": {
+     "ncc": 0.239,
+     "iou": 0.562
+    },
+    "iso~left": {
+     "ncc": 0.242,
+     "iou": 0.561
+    }
+   },
+   "top": {
+    "iou_vs_elevation": 0.527,
+    "ncc_vs_elevation": 0.127,
+    "footprint_aspect_vs_expected": 1.233
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 1.256,
+     "top_aspect": 0.982,
+     "ok": true
+    },
+    "left": {
+     "depth_over_width_side": 1.256,
+     "top_aspect": 0.982,
+     "ok": true
+    }
+   },
+   "left": {
+    "iou_vs_front": 0.526,
+    "iou_vs_mirrored_right": 0.997,
+    "aspect_diff": 1.0
+   },
+   "elevation_heights_px": {
+    "front": 326,
+    "right": 292,
+    "back": 325,
+    "left": 292
+   },
+   "bottom_flatness": {
+    "front": 0.976,
+    "right": 0.894,
+    "back": 0.98,
+    "left": 0.889
+   },
+   "dropped": {
+    "back": "copy of front (ncc 0.955, iou 0.926)"
+   },
+   "kept": [
+    "front",
+    "top",
+    "right",
+    "left"
+   ],
+   "usable": true
+  }
+ },
+ "o4_tavern": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o4_tavern/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o4_tavern/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o4_tavern/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o4_tavern/right.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o4_tavern/iso.png",
+  "checks": {
+   "layout": "2x3",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "left": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "iso": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.595,
+     "iou": 0.922
+    },
+    "back~right": {
+     "ncc": 0.144,
+     "iou": 0.633
+    },
+    "back~left": {
+     "ncc": 0.827,
+     "iou": 0.935
+    },
+    "right~front": {
+     "ncc": 0.198,
+     "iou": 0.662
+    },
+    "right~back": {
+     "ncc": 0.144,
+     "iou": 0.633
+    },
+    "right~left": {
+     "ncc": 0.09,
+     "iou": 0.601
+    },
+    "left~front": {
+     "ncc": 0.483,
+     "iou": 0.875
+    },
+    "left~back": {
+     "ncc": 0.827,
+     "iou": 0.935
+    },
+    "left~right": {
+     "ncc": 0.09,
+     "iou": 0.601
+    },
+    "top~front": {
+     "ncc": -0.097,
+     "iou": 0.757
+    },
+    "top~back": {
+     "ncc": 0.128,
+     "iou": 0.773
+    },
+    "top~right": {
+     "ncc": 0.292,
+     "iou": 0.516
+    },
+    "top~left": {
+     "ncc": 0.097,
+     "iou": 0.761
+    },
+    "iso~front": {
+     "ncc": 0.324,
+     "iou": 0.844
+    },
+    "iso~back": {
+     "ncc": 0.253,
+     "iou": 0.796
+    },
+    "iso~right": {
+     "ncc": 0.28,
+     "iou": 0.667
+    },
+    "iso~left": {
+     "ncc": 0.22,
+     "iou": 0.759
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.944,
+    "aspect_diff": 1.049,
+    "iou_vs_side": 0.912
+   },
+   "top": {
+    "iou_vs_elevation": 0.773,
+    "ncc_vs_elevation": 0.292,
+    "footprint_aspect_vs_expected": 1.293
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 0.975,
+     "top_aspect": 1.327,
+     "ok": true
+    },
+    "left": {
+     "depth_over_width_side": 1.088,
+     "top_aspect": 1.327,
+     "ok": true
+    }
+   },
+   "left": {
+    "iou_vs_front": 0.875,
+    "iou_vs_mirrored_right": 0.601,
+    "aspect_diff": 1.116
+   },
+   "elevation_heights_px": {
+    "front": 358,
+    "right": 329,
+    "back": 358,
+    "left": 329
+   },
+   "bottom_flatness": {
+    "front": 0.951,
+    "right": 0.811,
+    "back": 0.953,
+    "left": 0.954
+   },
+   "dropped": {
+    "left": "not the mirror of right (IoU 0.60 vs front 0.88, aspect x1.12)"
+   },
+   "kept": [
+    "front",
+    "back",
+    "top",
+    "right"
+   ],
+   "usable": true
+  }
+ },
+ "o4_fox": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o4_fox/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o4_fox/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o4_fox/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o4_fox/right.png",
+   "left": "/workspace/bloxy-meshfree-exp/v9/views/o4_fox/left.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o4_fox/iso.png",
+  "checks": {
+   "layout": "2x3",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "left": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "iso": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 0.33",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.048,
+     "iou": 0.487
+    },
+    "back~right": {
+     "ncc": 0.142,
+     "iou": 0.269
+    },
+    "back~left": {
+     "ncc": 0.158,
+     "iou": 0.328
+    },
+    "right~front": {
+     "ncc": -0.098,
+     "iou": 0.329
+    },
+    "right~back": {
+     "ncc": 0.142,
+     "iou": 0.269
+    },
+    "right~left": {
+     "ncc": 0.181,
+     "iou": 0.371
+    },
+    "left~front": {
+     "ncc": 0.019,
+     "iou": 0.272
+    },
+    "left~back": {
+     "ncc": 0.158,
+     "iou": 0.328
+    },
+    "left~right": {
+     "ncc": 0.181,
+     "iou": 0.371
+    },
+    "top~front": {
+     "ncc": 0.146,
+     "iou": 0.573
+    },
+    "top~back": {
+     "ncc": -0.064,
+     "iou": 0.529
+    },
+    "top~right": {
+     "ncc": -0.134,
+     "iou": 0.352
+    },
+    "top~left": {
+     "ncc": 0.247,
+     "iou": 0.401
+    },
+    "iso~front": {
+     "ncc": 0.383,
+     "iou": 0.723
+    },
+    "iso~back": {
+     "ncc": 0.184,
+     "iou": 0.492
+    },
+    "iso~right": {
+     "ncc": 0.366,
+     "iou": 0.468
+    },
+    "iso~left": {
+     "ncc": 0.08,
+     "iou": 0.315
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.969,
+    "aspect_diff": 1.008,
+    "iou_vs_side": 0.328
+   },
+   "top": {
+    "iou_vs_elevation": 0.573,
+    "ncc_vs_elevation": 0.247,
+    "footprint_aspect_vs_expected": 1.197
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 1.905,
+     "top_aspect": 0.628,
+     "ok": true
+    },
+    "left": {
+     "depth_over_width_side": 1.9,
+     "top_aspect": 0.628,
+     "ok": true
+    }
+   },
+   "left": {
+    "iou_vs_front": 0.272,
+    "iou_vs_mirrored_right": 0.977,
+    "aspect_diff": 1.003
+   },
+   "elevation_heights_px": {
+    "front": 335,
+    "right": 297,
+    "back": 336,
+    "left": 297
+   },
+   "bottom_flatness": {
+    "front": 0.947,
+    "right": 0.489,
+    "back": 0.941,
+    "left": 0.493
+   },
+   "dropped": {},
+   "kept": [
+    "front",
+    "back",
+    "top",
+    "right",
+    "left"
+   ],
+   "usable": true
+  }
+ },
+ "o4_bus": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o4_bus/front.png",
+   "back": "/workspace/bloxy-meshfree-exp/v9/views/o4_bus/back.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o4_bus/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o4_bus/right.png",
+   "left": "/workspace/bloxy-meshfree-exp/v9/views/o4_bus/left.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o4_bus/iso.png",
+  "checks": {
+   "layout": "2x3",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption",
+      "caption"
+     ]
+    },
+    "left": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption",
+      "caption"
+     ]
+    },
+    "iso": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.577,
+     "iou": 0.956
+    },
+    "back~right": {
+     "ncc": 0.62,
+     "iou": 0.433
+    },
+    "back~left": {
+     "ncc": 0.509,
+     "iou": 0.429
+    },
+    "right~front": {
+     "ncc": 0.591,
+     "iou": 0.454
+    },
+    "right~back": {
+     "ncc": 0.62,
+     "iou": 0.433
+    },
+    "right~left": {
+     "ncc": 0.805,
+     "iou": 0.95
+    },
+    "left~front": {
+     "ncc": 0.453,
+     "iou": 0.45
+    },
+    "left~back": {
+     "ncc": 0.509,
+     "iou": 0.429
+    },
+    "left~right": {
+     "ncc": 0.805,
+     "iou": 0.95
+    },
+    "top~front": {
+     "ncc": 0.255,
+     "iou": 0.295
+    },
+    "top~back": {
+     "ncc": 0.294,
+     "iou": 0.275
+    },
+    "top~right": {
+     "ncc": 0.276,
+     "iou": 0.536
+    },
+    "top~left": {
+     "ncc": 0.316,
+     "iou": 0.553
+    },
+    "iso~front": {
+     "ncc": 0.371,
+     "iou": 0.538
+    },
+    "iso~back": {
+     "ncc": 0.187,
+     "iou": 0.52
+    },
+    "iso~right": {
+     "ncc": 0.157,
+     "iou": 0.755
+    },
+    "iso~left": {
+     "ncc": 0.189,
+     "iou": 0.752
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.956,
+    "aspect_diff": 1.114,
+    "iou_vs_side": 0.433
+   },
+   "top": {
+    "iou_vs_elevation": 0.553,
+    "ncc_vs_elevation": 0.316,
+    "footprint_aspect_vs_expected": 0.866
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 2.475,
+     "top_aspect": 2.857,
+     "ok": true
+    },
+    "left": {
+     "depth_over_width_side": 2.494,
+     "top_aspect": 2.857,
+     "ok": true
+    }
+   },
+   "left": {
+    "iou_vs_front": 0.45,
+    "iou_vs_mirrored_right": 0.949,
+    "aspect_diff": 1.008
+   },
+   "elevation_heights_px": {
+    "front": 347,
+    "right": 253,
+    "back": 347,
+    "left": 253
+   },
+   "bottom_flatness": {
+    "front": 0.209,
+    "right": 0.235,
+    "back": 0.456,
+    "left": 0.258
+   },
+   "dropped": {},
+   "kept": [
+    "front",
+    "back",
+    "top",
+    "right",
+    "left"
+   ],
+   "usable": true
+  }
+ },
+ "o4r_castle": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o4r_castle/front.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o4r_castle/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o4r_castle/right.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o4r_castle/iso.png",
+  "checks": {
+   "layout": "2x3",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "left": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    },
+    "iso": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 0.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.929,
+     "iou": 0.989
+    },
+    "back~right": {
+     "ncc": 0.48,
+     "iou": 0.674
+    },
+    "back~left": {
+     "ncc": 0.562,
+     "iou": 0.747
+    },
+    "right~front": {
+     "ncc": 0.468,
+     "iou": 0.671
+    },
+    "right~back": {
+     "ncc": 0.48,
+     "iou": 0.674
+    },
+    "right~left": {
+     "ncc": 0.246,
+     "iou": 0.572
+    },
+    "left~front": {
+     "ncc": 0.556,
+     "iou": 0.741
+    },
+    "left~back": {
+     "ncc": 0.562,
+     "iou": 0.747
+    },
+    "left~right": {
+     "ncc": 0.246,
+     "iou": 0.572
+    },
+    "top~front": {
+     "ncc": 0.126,
+     "iou": 0.577
+    },
+    "top~back": {
+     "ncc": 0.06,
+     "iou": 0.58
+    },
+    "top~right": {
+     "ncc": 0.049,
+     "iou": 0.545
+    },
+    "top~left": {
+     "ncc": -0.095,
+     "iou": 0.555
+    },
+    "iso~front": {
+     "ncc": 0.463,
+     "iou": 0.669
+    },
+    "iso~back": {
+     "ncc": 0.469,
+     "iou": 0.672
+    },
+    "iso~right": {
+     "ncc": 0.639,
+     "iou": 0.765
+    },
+    "iso~left": {
+     "ncc": 0.24,
+     "iou": 0.566
+    }
+   },
+   "top": {
+    "iou_vs_elevation": 0.58,
+    "ncc_vs_elevation": 0.126,
+    "footprint_aspect_vs_expected": 0.996
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 1.035,
+     "top_aspect": 1.039,
+     "ok": true
+    },
+    "left": {
+     "depth_over_width_side": 0.798,
+     "top_aspect": 1.039,
+     "ok": true
+    }
+   },
+   "left": {
+    "iou_vs_front": 0.741,
+    "iou_vs_mirrored_right": 0.569,
+    "aspect_diff": 1.298
+   },
+   "elevation_heights_px": {
+    "front": 295,
+    "right": 295,
+    "back": 295,
+    "left": 324
+   },
+   "bottom_flatness": {
+    "front": 0.978,
+    "right": 1.0,
+    "back": 0.973,
+    "left": 0.188
+   },
+   "dropped": {
+    "back": "copy of front (ncc 0.929, iou 0.989)",
+    "left": "not the mirror of right (IoU 0.57 vs front 0.74, aspect x1.30)"
+   },
+   "kept": [
+    "front",
+    "top",
+    "right"
+   ],
+   "usable": true
+  }
+ },
+ "o4r_tavern": {
+  "views": {
+   "front": "/workspace/bloxy-meshfree-exp/v9/views/o4r_tavern/front.png",
+   "top": "/workspace/bloxy-meshfree-exp/v9/views/o4r_tavern/top.png",
+   "right": "/workspace/bloxy-meshfree-exp/v9/views/o4r_tavern/right.png"
+  },
+  "iso": "/workspace/bloxy-meshfree-exp/v9/views/o4r_tavern/iso.png",
+  "checks": {
+   "layout": "2x3",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "left": {
+     "clean": [
+      "frame rows 4",
+      "frame cols 4",
+      "caption"
+     ]
+    },
+    "iso": {
+     "clean": [
+      "frame component",
+      "caption"
+     ]
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.368,
+     "iou": 0.774
+    },
+    "back~right": {
+     "ncc": 0.919,
+     "iou": 0.982
+    },
+    "back~left": {
+     "ncc": 0.139,
+     "iou": 0.609
+    },
+    "right~front": {
+     "ncc": 0.403,
+     "iou": 0.774
+    },
+    "right~back": {
+     "ncc": 0.919,
+     "iou": 0.982
+    },
+    "right~left": {
+     "ncc": 0.174,
+     "iou": 0.612
+    },
+    "left~front": {
+     "ncc": 0.476,
+     "iou": 0.789
+    },
+    "left~back": {
+     "ncc": 0.139,
+     "iou": 0.609
+    },
+    "left~right": {
+     "ncc": 0.174,
+     "iou": 0.612
+    },
+    "top~front": {
+     "ncc": 0.325,
+     "iou": 0.702
+    },
+    "top~back": {
+     "ncc": 0.322,
+     "iou": 0.539
+    },
+    "top~right": {
+     "ncc": 0.319,
+     "iou": 0.54
+    },
+    "top~left": {
+     "ncc": 0.362,
+     "iou": 0.831
+    },
+    "iso~front": {
+     "ncc": 0.351,
+     "iou": 0.791
+    },
+    "iso~back": {
+     "ncc": 0.331,
+     "iou": 0.627
+    },
+    "iso~right": {
+     "ncc": 0.319,
+     "iou": 0.629
+    },
+    "iso~left": {
+     "ncc": 0.249,
+     "iou": 0.766
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.774,
+    "aspect_diff": 1.036,
+    "iou_vs_side": 0.983
+   },
+   "top": {
+    "iou_vs_elevation": 0.831,
+    "ncc_vs_elevation": 0.362,
+    "footprint_aspect_vs_expected": 0.957
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 1.015,
+     "top_aspect": 1.061,
+     "ok": true
+    },
+    "left": {
+     "depth_over_width_side": 1.159,
+     "top_aspect": 1.061,
+     "ok": true
+    }
+   },
+   "left": {
+    "iou_vs_front": 0.789,
+    "iou_vs_mirrored_right": 0.616,
+    "aspect_diff": 1.141
+   },
+   "elevation_heights_px": {
+    "front": 360,
+    "right": 326,
+    "back": 361,
+    "left": 326
+   },
+   "bottom_flatness": {
+    "front": 0.86,
+    "right": 0.832,
+    "back": 0.818,
+    "left": 0.886
+   },
+   "dropped": {
+    "back": "is a side view, not the back (IoU vs mirrored front 0.77 < vs side 0.98)",
+    "left": "not the mirror of right (IoU 0.62 vs front 0.79, aspect x1.14)"
+   },
+   "kept": [
+    "front",
+    "top",
+    "right"
+   ],
+   "usable": true
+  }
+ }
+}

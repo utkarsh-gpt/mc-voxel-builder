@@ -1,0 +1,2380 @@
+{
+ "v8_castle": {
+  "dims": [
+   38,
+   31,
+   40
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    904919,
+    {
+     "thin": 0.971,
+     "per_view": {
+      "front": 0.977,
+      "right": 0.958,
+      "back": 0.976,
+      "left": 0.974
+     },
+     "match": 0.868,
+     "thin_px": 3308
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    904919,
+    {
+     "thin": 0.971,
+     "per_view": {
+      "front": 0.977,
+      "right": 0.958,
+      "back": 0.976,
+      "left": 0.974
+     },
+     "match": 0.868,
+     "thin_px": 3308
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    901839,
+    {
+     "thin": 0.971,
+     "per_view": {
+      "front": 0.977,
+      "right": 0.958,
+      "back": 0.976,
+      "left": 0.974
+     },
+     "match": 0.868,
+     "thin_px": 3308
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    19926,
+    {
+     "thin": 0.893,
+     "per_view": {
+      "front": 0.849,
+      "right": 0.805,
+      "back": 0.978,
+      "left": 0.889
+     },
+     "match": 0.836,
+     "thin_px": 3265
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    19869,
+    {
+     "thin": 0.848,
+     "per_view": {
+      "front": 0.849,
+      "right": 0.757,
+      "back": 0.915,
+      "left": 0.841
+     },
+     "match": 0.841,
+     "thin_px": 3265
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    33124,
+    {
+     "thin": 0.982,
+     "per_view": {
+      "front": 0.991,
+      "right": 0.965,
+      "back": 0.988,
+      "left": 0.983
+     },
+     "match": 0.836,
+     "thin_px": 3265
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    19812,
+    {
+     "thin": 0.758,
+     "per_view": {
+      "front": 0.796,
+      "right": 0.757,
+      "back": 0.839,
+      "left": 0.609
+     },
+     "match": 0.833,
+     "thin_px": 3265
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    20058,
+    {
+     "thin": 0.929,
+     "per_view": {
+      "front": 0.849,
+      "right": 0.882,
+      "back": 0.997,
+      "left": 0.932
+     },
+     "match": 0.838,
+     "thin_px": 3265
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    19858,
+    {
+     "thin": 0.787,
+     "per_view": {
+      "front": 0.849,
+      "right": 0.757,
+      "back": 0.846,
+      "left": 0.682
+     },
+     "match": 0.832,
+     "thin_px": 3265
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.787,
+   "per_view": {
+    "front": 0.849,
+    "right": 0.757,
+    "back": 0.846,
+    "left": 0.682
+   },
+   "match": 0.832,
+   "thin_px": 3265
+  },
+  "final_orig": 0.787,
+  "match_orig": 0.832
+ },
+ "P14_castle": {
+  "dims": [
+   38,
+   31,
+   40
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    635697,
+    {
+     "thin": 0.981,
+     "per_view": {
+      "front": 0.994,
+      "right": 0.966
+     },
+     "match": 0.988,
+     "thin_px": 986
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    635697,
+    {
+     "thin": 0.981,
+     "per_view": {
+      "front": 0.994,
+      "right": 0.966
+     },
+     "match": 0.988,
+     "thin_px": 986
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    631528,
+    {
+     "thin": 0.578,
+     "per_view": {
+      "front": 0.624,
+      "right": 0.522
+     },
+     "match": 0.861,
+     "thin_px": 934
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    16808,
+    {
+     "thin": 0.822,
+     "per_view": {
+      "front": 0.736,
+      "right": 0.922
+     },
+     "match": 0.876,
+     "thin_px": 944
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    16825,
+    {
+     "thin": 0.62,
+     "per_view": {
+      "front": 0.601,
+      "right": 0.641
+     },
+     "match": 0.909,
+     "thin_px": 984
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    23193,
+    {
+     "thin": 0.689,
+     "per_view": {
+      "front": 0.76,
+      "right": 0.599
+     },
+     "match": 0.836,
+     "thin_px": 912
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    16587,
+    {
+     "thin": 0.62,
+     "per_view": {
+      "front": 0.736,
+      "right": 0.473
+     },
+     "match": 0.827,
+     "thin_px": 912
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    16900,
+    {
+     "thin": 0.748,
+     "per_view": {
+      "front": 0.601,
+      "right": 0.907
+     },
+     "match": 0.915,
+     "thin_px": 984
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    16869,
+    {
+     "thin": 0.62,
+     "per_view": {
+      "front": 0.601,
+      "right": 0.641
+     },
+     "match": 0.908,
+     "thin_px": 984
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.62,
+   "per_view": {
+    "front": 0.601,
+    "right": 0.641
+   },
+   "match": 0.908,
+   "thin_px": 984
+  },
+  "final_orig": 0.494,
+  "match_orig": 0.767
+ },
+ "v8_tavern": {
+  "dims": [
+   40,
+   38,
+   38
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    738117,
+    {
+     "thin": 0.644,
+     "per_view": {
+      "front": 0.43,
+      "right": 0.745,
+      "back": 0.494,
+      "left": 0.836
+     },
+     "match": 0.951,
+     "thin_px": 1265
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    738117,
+    {
+     "thin": 0.644,
+     "per_view": {
+      "front": 0.43,
+      "right": 0.745,
+      "back": 0.494,
+      "left": 0.836
+     },
+     "match": 0.951,
+     "thin_px": 1265
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    692296,
+    {
+     "thin": 0.751,
+     "per_view": {
+      "front": 0.242,
+      "right": 0.903,
+      "back": 0.633,
+      "left": 0.84
+     },
+     "match": 0.896,
+     "thin_px": 2920
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    25347,
+    {
+     "thin": 0.816,
+     "per_view": {
+      "front": 0.675,
+      "right": 0.891,
+      "back": 0.644,
+      "left": 0.746
+     },
+     "match": 0.925,
+     "thin_px": 2661
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    25088,
+    {
+     "thin": 0.815,
+     "per_view": {
+      "front": 0.504,
+      "right": 0.985,
+      "back": 0.661,
+      "left": 0.963
+     },
+     "match": 0.938,
+     "thin_px": 1280
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    25501,
+    {
+     "thin": 0.717,
+     "per_view": {
+      "front": 0.157,
+      "right": 0.891,
+      "back": 0.614,
+      "left": 0.746
+     },
+     "match": 0.885,
+     "thin_px": 2920
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    24723,
+    {
+     "thin": 0.716,
+     "per_view": {
+      "front": 0.157,
+      "right": 0.89,
+      "back": 0.614,
+      "left": 0.746
+     },
+     "match": 0.888,
+     "thin_px": 2920
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    25539,
+    {
+     "thin": 0.815,
+     "per_view": {
+      "front": 0.504,
+      "right": 0.985,
+      "back": 0.661,
+      "left": 0.963
+     },
+     "match": 0.95,
+     "thin_px": 1280
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    25493,
+    {
+     "thin": 0.815,
+     "per_view": {
+      "front": 0.504,
+      "right": 0.985,
+      "back": 0.661,
+      "left": 0.963
+     },
+     "match": 0.949,
+     "thin_px": 1280
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.815,
+   "per_view": {
+    "front": 0.504,
+    "right": 0.985,
+    "back": 0.661,
+    "left": 0.963
+   },
+   "match": 0.949,
+   "thin_px": 1280
+  },
+  "final_orig": 0.815,
+  "match_orig": 0.95
+ },
+ "P14_tavern": {
+  "dims": [
+   40,
+   37,
+   33
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    682676,
+    {
+     "thin": 0.896,
+     "per_view": {
+      "front": 0.81,
+      "right": 0.983,
+      "back": 0.723
+     },
+     "match": 0.994,
+     "thin_px": 663
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    682676,
+    {
+     "thin": 0.896,
+     "per_view": {
+      "front": 0.81,
+      "right": 0.983,
+      "back": 0.723
+     },
+     "match": 0.994,
+     "thin_px": 663
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    629475,
+    {
+     "thin": 0.851,
+     "per_view": {
+      "front": 0.744,
+      "right": 0.948,
+      "back": 0.667
+     },
+     "match": 0.972,
+     "thin_px": 663
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    23153,
+    {
+     "thin": 0.907,
+     "per_view": {
+      "front": 0.944,
+      "right": 0.929,
+      "back": 0.814
+     },
+     "match": 0.943,
+     "thin_px": 645
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    23228,
+    {
+     "thin": 0.968,
+     "per_view": {
+      "front": 1.0,
+      "right": 0.96,
+      "back": 0.965
+     },
+     "match": 0.987,
+     "thin_px": 663
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    23098,
+    {
+     "thin": 0.898,
+     "per_view": {
+      "front": 0.944,
+      "right": 0.929,
+      "back": 0.771
+     },
+     "match": 0.932,
+     "thin_px": 645
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    23098,
+    {
+     "thin": 0.898,
+     "per_view": {
+      "front": 0.944,
+      "right": 0.929,
+      "back": 0.771
+     },
+     "match": 0.932,
+     "thin_px": 645
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    23272,
+    {
+     "thin": 0.968,
+     "per_view": {
+      "front": 1.0,
+      "right": 0.96,
+      "back": 0.965
+     },
+     "match": 0.987,
+     "thin_px": 663
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    23272,
+    {
+     "thin": 0.968,
+     "per_view": {
+      "front": 1.0,
+      "right": 0.96,
+      "back": 0.965
+     },
+     "match": 0.987,
+     "thin_px": 663
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.968,
+   "per_view": {
+    "front": 1.0,
+    "right": 0.96,
+    "back": 0.965
+   },
+   "match": 0.987,
+   "thin_px": 663
+  },
+  "final_orig": 0.371,
+  "match_orig": 0.838
+ },
+ "v8_fox": {
+  "dims": [
+   28,
+   44,
+   31
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    326727,
+    {
+     "thin": 0.959,
+     "per_view": {
+      "front": 0.968,
+      "right": 0.954,
+      "back": 0.96,
+      "left": 0.956
+     },
+     "match": 0.96,
+     "thin_px": 1281
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    326727,
+    {
+     "thin": 0.959,
+     "per_view": {
+      "front": 0.968,
+      "right": 0.954,
+      "back": 0.96,
+      "left": 0.956
+     },
+     "match": 0.96,
+     "thin_px": 1281
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    275937,
+    {
+     "thin": 0.608,
+     "per_view": {
+      "front": 0.724,
+      "right": 0.533,
+      "back": 0.693,
+      "left": 0.533
+     },
+     "match": 0.782,
+     "thin_px": 1253
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    9079,
+    {
+     "thin": 0.78,
+     "per_view": {
+      "front": 0.722,
+      "right": 0.803,
+      "back": 0.757,
+      "left": 0.809
+     },
+     "match": 0.916,
+     "thin_px": 1354
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    9121,
+    {
+     "thin": 0.861,
+     "per_view": {
+      "front": 0.95,
+      "right": 0.908,
+      "back": 0.673,
+      "left": 0.912
+     },
+     "match": 0.934,
+     "thin_px": 1281
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    9735,
+    {
+     "thin": 0.456,
+     "per_view": {
+      "front": 0.245,
+      "right": 0.476,
+      "back": 0.55,
+      "left": 0.472
+     },
+     "match": 0.791,
+     "thin_px": 1320
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    8575,
+    {
+     "thin": 0.44,
+     "per_view": {
+      "front": 0.245,
+      "right": 0.446,
+      "back": 0.55,
+      "left": 0.45
+     },
+     "match": 0.84,
+     "thin_px": 1320
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    9347,
+    {
+     "thin": 0.861,
+     "per_view": {
+      "front": 0.95,
+      "right": 0.908,
+      "back": 0.673,
+      "left": 0.912
+     },
+     "match": 0.932,
+     "thin_px": 1281
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    9344,
+    {
+     "thin": 0.861,
+     "per_view": {
+      "front": 0.95,
+      "right": 0.908,
+      "back": 0.673,
+      "left": 0.912
+     },
+     "match": 0.932,
+     "thin_px": 1281
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.861,
+   "per_view": {
+    "front": 0.95,
+    "right": 0.908,
+    "back": 0.673,
+    "left": 0.912
+   },
+   "match": 0.932,
+   "thin_px": 1281
+  },
+  "final_orig": 0.861,
+  "match_orig": 0.932
+ },
+ "P14_fox": {
+  "dims": [
+   20,
+   32,
+   32
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    143059,
+    {
+     "thin": 0.969,
+     "per_view": {
+      "front": 0.971,
+      "right": 0.968
+     },
+     "match": 1.0,
+     "thin_px": 1583
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    143059,
+    {
+     "thin": 0.969,
+     "per_view": {
+      "front": 0.971,
+      "right": 0.968
+     },
+     "match": 1.0,
+     "thin_px": 1583
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    129651,
+    {
+     "thin": 0.83,
+     "per_view": {
+      "front": 0.638,
+      "right": 0.968
+     },
+     "match": 0.855,
+     "thin_px": 1703
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    3829,
+    {
+     "thin": 0.839,
+     "per_view": {
+      "front": 0.828,
+      "right": 0.845
+     },
+     "match": 0.874,
+     "thin_px": 1680
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    3903,
+    {
+     "thin": 0.927,
+     "per_view": {
+      "front": 0.894,
+      "right": 0.947
+     },
+     "match": 0.958,
+     "thin_px": 1583
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    5175,
+    {
+     "thin": 0.666,
+     "per_view": {
+      "front": 0.62,
+      "right": 0.695
+     },
+     "match": 0.704,
+     "thin_px": 1598
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    3605,
+    {
+     "thin": 0.777,
+     "per_view": {
+      "front": 0.724,
+      "right": 0.809
+     },
+     "match": 0.767,
+     "thin_px": 1644
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    4056,
+    {
+     "thin": 0.931,
+     "per_view": {
+      "front": 0.904,
+      "right": 0.947
+     },
+     "match": 0.95,
+     "thin_px": 1583
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    4046,
+    {
+     "thin": 0.931,
+     "per_view": {
+      "front": 0.904,
+      "right": 0.947
+     },
+     "match": 0.942,
+     "thin_px": 1583
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.931,
+   "per_view": {
+    "front": 0.904,
+    "right": 0.947
+   },
+   "match": 0.942,
+   "thin_px": 1583
+  },
+  "final_orig": 0.62,
+  "match_orig": 0.773
+ },
+ "v8_bus": {
+  "dims": [
+   13,
+   21,
+   40
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    224431,
+    {
+     "thin": 0.697,
+     "per_view": {
+      "front": 0.939,
+      "right": 0.958,
+      "back": 0.625,
+      "left": 0.0
+     },
+     "match": 0.952,
+     "thin_px": 231
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    224431,
+    {
+     "thin": 0.697,
+     "per_view": {
+      "front": 0.939,
+      "right": 0.958,
+      "back": 0.625,
+      "left": 0.0
+     },
+     "match": 0.952,
+     "thin_px": 231
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    223646,
+    {
+     "thin": 0.722,
+     "per_view": {
+      "front": 0.992,
+      "right": 0.958,
+      "left": 0.0
+     },
+     "match": 0.949,
+     "thin_px": 194
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    8220,
+    {
+     "thin": 0.5,
+     "per_view": {
+      "front": 0.653,
+      "right": 0.833,
+      "left": 0.0
+     },
+     "match": 0.933,
+     "thin_px": 194
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    8250,
+    {
+     "thin": 0.775,
+     "per_view": {
+      "front": 1.0,
+      "right": 1.0,
+      "back": 1.0,
+      "left": 0.0
+     },
+     "match": 0.948,
+     "thin_px": 231
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    8220,
+    {
+     "thin": 0.5,
+     "per_view": {
+      "front": 0.653,
+      "right": 0.833,
+      "left": 0.0
+     },
+     "match": 0.933,
+     "thin_px": 194
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    8220,
+    {
+     "thin": 0.5,
+     "per_view": {
+      "front": 0.653,
+      "right": 0.833,
+      "left": 0.0
+     },
+     "match": 0.933,
+     "thin_px": 194
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    8250,
+    {
+     "thin": 0.775,
+     "per_view": {
+      "front": 1.0,
+      "right": 1.0,
+      "back": 1.0,
+      "left": 0.0
+     },
+     "match": 0.948,
+     "thin_px": 231
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    8250,
+    {
+     "thin": 0.775,
+     "per_view": {
+      "front": 1.0,
+      "right": 1.0,
+      "back": 1.0,
+      "left": 0.0
+     },
+     "match": 0.948,
+     "thin_px": 231
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.775,
+   "per_view": {
+    "front": 1.0,
+    "right": 1.0,
+    "back": 1.0,
+    "left": 0.0
+   },
+   "match": 0.948,
+   "thin_px": 231
+  },
+  "final_orig": 0.775,
+  "match_orig": 0.948
+ },
+ "P14_bus": {
+  "dims": [
+   14,
+   21,
+   40
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    234565,
+    {
+     "thin": 0.807,
+     "per_view": {
+      "front": 0.924,
+      "back": 0.657
+     },
+     "match": 0.952,
+     "thin_px": 233
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    234565,
+    {
+     "thin": 0.807,
+     "per_view": {
+      "front": 0.924,
+      "back": 0.657
+     },
+     "match": 0.952,
+     "thin_px": 233
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    233250,
+    {
+     "thin": 0.807,
+     "per_view": {
+      "front": 0.924,
+      "back": 0.657
+     },
+     "match": 0.952,
+     "thin_px": 233
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    8714,
+    {
+     "thin": 0.824,
+     "per_view": {
+      "front": 0.954,
+      "back": 0.657
+     },
+     "match": 0.93,
+     "thin_px": 233
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    8731,
+    {
+     "thin": 0.823,
+     "per_view": {
+      "front": 1.0,
+      "back": 0.609
+     },
+     "match": 0.976,
+     "thin_px": 254
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    8720,
+    {
+     "thin": 0.824,
+     "per_view": {
+      "front": 0.954,
+      "back": 0.657
+     },
+     "match": 0.93,
+     "thin_px": 233
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    8714,
+    {
+     "thin": 0.824,
+     "per_view": {
+      "front": 0.954,
+      "back": 0.657
+     },
+     "match": 0.93,
+     "thin_px": 233
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    8731,
+    {
+     "thin": 0.823,
+     "per_view": {
+      "front": 1.0,
+      "back": 0.609
+     },
+     "match": 0.976,
+     "thin_px": 254
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    8731,
+    {
+     "thin": 0.823,
+     "per_view": {
+      "front": 1.0,
+      "back": 0.609
+     },
+     "match": 0.976,
+     "thin_px": 254
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.823,
+   "per_view": {
+    "front": 1.0,
+    "back": 0.609
+   },
+   "match": 0.976,
+   "thin_px": 254
+  },
+  "final_orig": 0.699,
+  "match_orig": 0.941
+ },
+ "v8_pagoda": {
+  "dims": [
+   37,
+   64,
+   36
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    753773,
+    {
+     "thin": 0.859,
+     "per_view": {
+      "front": 0.887,
+      "right": 0.83,
+      "back": 0.882,
+      "left": 0.832
+     },
+     "match": 0.963,
+     "thin_px": 10140
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    753773,
+    {
+     "thin": 0.859,
+     "per_view": {
+      "front": 0.887,
+      "right": 0.83,
+      "back": 0.882,
+      "left": 0.832
+     },
+     "match": 0.963,
+     "thin_px": 10140
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    711162,
+    {
+     "thin": 0.815,
+     "per_view": {
+      "front": 0.799,
+      "right": 0.828,
+      "back": 0.864,
+      "left": 0.762
+     },
+     "match": 0.933,
+     "thin_px": 9314
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    26266,
+    {
+     "thin": 0.756,
+     "per_view": {
+      "front": 0.793,
+      "right": 0.781,
+      "back": 0.76,
+      "left": 0.681
+     },
+     "match": 0.836,
+     "thin_px": 10529
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    26396,
+    {
+     "thin": 0.879,
+     "per_view": {
+      "front": 0.858,
+      "right": 0.875,
+      "back": 0.915,
+      "left": 0.859
+     },
+     "match": 0.961,
+     "thin_px": 9820
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    26242,
+    {
+     "thin": 0.794,
+     "per_view": {
+      "front": 0.862,
+      "right": 0.781,
+      "back": 0.848,
+      "left": 0.681
+     },
+     "match": 0.837,
+     "thin_px": 10271
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    26242,
+    {
+     "thin": 0.794,
+     "per_view": {
+      "front": 0.862,
+      "right": 0.781,
+      "back": 0.848,
+      "left": 0.681
+     },
+     "match": 0.837,
+     "thin_px": 10271
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    26439,
+    {
+     "thin": 0.879,
+     "per_view": {
+      "front": 0.858,
+      "right": 0.875,
+      "back": 0.915,
+      "left": 0.859
+     },
+     "match": 0.961,
+     "thin_px": 9820
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    26436,
+    {
+     "thin": 0.876,
+     "per_view": {
+      "front": 0.846,
+      "right": 0.875,
+      "back": 0.913,
+      "left": 0.859
+     },
+     "match": 0.962,
+     "thin_px": 9820
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.876,
+   "per_view": {
+    "front": 0.846,
+    "right": 0.875,
+    "back": 0.913,
+    "left": 0.859
+   },
+   "match": 0.962,
+   "thin_px": 9820
+  },
+  "final_orig": 0.876,
+  "match_orig": 0.962
+ },
+ "P14_pagoda": {
+  "dims": [
+   37,
+   64,
+   36
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    796328,
+    {
+     "thin": 0.955,
+     "per_view": {
+      "front": 0.946,
+      "right": 0.964
+     },
+     "match": 1.0,
+     "thin_px": 4543
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    796328,
+    {
+     "thin": 0.955,
+     "per_view": {
+      "front": 0.946,
+      "right": 0.964
+     },
+     "match": 1.0,
+     "thin_px": 4543
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    773944,
+    {
+     "thin": 0.814,
+     "per_view": {
+      "front": 0.66,
+      "right": 0.949
+     },
+     "match": 0.94,
+     "thin_px": 4414
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    28591,
+    {
+     "thin": 0.818,
+     "per_view": {
+      "front": 0.814,
+      "right": 0.823
+     },
+     "match": 0.878,
+     "thin_px": 5580
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    28639,
+    {
+     "thin": 0.871,
+     "per_view": {
+      "front": 0.885,
+      "right": 0.858
+     },
+     "match": 0.983,
+     "thin_px": 4543
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    28558,
+    {
+     "thin": 0.767,
+     "per_view": {
+      "front": 0.703,
+      "right": 0.823
+     },
+     "match": 0.863,
+     "thin_px": 5470
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    28558,
+    {
+     "thin": 0.767,
+     "per_view": {
+      "front": 0.703,
+      "right": 0.823
+     },
+     "match": 0.863,
+     "thin_px": 5470
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    28696,
+    {
+     "thin": 0.871,
+     "per_view": {
+      "front": 0.885,
+      "right": 0.858
+     },
+     "match": 0.981,
+     "thin_px": 4543
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    28694,
+    {
+     "thin": 0.885,
+     "per_view": {
+      "front": 0.887,
+      "right": 0.882
+     },
+     "match": 0.942,
+     "thin_px": 5676
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.885,
+   "per_view": {
+    "front": 0.887,
+    "right": 0.882
+   },
+   "match": 0.942,
+   "thin_px": 5676
+  },
+  "final_orig": 0.815,
+  "match_orig": 0.916
+ },
+ "v8_santorini_chapel": {
+  "dims": [
+   40,
+   33,
+   40
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    863805,
+    {
+     "thin": 0.987,
+     "per_view": {
+      "front": 0.949,
+      "right": 0.993,
+      "back": 0.988,
+      "left": 0.996
+     },
+     "match": 0.793,
+     "thin_px": 1543
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    863805,
+    {
+     "thin": 0.987,
+     "per_view": {
+      "front": 0.949,
+      "right": 0.993,
+      "back": 0.988,
+      "left": 0.996
+     },
+     "match": 0.793,
+     "thin_px": 1543
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    860230,
+    {
+     "thin": 0.968,
+     "per_view": {
+      "front": 0.949,
+      "right": 0.993,
+      "back": 0.988,
+      "left": 0.939
+     },
+     "match": 0.789,
+     "thin_px": 1543
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    32064,
+    {
+     "thin": 0.979,
+     "per_view": {
+      "front": 0.927,
+      "right": 1.0,
+      "back": 1.0,
+      "left": 0.965
+     },
+     "match": 0.746,
+     "thin_px": 1507
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    32073,
+    {
+     "thin": 0.976,
+     "per_view": {
+      "front": 0.948,
+      "right": 1.0,
+      "back": 1.0,
+      "left": 0.946
+     },
+     "match": 0.763,
+     "thin_px": 1599
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    32064,
+    {
+     "thin": 0.979,
+     "per_view": {
+      "front": 0.927,
+      "right": 1.0,
+      "back": 1.0,
+      "left": 0.965
+     },
+     "match": 0.746,
+     "thin_px": 1507
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    32064,
+    {
+     "thin": 0.979,
+     "per_view": {
+      "front": 0.927,
+      "right": 1.0,
+      "back": 1.0,
+      "left": 0.965
+     },
+     "match": 0.746,
+     "thin_px": 1507
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    32073,
+    {
+     "thin": 0.976,
+     "per_view": {
+      "front": 0.948,
+      "right": 1.0,
+      "back": 1.0,
+      "left": 0.946
+     },
+     "match": 0.763,
+     "thin_px": 1599
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    32073,
+    {
+     "thin": 0.976,
+     "per_view": {
+      "front": 0.948,
+      "right": 1.0,
+      "back": 1.0,
+      "left": 0.946
+     },
+     "match": 0.763,
+     "thin_px": 1599
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.976,
+   "per_view": {
+    "front": 0.948,
+    "right": 1.0,
+    "back": 1.0,
+    "left": 0.946
+   },
+   "match": 0.763,
+   "thin_px": 1599
+  },
+  "final_orig": 0.976,
+  "match_orig": 0.763
+ },
+ "P14_santorini_chapel": {
+  "dims": [
+   34,
+   30,
+   40
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    470603,
+    {
+     "thin": 0.899,
+     "per_view": {
+      "front": 0.909,
+      "right": 0.883
+     },
+     "match": 0.966,
+     "thin_px": 278
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    470603,
+    {
+     "thin": 0.899,
+     "per_view": {
+      "front": 0.909,
+      "right": 0.883
+     },
+     "match": 0.966,
+     "thin_px": 278
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    430656,
+    {
+     "thin": 0.792,
+     "per_view": {
+      "front": 0.723,
+      "right": 0.883
+     },
+     "match": 0.856,
+     "thin_px": 240
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    16209,
+    {
+     "thin": 0.819,
+     "per_view": {
+      "front": 0.798,
+      "right": 0.857
+     },
+     "match": 0.833,
+     "thin_px": 254
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    16216,
+    {
+     "thin": 0.773,
+     "per_view": {
+      "front": 0.849,
+      "right": 0.65
+     },
+     "match": 0.857,
+     "thin_px": 269
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    15904,
+    {
+     "thin": 0.942,
+     "per_view": {
+      "front": 1.0,
+      "right": 0.857
+     },
+     "match": 0.744,
+     "thin_px": 224
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    15904,
+    {
+     "thin": 0.942,
+     "per_view": {
+      "front": 1.0,
+      "right": 0.857
+     },
+     "match": 0.744,
+     "thin_px": 224
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    16295,
+    {
+     "thin": 0.773,
+     "per_view": {
+      "front": 0.849,
+      "right": 0.65
+     },
+     "match": 0.855,
+     "thin_px": 269
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    16295,
+    {
+     "thin": 0.773,
+     "per_view": {
+      "front": 0.849,
+      "right": 0.65
+     },
+     "match": 0.855,
+     "thin_px": 269
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.773,
+   "per_view": {
+    "front": 0.849,
+    "right": 0.65
+   },
+   "match": 0.855,
+   "thin_px": 269
+  },
+  "final_orig": 0.844,
+  "match_orig": 0.722
+ },
+ "v8_onion_church": {
+  "dims": [
+   40,
+   34,
+   40
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    682607,
+    {
+     "thin": 0.822,
+     "per_view": {
+      "front": 0.713,
+      "right": 0.961,
+      "back": 0.678,
+      "left": 0.946
+     },
+     "match": 0.939,
+     "thin_px": 5038
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    680883,
+    {
+     "thin": 0.822,
+     "per_view": {
+      "front": 0.713,
+      "right": 0.961,
+      "back": 0.678,
+      "left": 0.946
+     },
+     "match": 0.937,
+     "thin_px": 5038
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    663543,
+    {
+     "thin": 0.793,
+     "per_view": {
+      "front": 0.629,
+      "right": 0.894,
+      "back": 0.686,
+      "left": 0.949
+     },
+     "match": 0.875,
+     "thin_px": 4754
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    25004,
+    {
+     "thin": 0.845,
+     "per_view": {
+      "front": 0.775,
+      "right": 0.956,
+      "back": 0.696,
+      "left": 0.987
+     },
+     "match": 0.843,
+     "thin_px": 4642
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    25053,
+    {
+     "thin": 0.886,
+     "per_view": {
+      "front": 0.916,
+      "right": 0.933,
+      "back": 0.791,
+      "left": 0.911
+     },
+     "match": 0.883,
+     "thin_px": 4780
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    24724,
+    {
+     "thin": 0.916,
+     "per_view": {
+      "front": 0.848,
+      "right": 0.956,
+      "back": 0.879,
+      "left": 0.987
+     },
+     "match": 0.818,
+     "thin_px": 4481
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    24724,
+    {
+     "thin": 0.916,
+     "per_view": {
+      "front": 0.848,
+      "right": 0.956,
+      "back": 0.879,
+      "left": 0.987
+     },
+     "match": 0.818,
+     "thin_px": 4481
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    25116,
+    {
+     "thin": 0.898,
+     "per_view": {
+      "front": 0.916,
+      "right": 0.958,
+      "back": 0.791,
+      "left": 0.937
+     },
+     "match": 0.881,
+     "thin_px": 4780
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    25116,
+    {
+     "thin": 0.898,
+     "per_view": {
+      "front": 0.916,
+      "right": 0.958,
+      "back": 0.791,
+      "left": 0.937
+     },
+     "match": 0.881,
+     "thin_px": 4780
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.898,
+   "per_view": {
+    "front": 0.916,
+    "right": 0.958,
+    "back": 0.791,
+    "left": 0.937
+   },
+   "match": 0.881,
+   "thin_px": 4780
+  },
+  "final_orig": 0.898,
+  "match_orig": 0.881
+ },
+ "P14_onion_church": {
+  "dims": [
+   40,
+   35,
+   33
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    452238,
+    {
+     "thin": 0.731,
+     "per_view": {
+      "front": 0.594,
+      "right": 0.943,
+      "back": 0.683
+     },
+     "match": 0.971,
+     "thin_px": 3637
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    452060,
+    {
+     "thin": 0.731,
+     "per_view": {
+      "front": 0.594,
+      "right": 0.943,
+      "back": 0.683
+     },
+     "match": 0.971,
+     "thin_px": 3637
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    437943,
+    {
+     "thin": 0.551,
+     "per_view": {
+      "front": 0.497,
+      "right": 0.661,
+      "back": 0.521
+     },
+     "match": 0.878,
+     "thin_px": 3401
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    16787,
+    {
+     "thin": 0.746,
+     "per_view": {
+      "front": 0.654,
+      "right": 0.926,
+      "back": 0.681
+     },
+     "match": 0.919,
+     "thin_px": 3676
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    16835,
+    {
+     "thin": 0.82,
+     "per_view": {
+      "front": 0.742,
+      "right": 0.901,
+      "back": 0.824
+     },
+     "match": 0.963,
+     "thin_px": 3637
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    16521,
+    {
+     "thin": 0.706,
+     "per_view": {
+      "front": 0.662,
+      "right": 0.773,
+      "back": 0.696
+     },
+     "match": 0.855,
+     "thin_px": 3440
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    16521,
+    {
+     "thin": 0.706,
+     "per_view": {
+      "front": 0.662,
+      "right": 0.773,
+      "back": 0.696
+     },
+     "match": 0.855,
+     "thin_px": 3440
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    16938,
+    {
+     "thin": 0.823,
+     "per_view": {
+      "front": 0.742,
+      "right": 0.913,
+      "back": 0.824
+     },
+     "match": 0.963,
+     "thin_px": 3637
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    16937,
+    {
+     "thin": 0.815,
+     "per_view": {
+      "front": 0.721,
+      "right": 0.913,
+      "back": 0.822
+     },
+     "match": 0.963,
+     "thin_px": 3637
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.815,
+   "per_view": {
+    "front": 0.721,
+    "right": 0.913,
+    "back": 0.822
+   },
+   "match": 0.963,
+   "thin_px": 3637
+  },
+  "final_orig": 0.557,
+  "match_orig": 0.852
+ },
+ "v8_panda": {
+  "dims": [
+   30,
+   41,
+   32
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    495562,
+    {
+     "thin": 0.52,
+     "per_view": {
+      "front": 0.825,
+      "right": 0.896,
+      "back": 0.233,
+      "left": 0.411
+     },
+     "match": 0.93,
+     "thin_px": 823
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    471881,
+    {
+     "thin": 0.52,
+     "per_view": {
+      "front": 0.825,
+      "right": 0.896,
+      "back": 0.233,
+      "left": 0.411
+     },
+     "match": 0.913,
+     "thin_px": 823
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    409872,
+    {
+     "thin": 0.567,
+     "per_view": {
+      "front": 0.677,
+      "right": 0.588,
+      "back": 0.654,
+      "left": 0.359
+     },
+     "match": 0.861,
+     "thin_px": 869
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    15266,
+    {
+     "thin": 0.511,
+     "per_view": {
+      "front": 0.883,
+      "right": 0.675,
+      "back": 0.441,
+      "left": 0.295
+     },
+     "match": 0.906,
+     "thin_px": 824
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    15315,
+    {
+     "thin": 0.593,
+     "per_view": {
+      "front": 1.0,
+      "right": 0.804,
+      "back": 0.423,
+      "left": 0.446
+     },
+     "match": 0.922,
+     "thin_px": 804
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    14417,
+    {
+     "thin": 0.451,
+     "per_view": {
+      "front": 0.716,
+      "right": 0.5,
+      "back": 0.491,
+      "left": 0.2
+     },
+     "match": 0.842,
+     "thin_px": 776
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    14485,
+    {
+     "thin": 0.453,
+     "per_view": {
+      "front": 0.883,
+      "right": 0.643,
+      "back": 0.441,
+      "left": 0.116
+     },
+     "match": 0.876,
+     "thin_px": 791
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    15554,
+    {
+     "thin": 0.593,
+     "per_view": {
+      "front": 1.0,
+      "right": 0.804,
+      "back": 0.423,
+      "left": 0.446
+     },
+     "match": 0.926,
+     "thin_px": 804
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    15540,
+    {
+     "thin": 0.542,
+     "per_view": {
+      "front": 1.0,
+      "right": 0.732,
+      "back": 0.423,
+      "left": 0.33
+     },
+     "match": 0.921,
+     "thin_px": 804
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.542,
+   "per_view": {
+    "front": 1.0,
+    "right": 0.732,
+    "back": 0.423,
+    "left": 0.33
+   },
+   "match": 0.921,
+   "thin_px": 804
+  },
+  "final_orig": 0.542,
+  "match_orig": 0.921
+ },
+ "P14_panda": {
+  "dims": [
+   30,
+   42,
+   32
+  ],
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    491746,
+    {
+     "thin": 0.653,
+     "per_view": {
+      "front": 0.556,
+      "right": 0.912,
+      "back": 0.452
+     },
+     "match": 0.971,
+     "thin_px": 507
+    }
+   ],
+   [
+    "+ see-through hole carve",
+    491746,
+    {
+     "thin": 0.653,
+     "per_view": {
+      "front": 0.556,
+      "right": 0.912,
+      "back": 0.452
+     },
+     "match": 0.971,
+     "thin_px": 507
+    }
+   ],
+   [
+    "+ depth carve (DA2)",
+    446245,
+    {
+     "thin": 0.402,
+     "per_view": {
+      "front": 0.566,
+      "right": 0.358,
+      "back": 0.351
+     },
+     "match": 0.909,
+     "thin_px": 513
+    }
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    15296,
+    {
+     "thin": 0.457,
+     "per_view": {
+      "front": 0.292,
+      "right": 0.731,
+      "back": 0.248
+     },
+     "match": 0.938,
+     "thin_px": 521
+    }
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    15360,
+    {
+     "thin": 0.751,
+     "per_view": {
+      "front": 0.75,
+      "right": 0.888,
+      "back": 0.63
+     },
+     "match": 0.954,
+     "thin_px": 507
+    }
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    14643,
+    {
+     "thin": 0.479,
+     "per_view": {
+      "front": 0.716,
+      "right": 0.566,
+      "back": 0.28
+     },
+     "match": 0.849,
+     "thin_px": 532
+    }
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    15145,
+    {
+     "thin": 0.645,
+     "per_view": {
+      "front": 0.567,
+      "right": 0.873,
+      "back": 0.465
+     },
+     "match": 0.908,
+     "thin_px": 533
+    }
+   ],
+   [
+    "thin add-back + thin fill",
+    15475,
+    {
+     "thin": 0.751,
+     "per_view": {
+      "front": 0.75,
+      "right": 0.888,
+      "back": 0.63
+     },
+     "match": 0.955,
+     "thin_px": 507
+    }
+   ],
+   [
+    "fragment removal (final geometry)",
+    15459,
+    {
+     "thin": 0.746,
+     "per_view": {
+      "front": 0.75,
+      "right": 0.873,
+      "back": 0.63
+     },
+     "match": 0.955,
+     "thin_px": 507
+    }
+   ]
+  ],
+  "final_own": {
+   "thin": 0.746,
+   "per_view": {
+    "front": 0.75,
+    "right": 0.873,
+    "back": 0.63
+   },
+   "match": 0.955,
+   "thin_px": 507
+  },
+  "final_orig": 0.519,
+  "match_orig": 0.91
+ }
+}

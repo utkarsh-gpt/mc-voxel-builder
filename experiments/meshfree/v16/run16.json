@@ -1,0 +1,2882 @@
+{
+ "P14_castle": {
+  "dims": [
+   38,
+   31,
+   40
+  ],
+  "thin_fair": 0.785,
+  "thin_fair_repo": 0.62,
+  "match_own": 0.908,
+  "thin_orig": 0.494,
+  "match_orig": 0.767,
+  "iou": 0.644,
+  "ghost": 23.4,
+  "clean": 0.63,
+  "protrusion": 0.06,
+  "blocks": 14307,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 31,
+  "route": "building",
+  "model": "v16/results/p14_castle__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.981
+   ],
+   [
+    "+ see-through hole carve",
+    0.981
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.578
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.822
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.62
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.689
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.62
+   ],
+   [
+    "thin add-back + thin fill",
+    0.748
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.62
+   ]
+  ]
+ },
+ "N16_castle": {
+  "dims": [
+   38,
+   31,
+   40
+  ],
+  "thin_fair": 0.825,
+  "thin_fair_repo": 0.658,
+  "match_own": 0.909,
+  "thin_orig": 0.518,
+  "match_orig": 0.766,
+  "iou": 0.629,
+  "ghost": 23.4,
+  "clean": 0.96,
+  "protrusion": 0.04,
+  "blocks": 15007,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 31,
+  "route": "building",
+  "model": "v16/results/n16_castle__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.981
+   ],
+   [
+    "+ see-through hole carve",
+    0.981
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.578
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.822
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.786
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.689
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.62
+   ],
+   [
+    "thin add-back + thin fill",
+    0.786
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.658
+   ]
+  ]
+ },
+ "N16x_castle": {
+  "dims": [
+   38,
+   31,
+   40
+  ],
+  "thin_fair": 0.952,
+  "thin_fair_repo": 0.786,
+  "match_own": 0.911,
+  "thin_orig": 0.44,
+  "match_orig": 0.76,
+  "iou": 0.632,
+  "ghost": 23.4,
+  "clean": 0.75,
+  "protrusion": 0.06,
+  "blocks": 14836,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 14,
+  "route": "building",
+  "model": "v16/results/n16x_castle__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.981
+   ],
+   [
+    "+ see-through hole carve",
+    0.981
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.578
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.62
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.786
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.689
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.62
+   ],
+   [
+    "thin add-back + thin fill",
+    0.786
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.786
+   ]
+  ]
+ },
+ "SC_castle": {
+  "dims": [
+   38,
+   31,
+   40
+  ],
+  "thin_fair": 0.825,
+  "thin_fair_repo": 0.658,
+  "match_own": 0.907,
+  "thin_orig": 0.513,
+  "match_orig": 0.766,
+  "iou": 0.629,
+  "ghost": 23.4,
+  "clean": 0.82,
+  "protrusion": 0.03,
+  "blocks": 14998,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 37,
+  "route": "building",
+  "model": "v16/results/sc_castle__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.981
+   ],
+   [
+    "+ see-through hole carve",
+    0.981
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.578
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.822
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.786
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.689
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.62
+   ],
+   [
+    "thin add-back + thin fill",
+    0.786
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.658
+   ]
+  ]
+ },
+ "TIPS_castle": {
+  "dims": [
+   38,
+   31,
+   40
+  ],
+  "thin_fair": 0.785,
+  "thin_fair_repo": 0.62,
+  "match_own": 0.909,
+  "thin_orig": 0.495,
+  "match_orig": 0.768,
+  "iou": 0.643,
+  "ghost": 23.4,
+  "clean": 0.7,
+  "protrusion": 0.06,
+  "blocks": 14312,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 27,
+  "route": "building",
+  "model": "v16/results/tips_castle__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.981
+   ],
+   [
+    "+ see-through hole carve",
+    0.981
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.578
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.822
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.62
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.689
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.62
+   ],
+   [
+    "thin add-back + thin fill",
+    0.748
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.62
+   ]
+  ]
+ },
+ "ATH_castle": {
+  "dims": [
+   38,
+   31,
+   40
+  ],
+  "thin_fair": 0.785,
+  "thin_fair_repo": 0.62,
+  "match_own": 0.908,
+  "thin_orig": 0.494,
+  "match_orig": 0.767,
+  "iou": 0.644,
+  "ghost": 23.4,
+  "clean": 0.63,
+  "protrusion": 0.06,
+  "blocks": 14307,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 31,
+  "route": "building",
+  "model": "v16/results/ath_castle__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.981
+   ],
+   [
+    "+ see-through hole carve",
+    0.981
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.578
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.822
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.62
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.689
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.62
+   ],
+   [
+    "thin add-back + thin fill",
+    0.748
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.62
+   ]
+  ]
+ },
+ "P14_tavern": {
+  "dims": [
+   40,
+   37,
+   33
+  ],
+  "thin_fair": 0.968,
+  "thin_fair_repo": 0.968,
+  "match_own": 0.987,
+  "thin_orig": 0.371,
+  "match_orig": 0.838,
+  "iou": 0.6,
+  "ghost": 0.0,
+  "clean": 0.41,
+  "protrusion": 0.06,
+  "blocks": 10186,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/p14_tavern__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.896
+   ],
+   [
+    "+ see-through hole carve",
+    0.896
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.851
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.907
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.968
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.898
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.898
+   ],
+   [
+    "thin add-back + thin fill",
+    0.968
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.968
+   ]
+  ]
+ },
+ "N16_tavern": {
+  "dims": [
+   40,
+   37,
+   33
+  ],
+  "thin_fair": 0.991,
+  "thin_fair_repo": 0.991,
+  "match_own": 0.986,
+  "thin_orig": 0.387,
+  "match_orig": 0.838,
+  "iou": 0.601,
+  "ghost": 0.0,
+  "clean": 0.36,
+  "protrusion": 0.05,
+  "blocks": 10453,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/n16_tavern__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.896
+   ],
+   [
+    "+ see-through hole carve",
+    0.896
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.851
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.907
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.991
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.898
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.898
+   ],
+   [
+    "thin add-back + thin fill",
+    0.991
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.991
+   ]
+  ]
+ },
+ "N16x_tavern": {
+  "dims": [
+   40,
+   37,
+   33
+  ],
+  "thin_fair": 0.991,
+  "thin_fair_repo": 0.991,
+  "match_own": 0.986,
+  "thin_orig": 0.387,
+  "match_orig": 0.838,
+  "iou": 0.6,
+  "ghost": 0.0,
+  "clean": -0.17,
+  "protrusion": 0.05,
+  "blocks": 10387,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/n16x_tavern__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.896
+   ],
+   [
+    "+ see-through hole carve",
+    0.896
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.851
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.898
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.991
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.898
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.898
+   ],
+   [
+    "thin add-back + thin fill",
+    0.991
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.991
+   ]
+  ]
+ },
+ "SC_tavern": {
+  "dims": [
+   40,
+   37,
+   33
+  ],
+  "thin_fair": 0.991,
+  "thin_fair_repo": 0.991,
+  "match_own": 0.986,
+  "thin_orig": 0.387,
+  "match_orig": 0.838,
+  "iou": 0.601,
+  "ghost": 0.0,
+  "clean": 0.36,
+  "protrusion": 0.05,
+  "blocks": 10453,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/sc_tavern__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.896
+   ],
+   [
+    "+ see-through hole carve",
+    0.896
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.851
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.907
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.991
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.898
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.898
+   ],
+   [
+    "thin add-back + thin fill",
+    0.991
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.991
+   ]
+  ]
+ },
+ "TIPS_tavern": {
+  "dims": [
+   40,
+   37,
+   33
+  ],
+  "thin_fair": 0.968,
+  "thin_fair_repo": 0.968,
+  "match_own": 0.987,
+  "thin_orig": 0.371,
+  "match_orig": 0.838,
+  "iou": 0.6,
+  "ghost": 0.0,
+  "clean": 0.41,
+  "protrusion": 0.06,
+  "blocks": 10186,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/tips_tavern__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.896
+   ],
+   [
+    "+ see-through hole carve",
+    0.896
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.851
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.907
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.968
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.898
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.898
+   ],
+   [
+    "thin add-back + thin fill",
+    0.968
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.968
+   ]
+  ]
+ },
+ "ATH_tavern": {
+  "dims": [
+   40,
+   37,
+   33
+  ],
+  "thin_fair": 0.968,
+  "thin_fair_repo": 0.968,
+  "match_own": 0.987,
+  "thin_orig": 0.371,
+  "match_orig": 0.838,
+  "iou": 0.6,
+  "ghost": 0.0,
+  "clean": 0.41,
+  "protrusion": 0.06,
+  "blocks": 10186,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/ath_tavern__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.896
+   ],
+   [
+    "+ see-through hole carve",
+    0.896
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.851
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.907
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.968
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.898
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.898
+   ],
+   [
+    "thin add-back + thin fill",
+    0.968
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.968
+   ]
+  ]
+ },
+ "P14_fox": {
+  "dims": [
+   20,
+   32,
+   32
+  ],
+  "thin_fair": 0.931,
+  "thin_fair_repo": 0.931,
+  "match_own": 0.942,
+  "thin_orig": 0.62,
+  "match_orig": 0.773,
+  "iou": 0.416,
+  "ghost": 5.6,
+  "clean": 3.1,
+  "protrusion": 0.25,
+  "blocks": 3680,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 10,
+  "route": "animal",
+  "model": "v16/results/p14_fox__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.969
+   ],
+   [
+    "+ see-through hole carve",
+    0.969
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.83
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.839
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.927
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.666
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.777
+   ],
+   [
+    "thin add-back + thin fill",
+    0.931
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.931
+   ]
+  ]
+ },
+ "N16_fox": {
+  "dims": [
+   20,
+   32,
+   32
+  ],
+  "thin_fair": 0.942,
+  "thin_fair_repo": 0.942,
+  "match_own": 0.957,
+  "thin_orig": 0.628,
+  "match_orig": 0.768,
+  "iou": 0.413,
+  "ghost": 5.9,
+  "clean": 3.76,
+  "protrusion": 0.33,
+  "blocks": 3800,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 13,
+  "route": "animal",
+  "model": "v16/results/n16_fox__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.969
+   ],
+   [
+    "+ see-through hole carve",
+    0.969
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.83
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.839
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.946
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.666
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.756
+   ],
+   [
+    "thin add-back + thin fill",
+    0.957
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.942
+   ]
+  ]
+ },
+ "N16x_fox": {
+  "dims": [
+   20,
+   32,
+   32
+  ],
+  "thin_fair": 0.931,
+  "thin_fair_repo": 0.931,
+  "match_own": 0.898,
+  "thin_orig": 0.625,
+  "match_orig": 0.78,
+  "iou": 0.401,
+  "ghost": 5.9,
+  "clean": 1.57,
+  "protrusion": 0.28,
+  "blocks": 3503,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 71,
+  "route": "animal",
+  "model": "v16/results/n16x_fox__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.969
+   ],
+   [
+    "+ see-through hole carve",
+    0.969
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.83
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.756
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.946
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.666
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.756
+   ],
+   [
+    "thin add-back + thin fill",
+    0.946
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.931
+   ]
+  ]
+ },
+ "SC_fox": {
+  "dims": [
+   20,
+   32,
+   32
+  ],
+  "thin_fair": 0.934,
+  "thin_fair_repo": 0.934,
+  "match_own": 0.958,
+  "thin_orig": 0.628,
+  "match_orig": 0.769,
+  "iou": 0.413,
+  "ghost": 5.6,
+  "clean": 3.72,
+  "protrusion": 0.29,
+  "blocks": 3781,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 12,
+  "route": "animal",
+  "model": "v16/results/sc_fox__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.969
+   ],
+   [
+    "+ see-through hole carve",
+    0.969
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.83
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.839
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.946
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.666
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.777
+   ],
+   [
+    "thin add-back + thin fill",
+    0.949
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.934
+   ]
+  ]
+ },
+ "TIPS_fox": {
+  "dims": [
+   20,
+   32,
+   32
+  ],
+  "thin_fair": 0.931,
+  "thin_fair_repo": 0.931,
+  "match_own": 0.943,
+  "thin_orig": 0.62,
+  "match_orig": 0.773,
+  "iou": 0.416,
+  "ghost": 5.6,
+  "clean": 3.24,
+  "protrusion": 0.25,
+  "blocks": 3682,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 9,
+  "route": "animal",
+  "model": "v16/results/tips_fox__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.969
+   ],
+   [
+    "+ see-through hole carve",
+    0.969
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.83
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.839
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.927
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.666
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.777
+   ],
+   [
+    "thin add-back + thin fill",
+    0.931
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.931
+   ]
+  ]
+ },
+ "ATH_fox": {
+  "dims": [
+   20,
+   32,
+   32
+  ],
+  "thin_fair": 0.944,
+  "thin_fair_repo": 0.944,
+  "match_own": 0.94,
+  "thin_orig": 0.629,
+  "match_orig": 0.772,
+  "iou": 0.414,
+  "ghost": 5.9,
+  "clean": 3.14,
+  "protrusion": 0.39,
+  "blocks": 3734,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 10,
+  "route": "animal",
+  "model": "v16/results/ath_fox__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.969
+   ],
+   [
+    "+ see-through hole carve",
+    0.969
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.83
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.839
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.898
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.666
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.756
+   ],
+   [
+    "thin add-back + thin fill",
+    0.944
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.944
+   ]
+  ]
+ },
+ "P14_bus": {
+  "dims": [
+   14,
+   21,
+   40
+  ],
+  "thin_fair": 0.823,
+  "thin_fair_repo": 0.823,
+  "match_own": 0.976,
+  "thin_orig": 0.699,
+  "match_orig": 0.941,
+  "iou": 0.54,
+  "ghost": 0.5,
+  "clean": 0.19,
+  "protrusion": 0.06,
+  "blocks": 4905,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/p14_bus__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.807
+   ],
+   [
+    "+ see-through hole carve",
+    0.807
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.807
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.824
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.823
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.824
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.824
+   ],
+   [
+    "thin add-back + thin fill",
+    0.823
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.823
+   ]
+  ]
+ },
+ "N16_bus": {
+  "dims": [
+   14,
+   21,
+   40
+  ],
+  "thin_fair": 0.823,
+  "thin_fair_repo": 0.823,
+  "match_own": 0.973,
+  "thin_orig": 0.766,
+  "match_orig": 0.941,
+  "iou": 0.535,
+  "ghost": 0.5,
+  "clean": 0.0,
+  "protrusion": 0.07,
+  "blocks": 4910,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/n16_bus__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.807
+   ],
+   [
+    "+ see-through hole carve",
+    0.807
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.807
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.824
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.823
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.824
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.824
+   ],
+   [
+    "thin add-back + thin fill",
+    0.823
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.823
+   ]
+  ]
+ },
+ "N16x_bus": {
+  "dims": [
+   14,
+   21,
+   40
+  ],
+  "thin_fair": 0.823,
+  "thin_fair_repo": 0.823,
+  "match_own": 0.973,
+  "thin_orig": 0.766,
+  "match_orig": 0.941,
+  "iou": 0.535,
+  "ghost": 0.5,
+  "clean": 0.0,
+  "protrusion": 0.07,
+  "blocks": 4910,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/n16x_bus__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.807
+   ],
+   [
+    "+ see-through hole carve",
+    0.807
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.807
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.824
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.823
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.824
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.824
+   ],
+   [
+    "thin add-back + thin fill",
+    0.823
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.823
+   ]
+  ]
+ },
+ "SC_bus": {
+  "dims": [
+   14,
+   21,
+   40
+  ],
+  "thin_fair": 0.823,
+  "thin_fair_repo": 0.823,
+  "match_own": 0.973,
+  "thin_orig": 0.766,
+  "match_orig": 0.941,
+  "iou": 0.535,
+  "ghost": 0.5,
+  "clean": 0.0,
+  "protrusion": 0.07,
+  "blocks": 4910,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/sc_bus__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.807
+   ],
+   [
+    "+ see-through hole carve",
+    0.807
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.807
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.824
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.823
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.824
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.824
+   ],
+   [
+    "thin add-back + thin fill",
+    0.823
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.823
+   ]
+  ]
+ },
+ "TIPS_bus": {
+  "dims": [
+   14,
+   21,
+   40
+  ],
+  "thin_fair": 0.823,
+  "thin_fair_repo": 0.823,
+  "match_own": 0.976,
+  "thin_orig": 0.699,
+  "match_orig": 0.941,
+  "iou": 0.54,
+  "ghost": 0.5,
+  "clean": 0.19,
+  "protrusion": 0.06,
+  "blocks": 4905,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/tips_bus__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.807
+   ],
+   [
+    "+ see-through hole carve",
+    0.807
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.807
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.824
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.823
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.824
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.824
+   ],
+   [
+    "thin add-back + thin fill",
+    0.823
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.823
+   ]
+  ]
+ },
+ "ATH_bus": {
+  "dims": [
+   14,
+   21,
+   40
+  ],
+  "thin_fair": 0.823,
+  "thin_fair_repo": 0.823,
+  "match_own": 0.976,
+  "thin_orig": 0.699,
+  "match_orig": 0.941,
+  "iou": 0.54,
+  "ghost": 0.5,
+  "clean": 0.19,
+  "protrusion": 0.06,
+  "blocks": 4905,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/ath_bus__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.807
+   ],
+   [
+    "+ see-through hole carve",
+    0.807
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.807
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.824
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.823
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.824
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.824
+   ],
+   [
+    "thin add-back + thin fill",
+    0.823
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.823
+   ]
+  ]
+ },
+ "P14_pagoda": {
+  "dims": [
+   37,
+   64,
+   36
+  ],
+  "thin_fair": 0.858,
+  "thin_fair_repo": 0.885,
+  "match_own": 0.942,
+  "thin_orig": 0.815,
+  "match_orig": 0.916,
+  "iou": 0.64,
+  "ghost": 2.0,
+  "clean": 6.01,
+  "protrusion": 0.07,
+  "blocks": 18616,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 2,
+  "route": "building",
+  "model": "v16/results/p14_pagoda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.955
+   ],
+   [
+    "+ see-through hole carve",
+    0.955
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.814
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.818
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.871
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.767
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.767
+   ],
+   [
+    "thin add-back + thin fill",
+    0.871
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.885
+   ]
+  ]
+ },
+ "N16_pagoda": {
+  "dims": [
+   37,
+   64,
+   36
+  ],
+  "thin_fair": 0.905,
+  "thin_fair_repo": 0.905,
+  "match_own": 0.973,
+  "thin_orig": 0.86,
+  "match_orig": 0.949,
+  "iou": 0.638,
+  "ghost": 2.0,
+  "clean": 6.03,
+  "protrusion": 0.04,
+  "blocks": 19312,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/n16_pagoda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.955
+   ],
+   [
+    "+ see-through hole carve",
+    0.955
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.814
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.818
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.905
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.767
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.767
+   ],
+   [
+    "thin add-back + thin fill",
+    0.905
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.905
+   ]
+  ]
+ },
+ "N16x_pagoda": {
+  "dims": [
+   37,
+   64,
+   36
+  ],
+  "thin_fair": 0.902,
+  "thin_fair_repo": 0.902,
+  "match_own": 0.975,
+  "thin_orig": 0.86,
+  "match_orig": 0.951,
+  "iou": 0.639,
+  "ghost": 2.0,
+  "clean": 5.96,
+  "protrusion": 0.05,
+  "blocks": 19269,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/n16x_pagoda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.955
+   ],
+   [
+    "+ see-through hole carve",
+    0.955
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.814
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.767
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.902
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.767
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.767
+   ],
+   [
+    "thin add-back + thin fill",
+    0.902
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.902
+   ]
+  ]
+ },
+ "SC_pagoda": {
+  "dims": [
+   37,
+   64,
+   36
+  ],
+  "thin_fair": 0.898,
+  "thin_fair_repo": 0.898,
+  "match_own": 0.974,
+  "thin_orig": 0.857,
+  "match_orig": 0.95,
+  "iou": 0.638,
+  "ghost": 2.0,
+  "clean": 6.03,
+  "protrusion": 0.04,
+  "blocks": 19308,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 2,
+  "route": "building",
+  "model": "v16/results/sc_pagoda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.955
+   ],
+   [
+    "+ see-through hole carve",
+    0.955
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.814
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.818
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.905
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.767
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.767
+   ],
+   [
+    "thin add-back + thin fill",
+    0.905
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.898
+   ]
+  ]
+ },
+ "TIPS_pagoda": {
+  "dims": [
+   37,
+   64,
+   36
+  ],
+  "thin_fair": 0.874,
+  "thin_fair_repo": 0.874,
+  "match_own": 0.981,
+  "thin_orig": 0.836,
+  "match_orig": 0.956,
+  "iou": 0.64,
+  "ghost": 2.0,
+  "clean": 6.01,
+  "protrusion": 0.07,
+  "blocks": 18620,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/tips_pagoda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.955
+   ],
+   [
+    "+ see-through hole carve",
+    0.955
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.814
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.818
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.871
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.767
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.767
+   ],
+   [
+    "thin add-back + thin fill",
+    0.871
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.874
+   ]
+  ]
+ },
+ "ATH_pagoda": {
+  "dims": [
+   37,
+   64,
+   36
+  ],
+  "thin_fair": 0.858,
+  "thin_fair_repo": 0.885,
+  "match_own": 0.942,
+  "thin_orig": 0.815,
+  "match_orig": 0.916,
+  "iou": 0.64,
+  "ghost": 2.0,
+  "clean": 6.01,
+  "protrusion": 0.07,
+  "blocks": 18616,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 2,
+  "route": "building",
+  "model": "v16/results/ath_pagoda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.955
+   ],
+   [
+    "+ see-through hole carve",
+    0.955
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.814
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.818
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.871
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.767
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.767
+   ],
+   [
+    "thin add-back + thin fill",
+    0.871
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.885
+   ]
+  ]
+ },
+ "P14_santorini_chapel": {
+  "dims": [
+   34,
+   30,
+   40
+  ],
+  "thin_fair": 0.807,
+  "thin_fair_repo": 0.773,
+  "match_own": 0.855,
+  "thin_orig": 0.844,
+  "match_orig": 0.722,
+  "iou": 0.481,
+  "ghost": 2.7,
+  "clean": -0.19,
+  "protrusion": 0.01,
+  "blocks": 7988,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/p14_santorini_chapel__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.899
+   ],
+   [
+    "+ see-through hole carve",
+    0.899
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.792
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.819
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.773
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.942
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.942
+   ],
+   [
+    "thin add-back + thin fill",
+    0.773
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.773
+   ]
+  ]
+ },
+ "N16_santorini_chapel": {
+  "dims": [
+   34,
+   30,
+   40
+  ],
+  "thin_fair": 0.896,
+  "thin_fair_repo": 0.799,
+  "match_own": 0.944,
+  "thin_orig": 0.542,
+  "match_orig": 0.729,
+  "iou": 0.472,
+  "ghost": 2.7,
+  "clean": -0.22,
+  "protrusion": 0.01,
+  "blocks": 8163,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/n16_santorini_chapel__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.899
+   ],
+   [
+    "+ see-through hole carve",
+    0.899
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.792
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.819
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.793
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.942
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.942
+   ],
+   [
+    "thin add-back + thin fill",
+    0.799
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.799
+   ]
+  ]
+ },
+ "N16x_santorini_chapel": {
+  "dims": [
+   34,
+   30,
+   40
+  ],
+  "thin_fair": 0.89,
+  "thin_fair_repo": 0.793,
+  "match_own": 0.947,
+  "thin_orig": 0.54,
+  "match_orig": 0.729,
+  "iou": 0.478,
+  "ghost": 2.7,
+  "clean": 0.02,
+  "protrusion": 0.01,
+  "blocks": 7828,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/n16x_santorini_chapel__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.899
+   ],
+   [
+    "+ see-through hole carve",
+    0.899
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.792
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.942
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.793
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.942
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.942
+   ],
+   [
+    "thin add-back + thin fill",
+    0.793
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.793
+   ]
+  ]
+ },
+ "SC_santorini_chapel": {
+  "dims": [
+   34,
+   30,
+   40
+  ],
+  "thin_fair": 0.896,
+  "thin_fair_repo": 0.799,
+  "match_own": 0.944,
+  "thin_orig": 0.542,
+  "match_orig": 0.729,
+  "iou": 0.472,
+  "ghost": 2.7,
+  "clean": -0.22,
+  "protrusion": 0.01,
+  "blocks": 8163,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/sc_santorini_chapel__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.899
+   ],
+   [
+    "+ see-through hole carve",
+    0.899
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.792
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.819
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.793
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.942
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.942
+   ],
+   [
+    "thin add-back + thin fill",
+    0.799
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.799
+   ]
+  ]
+ },
+ "TIPS_santorini_chapel": {
+  "dims": [
+   34,
+   30,
+   40
+  ],
+  "thin_fair": 0.807,
+  "thin_fair_repo": 0.773,
+  "match_own": 0.855,
+  "thin_orig": 0.844,
+  "match_orig": 0.722,
+  "iou": 0.481,
+  "ghost": 2.7,
+  "clean": -0.19,
+  "protrusion": 0.01,
+  "blocks": 7988,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/tips_santorini_chapel__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.899
+   ],
+   [
+    "+ see-through hole carve",
+    0.899
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.792
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.819
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.773
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.942
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.942
+   ],
+   [
+    "thin add-back + thin fill",
+    0.773
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.773
+   ]
+  ]
+ },
+ "ATH_santorini_chapel": {
+  "dims": [
+   34,
+   30,
+   40
+  ],
+  "thin_fair": 0.807,
+  "thin_fair_repo": 0.773,
+  "match_own": 0.855,
+  "thin_orig": 0.844,
+  "match_orig": 0.722,
+  "iou": 0.481,
+  "ghost": 2.7,
+  "clean": -0.19,
+  "protrusion": 0.01,
+  "blocks": 7988,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/ath_santorini_chapel__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.899
+   ],
+   [
+    "+ see-through hole carve",
+    0.899
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.792
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.819
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.773
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.942
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.942
+   ],
+   [
+    "thin add-back + thin fill",
+    0.773
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.773
+   ]
+  ]
+ },
+ "P14_onion_church": {
+  "dims": [
+   40,
+   35,
+   33
+  ],
+  "thin_fair": 0.815,
+  "thin_fair_repo": 0.815,
+  "match_own": 0.963,
+  "thin_orig": 0.557,
+  "match_orig": 0.852,
+  "iou": 0.499,
+  "ghost": 7.6,
+  "clean": -1.41,
+  "protrusion": 0.08,
+  "blocks": 11548,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 1,
+  "route": "building",
+  "model": "v16/results/p14_onion_church__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.731
+   ],
+   [
+    "+ see-through hole carve",
+    0.731
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.551
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.746
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.82
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.706
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.706
+   ],
+   [
+    "thin add-back + thin fill",
+    0.823
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.815
+   ]
+  ]
+ },
+ "N16_onion_church": {
+  "dims": [
+   40,
+   35,
+   33
+  ],
+  "thin_fair": 0.846,
+  "thin_fair_repo": 0.846,
+  "match_own": 0.959,
+  "thin_orig": 0.585,
+  "match_orig": 0.852,
+  "iou": 0.489,
+  "ghost": 7.6,
+  "clean": -1.54,
+  "protrusion": 0.03,
+  "blocks": 11870,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/n16_onion_church__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.731
+   ],
+   [
+    "+ see-through hole carve",
+    0.731
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.551
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.746
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.846
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.706
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.706
+   ],
+   [
+    "thin add-back + thin fill",
+    0.846
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.846
+   ]
+  ]
+ },
+ "N16x_onion_church": {
+  "dims": [
+   40,
+   35,
+   33
+  ],
+  "thin_fair": 0.846,
+  "thin_fair_repo": 0.846,
+  "match_own": 0.959,
+  "thin_orig": 0.585,
+  "match_orig": 0.852,
+  "iou": 0.489,
+  "ghost": 7.6,
+  "clean": -1.52,
+  "protrusion": 0.11,
+  "blocks": 11521,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/n16x_onion_church__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.731
+   ],
+   [
+    "+ see-through hole carve",
+    0.731
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.551
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.706
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.846
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.706
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.706
+   ],
+   [
+    "thin add-back + thin fill",
+    0.846
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.846
+   ]
+  ]
+ },
+ "SC_onion_church": {
+  "dims": [
+   40,
+   35,
+   33
+  ],
+  "thin_fair": 0.838,
+  "thin_fair_repo": 0.838,
+  "match_own": 0.959,
+  "thin_orig": 0.577,
+  "match_orig": 0.851,
+  "iou": 0.489,
+  "ghost": 7.6,
+  "clean": -1.54,
+  "protrusion": 0.03,
+  "blocks": 11868,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 1,
+  "route": "building",
+  "model": "v16/results/sc_onion_church__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.731
+   ],
+   [
+    "+ see-through hole carve",
+    0.731
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.551
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.746
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.846
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.706
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.706
+   ],
+   [
+    "thin add-back + thin fill",
+    0.846
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.838
+   ]
+  ]
+ },
+ "TIPS_onion_church": {
+  "dims": [
+   40,
+   35,
+   33
+  ],
+  "thin_fair": 0.823,
+  "thin_fair_repo": 0.823,
+  "match_own": 0.963,
+  "thin_orig": 0.565,
+  "match_orig": 0.852,
+  "iou": 0.499,
+  "ghost": 7.6,
+  "clean": -1.4,
+  "protrusion": 0.09,
+  "blocks": 11550,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "building",
+  "model": "v16/results/tips_onion_church__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.731
+   ],
+   [
+    "+ see-through hole carve",
+    0.731
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.551
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.746
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.82
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.706
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.706
+   ],
+   [
+    "thin add-back + thin fill",
+    0.823
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.823
+   ]
+  ]
+ },
+ "ATH_onion_church": {
+  "dims": [
+   40,
+   35,
+   33
+  ],
+  "thin_fair": 0.815,
+  "thin_fair_repo": 0.815,
+  "match_own": 0.963,
+  "thin_orig": 0.557,
+  "match_orig": 0.852,
+  "iou": 0.499,
+  "ghost": 7.6,
+  "clean": -1.41,
+  "protrusion": 0.08,
+  "blocks": 11548,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 1,
+  "route": "building",
+  "model": "v16/results/ath_onion_church__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.731
+   ],
+   [
+    "+ see-through hole carve",
+    0.731
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.551
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.746
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.82
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.706
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.706
+   ],
+   [
+    "thin add-back + thin fill",
+    0.823
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.815
+   ]
+  ]
+ },
+ "P14_panda": {
+  "dims": [
+   30,
+   42,
+   32
+  ],
+  "thin_fair": 0.746,
+  "thin_fair_repo": 0.746,
+  "match_own": 0.955,
+  "thin_orig": 0.519,
+  "match_orig": 0.91,
+  "iou": 0.595,
+  "ghost": 0.0,
+  "clean": 1.78,
+  "protrusion": 0.11,
+  "blocks": 9040,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 16,
+  "route": "animal",
+  "model": "v16/results/p14_panda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.653
+   ],
+   [
+    "+ see-through hole carve",
+    0.653
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.402
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.457
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.751
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.479
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.645
+   ],
+   [
+    "thin add-back + thin fill",
+    0.751
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.746
+   ]
+  ]
+ },
+ "N16_panda": {
+  "dims": [
+   30,
+   42,
+   32
+  ],
+  "thin_fair": 0.84,
+  "thin_fair_repo": 0.84,
+  "match_own": 0.96,
+  "thin_orig": 0.518,
+  "match_orig": 0.908,
+  "iou": 0.587,
+  "ghost": 0.0,
+  "clean": 3.04,
+  "protrusion": 0.07,
+  "blocks": 9307,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "animal",
+  "model": "v16/results/n16_panda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.653
+   ],
+   [
+    "+ see-through hole carve",
+    0.653
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.402
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.457
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.84
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.479
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.645
+   ],
+   [
+    "thin add-back + thin fill",
+    0.84
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.84
+   ]
+  ]
+ },
+ "N16x_panda": {
+  "dims": [
+   30,
+   42,
+   32
+  ],
+  "thin_fair": 0.84,
+  "thin_fair_repo": 0.84,
+  "match_own": 0.947,
+  "thin_orig": 0.506,
+  "match_orig": 0.899,
+  "iou": 0.589,
+  "ghost": 0.0,
+  "clean": 2.12,
+  "protrusion": 0.09,
+  "blocks": 9119,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 40,
+  "route": "animal",
+  "model": "v16/results/n16x_panda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.653
+   ],
+   [
+    "+ see-through hole carve",
+    0.653
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.402
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.645
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.84
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.479
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.645
+   ],
+   [
+    "thin add-back + thin fill",
+    0.84
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.84
+   ]
+  ]
+ },
+ "SC_panda": {
+  "dims": [
+   30,
+   42,
+   32
+  ],
+  "thin_fair": 0.84,
+  "thin_fair_repo": 0.84,
+  "match_own": 0.96,
+  "thin_orig": 0.518,
+  "match_orig": 0.908,
+  "iou": 0.587,
+  "ghost": 0.0,
+  "clean": 2.88,
+  "protrusion": 0.07,
+  "blocks": 9285,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 16,
+  "route": "animal",
+  "model": "v16/results/sc_panda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.653
+   ],
+   [
+    "+ see-through hole carve",
+    0.653
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.402
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.457
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.84
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.479
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.645
+   ],
+   [
+    "thin add-back + thin fill",
+    0.84
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.84
+   ]
+  ]
+ },
+ "TIPS_panda": {
+  "dims": [
+   30,
+   42,
+   32
+  ],
+  "thin_fair": 0.751,
+  "thin_fair_repo": 0.751,
+  "match_own": 0.955,
+  "thin_orig": 0.542,
+  "match_orig": 0.91,
+  "iou": 0.595,
+  "ghost": 0.0,
+  "clean": 1.9,
+  "protrusion": 0.13,
+  "blocks": 9058,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 0,
+  "route": "animal",
+  "model": "v16/results/tips_panda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.653
+   ],
+   [
+    "+ see-through hole carve",
+    0.653
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.402
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.457
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.751
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.479
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.645
+   ],
+   [
+    "thin add-back + thin fill",
+    0.751
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.751
+   ]
+  ]
+ },
+ "ATH_panda": {
+  "dims": [
+   30,
+   42,
+   32
+  ],
+  "thin_fair": 0.746,
+  "thin_fair_repo": 0.746,
+  "match_own": 0.955,
+  "thin_orig": 0.519,
+  "match_orig": 0.91,
+  "iou": 0.595,
+  "ghost": 0.0,
+  "clean": 1.77,
+  "protrusion": 0.1,
+  "blocks": 9044,
+  "glass": 0,
+  "creaking": 0,
+  "frag_dropped": 16,
+  "route": "animal",
+  "model": "v16/results/ath_panda__V8/model.json",
+  "stages": [
+   [
+    "hull = AND of silhouettes (subvoxel)",
+    0.653
+   ],
+   [
+    "+ see-through hole carve",
+    0.653
+   ],
+   [
+    "+ depth carve (DA2)",
+    0.402
+   ],
+   [
+    "blocks: mean>=.5 of R^3 (no completion)",
+    0.457
+   ],
+   [
+    "blocks + silhouette completion (to_blocks)",
+    0.751
+   ],
+   [
+    "stage 'base' (carve+depth blocks)",
+    0.479
+   ],
+   [
+    "shapes (gated LLM / trim)",
+    0.645
+   ],
+   [
+    "thin add-back + thin fill",
+    0.751
+   ],
+   [
+    "fragment removal (final geometry)",
+    0.746
+   ]
+  ]
+ }
+}

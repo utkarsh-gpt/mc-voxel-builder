@@ -1,0 +1,110 @@
+{
+ "castle_right": {
+  "thin_share_orig": 0.026,
+  "thin_share_panel": 0.017,
+  "panel_cov_orig_thin": 0.175,
+  "orig_cov_panel_thin": 0.622,
+  "iou": 0.784,
+  "px_per_block": 9.4,
+  "orig_px_per_block": 11.2
+ },
+ "tavern_right": {
+  "thin_share_orig": 0.065,
+  "thin_share_panel": 0.015,
+  "panel_cov_orig_thin": 0.296,
+  "orig_cov_panel_thin": 0.337,
+  "iou": 0.768,
+  "px_per_block": 8.0,
+  "orig_px_per_block": 7.5
+ },
+ "tavern_back": {
+  "thin_share_orig": 0.013,
+  "thin_share_panel": 0.004,
+  "panel_cov_orig_thin": 0.588,
+  "orig_cov_panel_thin": 0.433,
+  "iou": 0.845,
+  "px_per_block": 9.2,
+  "orig_px_per_block": 8.1
+ },
+ "fox_right": {
+  "thin_share_orig": 0.025,
+  "thin_share_panel": 0.056,
+  "panel_cov_orig_thin": 0.28,
+  "orig_cov_panel_thin": 0.53,
+  "iou": 0.632,
+  "px_per_block": 9.3,
+  "orig_px_per_block": 16.0
+ },
+ "bus_right": {
+  "thin_share_orig": 0.001,
+  "thin_share_panel": 0.0,
+  "panel_cov_orig_thin": 0.5,
+  "orig_cov_panel_thin": 0.0,
+  "iou": 0.973,
+  "px_per_block": 15.0,
+  "orig_px_per_block": 21.0
+ },
+ "bus_back": {
+  "thin_share_orig": 0.002,
+  "thin_share_panel": 0.013,
+  "panel_cov_orig_thin": 0.0,
+  "orig_cov_panel_thin": 1.0,
+  "iou": 0.875,
+  "px_per_block": 16.9,
+  "orig_px_per_block": 18.5
+ },
+ "pagoda_right": {
+  "thin_share_orig": 0.059,
+  "thin_share_panel": 0.056,
+  "panel_cov_orig_thin": 0.841,
+  "orig_cov_panel_thin": 0.876,
+  "iou": 0.951,
+  "px_per_block": 7.0,
+  "orig_px_per_block": 8.0
+ },
+ "santorini_chapel_right": {
+  "thin_share_orig": 0.004,
+  "thin_share_panel": 0.006,
+  "panel_cov_orig_thin": 0.0,
+  "orig_cov_panel_thin": 0.172,
+  "iou": 0.661,
+  "px_per_block": 11.5,
+  "orig_px_per_block": 12.9
+ },
+ "onion_church_right": {
+  "thin_share_orig": 0.043,
+  "thin_share_panel": 0.054,
+  "panel_cov_orig_thin": 0.337,
+  "orig_cov_panel_thin": 0.844,
+  "iou": 0.764,
+  "px_per_block": 9.7,
+  "orig_px_per_block": 14.6
+ },
+ "onion_church_back": {
+  "thin_share_orig": 0.047,
+  "thin_share_panel": 0.045,
+  "panel_cov_orig_thin": 0.71,
+  "orig_cov_panel_thin": 0.817,
+  "iou": 0.927,
+  "px_per_block": 10.4,
+  "orig_px_per_block": 14.6
+ },
+ "panda_right": {
+  "thin_share_orig": 0.006,
+  "thin_share_panel": 0.006,
+  "panel_cov_orig_thin": 0.403,
+  "orig_cov_panel_thin": 0.859,
+  "iou": 0.917,
+  "px_per_block": 8.3,
+  "orig_px_per_block": 12.2
+ },
+ "panda_back": {
+  "thin_share_orig": 0.008,
+  "thin_share_panel": 0.007,
+  "panel_cov_orig_thin": 0.504,
+  "orig_cov_panel_thin": 0.891,
+  "iou": 0.932,
+  "px_per_block": 8.7,
+  "orig_px_per_block": 12.2
+ }
+}
