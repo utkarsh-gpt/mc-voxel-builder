@@ -10,6 +10,7 @@ for v in ("v19", "v18", "v17", "v16", "v14"): sys.path.insert(0, f"{MFROOT}/{v}"
 import mass18, feat17, h16, hybrid14 as H14, mat19, relief19
 mass18._cmp = mat19.wrap(mass18.v4b, mass18.CTX, mass18._cmp); relief19.install(mass18)
 if not os.environ.get("N22_NOROOF"): import roof22; roof22.install(mass18)
+if any(os.environ.get(f"N23_{t}") for t in "AB"): sys.path.insert(0, f"{MFROOT}/v23"); import r23; r23.install(mass18)   # round 23 (default off)
 subs = sys.argv[1:] or ["castle", "tavern"]; mp = f"{MFROOT}/v19/run20.json"; out = json.load(open(mp)) if os.path.exists(mp) else {}
 for s in subs:
     views, a0, rho, _ = H14.select(s); lst = mass18.ask(s, views, "sonnet", "low", materials=not os.environ.get("N19_NOMAT"), spires=not os.environ.get("N21_NOSPIRE"), roofs=not os.environ.get("N22_NOROOF"))

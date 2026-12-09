@@ -501,3 +501,51 @@ detail 0.185 -> 0.215 (step off 0.251). By eye: both courtyards open again, wing
 stepped ramps. st_james unchanged (outline 0.814, colour 0.677, detail 0.493).
 Full cycle (cycle22.sh, lists cached, no LLM cost): no errors; small builds identical to round 22.
 Handoff for rounds 17-22: HANDOFF.md.
+
+## Round 23: roofs and top plan (track A) vs colour (track B), compared (2026-12-09, $0)
+
+Two independent fixes, each behind an env flag that is off by default (`N23_A=1`, `N23_B=1`; hooks are one line each in
+`v19/new19.py` / `v19/old20.py`, code in `v23/`). Rules were written into each module's docstring before scoring. Every
+test build was rebuilt per variant (`v23/cycle23.sh <tag>` runs `v19/cycle22.sh` with `M18_OFFLINE=1` forced, cached lists
+only): base, A, B, AB. Ledgers unchanged in every run (LLM 56 -> 56 lines, fal 5 -> 5): no spend.
+Honest caveat: the thresholds were set while debugging st_james and university_college by eye (dbg_roofs.py /
+dbg_colour.py), and then frozen before the final four cycles. They are general (no subject names), but they were tuned on
+these two builds.
+
+Track A (`v23/plan23.py`, `v23/roof23.py`, `r23.accept_top`):
+- A1 top plan: a plan the split guard rejected is used when its stretch, max(rt/rho, rho/rt), is <= 1.35; the
+  "footprint aspect off" exception is bounded at 1.35 too. st_james 1.20 -> used; UC 1.33 -> still used.
+- Rule 7 ridge from the plan: plan line map = Lab dE > 15 from a 2-block median; ridge = peak of the across-span line
+  profile (middle 60% of the length, middle half of the span), excluding lines within 1.5 blocks of the outline and
+  below 0.5 x p90 of the line share; a near-square hip (aspect <= 1.3) reads no ridge; the orientation turns when the
+  along-profile peak beats it 1.5x; two half-span pitches allow an off-centre ridge.
+- Rule 8: hip or gable per end from the drawn ridge run (gap 2).
+- Rule 9: tall columns are cut only on this roof's faces (plan areas between thickened lines that touch the ridge, run
+  >= half of it, elongation >= 2, >= half inside the roof box); kept if outside the plan, > dE 20 from the roof colour, or
+  not on a face. 9b: the same faces outside the box are cut to the eave.
+- Rule 10: truncated hip (flat top) only when both panels list it and both top/bottom ratios are >= 0.4 (cap 0.7).
+Track B (`v23/mat23.py`):
+- B1: the named block wins when it is within a*b* 12 of the listed colour and 0-25 L* lighter (st_james wall
+  packed_mud -> sandstone; UC trim dripstone -> sandstone).
+- B2 (v2): drop ink pixels (> 15 L* below the local 2-block median, all views incl. top), block mean, min patch scaled by
+  4 x (max(W,D)/40)^2, then 3x3x3 neighbourhood smoothing. Skipped for lists with < 2 materials (fox/bus/panda untouched).
+
+Results (valid19 outline/colour/detail; * = fail):
+  st_james   base 0.814*/0.677*/0.493*  A 0.944/0.905/0.628 (all pass, 41,676 -> 37,809 blocks)  B 0.814*/0.477*/0.337*
+             AB 0.944/0.510*/0.569. By eye A: clean nave gable, right and front ledges gone, porch roof, tower base a
+             truncated copper hip; the back block is the chimney the drawings show. B: sandstone walls nearer the photo,
+             big brown timber blobs on back/right.
+  university_college  base 0.951/0.940/0.215*  A 0.951/0.941/0.233* (sheet 0.062 -> 0.055, 96,018 blocks)
+             B 0.951/0.915/0.141*  AB 0.951/0.918/0.151*. By eye A: wing gables cut, entry gables built, small change;
+             B: fewer rust specks but still dark grey (the NB2 sheet itself is drawn dark, L* median ~45; listed colours
+             come from it), flatter walls, a few odd sandstone patches.
+  robarts    A = base; B detail 0.549 -> 0.481 (now FAILS): smoothing flattens the window bands.
+  mississauga_ss  A = base; B colour 0.794 -> 0.723: the front glazing strip is lost.
+  tavern     A ~ base (11,755 -> 11,820); B colour 0.685 -> 0.707, detail 0.353 -> 0.392 (still fail). castle: no change.
+  pagoda / onion_church / santorini_chapel / fox / bus / panda: same block counts in all variants; not scored (their
+  valid19 list is not cached; scoring would need a new LLM call).
+Tried and dropped: A_v1 truncation from one panel (made the UC left pavilion one flat slab, 97,557 blocks); B v1 (ink + mean
++ patch, no smoothing: UC darker, bigger blotches); B smoothing alone; B smoothing + ink without patch scaling.
+Renders: `v23/renders/cmp_{st_james,university_college,robarts,mississauga_ss,small}.png`; runs in `v23/runs/<variant>/`.
+Recommendation: ship A (default on next round); don't ship B2. B1 (named-block override) alone is worth a separate test;
+the UC darkness has to be fixed at the sheet / list colour, not in block picking.

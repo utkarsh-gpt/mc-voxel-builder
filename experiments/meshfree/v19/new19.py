@@ -121,6 +121,7 @@ def _build_env(subs):
     import mat19; mass18._cmp = mat19.wrap(mass18.v4b, mass18.CTX, mass18._cmp)      # round 20: colour from the list's named materials
     import relief19; relief19.install(mass18)                    # round 20: panes and other non-cube blocks written per cell
     if not os.environ.get("N22_NOROOF"): import roof22; roof22.install(mass18)   # round 22: gable and hip roofs from the list
+    if any(os.environ.get(f"N23_{t}") for t in "AB"): sys.path.insert(0, f"{E}/v23"); import r23; r23.install(mass18)   # round 23 (default off)
     import plan19; vm0 = lib.view_masks
     def vm(V, W, H, D, R_):
         r = plan19.fix_top(V)
@@ -142,6 +143,7 @@ def build(subs, model="sonnet"):
         # consensus cluster, or when split8 dropped it only for its aspect (it is stretched to the footprint anyway)
         tp = f"{HERE}/views/o5_{s}/top.png"; why = json.load(open(f"{HERE}/split19_report.json"))[f"o5_{s}"]["checks"]["dropped"].get("top", "")
         top_ok = os.path.exists(tp) and (any(e.startswith(f"o5_{s}.top=") and e.endswith("*") for e in sel["estimators"]) or why.startswith("footprint aspect off"))
+        if os.environ.get("N23_A"): import r23; top_ok, why = r23.accept_top(s, sel, tp, why, top_ok)   # round 23 track A rule 1
         print("top plan", s, "used" if top_ok else "not used", why, flush=True)
         for v, cfg in (("M18", dict(features=True, mass=True)),):
             vw = dict(views, top=tp) if top_ok and not os.environ.get("N19_NOTOP") else views
