@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""round 19: NEW subjects straight from one photo (no existing drawings, no Tripo base).
+
+    python new19.py sheet <subjects>     PAID: one Nano Banana 2 call per subject ($0.08): photo -> 2x2 sheet
+                                         (front | right / back | top). Booked in v19/fal_ledger.jsonl BEFORE the request;
+                                         hard cap N19_FAL_CAP (default 0.48). Needs FAL_KEY in the environment.
+    python new19.py split <subjects>     free: cut the sheet into panels (v8/sheet/split8.py checks)
+    python new19.py build <subjects>     panel selection (v14 rules) -> list call (claude CLI, cached) -> N16 and M18 builds
+    python new19.py show  <subjects>     v19/renders/<subject>.png: photo | sheet | N16 | M18
+
+Difference from rounds 11-13: those pasted an existing front DRAWING into the sheet. Here the photo is the only input, so
+the sheet's own front panel is the anchor (it plays the part of "the user's front" in the selection rules)."""
+import os as _os
+MFROOT = _os.environ.get("MESHFREE_ROOT") or _os.path.abspath(__file__)
+while not _os.path.isfile(_os.path.join(MFROOT, "NOTES.md")) and _os.path.dirname(MFROOT) != MFROOT: MFROOT = _os.path.dirname(MFROOT)
+import sys, os, json, time, urllib.request
+from PIL import Image
+E = MFROOT; HERE = f"{E}/v19"; LEDGER = f"{HERE}/fal_ledger.jsonl"; CAP = float(os.environ.get("N19_FAL_CAP", "0.48")); SH = f"{HERE}/sheets"
+for d in ("inputs", "raw", "sheets", "views", "renders"): os.makedirs(f"{HERE}/{d}", exist_ok=True)
+NB2 = "fal-ai/nano-banana-2/edit"; NB2_USD = 0.08
+# subject -> (photo in v19/inputs, what the photo shows)
+SUBJ = {"robarts": ("robarts.jpg", "a large brutalist concrete library building (Robarts Library, University of Toronto)"),
+        "university_college": ("university_college.png", "a Romanesque Revival stone university building with a central tower (University College, University of Toronto)"),
+        "st_james": ("st_james.jpg", "a small Gothic Revival stone chapel with steep slate roofs, cross gables, a timber entrance porch, a chimney and a tall copper broach spire on a square stone tower (Chapel of St. James-the-Less, Toronto)"),
+        "mississauga_ss": ("mississauga_ss.png", "a modern brick secondary school building with the large white air-supported sports dome that stands right behind it (school and dome together are the one object)")}
+STYLE = ("Flat albedo colours, evenly lit from all directions: no cast shadows, no ground shadow, no gradients, no highlights. Pure white background; no ground plane, frames, borders, grid lines, captions, text or labels. "
+         "One object per cell, fully visible, centred, at least 10% margin. Keep thin parts (chimneys, spires, towers, poles) at true proportions.")
+def photo_prompt(h):
+    return (f"Image 1 is a photo of {h}. Draw a 2x2 sheet of four orthographic drawings of that ONE object alone, as a clean architectural model with its true colours and its windows, doors and roofs drawn. "
+            "Leave out everything that is not the object: trees, plants, people, cars, street furniture, flag poles, signs, sky, ground, roads, other buildings.\n"
+            "All four cells are drawn at EXACTLY the same scale: the object is the same height in every elevation (within 3%) and stands on the same ground line height in every cell.\n\n"
+            "ONE FACE PER PANEL. Each cell shows exactly one face of the object and nothing else. Never repeat another cell's drawing.\n"
+            "- TOP-LEFT = FRONT elevation. Camera level with the ground, looking straight at the main face the photo shows.\n"
+            "- TOP-RIGHT = RIGHT SIDE elevation. Camera level with the ground, on the object's right, looking at its right wall. The object's front points to the LEFT edge of the cell. The front face must NOT be visible here.\n"
+            "- BOTTOM-LEFT = BACK elevation. Camera level with the ground, behind the object, looking at its rear face. Its outline is the mirror image of the front's outline.\n"
+            "- BOTTOM-RIGHT = TOP PLAN. Camera directly above, looking straight down. The front edge of the object is at the BOTTOM of the cell. Its width equals the front's width; its depth equals the right side's width. Show only roofs/tops; no walls visible, not a 3/4 view.\n\n"
+            "ZERO perspective: no vanishing points, no camera tilt, parallel lines stay parallel, the bottom edge of every elevation is one flat horizontal line.\n" + STYLE)
+def ledger():
+    L = [json.loads(l) for l in open(LEDGER)] if os.path.exists(LEDGER) else []; return L, round(sum(x["usd"] for x in L), 4)
+BUILD_FAL_CAP = 0.16     # per build: the sheet and at most ONE panel redraw (Utkarsh, 2026-12-08: redraw automatically, whole build <= $0.25)
+def book(subj, tag, kind="sheet-from-photo"):
+    L, tot = ledger(); mine = sum(x["usd"] for x in L if x["subject"] == subj)
+    if tot + NB2_USD > CAP + 1e-9: raise SystemExit(f"CAP: round-19 spent {tot:.4f} + {NB2_USD} > {CAP}")
+    if mine + NB2_USD > BUILD_FAL_CAP + 1e-9: raise SystemExit(f"BUILD CAP: {subj} spent {mine:.2f} on fal + {NB2_USD} > {BUILD_FAL_CAP}")
+    open(LEDGER, "a").write(json.dumps({"t": time.strftime("%Y-%m-%d %H:%M:%S"), "round": 19, "kind": kind, "subject": subj, "model": NB2, "usd": NB2_USD,
+                                        "cum_usd": round(tot + NB2_USD, 4), "tag": tag, "status": "sent"}) + "\n")
+def note(tag, **kw):
+    L, _ = ledger()
+    for r in L:
+        if r["tag"] == tag: r.update(kw)
+    open(LEDGER, "w").write("".join(json.dumps(r) + "\n" for r in L))
+def photo(s):
+    """the photo as sent: RGB, longest side at most 1600 px"""
+    src = f"{HERE}/inputs/{SUBJ[s][0]}"; im = Image.open(src).convert("RGB"); k = min(1.0, 1600 / max(im.size))
+    if k < 1: im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    p = f"{HERE}/inputs/{s}_photo.jpg"; im.save(p, quality=92); return p
+def sheet(s, tag=None):
+    import fal_client
+    tag = tag or f"o5_{s}"; out = f"{HERE}/raw/{tag}.png"
+    if os.path.exists(out): print("exists", out); return out
+    cli = fal_client.SyncClient(key=os.environ["FAL_KEY"]); url = cli.upload_file(photo(s)); book(s, tag)
+    try:
+        h = cli.submit(NB2, arguments={"prompt": photo_prompt(SUBJ[s][1]), "image_urls": [url], "aspect_ratio": "1:1", "resolution": "1K", "output_format": "png", "num_images": 1})
+        res = h.get(); im = res["images"][0]; urllib.request.urlretrieve(im["url"], out)
+        note(tag, status="ok", request_id=getattr(h, "request_id", None), out_w=im.get("width"), out_h=im.get("height")); print("OK", tag, im.get("width"), im.get("height"), flush=True); return out
+    except Exception as e:
+        note(tag, status=f"fail {type(e).__name__}: {str(e)[:160]}"); print("FAIL", tag, type(e).__name__, str(e)[:200], flush=True); return None
+
+CELL = {"front": (0, 0), "right": (0, 1), "back": (1, 0), "top": (1, 1)}       # (row, column) of each drawing in the 2x2 sheet
+SEEN_FROM = {"back": "from behind the object (the plan's top edge is the back; what is on the plan's RIGHT appears on the LEFT of this drawing)",
+             "right": "from the object's right (the plan's right edge faces the camera; the plan's bottom edge, the front, appears on the LEFT of this drawing)",
+             "left": "from the object's left (the plan's left edge faces the camera; the front appears on the RIGHT of this drawing)"}
+def redraw_prompt(h, panel, keep):
+    P, K = panel.upper(), keep.upper()
+    return (f"Image 1 is a photo of {h}. Image 2 is a 2x2 sheet of orthographic drawings of that object: top-left FRONT, top-right RIGHT SIDE, bottom-left BACK, bottom-right TOP PLAN (front edge at the bottom).\n"
+            f"The {P} drawing is WRONG: it contradicts the {K} drawing and the TOP PLAN about which parts stand where and what they are made of. The other three drawings are correct.\n"
+            f"Draw the sheet again with ONLY the {P} drawing corrected. Work it out from the TOP PLAN: look at the object {SEEN_FROM.get(panel, 'from that side')}. "
+            f"Every part keeps the height, shape and material it has in the {K} and FRONT drawings. A part is drawn in front of another only where the plan puts it nearer the camera; "
+            f"a part that reaches the ground in the {K} drawing on the side this camera sees reaches the ground here too. Same scale, same ground line, same drawing style as the other cells.\n"
+            "Keep the other three cells exactly as they are in image 2, in the same places.\n" + STYLE)
+def redraw(s, panel, keep):
+    """PAID ($0.08): one panel of the sheet drawn again. The new sheet's cell for that panel replaces the old one; the other
+    three cells stay as they were (the old sheet is kept as raw/<tag>_v0.png, the model's answer as raw/<tag>_r1.png)."""
+    import fal_client, shutil
+    tag = f"o5_{s}"; cur = f"{HERE}/raw/{tag}.png"; new = f"{HERE}/raw/{tag}_r1.png"
+    if not os.path.exists(new):
+        cli = fal_client.SyncClient(key=os.environ["FAL_KEY"]); urls = [cli.upload_file(photo(s)), cli.upload_file(cur)]; book(s, tag + "_r1", f"redraw-{panel}")
+        try:
+            h = cli.submit(NB2, arguments={"prompt": redraw_prompt(SUBJ[s][1], panel, keep), "image_urls": urls, "aspect_ratio": "1:1", "resolution": "1K", "output_format": "png", "num_images": 1})
+            res = h.get(); im = res["images"][0]; urllib.request.urlretrieve(im["url"], new); note(tag + "_r1", status="ok", request_id=getattr(h, "request_id", None))
+        except Exception as e:
+            note(tag + "_r1", status=f"fail {type(e).__name__}: {str(e)[:160]}"); print("FAIL", tag, type(e).__name__, str(e)[:200], flush=True); return None
+    if not os.path.exists(f"{HERE}/raw/{tag}_v0.png"): shutil.copy(cur, f"{HERE}/raw/{tag}_v0.png")
+    old = Image.open(f"{HERE}/raw/{tag}_v0.png").convert("RGB"); nw = Image.open(new).convert("RGB").resize(old.size, Image.LANCZOS); r, c = CELL[panel]; w, h_ = old.size
+    box = (c * w // 2, r * h_ // 2, (c + 1) * w // 2, (r + 1) * h_ // 2); old.paste(nw.crop(box), box[:2]); old.save(cur); print("redrawn", s, panel, "->", cur, flush=True); return cur
+
+def _split_env():
+    sys.path.insert(0, f"{E}/v8/sheet"); sys.path.insert(0, f"{E}/v2"); sys.path.append(f"{E}/v7/sheet"); sys.path.insert(0, f"{E}/v8")
+    import split8; split8.V7S = SH; split8.HERE = HERE; return split8
+def split(subs):
+    split8 = _split_env(); rp = f"{HERE}/split19_report.json"; allrep = json.load(open(rp)) if os.path.exists(rp) else {}
+    for s in subs:
+        tag = f"o5_{s}"; Image.open(f"{HERE}/raw/{tag}.png").convert("RGB").save(f"{SH}/{tag}_sheet.png")
+        json.dump({"rows": 2, "cols": 2, "order": ["front", "right", "back", "top"]}, open(f"{SH}/{tag}_sheet.json", "w"))
+        keep, rep, iso = split8.process(tag); allrep[tag] = {"views": keep, "iso": iso, "checks": rep}
+        print(tag, "kept", rep["kept"], "dropped", rep["dropped"], "| cells:", rep["cells"], flush=True)
+    json.dump(allrep, open(rp, "w"), indent=1)
+
+def _build_env(subs):
+    """the v14 selection and the round 18 builder, pointed at this round's panels"""
+    for v in ("v18", "v17", "v16", "v14"): sys.path.insert(0, f"{E}/{v}")
+    import mass18, feat17, h16, hybrid14 as H14
+    H13 = H14.H13; H11 = H13.H11; lib = mass18.lib; rep = json.load(open(f"{HERE}/split19_report.json"))
+    H11.SPL.update(rep); H13.SPL9.update(rep); H11.V11 = HERE; H13.vdir = lambda tag: f"{HERE}/views/{tag}"; H14.NEW = tuple(H14.NEW) + tuple(subs); H14.HERE = HERE
+    for s in subs:
+        lib.SUBJECTS[s] = {"views": {"front": f"{HERE}/views/o5_{s}/front.png"}, "base": None, "ref": f"{HERE}/inputs/{SUBJ[s][0]}", "organic": False, "offline": True}
+    if os.environ.get("N19_DEPTH", "cross") == "cross":          # round 19: depth relief calibrated across views (v19/depth19.py)
+        sys.path.insert(0, HERE); import depth19; f = depth19.depth_carve(lib); TR = mass18.h15.TR
+        def dc(*a, **k): o = f(*a, **k); TR["depth"] = o[0].copy(); dc.last = f.last; return o      # keeps the harness's stage trace
+        lib.depth_carve = dc
+    import mat19; mass18._cmp = mat19.wrap(mass18.v4b, mass18.CTX, mass18._cmp)      # round 20: colour from the list's named materials
+    import relief19; relief19.install(mass18)                    # round 20: panes and other non-cube blocks written per cell
+    if not os.environ.get("N22_NOROOF"): import roof22; roof22.install(mass18)   # round 22: gable and hip roofs from the list
+    import plan19; vm0 = lib.view_masks
+    def vm(V, W, H, D, R_):
+        r = plan19.fix_top(V)
+        if r: print("top plan read:", r, flush=True)
+        return vm0(V, W, H, D, R_)
+    lib.view_masks = vm
+    return mass18, feat17, h16, H14
+def the_list(mass18, s, views, model="sonnet"):
+    """the one list call of a build: size, materials, masses, features (cached per subject)"""
+    return mass18.ask(s, views, model, "low", size=True, materials=not os.environ.get("N19_NOMAT"), spires=not os.environ.get("N21_NOSPIRE"), roofs=not os.environ.get("N22_NOROOF"))
+def build(subs, model="sonnet"):
+    only = [q for q in os.environ.get("N19_VARIANTS", "").split(",") if q]
+    mass18, feat17, h16, H14 = _build_env(subs); lib = mass18.lib; mp = f"{HERE}/run19.json"; out = json.load(open(mp)) if os.path.exists(mp) else {}
+    for s in subs:
+        views, a0, rho, sel = H14.select(s); print("select", s, json.dumps(sel), flush=True); out[f"sel_{s}"] = sel
+        lst = the_list(mass18, s, views, model); print("materials", s, (lst or {}).get("materials"), flush=True); print("size", s, lst.get("size_blocks"), "->", mass18.foot_blocks(lst), "blocks", flush=True)
+        if lst: print("list", s, {k: lst[k] for k in ("usd", "usd_plain", "tokens_in", "tokens_out", "seconds", "bad_lines")}, "masses", len(lst["masses"]), "features", len(lst["features"]), flush=True)
+        # the sheet's top plan is used (outline, courtyards, roof colours) when split8 kept it and its depth ratio is in the
+        # consensus cluster, or when split8 dropped it only for its aspect (it is stretched to the footprint anyway)
+        tp = f"{HERE}/views/o5_{s}/top.png"; why = json.load(open(f"{HERE}/split19_report.json"))[f"o5_{s}"]["checks"]["dropped"].get("top", "")
+        top_ok = os.path.exists(tp) and (any(e.startswith(f"o5_{s}.top=") and e.endswith("*") for e in sel["estimators"]) or why.startswith("footprint aspect off"))
+        print("top plan", s, "used" if top_ok else "not used", why, flush=True)
+        for v, cfg in (("M18", dict(features=True, mass=True)),):
+            vw = dict(views, top=tp) if top_ok and not os.environ.get("N19_NOTOP") else views
+            h16.CFG.update(grid="sc", tips=True, animal_thin=True, rescue=True); feat17.CFG.update(features=cfg["features"], recess=False, relief=not os.environ.get("N19_FLAT"), proud=bool(os.environ.get("N19_PROUD")), spires=not os.environ.get("N21_NOSPIRE")); mass18.CFG.update(mass=cfg["mass"], mirror_unseen=True)
+            r = mass18.score(f"{v.lower()}_{s}", s, vw, a0, rho, lst if v != "N16" else None); r["list_usd"] = (lst or {}).get("usd") if v != "N16" else 0
+            r["depth"] = getattr(lib.depth_carve, "last", None); r["foot"] = mass18.foot_blocks(lst)
+            out[f"{v}_{s}"] = r; print(v, s, {k: x for k, x in r.items() if k != "model"}, flush=True); json.dump(out, open(mp, "w"), indent=1, default=float)
+
+def show(subs):
+    import render21; MR = render21.mr()
+    from PIL import ImageDraw, ImageFont
+    def font(n):
+        for f in ("arial.ttf", "DejaVuSans.ttf"):
+            try: return ImageFont.truetype(f, n)
+            except Exception: pass
+        return ImageFont.load_default()
+    F, FS = font(17), font(13); R = json.load(open(f"{HERE}/run19.json")); cw, ch = 520, 470
+    fit = lambda im, w, h: im.resize((max(1, int(im.width * min(w / im.width, h / im.height))), max(1, int(im.height * min(w / im.width, h / im.height)))), Image.LANCZOS)
+    for s in subs:
+        r = R[f"M18_{s}"]; im = Image.new("RGB", (cw + 2 * ch + 30, 2 * ch + 60), "white"); d = ImageDraw.Draw(im)
+        d.text((10, 6), f"{s}: photo and the generated sheet", fill=(20, 20, 90), font=F)
+        im.paste(fit(Image.open(f"{HERE}/inputs/{s}_photo.jpg"), cw - 20, ch - 20), (10, 40)); im.paste(fit(Image.open(f"{HERE}/raw/o5_{s}.png").convert("RGB"), cw - 20, ch - 20), (10, 40 + ch))
+        dp = r.get("depth") or {}; dt = ", ".join(f"{v} {q['relief_blocks']:.0f}" if "removed" in q else f"{v} none" for v, q in dp.items() if isinstance(q, dict))
+        d.text((cw + 10, 6), f"built start to finish: {r['dims']} blocks ({r['blocks']} placed), {r.get('pieces')} piece", fill=(20, 20, 90), font=F)
+        d.text((cw + 10, 28), f"mass parts {r.get('masses_built', 0)}/{r.get('masses_listed', 0)}   features landed {r.get('landed', 0)}/{r.get('placements', 0)}   depth relief carved (blocks): {dt}", fill=(60, 60, 60), font=FS)
+        for k, az in enumerate((35, 125, 215, 305)):
+            pic, _ = MR.render(f"{E}/{r['model']}", azim=az, elev=22, size=ch - 10); im.paste(fit(pic, ch - 10, ch - 10), (cw + 10 + (k % 2) * ch, 50 + (k // 2) * ch))
+        im.save(f"{HERE}/renders/{s}.png"); print(s, im.size, flush=True)
+
+if __name__ == "__main__":
+    op = sys.argv[1]; subs = sys.argv[2:] or list(SUBJ)
+    if op == "sheet":
+        for s in subs: sheet(s)
+        print("round-19 fal total", ledger()[1], "cap", CAP)
+    elif op == "redraw": redraw(sys.argv[2], sys.argv[3], sys.argv[4])      # redraw <subject> <panel to redraw> <panel it contradicts>
+    elif op == "split": split(subs)
+    elif op == "build": build(subs)
+    elif op == "show": show(subs)

@@ -1,0 +1,19 @@
+"""round 20 on the subjects of rounds 11-18 (castle, tavern, ...): the round-18b build (M18, sonnet list) plus this round's
+steps: colour from the list's named materials (v19/mat19.py) and relief (v19/relief19.py). Their size stays 40 blocks (the
+small-scale test cases); depth19 / plan19 / mirror_unseen are NOT used here (not verified on these subjects).
+    python old20.py [subjects]      -> v19/run20.json, models in v18/results/r20_<subject>__V8/   (one new list call per subject)"""
+import os as _os
+MFROOT = _os.environ.get("MESHFREE_ROOT") or _os.path.abspath(__file__)
+while not _os.path.isfile(_os.path.join(MFROOT, "NOTES.md")) and _os.path.dirname(MFROOT) != MFROOT: MFROOT = _os.path.dirname(MFROOT)
+import sys, os, json
+for v in ("v19", "v18", "v17", "v16", "v14"): sys.path.insert(0, f"{MFROOT}/{v}")
+import mass18, feat17, h16, hybrid14 as H14, mat19, relief19
+mass18._cmp = mat19.wrap(mass18.v4b, mass18.CTX, mass18._cmp); relief19.install(mass18)
+if not os.environ.get("N22_NOROOF"): import roof22; roof22.install(mass18)
+subs = sys.argv[1:] or ["castle", "tavern"]; mp = f"{MFROOT}/v19/run20.json"; out = json.load(open(mp)) if os.path.exists(mp) else {}
+for s in subs:
+    views, a0, rho, _ = H14.select(s); lst = mass18.ask(s, views, "sonnet", "low", materials=not os.environ.get("N19_NOMAT"), spires=not os.environ.get("N21_NOSPIRE"), roofs=not os.environ.get("N22_NOROOF"))
+    print("list", s, {k: lst[k] for k in ("usd", "tokens_in", "tokens_out", "bad_lines")}, "masses", len(lst["masses"]), "features", len(lst["features"]), "materials", lst.get("materials"), flush=True)
+    h16.CFG.update(grid="sc", tips=True, animal_thin=True, rescue=True); feat17.CFG.update(features=True, recess=False, relief=not os.environ.get("N19_FLAT"), proud=bool(os.environ.get("N19_PROUD")), spires=not os.environ.get("N21_NOSPIRE")); mass18.CFG.update(mass=True)
+    r = mass18.score(f"r20_{s}", s, views, a0, rho, lst); r["list_usd"] = lst["usd"]; out[f"R20_{s}"] = r
+    print("R20", s, {k: x for k, x in r.items() if k != "model"}, flush=True); json.dump(out, open(mp, "w"), indent=1, default=float)

@@ -242,3 +242,262 @@ Shape vs colour (vs ORIGINAL drawings, swap colours on fixed shapes):
 - fox: the gap is shape. Swapping colour changes dE by <= 1.9. The two colourings differ by only dE 3-5. Side IoU is P14 .776 vs v8 .934; front IoU is equal (.956 vs .964).
 - tavern: by error, colour is not the issue: P14 colours are as close or closer to the drawing (front dE 16.3 vs 22.7 on the same shape). But the two colourings differ a lot (dE ~21 between them; P14 ~6 L* darker), so a large part of the visible look difference is colour (palette/brightness choice). The rest is side shape (IoU .839 vs .95; front P14 better .981 vs .896).
 Next: keep SC+TIPS+ATH as the default (N16). Fix the colour stage next: brightness normalisation (75th-pct L* rule / shading flatten) and stable palette assignment so thin parts keep their colour; and make thin-cell targets ignore ground-shadow strips (colour/darkness test on cov .20-.35 cells).
+
+## Round 17 — features list + deterministic placement (v17/)
+Date: 2026-12-07 (America/Toronto). Base = N16. No fal. LLM: 8 calls (claude CLI, Sonnet), **$1.0641** (v17/llm_ledger.jsonl), $0.10–0.17 per subject.
+Code: v17/feat17.py (list, snap, placement, check), run17.py, overview17.py, ortho17.py (flat face pictures). Lists cached in v17/cache/features_<s>.json (not in git).
+
+Why: before this round the "parts" list was only loaded for animals and for buildings whose shape checks fired; tavern and santorini had none, pagoda and onion church had no cached list. Features were never checked against the model.
+
+What it does (general rules, no per-subject constants):
+1. One LLM call per subject, on the panels the model is CARVED from (gridded 0-100), lists every surface feature per panel: box, colour, surround colour, kind, relief.
+2. Each box is snapped to the drawing (pixels nearer the feature colour than the surround colour; both colours re-measured on the drawing; stray components < 20% of the largest dropped).
+3. Rasterised onto that view's block grid: a cell is feature where features cover >= 50% of it; a LINE (thinner than 1.5 blocks, >= 3x longer than wide) also takes the cells it runs through, one block wide. Never fewer than one block per feature. Painted on the first block the view ray hits. A missing left side takes the right side's features (not doors/signs).
+4. Colour authority by route. Buildings: the drawing; every feature with drawing contrast >= 15 dE is painted, and the drawn surface right around it is repainted when the colour stage's block is >= 12 dE off (plaster between beams). Animals: the LLM parts own the masses; only details up to 4% of the view silhouette are painted, no backdrop, and a detail the model already shows keeps the model's block.
+5. Check: every listed feature is reported landed / kept / flat / mass / missed in results/<name>__V8/features.json.
+
+Results (F17 vs N16, 8 subjects): 456 features listed, 592 placements (incl. mirrored left); landed 498, kept 18, flat 36 (shade of the surround, not painted), mass 23 (animals), missed 17. Shape metrics identical to N16 on all 8 (thin_fair, match_own, IoU, cleanliness, block count): F17 only repaints.
+Block types: tavern 3 -> 15, santorini 3 -> 15, onion church 3 -> 22, pagoda 4 -> 31, castle 10 -> 20, bus 11 -> 28, fox 4 -> 10, panda 5 -> 13.
+Visual: tavern now shows its timber frame and door on all four faces (was grey/white blobs); castle arrow slits, tower windows, gate; fox eyes, nose, inner ears, black socks; pagoda spire gold (was white); santorini blue doors/windows; bus cream band, wheels, lights.
+Missed (17): parts that stick out of the built silhouette, so no block to paint (castle finial + flagpole, bus mirrors, pagoda bell, onion finial): shape losses the check now names; two features in one block (tavern chimney pots); empty snaps (castle wall slit 3, bus platform pole).
+Weak spots: panda (pencil-sketch drawing) is only slightly better than N16 and has a few stray dark blocks by the ears; a left side with no panel is a mirror of the right (tavern's left gets the lean-to framing); onion church gets a green ground strip from the drawn grass.
+F17r (windows/doors/openings recessed one block, whole feature or not at all, only where no silhouette changes): fine on castle/santorini, uneven on the bus (some windows recess, neighbours do not). Not recommended as default.
+Not done: proud relief (beams, sills), glass for windows, features on top faces, LLM via API instead of the CLI (would cut the per-call cost).
+
+## Round 18 — mass parts built from the drawing (domes, cones, round towers, tier roofs) + one lean list call (v18/)
+Date: 2026-12-07 (America/Toronto). Base = N16 + round 17 placement. No fal. LLM: 16 calls on the claude CLI (subscription), **$0.4132** as reported by the CLI (v18/llm_ledger.jsonl; token-count list price $0.31): Sonnet 8 calls $0.359, Haiku 8 calls $0.054.
+Code: v18/mass18.py (list call, measuring, round and tier-roof builders, colour, slab export), run18.py, overview18.py. Lists cached in v18/cache/list_<model>_<s>.json (not in git). Variants: N16, F18 (new list's features only), M18 (+ mass parts).
+
+Why: a two-view silhouette hull cannot know a part is ROUND (it carves a square-plan lump: dome slices fill 1.00 of their box) or THIN (a pagoda roof becomes a solid wedge 5-8 rows thick). The stamping-v2 templates run unmodified on these grids, but their mass templates find no host. So these parts are built by type from the drawing instead of carved.
+
+Cost per build (the reason for the lean call): round 17's list call cost $0.10-0.17 (agent harness overhead). Round 18 makes ONE single-turn call (panels inline, no tools, one compact line per item) that returns mass parts AND features:
+- Sonnet, low effort: $0.030-0.065 per subject (mean $0.045), 4.7-7.4k tokens in, 0.9-3.5k out, ~13 s.
+- Haiku, medium effort: $0.003-0.010 per subject (mean $0.007), ~48 s (most output tokens are thinking).
+- Build total = sheet $0.08 + list: **~$0.12 with Sonnet, ~$0.09 with Haiku** (animals add the existing parts call, $0.013-0.033). Was $0.20-0.28 in round 17.
+
+What it does (general rules, no per-subject constants):
+1. List: `M|id|type|panel|box|colour` lines for dome / cone / round_tower / tier_roof and `F|...` lines for the round-17 features.
+2. Measuring: the part's colour inside its box, clustered in a "shade space" (lightness x0.4, chroma along the part's own hue x0.6) so its own shading stays and a neighbour of a close colour (red soffit under grey tiles) does not get in.
+3. Round parts: axis + radius per half block from the mask; solid of revolution with slabs at half cells; the hull's square lump is cleared first. Missing depth, in order: same id on a side panel; axis of a located round part directly under/over; depth of a like part a panel gives; hull lump nearest the viewer. Like parts seen at x1,x2 in one panel and z1,z2 in the other are built at every (x,z) the hull fills.
+4. Tier roofs: listed boxes are only a window; the hull inside gives eave row, plan and the storey above; wedge cleared to the storey core with stepped brackets; roof = watertight slab sheet.
+5. Colour: one slab family per part from its drawn colour (families whose full block is in the colour stage's table); parts of one type listed in one colour share it. Slab cells exported as slabs.
+
+Results, Sonnet list (M18 vs N16; blocks, slabs, pieces):
+- pagoda: 4/4 roofs; 19,312 -> 13,308 blocks, 3,180 slabs, 1 piece. Four thin grey stone-brick roofs with open eaves instead of red/grey wedges.
+- castle: 4 listed + 4 repeats = 4 round towers with 4 cone roofs; 532 slabs, 1 piece.
+- santorini chapel: dome r 6.6 on its drum (was a stepped pyramid); 158 slabs.
+- onion church: 17 of 20 (3 under 1.5 blocks radius left as carved); 593 slabs. Round red onion domes on round towers; the clearest gain.
+- tavern, fox, bus, panda: no mass parts listed, identical to F18.
+Features (8 subjects, Sonnet): F18 391 listed, 503 placements, landed 430, kept 15, flat 28, mass 19, missed 11. M18 landed 420, missed 21 (the extra misses are pagoda eave bells, which hung on the removed wedge).
+Metrics move against the drawing where the drawing shows what was removed: pagoda thin_fair .905 -> .663, match_own .973 -> .874 (the drawing shows the eave undersides); castle thin_fair .825 -> .934. Cleanliness score rises on every mass subject (pagoda 6.0 -> 13.6, onion 23.2): the score counts slab/round edges as roughness; read it with the pictures.
+
+Sonnet vs Haiku lists: Haiku is ~6x cheaper but types masses worse: it lists the castle's tower eaves and the tavern's lean-to as tier_roof (flat plates not in the drawing; tavern thin_fair .991 -> .864), misses the chapel drum, and leaves a square lump on the onion church. Features are comparable (Haiku 371 listed, landed 421, missed 5). Recommendation: Sonnet for the list (+$0.04 per build) until the tier_roof rule is guarded.
+
+Weak spots seen in the renders: castle plinth is cut where the round towers stand (ragged ends at ground level); santorini keeps bands of the old square lump around the drum (front panel is a shaded perspective picture, so the hull there is fat); roofs are stepped plates, flat near the eave, with no upswept corners beyond half a block; ids are panel-relative on the castle (towerL/towerR on both panels), repaired by rule (3) rather than by the list; materials are whatever the colour stage's table offers (blue wool dome, poplar towers).
+Not done: stamper openings/trim with scale-aware recess, merging the animal parts call into the list call, a guard for tier_roof (only when the hull really narrows above and below), features that hang under eaves, glass.
+
+## Round 18b — residue of the replaced lumps: step order, explained-away cells, collars, colour parts (v18/, FREE)
+Date: 2026-12-07 (America/Toronto). 0 fal, 0 LLM (cached Sonnet lists). Code: v18/mass18.py (`CFG["explain"]`, now the default of mass builds; `CFG["order"]`), order18.py, overview_order18.py -> v18/order18.json, v18/renders/order_<subject>.png.
+
+Question (Utkarsh): salmon mounds on the onion church, blue bands on the chapel, an orange patch on the castle keep: residue of the old square lumps. Does moving the mass step earlier or later remove it?
+
+Step order (castle, santorini chapel, onion church; blocks / pieces / ghost cells = cells every drawing shows only as a mass part):
+- late (after colour), mid (after fragment rescue, round 18), early (right after the block grid): the same model. Onion church 12,639 / 12,639 / 12,704 blocks, ghost 1,807 / 1,807 / 1,846; chapel 8,575 in all three, ghost 130; castle 14,155 / 14,155 / 14,167. Order is not the lever.
+- first (round parts' outlines cut out of the silhouettes before carving): no ghost cells, but the walls drawn behind or beside a tower go with it: castle 8,306 blocks in 5 pieces (four free towers, no curtain walls), onion church 7,107 in 5 pieces, chapel thin_fair .896 -> .776. Most damage by far.
+
+What the residue is (measured, not order-dependent):
+1. Geometry: the hull between two lumps at their height is the product of two silhouettes; clearing each part's own square leaves it. 
+2. Colour: on single-part buildings (church, chapel) the whole body is ONE colour part, so cells no drawing shows took the nearest dome/collar colour, and the stage's small-region rule never fired (the dome cells were in the same part). Dropping samples instead moved the k-means palette (grass went olive).
+3. Castle keep: not from the towers. The old parts list has a `keep_roof` (#b5593b) the drawings do not show; v8 paints a listed part in its listed colour wherever a shape covers it.
+
+Rules added (general, pre-registered constants: RING 2 blocks, COLLAR_MAX 3 rows, COLLAR_WIDER 1 block, ROOF_AGREE 30 dE):
+1. Explained-away cells (`explained`): a cell no mass part owns is removed when (a) a drawing shows a dome or cone at its pixel and no mass cell stands between it and that viewer, or (b) every drawing either shows a round mass part at its pixel or has a mass cell in front of it, and at least one shows one. Claims for this are the built solids' own outlines where the drawing has the part's colour. The 3 rows a round part stands on are never removed.
+2. Collars (`collars`): the band between a dome/cone and the round part under it (half-rows whose drawn colour is neither part's) is built as a round part of its own, before the two it joins, in its drawn colour.
+3. Colour (`_colour`): the palette is found on the same pixels as without mass parts; a pixel that shows a mass part (dome/cone colour up to RING blocks outside the built outline, plus a block of outline) is not counted for a cell no mass part owns; each built mass is a colour part of its own.
+4. A roof of the parts list whose cells the drawings show (>= 12 sampled) further than ROOF_AGREE from its listed colour keeps the colour stage's blocks.
+
+Results (mid -> 18b):
+- onion church: 2,326 cells explained away, 9 collars; 12,639 -> 10,660 blocks, 1 piece; salmon/copper 816 -> 4 blocks, grass stays green; thin_fair .849 -> .828, uncovered outline cells 22 -> 34.
+- santorini chapel: 26 cells (a bar the bell gable's top row extruded under the dome); lapis blocks 518 -> 210, the blue bands around the drum are gone; dome finial now white as drawn; thin_fair .896 -> .862 (that bar covered thin outline pixels by accident).
+- castle: geometry unchanged; orange on the keep 52 -> 2 blocks.
+- pagoda, tavern, bus, fox, panda: identical to round 18 (blocks, palette, features).
+
+Still there:
+- onion church: ~160 tan blocks in bars and white ridges on the roof between the towers. 296 of the 880 leftover cells above the wall top are kept by the right panel alone: it draws towers at depths where the model has none (the towers one panel lists were placed by the stack/sibling guess, all near z 16-19), and the back panel draws the towers a few blocks off the front panel. Next: place a one-panel round part at the depth where the other panel shows unexplained pixels of its colour in its rows.
+- chapel: the cast shadow in the front picture is in the object mask; it is a dark patch at the base (polished basalt now, grey before: the clustering is sensitive to 26 cells). Sheet problem.
+- Tried offline, not kept: counting windows/trim inside a round part's outline as the part (27 more cells on the church: not the lever).
+
+## Round 19 — grazing-ray cleanup rule + three NEW subjects straight from photos (v19/, 3 fal calls)
+Date: 2026-12-08 (America/Toronto). fal: 3 NB2 sheets x $0.08 = $0.24 (cap $0.48, v19/fal_ledger.jsonl). LLM: 3 Sonnet list calls $0.1522 (v18/llm_ledger.jsonl; total to date $0.5654).
+Code: v18/mass18.py (`explained`, `CFG["skin"]`, default on), v19/new19.py (sheet / split / build / show), v15/h15.py + mass18.score (a subject without a Tripo base: iou = None).
+
+1. Cleanup rule (free, general). Rule (b) of round 18b kept a cell when a drawing showed "something else" at its pixel and no mass cell stood in front. The outermost pixels of a round part's drawn outline are never claimed (the built solid is rounded to blocks), so each such pixel kept a one-block bar of hull across the whole model. Now a ray that passes within one block of a built part counts as showing that part for the cells behind it.
+   - onion church: explained cells 2,326 -> 2,988, 10,660 -> 9,957 blocks, 1 piece, thin_fair .828 = .828, uncovered 34 -> 38; leftover non-mass cells above the wall top 880 -> 528.
+   - castle 14,155 -> 14,036 (148 cells, thin_fair .915 =), chapel 8,549 -> 8,462 (thin_fair .862 =), pagoda / tavern / bus / fox / panda identical.
+   - What is left on the church (528 cells: back 173, right 161, none 114, right+back 40, front 30) is the drawings disagreeing: the back panel draws the main dome and the tower cluster a few blocks off the front panel, and the right panel draws the central tower cluster wider than the towers the front gives. Not a placement problem (every one-panel tower already takes a sibling's measured depth), so the "place by evidence in the other panel" step of round 18b was dropped.
+
+2. New subjects from ONE photo each: robarts (viewer/refs/robarts.jpg), university_college, mississauga_ss (school + the air dome behind it, as one object). No existing drawings: one NB2 call turns the photo into the 2x2 sheet (front | right / back | top), and the sheet's own front panel is the anchor. No parts call (single-part body), one list call. Cost per build: robarts $0.142, university_college $0.125, mississauga_ss $0.125.
+   - Sheets: all three are clean, flat elevations with a plausible top plan. NB2 drew captions and cell borders on two of them; split8 removed them. University College: back dropped ("copy of front": the building is near-symmetric), top dropped (footprint aspect .75x of what front/right imply).
+   - Builds (40-block footprint, M18 + cleanup): the pipeline runs end to end, 1 piece each, glass 0. Visual verdict: WEAK.
+     - robarts 40x30x36, 14,896 blocks: a plain box. Front and right outlines are near-rectangles; the tower, the cantilevered wings and the recessed base are all inside the outline, where two silhouettes cannot see. 104/115 features landed as flat colour. 0 mass parts listed.
+     - university_college 40x26x24, 6,169 blocks: long block with the tower (built as a round tower; spire skipped: radius 0.6 blocks). No courtyards (top not carved), pavilion roofs are steps. The roof tops are WHITE: white background between the roof ridge and the thin iron cresting is inside the object mask (1.2% of it) and is the nearest sample for every roof cell no elevation sees.
+     - mississauga_ss 40x14x39, 8,161 blocks: the dome is built as a real dome (N16: a stepped pyramid), 572 cells explained away. The school is a low brown slab 14 blocks high with white patches; canopy tier roof skipped.
+   - Trial M18t (top plan carved when split8 kept it and its depth ratio is in the consensus cluster): robarts 14,896 -> 9,925 blocks but the plan lands misaligned (a ragged half-carved block, colours from the plan take over); mississauga_ss 8,161 -> 6,442, the L-shaped school and grey flat roofs appear but the base is ragged with overhangs. NOT adopted as is.
+   - Why weak (same three causes on all three): (a) relief inside the outline is invisible to a 2-3 view hull, and these buildings are mostly relief; (b) 40 blocks is far below player scale for buildings this size (the old Tripo Robarts was 89x61x60); (c) the top plan, which has the missing information, is not registered to the footprint well enough to carve.
+   - Next, in order: register the top plan to the footprint (scale each axis to W and D, vote the orientation, carve only where plan and elevations agree on height); use the list's relief field (recessed / proud) for depth inside the outline; ignore near-white samples at the mask rim for unseen cells; a larger footprint for large buildings is Utkarsh's call (standing 40-block rule).
+
+## Round 19b — size chosen by the list call (max 150) + depth relief calibrated across views (v19/, 0 fal)
+Date: 2026-12-08. Requirements asked first (Utkarsh): the LLM decides the size from the picture, max 150 blocks; cost per build below $0.20; after any added or changed step every subject is rebuilt from its sheet start to finish; he judges the three builds by eye. LLM this round: 4 list calls $0.2006 (one, University College with a first metres-based size prompt, was discarded). The three sheets of round 19 were reused (the sheet step did not change).
+Code: v18/mass18.py (`ask(size=True)`, `SIZE_PROMPT`, `foot_blocks`, FOOT_MIN 40 / FOOT_MAX 150), v15/h15.py (`FOOT`), v19/depth19.py (new depth carve), v19/depth_probe.py, v19/new19.py.
+
+1. Size: the list call starts with `S|blocks` (longest footprint side, 40-150, "smallest features worth keeping about 2 cubes wide"). All three came back 120. Height cap scales with it. Build time at 120 blocks: a few minutes per subject.
+2. Depth audit. The old depth step (v2 `depth_carve`: fit each drawing's Depth-Anything map to the hull's OWN first-hit depth) removed 0.0% of the hull on Robarts (all three views "negative slope"), 1.0% on University College, 6.4% on the school. The depth maps themselves show the relief clearly (v19/renders/depth_check.png: Robarts' tower and podium near, upper walls far; the school in front of the dome). A box hull has a constant first hit, so the fit has no slope: the information was there and was thrown away.
+3. New depth step (`depth19`, general, constants fixed before looking at a build): surface = front-most plane - A x (1 - normalised depth); A per view is the FIRST peak of the agreement curve (Pearson r between the carved solid's first-hit depth seen from the perpendicular drawings and their depth maps; grid 0..0.75 of the ray in 12 steps; gain over the hull >= 0.05; a curve that only rises to the end of the grid carves nothing).
+   - Robarts: front 20 blocks, back 20, right 68 (agreement -0.09 -> +0.33..0.37). University College: nothing confirmed (front curve only rises). School: back 29 blocks, front and right none.
+4. Builds, start to finish (M18 + cleanup + size + depth19), judged by eye:
+   - mississauga_ss 120x43x116, 89,414 blocks, $0.125: the best. Rows of windows and the entrance read on the brick front, the dome is a real dome. Wrong: a white diagonal sweep on the left wall (dome colour on unseen cells), brick-coloured wedges on the roof.
+   - university_college 120x78x71, 64,205 blocks, $0.129: windows, door and the battlemented tower now read. Still one solid block (no courtyards: top plan failed split8's aspect check; no depth confirmed), roof tops white and brown (mask-rim background on unseen cells), spire skipped.
+   - robarts 120x91x107, 120,831 blocks, $0.142: relief is there now (projecting tower, podium, recessed upper walls) but it reads as a ruin: surfaces are ragged and slanted because the smooth depth map is carved as is, and the right view's 68-block relief hollows out a corner. Not acceptable as is.
+   Verdict: size and depth both move the builds the right way; one of three is close, none is done.
+5. Next (free): depth as flat steps (one depth per colour/depth region of the drawing, so facades stay planar), a sanity bound on a view's relief from the opposite view; top plan registered to the footprint; unseen cells take the colour of the nearest SEEN cell of the same surface, never mask-rim white.
+
+## Round 19c — flat depth steps, top plan as hull, courtyards, mirrored unseen sides (v19/, FREE)
+Date: 2026-12-08. The four fixes Utkarsh approved after round 19b. No fal, no new LLM calls (sheets and list replies reused; every build re-run from its sheet to the model after each change). Per build: robarts $0.142, university_college $0.129, mississauga_ss $0.125.
+Code: v19/depth19.py (steps, row anchor, mirrored left, courtyards, loss bound), v19/plan19.py (new: reading the top plan), v19/new19.py (top plan used by default, `mirror_unseen`), v18/mass18.py (`_unseen`), v19/trace19.py and v19/ctrace19.py (stage trace and colour trace: slices / first-hit pictures after every stage).
+
+1. Depth as flat steps (`depth19.steps`): each view's depth map is reduced to at most 6 depths (1-D k-means, depths closer than 0.08 merged, block-sized majority vote, patches thinner than a block take the neighbour's), so facades stay planar. Each row is anchored on its own front-most hull cell. The relief amplitude is the first confirmed peak of the agreement curve, then the smallest value within 0.03 of it (flat curves used to run to the grid end: UC front, Robarts back 46.8 blocks).
+2. Bound from the other views: a carve that removes more than 2% of what the other outlines show is stepped down (`LOSS_MAX`); a symmetric front (mirror IoU >= 0.85) gives a virtual left view = right mirrored.
+3. Top plan: used whenever split8 kept it or dropped it only for its aspect (it is stretched to W x D and its orientation voted anyway). The hull ANDs it; its holes are cut to the ground (courtyards).
+   - BUG found with the stage trace (not by guessing: two wrong diagnoses first, the back-view depth carve and then `explained()`): the school's air dome is white on a white page, split8's mask opens thin lines away, so the dome was missing from the plan mask and the hull under it was cut to a ring of fragments. `plan19.fix_top`: every area the drawn lines enclose belongs to the plan (lines = any pixel differing from the page by > 24, no opening, gaps up to 1.5% closed); an enclosed white area is a ROOF when the front drawing shows white object pixels over >= 50% of its columns, otherwise an OPENING. School: 1 roof. University College: 2 openings. Robarts: none.
+4. Unseen sides (`mirror_unseen`): a side no drawing shows is coloured from the opposite drawing mirrored instead of from the nearest seen cell.
+
+Builds (120 blocks, 1 piece each), by eye:
+   - mississauga_ss 120x43x116, 84,720 blocks: solid and whole. Window rows and the entrance read on the brick front, grey flat roofs, a real dome. Wrong: the dome's foot at the rear is brick with stepped terraces (the sheet's BACK drawing puts a brick wing in front of the dome where the plan says the dome reaches the ground: the sheet contradicts itself), white patches on two side walls, the dome is round where the real one is a rounded rectangle.
+   - robarts 120x91x107, 102,687 blocks: a coherent brutalist mass (chamfered plan, projecting tower and podium, fins; front relief 27 blocks). Wrong: two greys in blobs, the tower projects less than in the photo, only the front has relief.
+   - university_college 120x78x71, 70,591 blocks: two courtyards, battlemented tower. Wrong: one grey everywhere, flat-topped walls where the roofs are pitched, spire skipped, no depth confirmed in any view. The weakest.
+   Verdict: shape is now sound on all three (no torn or ruined surfaces); colour and roofs are what is left. None is "done".
+
+Tried and NOT adopted:
+   - `claim_fill` (a cell most of whose pixels show a mass part keeps those pixels): the dome's foot stayed brick, school walls turned white. Removed.
+   - `tone19.py` (finer palette: 12 clusters, merge at dE 6, no share rule, patches under 4 blocks merged): Robarts a little better, school roofs pink (nearest block to beige = cherry planks), University College brown speckle. File removed in round 20 (its vote and patch rules live on in v19/mat19.py).
+Why colour is weak (colour trace, v19/renders/colour_<subject>.png): the colours sampled from the drawings are right on > 97% of the visible cells; the stage then merges them (clusters closer than dE 12, and with no parts list the whole building is ONE part) down to one or two blocks. Earlier rounds got their colours from parts-list materials; these builds skip the parts call to stay under $0.20.
+Not yet verified on the eight old subjects: depth19, plan19 and `mirror_unseen` run only through new19.
+
+Next (needs Utkarsh's call):
+   a. materials from the list call (3-6 lines `M|name|hex|block`), colour stage votes among them. Same call, a few more tokens: about +$0.005 per build.
+   b. pitched roofs: none of the elevations sees a wing's roof slope behind its end pavilion; the top plan draws the ridges. Roofs as list parts (ridge line + eave height) built like round-18 tier roofs.
+   c. sheet consistency: check each elevation against the top plan before building and redraw a panel that contradicts it (one extra NB2 call, $0.08, only when it fires).
+
+## Round 20 — validation, recessed windows and doors, colour from named materials, popped-out framing (v19/, fal $0.08, LLM about $0.46)
+
+Decisions (Utkarsh, 2026-12-08): relief is one block; on small builds the recess stays one block and framing may be a thin block (trapdoor, shelf); a bad sheet panel is redrawn once automatically, whole build capped at $0.25; the model is also looked at next to the photo; colour from named materials is done together with windows and doors.
+Test set: robarts, university_college, mississauga_ss (LLM-sized, 120 blocks), castle, tavern (40 blocks, `v19/old20.py`). Regression: fox, bus, pagoda, onion_church, santorini_chapel, panda (old lists, no materials).
+One full cycle (five builds from their sheets, renders, validation) takes about 90 s: `N19_PROUD=1 bash v19/cycle20.sh <tag>`.
+
+Stage 1, validation (`v19/valid19.py`, thresholds fixed before scoring: outline IoU 0.90, colour dE 20 on 70% of cells, detail r 0.50, features 0.85, relief 0.80, sheet 35% of shared cells):
+   - model against its drawings per view (outline, colour, detail = Pearson r of L*), features landed, relief built, and the sheet against itself (cells two elevations both see, drawn in different colours).
+   - `v19/look19.py`: one Sonnet call, photo + sheet + four corner renders, about $0.029 a build. Scores 3-4 of 10 on the three large builds at every stage; the top items are massing (Robarts cantilevers and centre tower, school entrance block, University College roofs), not colour.
+   - sheet check: Robarts and University College pass, the school fails (right and back drawings disagree on 66% of shared cells).
+   - redraw (`new19.py redraw <subject> <panel> <keep>`, $0.08): ONE paid redraw of the school's back panel did NOT fix it (still 62% different). Original sheet restored (`raw/o5_mississauga_ss_r1.png` keeps the failed one). Redraw is not to run automatically until a version passes its own check.
+
+Stage 2, windows and doors cut one block in (`v19/relief19.py recess`): a feature listed "recessed" is cut when 80% of its cells have a solid cell behind and no outline changes; a window's inner cell becomes a glass pane of the nearest pane colour, joined along the wall.
+   recessed built / listed: robarts 77/81, university_college 39/39, mississauga_ss 56/56, castle 46/54, tavern 1/1 (its drawings show no windows).
+Stage 2, colour from named materials (`v19/mat19.py`, list lines `C|name|#hex|block`, same call):
+   - pixels go to the nearest material (centres moved onto the drawing, median); the block comes from the LISTED colour within the named block's kind (wood, fabric, metal, masonry); the named block is kept only within dE 15 of the listed colour; materials never share a block.
+   - tried and dropped: nearest block of any kind (planks for plaster, copper for clay tiles, wool for the dome); block from the drawn colour (plaster drawn in shade became grey stone); most common colour as the centre (Robarts' shadow grey took half the building); the whole block table cut down to the listed kinds (castle walls turned mossy green).
+   - builds with a parts list (castle) still take most of their colour from the listed parts, not from the materials: the castle's walls are plank blocks, as in round 18.
+Stage 3, framing popped out one block (`relief19.proud`, `N19_PROUD=1`): a feature listed "proud" gets one block outward per painted cell. Builds up to 60 blocks: an open trapdoor of the nearest colour (dE 25) when the list names that kind of material, else a full block; no material list, no thin panels. Corners are filled for full blocks only.
+   proud built / listed: robarts 6/6, university_college 9/9, mississauga_ss 4/4, castle 11/11 (full blocks), tavern 86/87 (dark oak and spruce trapdoors).
+   Bug fixed: popped-out cells outside the grid grow the model; the residue measure read the grown model against the old grid (crash on santorini_chapel).
+
+Results after stage 3 (final rebuild, all from their sheets):
+   - robarts 120x91x107, 105,510 blocks: all six checks pass. By eye: four greys in large patches, recessed glass in the window bays; still a blobby mass, look 3/10.
+   - university_college 120x78x71, 72,080: fails detail (r 0.17). By eye: too dark (the sheet is darker than the photo) and blotchy; the "dark stone course" material takes every window and shadow pixel (24% of blocks). Flat roofs. Look 4/10. The weakest.
+   - mississauga_ss 120x43x116, 85,718: fails outline (0.885), detail, sheet. By eye the best of the large ones: brick walls, rows of recessed windows with glass, glazed entrance, grey roofs, pale dome. Dome foot still brick at the rear. Look 3/10.
+   - castle 38x31x40, 14,278: fails detail (0.465). By eye: as round 18 plus recessed windows and dark collars standing one block proud on the towers.
+   - tavern 40x37x33, 11,605: fails colour (0.693, after the panels). By eye: white plaster (calcite), brick-red roof, the timber frame stands proud as thin panels on the front; side walls are messy and a brown stone (dripstone) spreads beyond the chimney.
+   Regression (old lists): fox, panda, pagoda, onion_church unchanged by eye; bus windows now recessed glass; santorini_chapel LOST its blue shutters (listed as windows, so they became thin blue panes in a recess and no longer read).
+
+Per build: sheet $0.08 + list $0.044-0.058 + look $0.028-0.030 = $0.15-0.17; with one redraw $0.23-0.25.
+Open: the chapel's shutters (pane only for glass-like windows?); University College darkness and window blotches; castle plank walls; `valid19.py old` fails on pagoda (KeyError 'right'); pitched roofs (stage 5) not started; massing on Robarts and the school.
+
+## Round 21 — spires as one tapering column, glass rules (v19/, fal $0, LLM about $0.53)
+
+Asked by Utkarsh (2026-12-08): identify spires (pagoda, onion church) and build them as one-block-wide towers or a gradual
+ascent full block -> wall -> fence -> iron/copper bars, material by material, for small scale; try "pane only for glass-like
+windows"; a glass pane only with a block on either side of it, otherwise a full glass block.
+Run everything: `M18_LLM_CAP=2.2 bash v19/cycle21.sh <tag>` (about 4 minutes, list calls cached after the first run).
+
+Blocks added to data/blocks.json (git-ignored; `python v19/add_blocks21.py` rebuilds them from a local asset folder): iron_bars,
+four copper_bars, glass and the 16 stained glass blocks. The picture renderer gets them through `v19/render21.py`.
+List prompt (`mass18.ask(..., spires=True)`, cache suffix `_p`, same call): feature kind `spire` (finial, mast, pinnacle,
+needle, pole, cross; one line per panel, foot to tip), and a rule that look-alike parts at the front and back get different
+ids. The first new onion-church list named the front and back corner domes alike and only two of four were built; with the
+rule the second list was right. List calls vary from run to run: the new lists also changed the sizes (Robarts 120 -> 110,
+University College 120 -> 130, school 120 -> 130), the school's dome (now reaches the ground at the rear) and split two of
+the castle's rear towers from its walls.
+
+Spires (`v19/spire21.py`, rules in its docstring): x from a front/back line, z from a side line (paired when their rows
+overlap), else from the spire's own cells or the highest point under its foot; must stand in the open (nothing above, not
+inside a mass, not on a dome's flank) and on a block directly under it. Rows drawn narrower than 2.5 blocks (1.5 on builds
+over 60) become ONE column: full >= 0.75 > wall >= 0.375 > fence >= 0.19 > bars by drawn width; mode `taper` (default) ends
+in wall, fence, bars; mode `tower` (`N21_SPIRE=tower`) is full blocks only; `N21_SPIRE=off` skips the step. Thin blocks
+are the nearest of their shape within dE 30 of the drawn colour, else the next thicker shape's block.
+   pagoda: one spire, rows 56-63, FFFFFwfb (birch_planks, sulfur_wall, birch_fence, exposed_copper_bars); by eye a straight
+     mast on its stepped base where round 18 had a ragged zigzag.
+   onion_church: 9 of 10 built (one had nothing under it), a post on every dome; the main one FFwfb.
+   university_college: 4 pavilion finials + the turret tip; castle: one tower finial + the keep's mast (bars); chapel: both
+     crosses become 2-row posts (the cross arms are lost).
+   Loose pieces on the onion church (a gate dome floating over the front) are there with the step off too.
+Glass (`v19/relief19.py`): a window whose drawn colour has chroma over 35 keeps its own full block in the recess (the
+chapel's blue shutters read again); at export a pane with no block on both sides along the wall becomes the full glass
+block of its colour. Checked on all 11 builds: 0 panes with an open side. Robarts 1798 panes + 1052 full glass (its slit
+windows are one block wide), University College 718 + 54, school 345 + 158.
+Checks against the drawings after the rebuild: robarts fails detail (0.47), university_college fails detail, mississauga_ss
+fails colour (0.50), detail and sheet, castle fails detail, tavern passes all. The photo look was not rerun.
+Open: the list call's run-to-run variance (sizes, mass ids) now moves results more than the steps do; castle's finial colour
+(a teal block); crosses lose their arms; pitched roofs not started.
+
+## Round 22: pitched roofs (2026-12-08)
+
+Test subject: Chapel of St. James-the-Less, Toronto (new; one NB2 sheet, $0.08 fal, photo credit kept out of git). Why the
+baseline roof was flat: the outline hull carves a gable only where nothing else fills the gable's outline in that view;
+here the tower, the chimney and a lower roof behind the gable fill the front outline, so the hull kept a flat top at ridge
+height and the slate colour landed on vertical walls (trace19: the flat top is in the hull, not added later).
+The list (`mass18.ROOF_PROMPT`, cache suffix `_r`) now names `gable_roof` / `hip_roof` M lines, one per roof per panel.
+`v19/roof22.py` (rules in its docstring, fixed before scoring) builds them: which panel shows the gable end (the box with
+less roof colour), span across the ridge from the end panel (apex = top of the drawn triangle), length from the side panel
+carried on behind a tower over hull columns about ridge high, heights from the side panel's roof colour; a half-block slab
+surface, carve only, columns taller than the ridge kept; the side panel's roof pixels clear hull cells nearer that viewer
+than the roof (mass18.explained rule (a)); the undrawn side is the drawn one mirrored for this claim only, never emptying a
+ray of the front outline (removed the chimney's outline that the hull had stretched along the whole nave).
+`N22_NOROOF=1` drops the roof lines from the list; `N22_NOBUILD=1` keeps the list but skips the step (used for the A/B below).
+   st_james (same list, step off -> on): outline 0.814 -> 0.814, colour 0.41 -> 0.68, detail 0.20 -> 0.50; by eye a real
+     pitched slate nave roof with stone gable ends, the side shows the long slope like the drawing. Left over: a tower-wide
+     block at the back end (the side drawing shows the chimney there above the roof, so nothing claims it), the right side
+     is a flat ledge beside the nave (the tower's outline under the eave; only the top plan could say, and split rejected
+     it: depth ratio 1.53 vs 1.27), walls are packed_mud brown (the drawn sandstone is darker than Minecraft sandstone;
+     mat19 rule 2 picks the block from the listed colour).
+   university_college (same list): outline 0.951 -> 0.93, colour 0.939 -> 0.947, detail 0.251 -> 0.185; by eye MIXED: the
+     front wings get slopes, but roofs listed in one panel only take their span from the hull, which is flat at ridge height
+     everywhere, so the "carried on" rule stretched one gable across the whole depth (22-35 -> 4-68) and a rear hip roof cut
+     14k cells into a ramp; part of a courtyard got roofed over.
+   tavern: two gable roofs built (the hull already had the pitch, small change); the other small builds list no pitched
+     roofs; fox/bus/panda unchanged (old list, step off).
+Full cycle (`v19/cycle22.sh`): all 12 builds start to finish, no errors; 8 new list calls plus the chapel's (ledger $1.88 -> $2.32 on the subscription,
+bookkeeping cap raised to $2.60). Checks: robarts passes all; university_college fails detail; school fails outline, detail,
+sheet; castle fails detail; tavern fails colour and detail.
+Open: roofs listed in one panel only (span from the hull is not trustworthy when the hull is flat at ridge height);
+the UC rear hip; tower/chimney outlines under the eave on the undrawn plan.
+
+### Round 22b: roofs drawn in one panel only (2026-12-09)
+Fix for the University College damage above (rules 2 and 2b in `v19/roof22.py`, fixed before the rebuild):
+- the length is carried on behind a tower only when both panels are drawn, and only toward the drawn gable end;
+- a roof drawn only from its sloping side takes, across the ridge, the hull's run at the eave row nearest that panel's
+  viewer (median over its length), at most 2 x 1.732 x rise deep (no roof flatter than 30 degrees), near edge kept.
+University College (same list): side_gable 22-35 deep instead of 4-68; rear hip cut 14,114 -> 4,016 cells (capped); the two
+entry gables are now skipped ("no hull under the roof"). Checks: outline 0.93 -> 0.951 (= step off), colour 0.947 -> 0.94,
+detail 0.185 -> 0.215 (step off 0.251). By eye: both courtyards open again, wing roofs slope; the pavilion hips are steep
+stepped ramps. st_james unchanged (outline 0.814, colour 0.677, detail 0.493).
+Full cycle (cycle22.sh, lists cached, no LLM cost): no errors; small builds identical to round 22.
+Handoff for rounds 17-22: HANDOFF.md.

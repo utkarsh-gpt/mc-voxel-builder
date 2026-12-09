@@ -15,10 +15,11 @@ from evaluate import drawing_metrics, projections
 from compare import load, norm_iou
 sp = importlib.util.spec_from_file_location("v8b", f"{E}/v8/build.py"); B8 = importlib.util.module_from_spec(sp); sp.loader.exec_module(B8)
 B8.V8 = HERE; R = B8.R
-ANCH = {}; _o = lib.block_dims
+ANCH = {}; FOOT = {}; _o = lib.block_dims      # FOOT["building"]: longest footprint side in blocks (round 19: the list call sizes large buildings; default 40)
 def bd(V, organic):
     if not ANCH: return _o(V, organic)
-    a0, rho = ANCH["a0"], ANCH["rho"]; Wr, Dr = a0, a0 * rho; foot, hcap = (32, 44) if organic else (40, 64)
+    fb = FOOT.get("building") or 40
+    a0, rho = ANCH["a0"], ANCH["rho"]; Wr, Dr = a0, a0 * rho; foot, hcap = (32, 44) if organic else (fb, round(64 * fb / 40))
     s = foot / max(Wr, Dr); s = min(s, hcap); return max(3, round(Wr * s)), max(3, round(s)), max(3, round(Dr * s))
 lib.block_dims = bd
 TR = {}
@@ -102,7 +103,7 @@ def run(name, s, views, a0=None, rho=None, extra=None):
     B8.THR['rescue_fragments'] = (MODE['frag'] == 'rescue'); TR.clear(); B8.build(name); od = f"{HERE}/results/{name}__V8"
     rep = json.load(open(f"{od}/report.json")); st = dict(np.load(f"{od}/stages.npz")); W, H, D = rep["dims"]
     V = {v: lib.load_view(p) for v, p in views.items()}
-    A, _, _, _ = load(S0["base"]); Bm, _, _, _ = load(f"{od}/model.json"); Vo = {v: lib.load_view(p) for v, p in S0["views"].items()}
+    Bm, _, _, _ = load(f"{od}/model.json"); Vo = {v: lib.load_view(p) for v, p in S0["views"].items()}
     rows = []
     def add(stage, occ, sub=False):
         r = thin_recall(V, occ, dims=None if not sub else 1) if not sub else thin_recall(V, occ, dims=1); rows.append((stage, occ.sum(), r))

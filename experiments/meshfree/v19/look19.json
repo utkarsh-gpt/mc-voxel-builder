@@ -1,0 +1,189 @@
+{
+ "mississauga_ss": {
+  "subject": "mississauga_ss",
+  "kind": "look",
+  "model": "sonnet",
+  "effort": "low",
+  "usd": 0.0281738,
+  "tokens_in": 5720,
+  "tokens_out": 511,
+  "seconds": 5.4,
+  "at": "2026-12-08T21:23:16",
+  "model_md5": "5e9094a41ba7",
+  "panels": [
+   {
+    "panel": "right",
+    "wrong": "The RIGHT view shows a mostly blank, stepped three-storey brick end with the dome filling the rear half down to the ground, but the TOP plan and BACK view show brick wings and a tall rear block, and the photo shows the dome behind the school wings with its base hidden by them.",
+    "should": "Redraw the right side to match the TOP plan's wing depths and heights, with the front pointing left, the dome toward the rear, and its lower part hidden wherever a wing on the right side stands in front of it."
+   }
+  ],
+  "model_issues": [
+   {
+    "importance": 3,
+    "where": "front entrance block",
+    "what": "The projecting two-storey block with the white glazed corner, \"Mississauga Secondary School\" brick wall and grey rooftop storey is missing, leaving a flat, long front."
+   },
+   {
+    "importance": 3,
+    "where": "dome",
+    "what": "The large white, smooth, long air-supported dome reads as a small, grey, stepped round cap sunk into the roof rather than a tall white vault behind the school."
+   },
+   {
+    "importance": 2,
+    "where": "front right of entrance",
+    "what": "The tall glass-and-white-panel stair tower is missing."
+   },
+   {
+    "importance": 2,
+    "where": "massing and footprint",
+    "what": "The staggered wings of differing heights and the low left wings are merged into a compact, near-uniform slab."
+   },
+   {
+    "importance": 2,
+    "where": "dome sides and corners",
+    "what": "Stepped, curved brick and white terraces around the dome do not exist in the photo and look like broken geometry."
+   },
+   {
+    "importance": 2,
+    "where": "windows",
+    "what": "The three-storey wing's large white-framed bay windows and the big curtain-wall glazing are reduced to small, ragged openings."
+   },
+   {
+    "importance": 1,
+    "where": "roofs",
+    "what": "The rooftop mechanical units and the dark flat roofs with light parapets are mostly absent."
+   }
+  ],
+  "score": 3,
+  "hinted": true,
+  "reply": "P|right|The RIGHT view shows a mostly blank, stepped three-storey brick end with the dome filling the rear half down to the ground, but the TOP plan and BACK view show brick wings and a tall rear block, and the photo shows the dome behind the school wings with its base hidden by them.|Redraw the right side to match the TOP plan's wing depths and heights, with the front pointing left, the dome toward the rear, and its lower part hidden wherever a wing on the right side stands in front of it.\nM|3|front entrance block|The projecting two-storey block with the white glazed corner, \"Mississauga Secondary School\" brick wall and grey rooftop storey is missing, leaving a flat, long front.\nM|3|dome|The large white, smooth, long air-supported dome reads as a small, grey, stepped round cap sunk into the roof rather than a tall white vault behind the school.\nM|2|front right of entrance|The tall glass-and-white-panel stair tower is missing.\nM|2|massing and footprint|The staggered wings of differing heights and the low left wings are merged into a compact, near-uniform slab.\nM|2|dome sides and corners|Stepped, curved brick and white terraces around the dome do not exist in the photo and look like broken geometry.\nM|2|windows|The three-storey wing's large white-framed bay windows and the big curtain-wall glazing are reduced to small, ragged openings.\nM|1|roofs|The rooftop mechanical units and the dark flat roofs with light parapets are mostly absent.\nQ|3"
+ },
+ "robarts": {
+  "subject": "robarts",
+  "kind": "look",
+  "model": "sonnet",
+  "effort": "low",
+  "usd": 0.029582699999999996,
+  "tokens_in": 6105,
+  "tokens_out": 491,
+  "seconds": 5.6,
+  "at": "2026-12-08T21:22:37",
+  "model_md5": "35178efe89fb",
+  "panels": [
+   {
+    "panel": "top",
+    "wrong": "The plan shows the front and back hexagonal towers projecting far beyond wings with deep side setbacks, while the right elevation shows tall end slabs at both front and back rising separately from the main block, which the photo and front view do not support as detached forms.",
+    "should": "Redraw the right elevation so the front and back towers sit tight against the main block, with their depth matching the top plan and no wide open gaps beneath their heads."
+   }
+  ],
+  "model_issues": [
+   {
+    "importance": 3,
+    "where": "centre front tower",
+    "what": "The tall central shaft with its pointed hexagonal head and open slot, rising well above the roof, is missing or merged into the mass."
+   },
+   {
+    "importance": 3,
+    "where": "upper front chimneys",
+    "what": "The two tall rectangular shafts flanking the central tower do not stand out above the roofline."
+   },
+   {
+    "importance": 3,
+    "where": "overall silhouette",
+    "what": "The model reads as a squat solid box, not the stepped, wide-topped brutalist library with projecting upper floors."
+   },
+   {
+    "importance": 2,
+    "where": "front balconies",
+    "what": "The two large cantilevered polygonal balcony volumes with chamfered undersides are weak and barely project."
+   },
+   {
+    "importance": 2,
+    "where": "side ends",
+    "what": "The overhanging upper side bays on sloped corbels, wider than the base, are largely absent."
+   },
+   {
+    "importance": 2,
+    "where": "upper facade",
+    "what": "The regular vertical ribs and dark recessed window strips are lost in blotchy relief."
+   },
+   {
+    "importance": 2,
+    "where": "colours",
+    "what": "The model is dark, mottled grey, whereas the building is uniform pale concrete with distinct darker window panels."
+   },
+   {
+    "importance": 1,
+    "where": "roof and edges",
+    "what": "Thin stray slabs and rods stick out around the roof and have no counterpart in the photo."
+   }
+  ],
+  "score": 3,
+  "hinted": false,
+  "reply": "P|top|The plan shows the front and back hexagonal towers projecting far beyond wings with deep side setbacks, while the right elevation shows tall end slabs at both front and back rising separately from the main block, which the photo and front view do not support as detached forms.|Redraw the right elevation so the front and back towers sit tight against the main block, with their depth matching the top plan and no wide open gaps beneath their heads.\nM|3|centre front tower|The tall central shaft with its pointed hexagonal head and open slot, rising well above the roof, is missing or merged into the mass.\nM|3|upper front chimneys|The two tall rectangular shafts flanking the central tower do not stand out above the roofline.\nM|3|overall silhouette|The model reads as a squat solid box, not the stepped, wide-topped brutalist library with projecting upper floors.\nM|2|front balconies|The two large cantilevered polygonal balcony volumes with chamfered undersides are weak and barely project.\nM|2|side ends|The overhanging upper side bays on sloped corbels, wider than the base, are largely absent.\nM|2|upper facade|The regular vertical ribs and dark recessed window strips are lost in blotchy relief.\nM|2|colours|The model is dark, mottled grey, whereas the building is uniform pale concrete with distinct darker window panels.\nM|1|roof and edges|Thin stray slabs and rods stick out around the roof and have no counterpart in the photo.\nQ|3"
+ },
+ "university_college": {
+  "subject": "university_college",
+  "kind": "look",
+  "model": "sonnet",
+  "effort": "low",
+  "usd": 0.028072200000000002,
+  "tokens_in": 5850,
+  "tokens_out": 442,
+  "seconds": 4.8,
+  "at": "2026-12-08T21:22:54",
+  "model_md5": "ed761083631b",
+  "panels": [
+   {
+    "panel": "top",
+    "wrong": "The plan shows a rectangle with two open courtyards and full rear and side wings, none of which the photo shows, and the side elevation depicts a much shallower, differently massed building than this deep plan.",
+    "should": "Redraw the plan so its depth and wing arrangement match the right-side elevation, with the tower at the front centre."
+   }
+  ],
+  "model_issues": [
+   {
+    "importance": 3,
+    "where": "roofline, both ends",
+    "what": "The two tall steep pavilion roofs with iron cresting are missing, leaving flat boxy ends."
+   },
+   {
+    "importance": 3,
+    "where": "main wing roofs",
+    "what": "The long steep pitched roofs, banded in slate, read as low flat slabs and parapets instead."
+   },
+   {
+    "importance": 2,
+    "where": "front windows",
+    "what": "The rows of round-arched windows and the ground-floor arcades are lost in random dark patches."
+   },
+   {
+    "importance": 2,
+    "where": "central tower",
+    "what": "The tower is too short and squat and barely rises above the wings, and its triple arched openings and large arched window are missing."
+   },
+   {
+    "importance": 2,
+    "where": "tower turret",
+    "what": "The tall pointed conical turret is reduced to a thin, small stepped spike."
+   },
+   {
+    "importance": 2,
+    "where": "entrance and centre bay",
+    "what": "The gabled porch, deep arched doorway, wooden door and flanking gables are barely readable."
+   },
+   {
+    "importance": 2,
+    "where": "walls colour",
+    "what": "The warm brown-grey stone with light trim appears as blotchy dark grey and black noise."
+   },
+   {
+    "importance": 1,
+    "where": "chimneys and cresting",
+    "what": "The tall chimneys and roof-ridge cresting are missing."
+   }
+  ],
+  "score": 4,
+  "hinted": false,
+  "reply": "P|top|The plan shows a rectangle with two open courtyards and full rear and side wings, none of which the photo shows, and the side elevation depicts a much shallower, differently massed building than this deep plan.|Redraw the plan so its depth and wing arrangement match the right-side elevation, with the tower at the front centre.\nM|3|roofline, both ends|The two tall steep pavilion roofs with iron cresting are missing, leaving flat boxy ends.\nM|3|main wing roofs|The long steep pitched roofs, banded in slate, read as low flat slabs and parapets instead.\nM|2|front windows|The rows of round-arched windows and the ground-floor arcades are lost in random dark patches.\nM|2|central tower|The tower is too short and squat and barely rises above the wings, and its triple arched openings and large arched window are missing.\nM|2|tower turret|The tall pointed conical turret is reduced to a thin, small stepped spike.\nM|2|entrance and centre bay|The gabled porch, deep arched doorway, wooden door and flanking gables are barely readable.\nM|2|walls colour|The warm brown-grey stone with light trim appears as blotchy dark grey and black noise.\nM|1|chimneys and cresting|The tall chimneys and roof-ridge cresting are missing.\nQ|4"
+ }
+}
