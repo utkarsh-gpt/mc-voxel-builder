@@ -84,3 +84,39 @@ fal24 a679569961a7).
   recovered plan up to x1.7 when it is the only plan, or trust the plan's proportions for depth (it and the default plan both say the
   cathedral is ~2:1 long, the side elevation says 1.35-1.57).
 - Revert: leave N29_TOPFIX unset (default). Code: `git revert 4f57866` (removes the hook line in new19 and the v29 tools).
+
+## 4. N29_CAST: per-sheet colour correction toward the photo  (default OFF; v2 is an opt-in UC win, owner decides)
+- Commits: `39d119e` (pre-registration v1: v29/cast29.py rules + criteria, the hook line at the end of new19._build_env wrapping
+  lib.load_view, v29/truth29.py), `0a86636` (amendment v2, written after v1 was scored, flagged post-hoc). Results commit: see git log.
+- Colour truth first (truth29, OKLab x100, photo = v25 photo inside the v25 cutout, k=3 photo "materials" matched to the nearest
+  sheet/build cluster; cache/truth29_BASE29.json):
+
+  | build | photo C | sheet C | sheet dL | sheet dE_w | build C | build dE_w |
+  |---|---|---|---|---|---|---|
+  | university_college | 0.033 | 0.016 | -0.045 | 3.2 | 0.006 | 8.3 |
+  | robarts | 0.013 | 0.015 | +0.037 | 2.7 | 0.001 | 7.1 |
+  | cathedral | 0.054 | 0.052 | +0.208 | 6.0 | 0.044 | 10.2 |
+  | mississauga_ss | 0.012 | 0.036 | +0.161 | 12.6 | 0.031 | 12.9 |
+  | st_james | 0.030 | 0.041 | +0.307 | 9.5 | 0.048 | 14.0 |
+
+  Not one global cast: sheets drift in different directions (UC duller than its photo; St James and Mississauga lighter and more
+  saturated). UC's sheet is close to its photo (dE 3.2); most of UC's grey comes after the sheet (list materials stone_bricks /
+  cobbled_deepslate / deepslate_tiles / blackstone, build chroma 0.006). Caveats: St James' photo is the round-25 daylight shot, not its
+  sheet's input; photo lighting differs from sheet lighting everywhere.
+- v1 (N29_CAST=1, cycle CAST29; correction on all 5 photo builds): UC warmer (build C 0.006 -> 0.026, dE_w 8.34 -> 5.13), but St James
+  turned grey (dE_w 13.97 -> 15.60) and the Mississauga dome went from white to mid-grey (block count 77488 -> 71596: colour also moves
+  feature/relief geometry); Robarts dE_w 7.08 -> 8.25. C2 fails (Robarts +1.17), C3 fails (cathedral guard 0.208 -> 0.155). Rejected.
+  renders/overview29_cast.png.
+- v2 (N29_CAST=2, cycle CAST29v2; only sheets clearly duller than the photo, g >= 1.25, never darken): applies to UC only (g 1.754,
+  da +0.0044, db -0.0016, dL +0.034). Every other build (4 photo + st_james_S + 8 small/regression) byte-identical to BASE29.
+  UC: build chroma 0.0058 -> 0.0264, L 0.421 -> 0.579, weighted per-material dE to photo 8.34 -> 5.13 (per material 3.6/17.7/5.6 ->
+  3.7/9.4/2.7); score27 colour guard (vs the UNcorrected sheet) 0.667 -> 0.366, BI 0.282 -> 0.341, visible-step 0.140 -> 0.186,
+  outline 0.951 -> 0.959, blocks 96018 -> 98129. By eye: clearly warm tan instead of grey at overview scale, but close up the tan
+  sandstone sits in patches against dark grey deepslate (blotchier) and is yellower than the real brownstone.
+  renders/overview29_cast2_uc.png, renders/crop_university_college_cast2.png.
+- Pre-registered verdict for v2: C1 passes (dE -3.2, C 0.026), C2 passes (byte-identical), C3 FAILS (UC colour guard -0.30; that guard
+  scores the build against the uncorrected sheet, so a correction lowers it by construction, but the rule was fixed before scoring).
+  NOT flipped to default. Opt-in: `N29_CAST=2`.
+- Revert: leave N29_CAST unset (default). Code: `git revert 0a86636 39d119e` (removes the hook line and v29/cast29.py, truth29.py).
+- Next for UC (not done): the remaining grey is block choice (list call picks stone_bricks/cobbled_deepslate/blackstone for a warm grey
+  wall); a hue-aware block pick (warm grey -> e.g. tuff/granite family) and calmer two-tone walls would address it and the blotchiness.
