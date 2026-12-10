@@ -53,3 +53,34 @@ fal24 a679569961a7).
 ## Not yet done for "calmer walls"
 - The St James FRONT keeps a large grey smooth_stone rectangle and brown porch areas: they touch the porch/roof, so they are not
   enclosed islands. A rule for them would need the feature list (is there a listed trim/timber feature at this box?) rather than shape.
+
+## 3. N29_TOPFIX: top plan registered to the elevations (filled-box removal + 90-degree turn)  (default OFF; stays OFF)
+- Commits: `4f57866` (pre-registration: v29/topfix29.py with rules T0-T3 and criteria C1-C3 in its docstring, the one hook line in
+  v19/new19.py after r23.accept_top, the tile-sheet demo driver v29/demo29.py, render29b.py, topmeasure29.py). Results commit: see git log.
+- What it does: before the accept/reject decision, a top panel whose mask fills >= 95% of its bbox has the box colour removed (object =
+  pixels > 40 RGB from the box's border colour, kept if it covers 15-90% of the box; otherwise the plan is rejected as a filled box with
+  no structure); then the plan is turned 90 degrees when that fits the elevations' W/D clearly better (a90 + ln 1.25 < a0). A plan it
+  changed is used iff its final aspect error <= 1.35 (plan23's bound); a plan it did not change keeps today's decision. Mirroring and
+  90 vs 270 stay with lib.view_masks' existing flip vote (270 = 90 + its 180 flip).
+- Acceptance / agreement over every top panel we have (v29/cache/topmeasure29.json; err = |ln| aspect error vs the elevations):
+  15 panels (12 round-19/24 sheets incl. _S/_ST + 3 round-28 tile sheets). Sideways: 1 (tile cathedral, a0 1.09 -> a90 0.49).
+  Filled box: 1 (the same panel; box removed, object covers 0.645). All 14 others: unchanged (err 0.007-0.43, none turned).
+  Default builds: plan used 5/5 before and 5/5 after (cathedral x1.29, UC x1.40 by this measure but accepted by split8/plan23's own
+  1.33, St James x1.20, Robarts x1.02, Mississauga x1.13). Note: the round-24 strict cathedral plan (o5_cathedral_S) is NOT sideways
+  (err x1.19 vs the default rho); split8 dropped it only for "footprint aspect off (0.69x)".
+- Full cycle TOPFIX29 (N29_TOPFIX=1, all 14 builds: 5 photo + st_james_S + 8 small/regression) vs BASE29: every model.json
+  byte-identical (C1 passes; no default plan is touched). Ledgers unchanged. $0.
+- Tile-sheet cathedral (v28 TILE variant, round 28 built it with the plan removed), pre-registered bound: plan recovered (box removed,
+  turned) but its aspect error is x1.63 (plan 2.2:1 long, elevations say 1.35) > 1.35 -> NOT used; model byte-identical to v28 TILE
+  (v29/demo/PREREG). C2 FAILS.
+- Post-hoc, NOT pre-registered (N29_TOPFIX_STRETCH=1.7, demo driver only, v29/demo/POSTHOC): plan used. By eye
+  (renders/topfix29_POSTHOC.png, before row = v28 TILE): the footprint gets the polygonal apse and buttress rhythm along the nave and the
+  nave roof becomes one continuous slate surface (before: plain box with broken roof strips); but the gaps between buttresses read as
+  dark holes and the back wall gets more dark blotches. No transept either way (the drawn plan has none; the list's cross_roof and
+  apse_roof are skipped in both because they sit on the back panel, which hybrid14 dropped: "none agrees"). Dims 83x114x112 both,
+  blocks 90240 -> 89830. Plans side by side: renders/topfix29_plans.png.
+- Verdict: works as a mechanism (the one sideways/filled-box plan is detected and correctly turned), but it changes no default build and
+  the pre-registered bound rejects the one plan it recovers. NOT flipped to default. Possible next step (owner's call): accept a
+  recovered plan up to x1.7 when it is the only plan, or trust the plan's proportions for depth (it and the default plan both say the
+  cathedral is ~2:1 long, the side elevation says 1.35-1.57).
+- Revert: leave N29_TOPFIX unset (default). Code: `git revert 4f57866` (removes the hook line in new19 and the v29 tools).
