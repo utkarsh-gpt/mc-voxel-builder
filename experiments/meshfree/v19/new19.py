@@ -136,6 +136,7 @@ def _build_env(subs):
         if r: print("top plan read:", r, flush=True)
         return vm0(V, W, H, D, R_)
     lib.view_masks = vm
+    if os.environ.get("N29_CAST", "").strip() not in ("", "0", "false", "off", "no"): sys.path.insert(0, f"{E}/v29"); import cast29; cast29.install(lib)   # round 29 fix 3 (default off)
     return mass18, feat17, h16, H14
 def the_list(mass18, s, views, model="sonnet"):
     """the one list call of a build: size, materials, masses, features (cached per subject)"""
