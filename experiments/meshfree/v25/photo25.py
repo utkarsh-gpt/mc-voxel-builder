@@ -24,6 +24,15 @@ shift (align_iou: both cropped to their boxes, the sheet scaled to the photo box
 bottoms aligned, x shift over +-15% of the photo box width in 1% steps). A rejected mask is reported, never used.
 partial (report flag): the accepted mask came from isnet and isnet's box covers < 80% of the grabcut box width -> the
 photo outline is scored as recall (model silhouette must cover the mask), not IoU. (Fixed with the rest; no other use.)
+RULE v2 (2026-12-09 21:12, before any shape scoring; applied to the GrabCut stage only, then that stage is re-accepted):
+  vegetation pixel = HSV hue in [45, 150] deg AND saturation >= 0.18 AND excess green (2g - r - b on r,g,b = R,G,B / sum) >= 0.03
+  (oxidised copper is cyan-green, hue > 150, so a copper spire is kept), opened by 3x3; removed from the mask.
+  ground: in the bottom 12% of the mask's box, (i) pixels outside the building's width measured at the band's top row
+  (+2% of the box width each side) and (ii) green-ish pixels (hue [45, 150], saturation >= 0.10) are removed.
+  Then: the connected part holding most isnet pixels (else the largest), holes filled, vegetation removed again (a tree in
+  front of a wall stays a hole: occluded, not building).
+  veg_cols (report, used by 2b): columns of the 800-px frame whose v1 GrabCut skyline (topmost mask pixel) was vegetation;
+  the skyline check ignores them.
 Outputs: v25/cache/mask_<s>.png (accepted mask, 800 px frame), v25/photo25_masks.json. Both outside git (cache/)."""
 import os, sys, json
 import numpy as np
@@ -33,6 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); E = os.path.dirname(HERE); V1
 STJ = os.environ.get("N25_STJ_PHOTO", "/workspace/meshfree-r22-data/photos_r25/st_james/st_james_daylight_A_upright.jpg")
 SUBJECTS = ("st_james", "university_college", "robarts", "mississauga_ss", "cathedral")
 NEAR_FRONTAL = ("university_college", "robarts", "st_james")
+RULE = int(os.environ.get("N25_MASK_RULE", "2"))
 AREA = (0.05, 0.85); MAIN = 0.85; IOU_MIN = 0.50; SKY_DE = 12.0; SIDE = 800
 def photo_path(s):
     if s == "st_james": return STJ
@@ -90,6 +100,29 @@ def grabcut(im, isn, aspect):
         else: k = np.bincount(lab[lab > 0]).argmax()
         m = ndi.binary_fill_holes(lab == k)
     return m, sk, (x0, y0, x1, y1)
+def veg(im, sat_min=0.18):
+    import cv2
+    a = np.asarray(im).astype(float); hsv = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2HSV).astype(float); h = hsv[..., 0] * 2; sat = hsv[..., 1] / 255
+    ch = a / np.maximum(a.sum(-1, keepdims=True), 1); exg = 2 * ch[..., 1] - ch[..., 0] - ch[..., 2]
+    v = (h >= 45) & (h <= 150) & (sat >= sat_min) & (exg >= 0.03)
+    return ndi.binary_opening(v, np.ones((3, 3))) if sat_min >= 0.18 else v
+def rule_v2(im, m, isn):
+    """-> (cleaned mask, veg_cols)"""
+    V = veg(im); out = m & ~V; H, W = m.shape; vc = []
+    for x in range(W):
+        ys = np.nonzero(m[:, x])[0]
+        if len(ys) and V[ys[0], x]: vc.append(x)
+    if out.any():
+        ys, xs = np.nonzero(out); y0, y1 = ys.min(), ys.max() + 1; b0 = int(y1 - round(0.12 * (y1 - y0))); row = np.nonzero(out[max(b0 - 1, 0)])[0]
+        if len(row):
+            mg = round(0.02 * (xs.max() - xs.min() + 1)); lo, hi = row.min() - mg, row.max() + mg; band = np.zeros_like(out); band[b0:y1] = True
+            cols = np.zeros_like(out); cols[:, :max(lo, 0)] = True; cols[:, hi + 1:] = True
+            out &= ~(band & (cols | veg(im, 0.10)))
+    lab, n = ndi.label(out)
+    if n:
+        k = np.bincount(lab[isn][lab[isn] > 0]).argmax() if (isn.any() and (lab[isn] > 0).any()) else np.bincount(lab[lab > 0]).argmax()
+        out = ndi.binary_fill_holes(lab == k) & ~V
+    return out, vc
 def accept(s, m, front):
     st = stats(m); why = []
     if not (AREA[0] <= st["area"] <= AREA[1]): why.append(f"area {st['area']:.3f}")
@@ -101,14 +134,16 @@ def accept(s, m, front):
 def mask(s, save=True):
     im = photo(s); front = sheet_front(s); asp = front.shape[0] / front.shape[1]; rep = {"photo": os.path.basename(photo_path(s)), "size": im.size}
     isn = isnet(im); ok, st, why = accept(s, isn, front); rep["isnet"] = dict(st, ok=ok, why=why); out = isn if ok else None; stage = "isnet" if ok else None
-    gc, sk, box = grabcut(im, isn, asp); ok2, st2, why2 = accept(s, gc, front); rep["grabcut"] = dict(st2, ok=ok2, why=why2, box=[int(q) for q in box], sky=round(float(sk.mean()), 3))
+    gc, sk, box = grabcut(im, isn, asp); gc1 = gc
+    if RULE >= 2: gc, vc = rule_v2(im, gc, isn); rep["veg_cols"] = vc; rep["rule"] = RULE
+    ok2, st2, why2 = accept(s, gc, front); rep["grabcut"] = dict(st2, ok=ok2, why=why2, box=[int(q) for q in box], sky=round(float(sk.mean()), 3), v1_area=round(float(gc1.mean()), 4))
     if out is None and ok2: out, stage = gc, "grabcut"
     rep["stage"] = stage or "n/a"
     if stage == "isnet" and gc.any():
         wi = np.ptp(np.nonzero(isn)[1]); wg = np.ptp(np.nonzero(gc)[1]); rep["partial"] = bool(wi < 0.8 * wg)
     else: rep["partial"] = False
     if save and out is not None: Image.fromarray(out.astype(np.uint8) * 255).save(f"{HERE}/cache/mask_{s}.png")
-    if save: Image.fromarray(isn.astype(np.uint8) * 255).save(f"{HERE}/cache/isnet_{s}.png"); Image.fromarray(gc.astype(np.uint8) * 255).save(f"{HERE}/cache/grabcut_{s}.png")
+    if save: Image.fromarray(isn.astype(np.uint8) * 255).save(f"{HERE}/cache/isnet_{s}.png"); Image.fromarray(gc.astype(np.uint8) * 255).save(f"{HERE}/cache/grabcut_{s}.png"); Image.fromarray(gc1.astype(np.uint8) * 255).save(f"{HERE}/cache/grabcut_v1_{s}.png")
     return out, rep
 def load_mask(s):
     p = f"{HERE}/cache/mask_{s}.png"; return (np.asarray(Image.open(p)) > 127) if os.path.exists(p) else None

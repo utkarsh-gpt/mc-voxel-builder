@@ -76,3 +76,19 @@ No stacking: each switch alone first; a switch that fails its criteria is writte
 1. St James: the dusk photo with trees gives no cutout. May I use it as recall-only (or n/a), or can you give a second daylight photo of the same chapel, used for the CHECKS only (the sheet and the list stay as today, so $0)?
 2. How hard should "trust the photo" be on 3/4 photos? My plan allows the build to move peaks and heights only by the photo's skyline (at most 15% of the height and 0.06 of the width) and only for near-frontal photos (UC, Robarts). Do you want the build to follow the photo further on 3/4 photos (more risk, mask is partial), or keep it as a report?
 3. May I run look19 once on each build that fails the free checks (about $0.03 each, at most $0.15, subscription), and is the cathedral picture (an image of a scale model) fine as the fifth test, or should a real photo replace it?
+
+## 10. Amendment 2026-12-09 21:10 (decision delegated by Utkarsh, pt42u): round 25 continues as SHAPE ONLY
+- Colour step DROPPED: the colour25 calibration failed (UC S, the true sandstone, scored worse than UC V0's dark grey because
+  the UC photo's own pixels are a dull grey-brown; same with the isnet mask). No colour25 gate and no `N25_PHOTOCOL`. colour25
+  may be printed as a report-only column labelled UNRELIABLE. look19 stays off.
+- Mask rule v2 (fixed before any shape scoring; full text in photo25's docstring): vegetation and ground are removed from
+  GrabCut masks (vegetation = hue 45-150 deg, saturation >= 0.18, excess green >= 0.03; ground = in the bottom 12% of the mask's
+  box, pixels outside the building's width at the band's top (+2% margin) and green-ish pixels (saturation >= 0.10)). Columns
+  whose v1 skyline top was vegetation are flagged and IGNORED by the skyline check (2b).
+- Shape parts kept: 2a (with v2), 2b (sheet vs photo skyline/peaks; builds nudged only on near-frontal photos: UC, Robarts,
+  and St James only if its photo shows the same front as the sheet's front panel; caps 15% of height, 0.06 of width, never
+  add mass), 2c (camera fit + outline IoU on all 5).
+- Outcome (shape-only run): 2b found no ELIGIBLE subject under the rules above (UC and Robarts camera fits ambiguous, margin
+  0.018 / 0.004 < 0.02; St James fitted az 27 > 20 from the front axis -> scoring only; Mississauga comparable on the back axis,
+  report only; cathedral az 45). Per section 8 the 2b correction is a detector and ships as the photo25.json report; no
+  N25_PHOTO build variant was made. Base A (N23_A=1, N24_STATE=1) is the shipped build.

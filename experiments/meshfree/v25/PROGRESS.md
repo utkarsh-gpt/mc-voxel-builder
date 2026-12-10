@@ -24,3 +24,25 @@
   photo is dull, V0's grey is closer to its pixels. isnet-mask diagnostic gives the same order (V0 4.56, S 8.60).
 - 21:24 STOPPED (colour25 calibration failed). NOTES round 25 written. Ledgers unchanged: llm 58 lines sha 28bbc0be985e,
   v19 fal 827a7c5d181a, v24 fal a679569961a7. Next: local commit (code + notes only).
+- 21:26 local commit bce04aa on meshfree-rounds-17-22-local (code + PLAN + PROGRESS + NOTES; no photos, masks, renders, json outputs). Not pushed.
+- 21:10 RESUMED as shape-only (parent, Utkarsh delegated: pt42u). Colour step dropped (calibration fail), PLAN section 10 added.
+  Next: mask rule v2 (vegetation + ground) pre-registered in photo25 docstring BEFORE any shape scoring.
+- 21:14 rule v2 written into photo25 (docstring + code) before running it. Running.
+- 21:18 rule v2 run: accepted 5/5 again. GrabCut areas v1 -> v2: st_james 52.1% -> 46.3% (44 veg columns flagged), UC 35.2 ->
+  26.6% (lawn and the green trees gone; 28 veg columns at the edges), robarts 76.9 -> 71.6% (ground trimmed; the autumn tree in
+  front stays, below the skyline), mississauga / cathedral keep isnet (untouched). sheet IoU: st_james 0.68, UC 0.65, robarts 0.85.
+  By eye (renders/masks25.png, masks25_v2_near_frontal.png): St James' left skyline is now the nave/porch gable (y 435-500 of
+  800 at x 0-130), NOT the tree (tree top ~y 20). UC: lawn removed, yellow autumn tree on the right kept (hue < 45), below roofline.
+- 21:19 camera fits on the base A models (v24/runs/W, = round-24 A) started -> v25/cam25_fit_A.json.
+- 21:22 fits on A: st_james az27 el0 IoU .761 used; UC az18 IoU .673 AMBIGUOUS (margin .018) not used; robarts az348 el6 IoU .810 AMBIGUOUS (margin .004) not used; mississauga az161 el20 .809 used; cathedral az46 .916 used. Base cycle A (v25/cycle25.sh A) started.
+- 21:25 shape25.py (2b) rules written in its docstring before any 2b number (comparable = fit used + az within 20 deg of a panel axis; eligible = comparable + front axis + near-frontal + disagreement).
+- 21:19 base cycle A done (v25/runs/A): 12 old builds + robarts/UC/mississauga/st_james byte-identical to v24 W; cathedral differs (86,644 vs 87,458 blocks, [71,110,112] vs [71,110,113]) because W was built WITHOUT N24_STATE: a rebuild of the cathedral with N24_STATE unset gives W's sha 8ab1c42e4f exactly (ghost residue 432). So A (N24_STATE=1) is the correct base. st_james_S not rebuilt (not a round-25 subject). Ledgers unchanged. 2b shape25 report: NO subject eligible (UC, Robarts fits ambiguous; St James az 27 > 20; Miss comparable on back axis only, report; cathedral az 46) -> N25_PHOTO is detector-only, ships as report, no switch build.
+- (note: the hand-written 21:xx times of the earlier lines are approximate and partly out of order; lines from here use `date`.)
+- 21:22 2c score25.py A (cam25 fits on v25/runs/A models, cam25_fit_A25.json): photo IoU / recall: st_james .761/.861 used,
+  UC .673/.842 not used (ambiguous), robarts .810/.971 not used (ambiguous), mississauga .809/.964 used, cathedral .909/.982 used
+  (az 45 el 1). colour25 median dE (REPORT ONLY, UNRELIABLE): 32.6 / 21.1 / 15.8 / 28.3 / 25.9. runs/A/score25.json.
+  Renders: renders/cmp_<s>.png (photo | base at fitted camera | outline overlay), renders/overview25.png. By eye the fitted
+  views match each photo (St James porch + tower right, cathedral twin spires 3/4, Miss aerial from the back).
+  No switch ships (N25_PHOTO detector-only, no eligible subject; N25_PHOTOCOL dropped; look19 off) -> best = base A.
+  Export: v25/export25/<s>_A.litematic + .schem (N24_STATE=1), state24 read-back exact 1.0 / props 1.0 on all 5.
+  Ledgers after everything: llm 58 lines sha 28bbc0be985e, v19 fal 827a7c5d181a, v24 fal a679569961a7 (unchanged, $0).

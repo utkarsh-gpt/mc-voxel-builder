@@ -585,3 +585,27 @@ kept outside git (a Commons photo; source and credit kept outside git); its buil
 - Per the stop rule (Utkarsh: stop and report if either validation fails) nothing was built: no pipeline hook, no
   N25_PHOTO / N25_PHOTOCOL runs, look19 off. Open: the by-eye colour reference and the photo disagree on UC; decide whether the
   photo or the by-eye note is the colour truth before any photo-colour step.
+
+### Round 25 resumed as shape-only (2026-12-09 evening; $0, ledgers unchanged)
+Decision delegated by Utkarsh: colour step DROPPED (no colour25 gate, no N25_PHOTOCOL) because the colour25 calibration failed
+on UC (above); colour25 kept only as a report column marked UNRELIABLE. look19 off. PLAN section 10.
+- Mask rule v2 (photo25 docstring, pre-registered): on the GrabCut stage remove vegetation (hue 45-150, sat >= 0.18, ExG >= 0.03,
+  3x3 opening) and ground (bottom 12% band outside the building's width, or weak-green sat >= 0.10), keep the component with the
+  most isnet pixels, fill holes; columns whose v1 skyline top was vegetation are flagged (veg_cols) and ignored by 2b. 5/5
+  accepted; St James 52 -> 46%, UC 35 -> 27%, Robarts 77 -> 72%. By eye St James' left skyline is now the gable, not the tree;
+  UC lawn and green trees gone (yellow autumn tree stays, below the roofline); Robarts' autumn tree in front stays (below skyline).
+- Base cycle A (v25/cycle25.sh: N23_A=1 N24_STATE=1 N19_PROUD=1 M18_LLM_CAP=2.6 M18_OFFLINE=1, + cathedral): every build
+  byte-identical to v24 W except the cathedral, which W built without N24_STATE (rebuilt without it = W's sha exactly). With
+  N24_STATE the cathedral has 86,644 blocks [71,110,112], detail 0.355 (W 0.285), relief 0.859 (W 1.0). So N24_STATE is not
+  export-only for builds with wall/fence states: it changes the "ghost" residue step (432 -> 0). Worth a look in a later round.
+- 2b (v25/shape25.py, rules in its docstring before any number): NO subject eligible. UC (margin 0.018) and Robarts (0.004)
+  camera fits are ambiguous so their comparison is skipped (PLAN 2b: unstable estimate -> skipped); St James fitted az 27 is
+  > 20 deg from the front axis -> not the same front as the sheet's panel, scoring only; Mississauga is comparable on the back
+  axis (report only: aspect +37%, two extra peaks = the dome); cathedral az 45. Detector-only -> ships as the photo25.json
+  report, no N25_PHOTO build variant (section 8). Unscored hints in the report: UC photo aspect 32% lower than the sheet's
+  (photo wider/lower), Robarts one central peak vs the sheet's two towers.
+- 2c (v25/score25.py on base A): photo IoU/recall St James .761/.861, UC .673/.842 (not used), Robarts .810/.971 (not used),
+  Mississauga .809/.964, cathedral .909/.982. Renders v25/renders/cmp_<s>.png, overview25.png; export v25/export25/<s>_A.litematic.
+- Open: the near-frontal pair is exactly where the fitter's front/back margin is tiny (symmetric facades), so 2b never gets to
+  act on them. A general fix would be a front/back tie-break (e.g. the sheet's front-only features) pre-registered for a later
+  round; not tried here (no third variant).
