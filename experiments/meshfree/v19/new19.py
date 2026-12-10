@@ -124,6 +124,11 @@ def _build_env(subs):
     if not os.environ.get("N22_NOROOF"): import roof22; roof22.install(mass18)   # round 22: gable and hip roofs from the list
     if any(os.environ.get(f"N23_{t}") for t in "AB"): sys.path.insert(0, f"{E}/v23"); import r23; r23.install(mass18)   # round 23 (default off)
     if os.environ.get("N24_FRAME"): sys.path.insert(0, f"{E}/v24"); import frame24; frame24.install(mass18)   # round 24 (default off)
+    if any(os.environ.get(f"N26_{t}") for t in ("B1", "LIT")): sys.path.insert(0, f"{E}/v26"); import colour26; colour26.install(mat19, mass18)   # round 26 colour (default off)
+    if os.environ.get("N26_SHADE"): sys.path.insert(0, f"{E}/v26"); import detail26; detail26.install(mass18, mat19)   # round 26 detail (default off)
+    if os.environ.get("N26_WIN"): sys.path.insert(0, f"{E}/v26"); import detail26; detail26.install_win(mass18)   # round 26 detail (default off)
+    if os.environ.get("N26_WINC"): sys.path.insert(0, f"{E}/v26"); import detail26; detail26.install_winc()   # round 26 detail (default off)
+    if os.environ.get("N26_PHOTO"): sys.path.insert(0, f"{E}/v26"); import photo26; photo26.install(lib, mass18)   # round 26 photo nudge (default off)
     import plan19; vm0 = lib.view_masks
     def vm(V, W, H, D, R_):
         r = plan19.fix_top(V)
@@ -140,6 +145,7 @@ def build(subs, model="sonnet"):
     for s in subs:
         views, a0, rho, sel = H14.select(s); print("select", s, json.dumps(sel), flush=True); out[f"sel_{s}"] = sel
         lst = the_list(mass18, s, views, model); print("materials", s, (lst or {}).get("materials"), flush=True); print("size", s, lst.get("size_blocks"), "->", mass18.foot_blocks(lst), "blocks", flush=True)
+        if os.environ.get("N26_PHOTO") and lst: import photo26; a0, lst = photo26.adjust(s, a0, lst)   # round 26 (default off)
         if lst: print("list", s, {k: lst[k] for k in ("usd", "usd_plain", "tokens_in", "tokens_out", "seconds", "bad_lines")}, "masses", len(lst["masses"]), "features", len(lst["features"]), flush=True)
         # the sheet's top plan is used (outline, courtyards, roof colours) when split8 kept it and its depth ratio is in the
         # consensus cluster, or when split8 dropped it only for its aspect (it is stretched to the footprint anyway)

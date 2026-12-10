@@ -596,8 +596,8 @@ on UC (above); colour25 kept only as a report column marked UNRELIABLE. look19 o
   UC lawn and green trees gone (yellow autumn tree stays, below the roofline); Robarts' autumn tree in front stays (below skyline).
 - Base cycle A (v25/cycle25.sh: N23_A=1 N24_STATE=1 N19_PROUD=1 M18_LLM_CAP=2.6 M18_OFFLINE=1, + cathedral): every build
   byte-identical to v24 W except the cathedral, which W built without N24_STATE (rebuilt without it = W's sha exactly). With
-  N24_STATE the cathedral has 86,644 blocks [71,110,112], detail 0.355 (W 0.285), relief 0.859 (W 1.0). So N24_STATE is not
-  export-only for builds with wall/fence states: it changes the "ghost" residue step (432 -> 0). Worth a look in a later round.
+  N24_STATE the cathedral has 86,644 blocks [71,110,112], detail 0.355 (W 0.285), relief 0.859 (W 1.0). [CORRECTED in round 26: this is NOT
+  N24_STATE (export only). The A cycle's cathedral had no N19_PROUD, see the round 26 entry.]
 - 2b (v25/shape25.py, rules in its docstring before any number): NO subject eligible. UC (margin 0.018) and Robarts (0.004)
   camera fits are ambiguous so their comparison is skipped (PLAN 2b: unstable estimate -> skipped); St James fitted az 27 is
   > 20 deg from the front axis -> not the same front as the sheet's panel, scoring only; Mississauga is comparable on the back
@@ -609,3 +609,35 @@ on UC (above); colour25 kept only as a report column marked UNRELIABLE. look19 o
 - Open: the near-frontal pair is exactly where the fitter's front/back margin is tiny (symmetric facades), so 2b never gets to
   act on them. A general fix would be a front/back tie-break (e.g. the sheet's front-only features) pre-registered for a later
   round; not tried here (no third variant).
+
+## Round 26: tie-break + photo nudge, colour, detail (2026-12-09 evening, fal $0, lists $0, ledgers unchanged)
+Plan: v26/PLAN.md; log: v26/PROGRESS.md; cycles v26/cycle26.sh -> v26/runs/<tag>/ (+ score26.json). Base A2 = A (r25) with the cathedral
+built with N19_PROUD=1. All switches off by default; nothing meets its pre-registered criteria, so NOTHING SHIPS; base A2 stays.
+- Cathedral question (r25 A 86,644 blocks vs W/r26 87,458): cause = N19_PROUD. cycle22.sh exports N19_PROUD=1 only inside its own
+  shell, cycle24.sh's "extra" step (cathedral) runs afterwards in the parent shell, so the cathedral is proud-framed only when the
+  CALLER exported N19_PROUD (W and my r26 cycles: yes; the r25 A cycle: no, proud_built 0/12). Unset N19_PROUD reproduces the r25 A
+  model exactly (sha 5273982b11); set gives W (8ab1c42e4f). Not N24_STATE, not hash order (10 seeds identical). cycle25.sh now exports it.
+- Tie-break (v26/photo26.py, N26_PHOTO): cues = provenance / appearance NCC / door count on the list's panels. v1 resolved nothing (UC
+  runner-up 160 vs fit 18; Robarts runner-up 15 vs 348 is a left/right mirror, not a flip); v2 (post-hoc, axis-based, PLAN 7) -> Robarts
+  "same axis" = used; UC cues all FRONT but fit IoU 0.673 < 0.70 stays unused. Only Robarts was nudged: hull cut (c) only (a0 unchanged,
+  no x map since its peaks mismatch by count): photo IoU 0.810 -> 0.870, outline 0.969 -> 0.883 (fails the 0.03 allowance), 87,046 blocks.
+  By eye a mild plus (side shoulders lowered, centre block stands out). UC's "32% lower" disagreement remains unacted (fit unused).
+- Colour: chroma26 (chromaticity of linear RGB, shading-invariant) FAILED its calibration too (UC V0 1.178 < S 1.501; st_james S better
+  than V0): the photo's pixels are the problem, not the lightness. Report-only column. N26_CHR (photo chromaticity as truth) dropped
+  before building. N26_B1 (r23 B1 alone): by eye the cathedral becomes tan limestone like the photo and sheet (brown packed_mud blotches
+  gone), St James cream instead of chocolate, UC trim patches sandstone; valid19 colour guard fails (St James 0.905 -> 0.516, cathedral
+  0.726 -> 0.530, detail down) because the drawn colours are darker than the named blocks. Guard vs eye conflict -> OPT-IN, for Utkarsh.
+  N26_LIT (lit-half lightness of the listed colour): only UC's trim block changes (dripstone -> sandstone), UC colour -0.022, detail
+  0.233 -> 0.140 -> dropped.
+- Detail: N26_SHADE (darker/lighter tier blocks from drawn shade): Miss detail 0.320 -> 0.413, nothing else > +0.003 (needed 2 builds);
+  by eye subtle roof shading only -> dropped (cheap, harmless, opt-in). N26_WIN (detected windows) dropped before building: UC/cathedral
+  windows are already LISTED but feat17 rejects 35 of 64 UC features as "flat" (contrast < 15 dE on the shading-flattened drawing).
+  N26_WINC (MIN_CONTRAST 15 -> 8): flat -> 0 everywhere, UC landed 29 -> 64, recessed 22 -> 54, glass 273 -> 680, ground-floor window rows
+  and main door visible by eye; scores flat to slightly down (UC detail 0.233 -> 0.227, Robarts 0.549 -> 0.534, st_james outline
+  0.944 -> 0.932) -> fails the score criterion, by eye a plus on UC -> OPT-IN. FRAME/F2 re-test: large builds within 0.001 of A2, small
+  builds change as in r24 -> unchanged verdict (opt-in). The detail weakness is mostly material blotches and merged window rows: the
+  detail metric (Pearson L*) cannot be moved by a one-block recess.
+- EYE = N26_B1 + N26_WINC + N26_PHOTO (all by-eye positives; NOT a shipping candidate under the rules, built to let Utkarsh judge):
+  v26/renders/overview26.png, cmp_<s>.png, crop_<s>.png; exports v26/export26/<s>_{A2,EYE}.litematic.
+- Open: windows read only when drawn contrast survives shading-flattening; a general fix would be to measure window contrast on the
+  unflattened drawing; and B1's guard failure suggests the valid19 colour check should compare against lit-side drawn colours.

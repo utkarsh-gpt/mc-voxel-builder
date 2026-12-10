@@ -12,6 +12,10 @@ mass18._cmp = mat19.wrap(mass18.v4b, mass18.CTX, mass18._cmp); relief19.install(
 if not os.environ.get("N22_NOROOF"): import roof22; roof22.install(mass18)
 if any(os.environ.get(f"N23_{t}") for t in "AB"): sys.path.insert(0, f"{MFROOT}/v23"); import r23; r23.install(mass18)   # round 23 (default off)
 if os.environ.get("N24_FRAME"): sys.path.insert(0, f"{MFROOT}/v24"); import frame24; frame24.install(mass18)   # round 24 (default off)
+if any(os.environ.get(f"N26_{t}") for t in ("B1", "LIT")): sys.path.insert(0, f"{MFROOT}/v26"); import colour26; colour26.install(mat19, mass18)   # round 26 colour (default off)
+if os.environ.get("N26_SHADE"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install(mass18, mat19)   # round 26 detail (default off)
+if os.environ.get("N26_WIN"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install_win(mass18)   # round 26 detail (default off)
+if os.environ.get("N26_WINC"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install_winc()   # round 26 detail (default off)
 subs = sys.argv[1:] or ["castle", "tavern"]; mp = f"{MFROOT}/v19/run20.json"; out = json.load(open(mp)) if os.path.exists(mp) else {}
 for s in subs:
     views, a0, rho, _ = H14.select(s); lst = mass18.ask(s, views, "sonnet", "low", materials=not os.environ.get("N19_NOMAT"), spires=not os.environ.get("N21_NOSPIRE"), roofs=not os.environ.get("N22_NOROOF"))
