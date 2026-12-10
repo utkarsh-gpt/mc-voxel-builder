@@ -133,15 +133,18 @@ def split(s, yb, a):
     keep, rep, iso = split8.process(tag); return dict(kept=rep.get("kept"), dropped=rep.get("dropped"), cells=rep.get("cells")), split8
 def bbox_mask(p):
     m = np.asarray(Image.open(p)) > 0; ys, xs = np.nonzero(m); return m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-def compare(s, split8):
+def compare(s, split8, sp):
     out = {}
     for v in ("front", "right", "back", "top"):
         pn, po, pb = f"{HERE}/views/t28_{s}/{v}_mask.png", f"{E}/v19/views/o5_{s}/{v}_mask.png", f"{E}/v19/views/o5_{s}_S/{v}_mask.png"
         if not (os.path.exists(pn) and os.path.exists(po)): out[v] = dict(missing=not os.path.exists(pn)); continue
         a, b = bbox_mask(pn), bbox_mask(po); r = dict(iou=round(split8.sil_iou(a, b), 3), aspect_new=round(split8.asp(a), 3), aspect_old=round(split8.asp(b), 3), h_new=int(a.shape[0]), h_old=int(b.shape[0]))
-        if os.path.exists(pb): r["baseline_iou_S"] = round(split8.sil_iou(bbox_mask(pb), b), 3)
+        if os.path.exists(pb): r["baseline_iou_S"] = round(split8.sil_iou(bbox_mask(pb), b), 3); r["baseline_aspect_S"] = round(split8.asp(bbox_mask(pb)), 3)
         out[v] = r
     f = out.get("front", {}); reasons = []
+    prod = (json.load(open(f"{E}/v19/split19_report.json")).get(f"o5_{s}") or {}).get("checks", {}).get("kept") or []
+    lost = [v for v in prod if v not in (sp.get("kept") or [])]
+    if lost: reasons.append(f"split8 dropped {lost} (production kept them): {sp.get('dropped')}")
     if f.get("missing") or "iou" not in f: reasons.append("front panel missing")
     else:
         if "baseline_iou_S" in f and f["iou"] < f["baseline_iou_S"] - 0.05: reasons.append(f"front IoU {f['iou']} < baseline {f['baseline_iou_S']} - 0.05")
@@ -161,7 +164,7 @@ def report():
     for s in SUBJECTS:
         if not os.path.exists(f"{RAW}/t28_{s}.png"): out["subjects"][s] = dict(error="no sheet"); continue
         plan = json.load(open(f"{RUN}/plans/pal_{s}.json")); names = [m["name"] for m in plan["materials"]]
-        a, yb, gap = cut(s); tl = tiles(a, yb, len(names)); sp, split8 = split(s, yb, a); cmpr, reasons = compare(s, split8)
+        a, yb, gap = cut(s); tl = tiles(a, yb, len(names)); sp, split8 = split(s, yb, a); cmpr, reasons = compare(s, split8, sp)
         mats = []; used = set(); nm28 = {m["name"]: m for m in n28["subjects"].get(s, {}).get("materials", [])}
         order = sorted(range(len(names)), key=lambda j: -plan["materials"][j]["share"])
         rows = {}
