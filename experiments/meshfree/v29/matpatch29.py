@@ -27,11 +27,20 @@ Pre-registered criteria (5 photo builds; vs BASE29 = the P_calm_two default cycl
   C5 by eye (renders/overview29_matpatch.png, crop_st_james_matpatch.png): walls calmer on St James, no lost features (porch,
      window surrounds, bands) on the other 4 or on the small set.
   Default-on only if C1 or (C2 and C3), and C5 hold, and C4 shows no clear regression; else it stays opt-in.
+
+AMENDMENT v2 (11:15 EST, AFTER v1 = cycle MATP29 was scored and inspected; v1 stays reported as tried). v1 by eye: St James walls
+clearly calmer, but the tavern lost gable timber framing and the pagoda's grey stone base turned to the red wall material.
+Both lost regions are NOT islands: they touch empty space (the gable edge, the base platform's overhang). v2 = N29_MATPATCH=2:
+  M1.3 v2: a blob is relabelled only when it is ENCLOSED: empty (air) cells on its 1-cell 2-D border count as border cells, and the
+  wall material must hold >= ENCLOSED_SHARE = 0.75 of ALL border cells inside the image. Everything else in M1 unchanged.
+  Same criteria C1-C5, vs BASE29.
 """
 import numpy as np
 from scipy import ndimage
 
-OPEN = np.ones((3, 3), bool); MIN_AREA = 9; BORDER_SHARE = 0.5
+OPEN = np.ones((3, 3), bool); MIN_AREA = 9; BORDER_SHARE = 0.5; ENCLOSED_SHARE = 0.75
+import os
+V2 = os.environ.get("N29_MATPATCH", "").strip() == "2"
 VIEWS = (("front", 2, True), ("right", 0, True), ("back", 2, False), ("left", 0, False))
 REP = {}
 
@@ -58,10 +67,11 @@ def mhook(B, out, K, p):
             for c in range(1, n + 1):
                 comp = lb == c
                 if comp.sum() < MIN_AREA or not ndimage.binary_opening(comp, OPEN).any(): continue
-                ring = ndimage.binary_dilation(comp) & ~comp; nb = L2[ring]; nb = nb[(nb >= 0) & (nb < K) & (nb != m)]
+                ring = ndimage.binary_dilation(comp) & ~comp; nb0 = L2[ring]; nb = nb0[(nb0 >= 0) & (nb0 < K) & (nb0 != m)]
                 if not len(nb): continue
                 v, cnt = np.unique(nb, return_counts=True); top = int(v[cnt.argmax()])
-                if top in walls and cnt.max() >= BORDER_SHARE * len(nb):
+                ok = cnt.max() >= (ENCLOSED_SHARE * len(nb0[nb0 != m]) if V2 else BORDER_SHARE * len(nb))     # v2: air on the border counts against
+                if top in walls and ok:
                     out[idx(comp)] = top; L2[comp] = top; n_cells += int(comp.sum()); n_blobs += 1
     REP.update(cells=n_cells, blobs=n_blobs); print(f"n29 matpatch: {n_blobs} blobs, {n_cells} shown cells relabelled", flush=True)
     return out
