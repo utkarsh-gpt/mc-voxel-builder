@@ -1,0 +1,16 @@
+{"t": "2026-12-10 10:29:04", "kind": "fal", "subject": "great_wall", "tag": "o5_great_wall", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 0.08}
+{"t": "2026-12-10 10:29:29", "kind": "llm", "subject": "great_wall", "tag": "list_sonnet_great_wall_s_m_p_r.json", "est_usd": 0.1, "usd": 0.05464, "status": "ok", "cum_est": 0.18}
+{"t": "2026-12-10 10:32:35", "kind": "fal", "subject": "petra", "tag": "o5_petra", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 0.2146}
+{"t": "2026-12-10 10:33:59", "kind": "llm", "subject": "petra", "tag": "list_sonnet_petra_s_m_p_r.json", "est_usd": 0.1, "usd": 0.05329, "status": "ok", "cum_est": 0.3146}
+{"t": "2026-12-10 10:38:46", "kind": "fal", "subject": "christ_redeemer", "tag": "o5_christ_redeemer", "est_usd": 0.08, "usd": 0.08, "status": "hung: no result after 22 min of fal queue polling, process killed 11:01; counted as charged ($0.08)", "cum_est": 0.3479}
+{"t": "2026-12-10 11:01:26", "kind": "fal", "subject": "machu_picchu", "tag": "o5_machu_picchu", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 0.4279}
+{"t": "2026-12-10 11:01:49", "kind": "llm", "subject": "machu_picchu", "tag": "list_sonnet_machu_picchu_s_m_p_r.json", "est_usd": 0.1, "usd": 0.03679, "status": "ok", "cum_est": 0.5279}
+{"t": "2026-12-10 11:02:42", "kind": "fal", "subject": "chichen_itza", "tag": "o5_chichen_itza", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 0.5447}
+{"t": "2026-12-10 11:03:07", "kind": "llm", "subject": "chichen_itza", "tag": "list_sonnet_chichen_itza_s_m_p_r.json", "est_usd": 0.1, "usd": 0.07616, "status": "ok", "cum_est": 0.6447}
+{"t": "2026-12-10 11:04:15", "kind": "fal", "subject": "colosseum", "tag": "o5_colosseum", "est_usd": 0.08, "usd": 0.08, "status": "hung: no result after 16 min of fal queue polling (11:04-11:20); killed; counted as charged to be safe", "cum_est": 0.7009}
+{"t": "2026-12-10 11:20:13", "kind": "fal", "subject": "taj_mahal", "tag": "o5_taj_mahal", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 0.7809, "request_id": "01a260c1-5e7c-7112-95ff-d834f5beea78"}
+{"t": "2026-12-10 11:20:39", "kind": "llm", "subject": "taj_mahal", "tag": "list_sonnet_taj_mahal_s_m_p_r.json", "est_usd": 0.1, "usd": 0.07335, "status": "ok", "cum_est": 0.8809}
+{"t": "2026-12-10 11:22:23", "kind": "fal", "subject": "christ_redeemer", "tag": "o5_christ_redeemer", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 0.9342, "request_id": "01a260c3-5ab5-7992-ac98-d9d4ce6521f5"}
+{"t": "2026-12-10 11:22:47", "kind": "llm", "subject": "christ_redeemer", "tag": "list_sonnet_christ_redeemer_s_m_p_r.json", "est_usd": 0.1, "usd": 0.0378, "status": "ok", "cum_est": 1.0342}
+{"t": "2026-12-10 11:23:26", "kind": "fal", "subject": "colosseum", "tag": "o5_colosseum", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 1.052, "request_id": "01a260c4-58bb-7940-9930-7caf76193615"}
+{"t": "2026-12-10 11:23:57", "kind": "llm", "subject": "colosseum", "tag": "list_sonnet_colosseum_s_m_p_r.json", "est_usd": 0.1, "usd": 0.06136, "status": "ok", "cum_est": 1.152}

@@ -1,0 +1,252 @@
+{
+ "st_james": {
+  "fit": {
+   "az": 27,
+   "el": 0,
+   "iou": 0.761,
+   "margin": 0.035,
+   "used": true
+  },
+  "axis": "front",
+  "az_off": 27,
+  "comparable": false,
+  "why": "az 27 is 27 deg from the nearest panel axis (> 20)",
+  "aspect": [
+   1.363,
+   1.272
+  ],
+  "peaks_photo": [
+   [
+    0.039,
+    0.432
+   ],
+   [
+    0.086,
+    0.506
+   ],
+   [
+    0.617,
+    1.0
+   ],
+   [
+    0.992,
+    0.501
+   ]
+  ],
+  "peaks_sheet": [
+   [
+    0.086,
+    0.546
+   ],
+   [
+    0.133,
+    0.546
+   ],
+   [
+    0.477,
+    0.58
+   ],
+   [
+    0.789,
+    1.0
+   ]
+  ],
+  "bins_kept": 60,
+  "skyline_mad": 0.184,
+  "disagreements": [
+   "peak x photo 0.62 vs sheet 0.48",
+   "peak h photo 1.00 vs sheet 0.58",
+   "extra photo peak at x 0.99",
+   "sheet peak at x 0.79 missing in photo"
+  ],
+  "eligible": false,
+  "role": "not comparable (scoring only, 2c)"
+ },
+ "university_college": {
+  "fit": {
+   "az": 18,
+   "el": 0,
+   "iou": 0.673,
+   "margin": 0.018,
+   "used": false
+  },
+  "axis": "front",
+  "az_off": 18,
+  "comparable": false,
+  "why": "fit not used (ambiguous or IoU < 0.70)",
+  "aspect": [
+   0.443,
+   0.648
+  ],
+  "peaks_photo": [
+   [
+    0.18,
+    0.605
+   ],
+   [
+    0.57,
+    1.0
+   ],
+   [
+    0.883,
+    0.658
+   ]
+  ],
+  "peaks_sheet": [
+   [
+    0.07,
+    0.604
+   ],
+   [
+    0.117,
+    0.604
+   ],
+   [
+    0.57,
+    1.0
+   ],
+   [
+    0.883,
+    0.604
+   ]
+  ],
+  "bins_kept": 61,
+  "skyline_mad": 0.078,
+  "disagreements": [
+   "aspect photo 0.443 vs sheet 0.648 (-32%)",
+   "peak x photo 0.18 vs sheet 0.12",
+   "sheet peak at x 0.07 missing in photo"
+  ],
+  "eligible": false,
+  "role": "not comparable (scoring only, 2c)"
+ },
+ "robarts": {
+  "fit": {
+   "az": 348,
+   "el": 6,
+   "iou": 0.81,
+   "margin": 0.004,
+   "used": false
+  },
+  "axis": "front",
+  "az_off": 12,
+  "comparable": false,
+  "why": "fit not used (ambiguous or IoU < 0.70)",
+  "aspect": [
+   0.818,
+   0.755
+  ],
+  "peaks_photo": [
+   [
+    0.508,
+    1.0
+   ]
+  ],
+  "peaks_sheet": [
+   [
+    0.336,
+    1.0
+   ],
+   [
+    0.68,
+    1.0
+   ]
+  ],
+  "bins_kept": 64,
+  "skyline_mad": 0.122,
+  "disagreements": [
+   "extra photo peak at x 0.51",
+   "sheet peak at x 0.34 missing in photo",
+   "sheet peak at x 0.68 missing in photo"
+  ],
+  "eligible": false,
+  "role": "not comparable (scoring only, 2c)"
+ },
+ "mississauga_ss": {
+  "fit": {
+   "az": 161,
+   "el": 20,
+   "iou": 0.809,
+   "margin": 0.022,
+   "used": true
+  },
+  "axis": "back",
+  "az_off": 19,
+  "comparable": true,
+  "why": "ok",
+  "aspect": [
+   0.487,
+   0.356
+  ],
+  "peaks_photo": [
+   [
+    0.445,
+    0.975
+   ],
+   [
+    0.57,
+    0.975
+   ],
+   [
+    0.773,
+    1.0
+   ]
+  ],
+  "peaks_sheet": [
+   [
+    0.461,
+    1.0
+   ]
+  ],
+  "bins_kept": 64,
+  "skyline_mad": 0.172,
+  "disagreements": [
+   "aspect photo 0.487 vs sheet 0.356 (+37%)",
+   "extra photo peak at x 0.57",
+   "extra photo peak at x 0.77"
+  ],
+  "eligible": false,
+  "role": "report only"
+ },
+ "cathedral": {
+  "fit": {
+   "az": 46,
+   "el": 0,
+   "iou": 0.916,
+   "margin": 0.056,
+   "used": true
+  },
+  "axis": "right",
+  "az_off": 44,
+  "comparable": false,
+  "why": "az 46 is 44 deg from the nearest panel axis (> 20)",
+  "aspect": [
+   0.927,
+   0.991
+  ],
+  "peaks_photo": [
+   [
+    0.211,
+    0.968
+   ],
+   [
+    0.398,
+    1.0
+   ]
+  ],
+  "peaks_sheet": [
+   [
+    0.102,
+    1.0
+   ]
+  ],
+  "bins_kept": 64,
+  "skyline_mad": 0.192,
+  "disagreements": [
+   "peak x photo 0.21 vs sheet 0.10",
+   "extra photo peak at x 0.40"
+  ],
+  "eligible": false,
+  "role": "not comparable (scoring only, 2c)"
+ }
+}

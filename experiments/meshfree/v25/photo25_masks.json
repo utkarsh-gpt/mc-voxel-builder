@@ -1,0 +1,267 @@
+{
+ "st_james": {
+  "photo": "st_james_daylight_A_upright.jpg",
+  "size": [
+   532,
+   800
+  ],
+  "isnet": {
+   "area": 0.1285,
+   "main": 0.997,
+   "sheet_iou": 0.31,
+   "fit": [
+    0.9,
+    -0.15
+   ],
+   "ok": false,
+   "why": [
+    "sheet IoU 0.31"
+   ]
+  },
+  "veg_cols": [
+   4,
+   11,
+   12,
+   13,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   29,
+   34,
+   54,
+   57,
+   58,
+   59,
+   60,
+   61,
+   63,
+   64,
+   65,
+   66,
+   83,
+   89,
+   90,
+   91,
+   92,
+   93,
+   109,
+   110,
+   112,
+   509,
+   512,
+   513,
+   514,
+   515,
+   516,
+   517,
+   522,
+   523,
+   524,
+   526,
+   527
+  ],
+  "rule": 2,
+  "grabcut": {
+   "area": 0.4625,
+   "main": 0.998,
+   "sheet_iou": 0.679,
+   "fit": [
+    1.0,
+    -0.1
+   ],
+   "ok": true,
+   "why": [],
+   "box": [
+    140,
+    32,
+    532,
+    615
+   ],
+   "sky": 0.369,
+   "v1_area": 0.5213
+  },
+  "stage": "grabcut",
+  "partial": false
+ },
+ "university_college": {
+  "photo": "university_college.png",
+  "size": [
+   800,
+   533
+  ],
+  "isnet": {
+   "area": 0.145,
+   "main": 0.97,
+   "sheet_iou": 0.46,
+   "fit": [
+    1.0,
+    0.12
+   ],
+   "ok": false,
+   "why": [
+    "sheet IoU 0.46"
+   ]
+  },
+  "veg_cols": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   504,
+   505,
+   506,
+   508,
+   509,
+   510,
+   511,
+   512,
+   513,
+   514,
+   515,
+   516,
+   523,
+   524,
+   525,
+   526,
+   527
+  ],
+  "rule": 2,
+  "grabcut": {
+   "area": 0.2658,
+   "main": 1.0,
+   "sheet_iou": 0.647,
+   "fit": [
+    1.1,
+    0.03
+   ],
+   "ok": true,
+   "why": [],
+   "box": [
+    74,
+    102,
+    625,
+    459
+   ],
+   "sky": 0.349,
+   "v1_area": 0.3517
+  },
+  "stage": "grabcut",
+  "partial": false
+ },
+ "robarts": {
+  "photo": "robarts.jpg",
+  "size": [
+   800,
+   678
+  ],
+  "isnet": {
+   "area": 0.1239,
+   "main": 0.897,
+   "sheet_iou": 0.155,
+   "fit": [
+    0.9,
+    0.0
+   ],
+   "ok": false,
+   "why": [
+    "sheet IoU 0.16"
+   ]
+  },
+  "veg_cols": [],
+  "rule": 2,
+  "grabcut": {
+   "area": 0.716,
+   "main": 1.0,
+   "sheet_iou": 0.852,
+   "fit": [
+    0.9,
+    0.01
+   ],
+   "ok": true,
+   "why": [],
+   "box": [
+    0,
+    26,
+    728,
+    649
+   ],
+   "sky": 0.212,
+   "v1_area": 0.7692
+  },
+  "stage": "grabcut",
+  "partial": false
+ },
+ "mississauga_ss": {
+  "photo": "mississauga_ss.png",
+  "size": [
+   800,
+   404
+  ],
+  "isnet": {
+   "area": 0.331,
+   "main": 0.976,
+   "ok": true,
+   "why": []
+  },
+  "veg_cols": [],
+  "rule": 2,
+  "grabcut": {
+   "area": 0.6952,
+   "main": 1.0,
+   "ok": true,
+   "why": [],
+   "box": [
+    92,
+    76,
+    800,
+    359
+   ],
+   "sky": 0.283,
+   "v1_area": 0.7
+  },
+  "stage": "isnet",
+  "partial": true
+ },
+ "cathedral": {
+  "photo": "cathedral.jpg",
+  "size": [
+   800,
+   584
+  ],
+  "isnet": {
+   "area": 0.3399,
+   "main": 1.0,
+   "ok": true,
+   "why": []
+  },
+  "veg_cols": [],
+  "rule": 2,
+  "grabcut": {
+   "area": 0.374,
+   "main": 1.0,
+   "ok": true,
+   "why": [],
+   "box": [
+    119,
+    39,
+    696,
+    574
+   ],
+   "sky": 0.555,
+   "v1_area": 0.3777
+  },
+  "stage": "isnet",
+  "partial": false
+ }
+}

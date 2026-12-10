@@ -1,0 +1,814 @@
+{
+ "ledger": [
+  {
+   "t": "2026-12-10 02:19:24",
+   "round": 28,
+   "kind": "sheet-tiles",
+   "subject": "st_james",
+   "model": "fal-ai/nano-banana-2/edit",
+   "usd": 0.08,
+   "cum_usd": 0.08,
+   "tag": "t28_st_james",
+   "prompt": "photo_prompt+tiles28",
+   "aspect_ratio": "4:5",
+   "status": "ok",
+   "request_id": "01a25ed2-3654-7f43-91c3-a00081582c23",
+   "out_w": 928,
+   "out_h": 1152
+  },
+  {
+   "t": "2026-12-10 02:19:48",
+   "round": 28,
+   "kind": "sheet-tiles",
+   "subject": "robarts",
+   "model": "fal-ai/nano-banana-2/edit",
+   "usd": 0.08,
+   "cum_usd": 0.16,
+   "tag": "t28_robarts",
+   "prompt": "photo_prompt+tiles28",
+   "aspect_ratio": "4:5",
+   "status": "ok",
+   "request_id": "01a25ed2-949b-7172-b849-0cade9214fb0",
+   "out_w": 928,
+   "out_h": 1152
+  },
+  {
+   "t": "2026-12-10 02:20:07",
+   "round": 28,
+   "kind": "sheet-tiles",
+   "subject": "cathedral",
+   "model": "fal-ai/nano-banana-2/edit",
+   "usd": 0.08,
+   "cum_usd": 0.24,
+   "tag": "t28_cathedral",
+   "prompt": "photo_prompt+tiles28",
+   "aspect_ratio": "4:5",
+   "status": "ok",
+   "request_id": "01a25ed2-e08e-7b33-81c9-ab8103a1e902",
+   "out_w": 928,
+   "out_h": 1152
+  }
+ ],
+ "fal_usd": 0.24,
+ "subjects": {
+  "st_james": {
+   "boundary_y": 954,
+   "gap": [
+    941,
+    967
+   ],
+   "sheet_size": [
+    928,
+    1152
+   ],
+   "n_tiles_found": 5,
+   "n_materials": 5,
+   "split": {
+    "kept": [
+     "front",
+     "right",
+     "back",
+     "top"
+    ],
+    "dropped": {},
+    "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00"
+   },
+   "elevations": {
+    "front": {
+     "iou": 0.745,
+     "aspect_new": 0.636,
+     "aspect_old": 0.78,
+     "h_new": 431,
+     "h_old": 464,
+     "baseline_iou_S": 0.773,
+     "baseline_aspect_S": 0.685
+    },
+    "right": {
+     "iou": 0.686,
+     "aspect_new": 0.971,
+     "aspect_old": 1.021,
+     "h_new": 412,
+     "h_old": 435,
+     "baseline_iou_S": 0.877,
+     "baseline_aspect_S": 0.993
+    },
+    "back": {
+     "iou": 0.858,
+     "aspect_new": 0.801,
+     "aspect_old": 0.737,
+     "h_new": 403,
+     "h_old": 475,
+     "baseline_iou_S": 0.716,
+     "baseline_aspect_S": 0.73
+    },
+    "top": {
+     "iou": 0.857,
+     "aspect_new": 0.626,
+     "aspect_old": 0.654,
+     "h_new": 396,
+     "h_old": 462,
+     "baseline_iou_S": 0.828,
+     "baseline_aspect_S": 0.803
+    }
+   },
+   "degraded": true,
+   "degraded_reasons": [
+    "front aspect off > 10%"
+   ],
+   "materials": [
+    {
+     "name": "sandstone wall",
+     "role": "wall",
+     "share": 0.335,
+     "listed": "#a8957a",
+     "named": "sandstone",
+     "cur_base": "sandstone",
+     "cur_noise": 4.76,
+     "cur_dE": 16.4,
+     "face": "side",
+     "n28_sheet_total": 2.89,
+     "n28_prop": "sandstone",
+     "noise16": 2.46,
+     "speckle": 2.98,
+     "texel": 3.33,
+     "light": 0.8,
+     "mean_ok": [
+      0.7027,
+      0.0119,
+      0.0517
+     ],
+     "px": [
+      124,
+      124
+     ],
+     "box": [
+      39,
+      986,
+      163,
+      1110
+     ],
+     "tile_dE_listed": 2.5,
+     "flat_lit": true,
+     "target": 2.46,
+     "prop": "sandstone",
+     "prop_noise": 4.76,
+     "prop_dE": 16.4,
+     "prop_why": "NM1 named fits noise",
+     "swap": false
+    },
+    {
+     "name": "slate roof",
+     "role": "roof",
+     "share": 0.361,
+     "listed": "#555a66",
+     "named": "deepslate_tiles",
+     "cur_base": "deepslate_tiles",
+     "cur_noise": 4.76,
+     "cur_dE": 13.4,
+     "face": "top",
+     "n28_sheet_total": 4.006,
+     "n28_prop": "deepslate_tiles",
+     "noise16": 2.17,
+     "speckle": 2.24,
+     "texel": 3.44,
+     "light": 0.79,
+     "mean_ok": [
+      0.5272,
+      -0.0026,
+      -0.0055
+     ],
+     "px": [
+      124,
+      124
+     ],
+     "box": [
+      221,
+      986,
+      345,
+      1110
+     ],
+     "tile_dE_listed": 6.2,
+     "flat_lit": true,
+     "target": 2.17,
+     "prop": "polished_tuff",
+     "prop_noise": 3.63,
+     "prop_dE": 5.0,
+     "prop_why": "NM2",
+     "swap": true
+    },
+    {
+     "name": "copper roof",
+     "role": "roof",
+     "share": 0.095,
+     "listed": "#79b89c",
+     "named": "oxidized_copper",
+     "cur_base": "oxidized_copper",
+     "cur_noise": 5.75,
+     "cur_dE": 7.9,
+     "face": "top",
+     "n28_sheet_total": 4.652,
+     "n28_prop": "oxidized_copper",
+     "noise16": 2.27,
+     "speckle": 0.89,
+     "texel": 1.86,
+     "light": 0.4,
+     "mean_ok": [
+      0.6911,
+      -0.0601,
+      0.0032
+     ],
+     "px": [
+      124,
+      124
+     ],
+     "box": [
+      402,
+      986,
+      526,
+      1110
+     ],
+     "tile_dE_listed": 4.6,
+     "flat_lit": true,
+     "target": 2.27,
+     "prop": "oxidized_copper",
+     "prop_noise": 5.75,
+     "prop_dE": 7.9,
+     "prop_why": "NM2",
+     "swap": false
+    },
+    {
+     "name": "timber porch",
+     "role": "accent",
+     "share": 0.148,
+     "listed": "#7a5e48",
+     "named": "spruce_planks",
+     "cur_base": "spruce_planks",
+     "cur_noise": 4.51,
+     "cur_dE": 3.8,
+     "face": "side",
+     "n28_sheet_total": 7.02,
+     "n28_prop": "spruce_planks",
+     "noise16": 5.2,
+     "speckle": 2.86,
+     "texel": 3.35,
+     "light": 2.46,
+     "mean_ok": [
+      0.4478,
+      0.0109,
+      0.0247
+     ],
+     "px": [
+      125,
+      124
+     ],
+     "box": [
+      583,
+      986,
+      708,
+      1110
+     ],
+     "tile_dE_listed": 6.1,
+     "flat_lit": true,
+     "target": 5.2,
+     "prop": "spruce_planks",
+     "prop_noise": 4.51,
+     "prop_dE": 3.8,
+     "prop_why": "NM1 named fits noise",
+     "swap": false
+    },
+    {
+     "name": "stone trim steps",
+     "role": "trim",
+     "share": 0.061,
+     "listed": "#a8a6a0",
+     "named": "smooth_stone",
+     "cur_base": "smooth_stone",
+     "cur_noise": 4.65,
+     "cur_dE": 2.6,
+     "face": "side",
+     "n28_sheet_total": 9.595,
+     "n28_prop": "diorite",
+     "noise16": 0.77,
+     "speckle": 1.02,
+     "texel": 0.64,
+     "light": 0.4,
+     "mean_ok": [
+      0.6272,
+      -0.0005,
+      0.002
+     ],
+     "px": [
+      124,
+      124
+     ],
+     "box": [
+      765,
+      986,
+      889,
+      1110
+     ],
+     "tile_dE_listed": 9.8,
+     "flat_lit": false,
+     "target": 0.77,
+     "prop": "smooth_stone",
+     "prop_noise": 4.65,
+     "prop_dE": 2.6,
+     "prop_why": "NM2",
+     "swap": false
+    }
+   ]
+  },
+  "robarts": {
+   "boundary_y": 936,
+   "gap": [
+    914,
+    958
+   ],
+   "sheet_size": [
+    928,
+    1152
+   ],
+   "n_tiles_found": 5,
+   "n_materials": 5,
+   "split": {
+    "kept": [
+     "front",
+     "right",
+     "top"
+    ],
+    "dropped": {
+     "back": "copy of front (ncc 0.956, iou 0.957)"
+    },
+    "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00"
+   },
+   "elevations": {
+    "front": {
+     "iou": 0.965,
+     "aspect_new": 1.301,
+     "aspect_old": 1.324,
+     "h_new": 335,
+     "h_old": 370
+    },
+    "right": {
+     "iou": 0.916,
+     "aspect_new": 1.158,
+     "aspect_old": 1.176,
+     "h_new": 336,
+     "h_old": 370
+    },
+    "back": {
+     "iou": 0.952,
+     "aspect_new": 1.249,
+     "aspect_old": 1.291,
+     "h_new": 349,
+     "h_old": 375
+    },
+    "top": {
+     "iou": 0.9,
+     "aspect_new": 1.124,
+     "aspect_old": 1.151,
+     "h_new": 371,
+     "h_old": 398
+    }
+   },
+   "degraded": true,
+   "degraded_reasons": [
+    "split8 dropped ['back'] (production kept them): {'back': 'copy of front (ncc 0.956, iou 0.957)'}"
+   ],
+   "materials": [
+    {
+     "name": "concrete ribbed shaft",
+     "role": "wall",
+     "share": 0.18,
+     "listed": "#b5ad9f",
+     "named": "stone",
+     "cur_base": "stone",
+     "cur_noise": 2.78,
+     "cur_dE": 16.1,
+     "face": "side",
+     "n28_sheet_total": 1.025,
+     "n28_prop": "stone",
+     "noise16": 1.02,
+     "speckle": 4.34,
+     "texel": 7.01,
+     "light": 0.24,
+     "mean_ok": [
+      0.4604,
+      -0.0021,
+      0.0052
+     ],
+     "px": [
+      126,
+      122
+     ],
+     "box": [
+      30,
+      976,
+      156,
+      1098
+     ],
+     "tile_dE_listed": 29.0,
+     "flat_lit": true,
+     "target": 1.02,
+     "prop": "stone",
+     "prop_noise": 2.78,
+     "prop_dE": 16.1,
+     "prop_why": "NM1 named fits noise",
+     "swap": false
+    },
+    {
+     "name": "light precast panel",
+     "role": "wall",
+     "share": 0.171,
+     "listed": "#c2bbae",
+     "named": "smooth_stone",
+     "cur_base": "diorite",
+     "cur_noise": 9.41,
+     "cur_dE": 2.0,
+     "face": "side",
+     "n28_sheet_total": 0.515,
+     "n28_prop": "cut_sandstone",
+     "noise16": 0.77,
+     "speckle": 1.39,
+     "texel": 1.11,
+     "light": 0.23,
+     "mean_ok": [
+      0.7741,
+      -0.0013,
+      0.0064
+     ],
+     "px": [
+      127,
+      122
+     ],
+     "box": [
+      215,
+      976,
+      342,
+      1098
+     ],
+     "tile_dE_listed": 2.4,
+     "flat_lit": true,
+     "target": 0.77,
+     "prop": "smooth_sandstone",
+     "prop_noise": 1.48,
+     "prop_dE": 8.9,
+     "prop_why": "NM2",
+     "swap": true
+    },
+    {
+     "name": "textured brown-grey infill",
+     "role": "wall",
+     "share": 0.428,
+     "listed": "#948c7f",
+     "named": "andesite",
+     "cur_base": "andesite",
+     "cur_noise": 4.3,
+     "cur_dE": 2.7,
+     "face": "side",
+     "n28_sheet_total": 3.978,
+     "n28_prop": "andesite",
+     "noise16": 1.06,
+     "speckle": 5.43,
+     "texel": 2.38,
+     "light": 0.3,
+     "mean_ok": [
+      0.566,
+      0.0118,
+      0.0313
+     ],
+     "px": [
+      127,
+      122
+     ],
+     "box": [
+      401,
+      976,
+      528,
+      1098
+     ],
+     "tile_dE_listed": 7.8,
+     "flat_lit": true,
+     "target": 1.06,
+     "prop": "andesite",
+     "prop_noise": 4.3,
+     "prop_dE": 2.7,
+     "prop_why": "NM2",
+     "swap": false
+    },
+    {
+     "name": "pale trim concrete",
+     "role": "trim",
+     "share": 0.013,
+     "listed": "#cbc4b6",
+     "named": "calcite",
+     "cur_base": "calcite",
+     "cur_noise": 4.93,
+     "cur_dE": 8.5,
+     "face": "side",
+     "n28_sheet_total": null,
+     "n28_prop": null,
+     "noise16": 0.36,
+     "speckle": 0.3,
+     "texel": 0.34,
+     "light": 0.16,
+     "mean_ok": [
+      0.8343,
+      0.0003,
+      0.01
+     ],
+     "px": [
+      126,
+      122
+     ],
+     "box": [
+      587,
+      976,
+      713,
+      1098
+     ],
+     "tile_dE_listed": 1.6,
+     "flat_lit": true,
+     "target": 0.36,
+     "prop": "cut_sandstone",
+     "prop_noise": 3.7,
+     "prop_dE": 5.1,
+     "prop_why": "NM2",
+     "swap": true
+    },
+    {
+     "name": "roof cap grey",
+     "role": "roof",
+     "share": 0.208,
+     "listed": "#a8a8a6",
+     "named": "light_gray_concrete",
+     "cur_base": "smooth_stone",
+     "cur_noise": 4.65,
+     "cur_dE": 3.0,
+     "face": "top",
+     "n28_sheet_total": 1.053,
+     "n28_prop": "smooth_stone",
+     "noise16": 0.62,
+     "speckle": 1.82,
+     "texel": 1.21,
+     "light": 0.08,
+     "mean_ok": [
+      0.6045,
+      -0.0009,
+      0.0005
+     ],
+     "px": [
+      127,
+      122
+     ],
+     "box": [
+      772,
+      976,
+      899,
+      1098
+     ],
+     "tile_dE_listed": 12.7,
+     "flat_lit": true,
+     "target": 0.62,
+     "prop": "smooth_stone",
+     "prop_noise": 4.65,
+     "prop_dE": 3.0,
+     "prop_why": "NM2",
+     "swap": false
+    }
+   ]
+  },
+  "cathedral": {
+   "boundary_y": 953,
+   "gap": [
+    937,
+    970
+   ],
+   "sheet_size": [
+    928,
+    1152
+   ],
+   "n_tiles_found": 3,
+   "n_materials": 3,
+   "split": {
+    "kept": [
+     "front",
+     "right",
+     "back"
+    ],
+    "dropped": {
+     "top": "footprint aspect off (0.65x)"
+    },
+    "cells": "widest empty runs; quality v7 gutters 0.25, widest empty runs 1.00"
+   },
+   "elevations": {
+    "front": {
+     "iou": 0.899,
+     "aspect_new": 0.728,
+     "aspect_old": 0.624,
+     "h_new": 437,
+     "h_old": 439,
+     "baseline_iou_S": 0.876,
+     "baseline_aspect_S": 0.781
+    },
+    "right": {
+     "iou": 0.878,
+     "aspect_new": 0.963,
+     "aspect_old": 1.014,
+     "h_new": 431,
+     "h_old": 422,
+     "baseline_iou_S": 0.903,
+     "baseline_aspect_S": 1.053
+    },
+    "back": {
+     "iou": 0.817,
+     "aspect_new": 0.568,
+     "aspect_old": 0.67,
+     "h_new": 412,
+     "h_old": 436,
+     "baseline_iou_S": 0.954,
+     "baseline_aspect_S": 0.708
+    },
+    "top": {
+     "iou": 0.295,
+     "aspect_new": 2.033,
+     "aspect_old": 0.495,
+     "h_new": 215,
+     "h_old": 424,
+     "baseline_iou_S": 0.919,
+     "baseline_aspect_S": 0.536
+    }
+   },
+   "degraded": true,
+   "degraded_reasons": [
+    "split8 dropped ['top'] (production kept them): {'top': 'footprint aspect off (0.65x)'}",
+    "front aspect off > 10%"
+   ],
+   "materials": [
+    {
+     "name": "tan limestone",
+     "role": "wall",
+     "share": 0.332,
+     "listed": "#c2a27a",
+     "named": "sandstone",
+     "cur_base": "sandstone",
+     "cur_noise": 4.76,
+     "cur_dE": 11.3,
+     "face": "side",
+     "n28_sheet_total": 0.488,
+     "n28_prop": "sandstone",
+     "noise16": 3.24,
+     "speckle": 1.81,
+     "texel": 2.52,
+     "light": 0.75,
+     "mean_ok": [
+      0.6985,
+      0.0166,
+      0.0604
+     ],
+     "px": [
+      114,
+      108
+     ],
+     "box": [
+      223,
+      987,
+      337,
+      1095
+     ],
+     "tile_dE_listed": 3.3,
+     "flat_lit": true,
+     "target": 3.24,
+     "prop": "sandstone",
+     "prop_noise": 4.76,
+     "prop_dE": 11.3,
+     "prop_why": "NM1 named fits noise",
+     "swap": false
+    },
+    {
+     "name": "slate roof",
+     "role": "roof",
+     "share": 0.349,
+     "listed": "#627080",
+     "named": "deepslate_tiles",
+     "cur_base": "deepslate_tiles",
+     "cur_noise": 4.76,
+     "cur_dE": 20.7,
+     "face": "top",
+     "n28_sheet_total": 1.8,
+     "n28_prop": "deepslate_tiles",
+     "noise16": 2.27,
+     "speckle": 1.73,
+     "texel": 3.13,
+     "light": 0.81,
+     "mean_ok": [
+      0.5002,
+      -0.0032,
+      -0.011
+     ],
+     "px": [
+      114,
+      108
+     ],
+     "box": [
+      407,
+      987,
+      521,
+      1095
+     ],
+     "tile_dE_listed": 4.3,
+     "flat_lit": true,
+     "target": 2.27,
+     "prop": "deepslate_tiles",
+     "prop_noise": 4.76,
+     "prop_dE": 20.7,
+     "prop_why": "NM1 named fits noise",
+     "swap": false
+    },
+    {
+     "name": "stone trim and base",
+     "role": "trim",
+     "share": 0.319,
+     "listed": "#b39470",
+     "named": "smooth_sandstone",
+     "cur_base": "smooth_sandstone",
+     "cur_noise": 1.48,
+     "cur_dE": 19.0,
+     "face": "side",
+     "n28_sheet_total": 7.922,
+     "n28_prop": "sulfur_bricks",
+     "noise16": 6.89,
+     "speckle": 2.04,
+     "texel": 3.69,
+     "light": 2.96,
+     "mean_ok": [
+      0.4327,
+      0.0079,
+      0.0222
+     ],
+     "px": [
+      114,
+      108
+     ],
+     "box": [
+      591,
+      987,
+      705,
+      1095
+     ],
+     "tile_dE_listed": 25.6,
+     "flat_lit": true,
+     "target": 6.89,
+     "prop": "sulfur_bricks",
+     "prop_noise": 7.11,
+     "prop_dE": 6.6,
+     "prop_why": "NM2",
+     "swap": true
+    }
+   ]
+  }
+ },
+ "calibration": {
+  "results": {
+   "T1": {
+    "a": 2.46,
+    "b": 0.77,
+    "ok": true
+   },
+   "T2": {
+    "a": 2.46,
+    "b": 1.06,
+    "ok": true
+   },
+   "T3": {
+    "a": 2.46,
+    "b": 1.02,
+    "ok": true
+   },
+   "T4": {
+    "a": 2.46,
+    "b": 3.24,
+    "ok": false
+   },
+   "T5": {
+    "a": 3.24,
+    "b": 0.77,
+    "ok": true
+   },
+   "T6": {
+    "a": 2.27,
+    "b": 2.46,
+    "ok": true
+   },
+   "T7": {
+    "a": 0.77,
+    "b": 2.17,
+    "ok": true
+   }
+  },
+  "passed": 6,
+  "testable": 7,
+  "median_all": 2.17,
+  "verdict": "PARTIAL"
+ }
+}

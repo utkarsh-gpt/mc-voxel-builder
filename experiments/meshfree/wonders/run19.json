@@ -1,0 +1,2255 @@
+{
+ "sel_great_wall": {
+  "low_trust": false,
+  "front_flat12": 1.0,
+  "rho": 0.885,
+  "centre": 0.916,
+  "n_sheets": 1,
+  "sheets_in_cluster": [
+   "o5_great_wall"
+  ],
+  "single_sheet": true,
+  "estimators": [
+   "o5_great_wall.side=0.92(w1.00)*",
+   "o5_great_wall.profile=0.92(w0.80)*",
+   "o5_great_wall.top=0.81(w0.80)*"
+  ],
+  "rejected": {},
+  "front": "user's original front",
+  "right": "o5_great_wall.right (own extent rho 0.92 vs consensus 0.89)",
+  "top": "removed (no top carve)",
+  "left": "removed (no second-source carve)",
+  "back": "none agrees (>=0.85)"
+ },
+ "M18_great_wall": {
+  "dims": [
+   100,
+   99,
+   89
+  ],
+  "thin_fair": 0.933,
+  "match_own": 0.936,
+  "iou": null,
+  "clean": 0.6,
+  "blocks": 95131,
+  "palette": 15,
+  "glass": 138,
+  "pieces": 1,
+  "slabs": 2488,
+  "masses_listed": 2,
+  "masses_built": 2,
+  "collars": 0,
+  "masses_skipped": [],
+  "debris_removed": 0,
+  "listed": 61,
+  "placements": 79,
+  "landed": 76,
+  "kept": 0,
+  "flat": 1,
+  "mass": 0,
+  "missed": 2,
+  "residue": {
+   "ghost": 8,
+   "bleed": 83556,
+   "uncovered": 333
+  },
+  "explained": 0,
+  "colour": {
+   "mode": "materials+n27paint",
+   "materials": [
+    {
+     "name": "red brick",
+     "listed": "#a5846c",
+     "block": "packed_mud",
+     "named": "bricks",
+     "drawn_lab": [
+      62.9,
+      5.4,
+      15.7
+     ],
+     "share": 0.261
+    },
+    {
+     "name": "grey stone base",
+     "listed": "#9c968c",
+     "block": "andesite",
+     "named": "andesite",
+     "drawn_lab": [
+      63.9,
+      -0.2,
+      6.7
+     ],
+     "share": 0.136
+    },
+    {
+     "name": "grey roof tile",
+     "listed": "#808080",
+     "block": "cobblestone",
+     "named": "deepslate_tiles",
+     "drawn_lab": [
+      30.3,
+      -0.0,
+      3.7
+     ],
+     "share": 0.166
+    },
+    {
+     "name": "grey gable brick",
+     "listed": "#99948a",
+     "block": "stone_bricks",
+     "named": "stone_bricks",
+     "drawn_lab": [
+      59.7,
+      -0.5,
+      5.3
+     ],
+     "share": 0.31
+    },
+    {
+     "name": "brick band trim",
+     "listed": "#8f705c",
+     "block": "dripstone_block",
+     "named": "brown_terracotta",
+     "drawn_lab": [
+      51.7,
+      4.1,
+      13.0
+     ],
+     "share": 0.127
+    }
+   ],
+   "dropped": [],
+   "parts_llm_kept": 0,
+   "parts_drawn": 3,
+   "patches_merged": 142,
+   "n27_paint": [
+    {
+     "group": 0,
+     "cells": 167550,
+     "surface": 10713,
+     "levels": [
+      2452,
+      8232,
+      29
+     ],
+     "salt": 1029
+    },
+    {
+     "group": 1,
+     "cells": 122543,
+     "surface": 9896,
+     "levels": [
+      2901,
+      6995
+     ],
+     "salt": 873
+    },
+    {
+     "group": 2,
+     "cells": 37720,
+     "surface": 1883,
+     "levels": [
+      383,
+      1360,
+      140
+     ],
+     "salt": 168
+    },
+    {
+     "group": 3,
+     "cells": 107244,
+     "surface": 3614,
+     "levels": [
+      3614
+     ],
+     "salt": 0
+    },
+    {
+     "group": 4,
+     "cells": 12312,
+     "surface": 2999,
+     "levels": [
+      2999
+     ],
+     "salt": 0
+    }
+   ],
+   "palette_blocks": 13
+  },
+  "spires": [],
+  "recessed": 51,
+  "model": "v18/results/m18_great_wall__V8/model.json",
+  "list_usd": 0.054644000000000005,
+  "depth": {
+   "left_from_right": 0.999,
+   "front": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.905,
+    "agree_hull": 0.905,
+    "curve": [
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.89
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "right": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.964,
+    "agree_hull": 0.964,
+    "curve": [
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.95,
+     0.95,
+     0.95
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "left": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.964,
+    "agree_hull": 0.964,
+    "curve": [
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     0.95,
+     0.95,
+     0.95
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   }
+  },
+  "foot": 100
+ },
+ "sel_petra": {
+  "low_trust": false,
+  "front_flat12": 1.0,
+  "rho": 0.952,
+  "centre": 0.963,
+  "n_sheets": 1,
+  "sheets_in_cluster": [
+   "o5_petra"
+  ],
+  "single_sheet": true,
+  "estimators": [
+   "o5_petra.side=1.04(w0.98)*",
+   "o5_petra.profile=0.96(w0.80)*",
+   "o5_petra.top=0.84(w0.80)*"
+  ],
+  "rejected": {},
+  "front": "user's original front",
+  "right": "o5_petra.right (own extent rho 1.04 vs consensus 0.95)",
+  "top": "removed (no top carve)",
+  "left": "removed (no second-source carve)",
+  "back": "o5_petra (IoU vs mirrored user front 0.99)"
+ },
+ "M18_petra": {
+  "dims": [
+   100,
+   124,
+   95
+  ],
+  "thin_fair": 0.526,
+  "match_own": 0.98,
+  "iou": null,
+  "clean": 7.81,
+  "blocks": 242399,
+  "palette": 14,
+  "glass": 434,
+  "pieces": 1,
+  "slabs": 1081,
+  "masses_listed": 17,
+  "masses_built": 11,
+  "collars": 0,
+  "masses_skipped": [
+   "low_pediment: no hull under the roof",
+   "up_ped_fl: no hull under the roof",
+   "up_ped_fr: no hull under the roof",
+   "up_ped_bl: no hull under the roof",
+   "up_ped_br: no hull under the roof",
+   "tholos_drum: same part as tholos_roof"
+  ],
+  "debris_removed": 0,
+  "listed": 32,
+  "placements": 38,
+  "landed": 26,
+  "kept": 0,
+  "flat": 12,
+  "mass": 0,
+  "missed": 0,
+  "residue": {
+   "ghost": 287,
+   "bleed": 54135,
+   "uncovered": 269
+  },
+  "explained": 29082,
+  "colour": {
+   "mode": "materials+n27paint",
+   "materials": [
+    {
+     "name": "rose sandstone",
+     "listed": "#e2a391",
+     "block": "polished_granite",
+     "named": "red_sandstone",
+     "drawn_lab": [
+      72.9,
+      20.5,
+      18.6
+     ],
+     "share": 0.685
+    },
+    {
+     "name": "shadowed rock",
+     "listed": "#bb8072",
+     "block": "granite",
+     "named": "terracotta",
+     "drawn_lab": [
+      59.8,
+      15.9,
+      15.6
+     ],
+     "share": 0.116
+    },
+    {
+     "name": "carved trim",
+     "listed": "#d39584",
+     "block": "bricks",
+     "named": "cut_red_sandstone",
+     "drawn_lab": [
+      68.1,
+      19.7,
+      17.8
+     ],
+     "share": 0.105
+    },
+    {
+     "name": "dark interior",
+     "listed": "#87584b",
+     "block": "mud_bricks",
+     "named": "brown_terracotta",
+     "drawn_lab": [
+      39.7,
+      15.1,
+      14.7
+     ],
+     "share": 0.094
+    }
+   ],
+   "dropped": [],
+   "parts_llm_kept": 0,
+   "parts_drawn": 12,
+   "patches_merged": 314,
+   "n27_paint": [
+    {
+     "group": 0,
+     "cells": 432879,
+     "surface": 39093,
+     "levels": [
+      39093
+     ],
+     "salt": 0
+    },
+    {
+     "group": 1,
+     "cells": 109563,
+     "surface": 4375,
+     "levels": [
+      551,
+      3605,
+      219
+     ],
+     "salt": 422
+    },
+    {
+     "group": 2,
+     "cells": 49980,
+     "surface": 4265,
+     "levels": [
+      4265
+     ],
+     "salt": 0
+    },
+    {
+     "group": 3,
+     "cells": 38324,
+     "surface": 2189,
+     "levels": [
+      2140,
+      49
+     ],
+     "salt": 215
+    }
+   ],
+   "palette_blocks": 9
+  },
+  "spires": [],
+  "recessed": 8,
+  "model": "v18/results/m18_petra__V8/model.json",
+  "list_usd": 0.053286,
+  "depth": {
+   "courtyards": 0,
+   "left_from_right": 0.985,
+   "front": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.121,
+    "agree_hull": 0.121,
+    "curve": [
+     0.12,
+     0.09,
+     0.06,
+     0.05,
+     0.04,
+     0.04,
+     0.03,
+     0.04,
+     0.04,
+     0.05,
+     0.06,
+     0.06,
+     0.07
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "right": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.23,
+    "agree_hull": 0.23,
+    "curve": [
+     0.23,
+     0.22,
+     0.2,
+     0.19,
+     0.18,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.16,
+     0.16,
+     0.16
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "back": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.121,
+    "agree_hull": 0.121,
+    "curve": [
+     0.12,
+     0.05,
+     0.03,
+     0.0,
+     -0.0,
+     -0.0,
+     -0.02,
+     -0.02,
+     -0.03,
+     -0.03,
+     -0.03,
+     -0.03,
+     -0.02
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "left": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.23,
+    "agree_hull": 0.23,
+    "curve": [
+     0.23,
+     0.22,
+     0.24,
+     0.25,
+     0.24,
+     0.24,
+     0.24,
+     0.24,
+     0.23,
+     0.22,
+     0.22,
+     0.21,
+     0.2
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   }
+  },
+  "foot": 100
+ },
+ "sel_machu_picchu": {
+  "low_trust": false,
+  "front_flat12": 1.0,
+  "rho": 0.791,
+  "centre": 0.805,
+  "n_sheets": 1,
+  "sheets_in_cluster": [
+   "o5_machu_picchu"
+  ],
+  "single_sheet": true,
+  "estimators": [
+   "o5_machu_picchu.side=1.04(w0.94) OUT",
+   "o5_machu_picchu.profile=0.80(w0.80)*",
+   "o5_machu_picchu.top=0.78(w0.80)*"
+  ],
+  "rejected": {},
+  "front": "user's original front",
+  "right": "o5_machu_picchu.right (own extent rho 1.04 vs consensus 0.79 CONTAMINATED >25%)",
+  "top": "removed (no top carve)",
+  "left": "removed (no second-source carve)",
+  "back": "o5_machu_picchu (IoU vs mirrored user front 0.87)"
+ },
+ "M18_machu_picchu": {
+  "dims": [
+   128,
+   72,
+   101
+  ],
+  "thin_fair": 0.826,
+  "match_own": 0.955,
+  "iou": null,
+  "clean": 2.77,
+  "blocks": 95768,
+  "palette": 11,
+  "glass": 63,
+  "pieces": 1,
+  "slabs": 0,
+  "masses_listed": 0,
+  "masses_built": 0,
+  "collars": 0,
+  "masses_skipped": [],
+  "debris_removed": 0,
+  "listed": 20,
+  "placements": 20,
+  "landed": 19,
+  "kept": 0,
+  "flat": 0,
+  "mass": 0,
+  "missed": 1,
+  "residue": {},
+  "explained": 0,
+  "colour": {
+   "mode": "materials+n27paint",
+   "materials": [
+    {
+     "name": "stone_wall",
+     "listed": "#a6a6a6",
+     "block": "smooth_stone",
+     "named": "stone",
+     "drawn_lab": [
+      68.4,
+      -0.0,
+      0.1
+     ],
+     "share": 0.584
+    },
+    {
+     "name": "grass_terrace",
+     "listed": "#80965c",
+     "block": "moss_block",
+     "named": "moss_block",
+     "drawn_lab": [
+      60.5,
+      -20.1,
+      29.9
+     ],
+     "share": 0.241
+    },
+    {
+     "name": "shaded_stone",
+     "listed": "#8c8c8c",
+     "block": "andesite",
+     "named": "andesite",
+     "drawn_lab": [
+      48.1,
+      -0.3,
+      0.5
+     ],
+     "share": 0.175
+    }
+   ],
+   "dropped": [],
+   "parts_llm_kept": 0,
+   "parts_drawn": 1,
+   "patches_merged": 47,
+   "n27_paint": [
+    {
+     "group": 0,
+     "cells": 295866,
+     "surface": 20002,
+     "levels": [
+      5462,
+      14540
+     ],
+     "salt": 1817
+    },
+    {
+     "group": 1,
+     "cells": 83987,
+     "surface": 7567,
+     "levels": [
+      7567
+     ],
+     "salt": 0
+    },
+    {
+     "group": 2,
+     "cells": 72727,
+     "surface": 4051,
+     "levels": [
+      828,
+      3086,
+      137
+     ],
+     "salt": 344
+    }
+   ],
+   "palette_blocks": 8
+  },
+  "spires": [],
+  "recessed": 18,
+  "model": "v18/results/m18_machu_picchu__V8/model.json",
+  "list_usd": 0.036786,
+  "depth": {
+   "left_from_right": 0.908,
+   "front": {
+    "relief_share": 0.25,
+    "relief_blocks": 25.2,
+    "agree": 0.627,
+    "agree_hull": 0.545,
+    "curve": [
+     0.55,
+     0.57,
+     0.59,
+     0.61,
+     0.63,
+     0.64,
+     0.64,
+     0.65,
+     0.65,
+     0.64,
+     0.64,
+     0.63,
+     0.62
+    ],
+    "removed": 500195
+   },
+   "right": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.783,
+    "agree_hull": 0.783,
+    "curve": [
+     0.78,
+     0.78,
+     0.67,
+     0.63,
+     0.59,
+     0.57,
+     0.55,
+     0.53,
+     0.52,
+     0.51,
+     0.51,
+     0.5,
+     0.49
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "back": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.545,
+    "agree_hull": 0.545,
+    "curve": [
+     0.55,
+     0.52,
+     0.48,
+     0.45,
+     0.42,
+     0.41,
+     0.39,
+     0.37,
+     0.36,
+     0.34,
+     0.34,
+     0.33,
+     0.32
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "left": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.783,
+    "agree_hull": 0.783,
+    "curve": [
+     0.78,
+     0.78,
+     0.67,
+     0.63,
+     0.59,
+     0.57,
+     0.56,
+     0.54,
+     0.53,
+     0.52,
+     0.52,
+     0.52,
+     0.51
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   }
+  },
+  "foot": 128
+ },
+ "sel_chichen_itza": {
+  "low_trust": false,
+  "front_flat12": 1.0,
+  "rho": 0.981,
+  "centre": 0.985,
+  "n_sheets": 1,
+  "sheets_in_cluster": [
+   "o5_chichen_itza"
+  ],
+  "single_sheet": true,
+  "estimators": [
+   "o5_chichen_itza.side=0.99(w0.50)*",
+   "o5_chichen_itza.profile=0.97(w0.80)*",
+   "o5_chichen_itza.top=0.98(w0.80)*"
+  ],
+  "rejected": {},
+  "front": "user's original front",
+  "right": "o5_chichen_itza.right (own extent rho 0.99 vs consensus 0.98)",
+  "top": "removed (no top carve)",
+  "left": "removed (no second-source carve)",
+  "back": "o5_chichen_itza (IoU vs mirrored user front 0.94)"
+ },
+ "M18_chichen_itza": {
+  "dims": [
+   100,
+   61,
+   98
+  ],
+  "thin_fair": 0.985,
+  "match_own": 0.975,
+  "iou": null,
+  "clean": -0.04,
+  "blocks": 58512,
+  "palette": 10,
+  "glass": 39,
+  "pieces": 1,
+  "slabs": 0,
+  "masses_listed": 0,
+  "masses_built": 0,
+  "collars": 0,
+  "masses_skipped": [],
+  "debris_removed": 0,
+  "listed": 93,
+  "placements": 118,
+  "landed": 84,
+  "kept": 0,
+  "flat": 34,
+  "mass": 0,
+  "missed": 0,
+  "residue": {},
+  "explained": 0,
+  "colour": {
+   "mode": "materials+n27paint",
+   "materials": [
+    {
+     "name": "pyramid stone",
+     "listed": "#b9bab5",
+     "block": "diorite",
+     "named": "andesite",
+     "drawn_lab": [
+      73.9,
+      -1.0,
+      2.1
+     ],
+     "share": 0.328
+    },
+    {
+     "name": "terrace cornices and balustrades",
+     "listed": "#c2c3be",
+     "block": "calcite",
+     "named": "light_gray_concrete",
+     "drawn_lab": [
+      77.6,
+      -0.5,
+      1.3
+     ],
+     "share": 0.106
+    },
+    {
+     "name": "temple walls",
+     "listed": "#babbb6",
+     "block": "polished_diorite",
+     "named": "stone",
+     "drawn_lab": [
+      75.9,
+      -1.2,
+      2.4
+     ],
+     "share": 0.247
+    },
+    {
+     "name": "stair steps",
+     "listed": "#a9aaa6",
+     "block": "smooth_stone",
+     "named": "smooth_stone",
+     "drawn_lab": [
+      43.5,
+      -0.5,
+      1.3
+     ],
+     "share": 0.319
+    }
+   ],
+   "dropped": [],
+   "parts_llm_kept": 0,
+   "parts_drawn": 1,
+   "patches_merged": 138,
+   "n27_paint": [
+    {
+     "group": 0,
+     "cells": 76217,
+     "surface": 4960,
+     "levels": [
+      0,
+      766,
+      4194
+     ],
+     "salt": 446
+    },
+    {
+     "group": 1,
+     "cells": 93264,
+     "surface": 5290,
+     "levels": [
+      5290
+     ],
+     "salt": 0
+    },
+    {
+     "group": 2,
+     "cells": 41593,
+     "surface": 3476,
+     "levels": [
+      3476
+     ],
+     "salt": 0
+    },
+    {
+     "group": 3,
+     "cells": 2866,
+     "surface": 69,
+     "levels": [
+      69
+     ],
+     "salt": 0
+    }
+   ],
+   "palette_blocks": 6
+  },
+  "spires": [],
+  "recessed": 19,
+  "model": "v18/results/m18_chichen_itza__V8/model.json",
+  "list_usd": 0.07616400000000001,
+  "depth": {
+   "left_from_right": 0.893,
+   "front": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.877,
+    "agree_hull": 0.877,
+    "curve": [
+     0.88,
+     0.88,
+     0.88,
+     0.87,
+     0.87,
+     0.87,
+     0.87,
+     0.87,
+     0.86,
+     0.86,
+     0.85,
+     0.85,
+     0.84
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "right": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.885,
+    "agree_hull": 0.885,
+    "curve": [
+     0.88,
+     0.88,
+     0.86,
+     0.84,
+     0.82,
+     0.8,
+     0.79,
+     0.77,
+     0.75,
+     0.74,
+     0.73,
+     0.71,
+     0.71
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "back": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.877,
+    "agree_hull": 0.877,
+    "curve": [
+     0.88,
+     0.88,
+     0.87,
+     0.88,
+     0.87,
+     0.87,
+     0.87,
+     0.86,
+     0.86,
+     0.86,
+     0.85,
+     0.85,
+     0.85
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "left": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.885,
+    "agree_hull": 0.885,
+    "curve": [
+     0.88,
+     0.88,
+     0.86,
+     0.85,
+     0.83,
+     0.82,
+     0.81,
+     0.8,
+     0.78,
+     0.77,
+     0.76,
+     0.74,
+     0.74
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   }
+  },
+  "foot": 100
+ },
+ "sel_taj_mahal": {
+  "low_trust": false,
+  "front_flat12": 1.0,
+  "rho": 0.966,
+  "centre": 0.961,
+  "n_sheets": 1,
+  "sheets_in_cluster": [
+   "o5_taj_mahal"
+  ],
+  "single_sheet": true,
+  "estimators": [
+   "o5_taj_mahal.side=0.96(w1.00)*",
+   "o5_taj_mahal.profile=0.96(w0.80)*",
+   "o5_taj_mahal.top=0.98(w0.80)*"
+  ],
+  "rejected": {},
+  "front": "user's original front",
+  "right": "o5_taj_mahal.right (own extent rho 0.96 vs consensus 0.97)",
+  "top": "removed (no top carve)",
+  "left": "removed (no second-source carve)",
+  "back": "none agrees (>=0.85)"
+ },
+ "M18_taj_mahal": {
+  "dims": [
+   120,
+   91,
+   116
+  ],
+  "thin_fair": 0.806,
+  "match_own": 0.947,
+  "iou": null,
+  "clean": 7.92,
+  "blocks": 154034,
+  "palette": 17,
+  "glass": 5,
+  "pieces": 4,
+  "slabs": 169,
+  "masses_listed": 17,
+  "masses_built": 17,
+  "collars": 0,
+  "masses_skipped": [
+   "maindrum: same part as maindome",
+   "chdrumFR: same part as chdomeFR",
+   "chdrumFL: same part as chdomeFL"
+  ],
+  "debris_removed": 1483,
+  "listed": 68,
+  "placements": 68,
+  "landed": 68,
+  "kept": 0,
+  "flat": 0,
+  "mass": 0,
+  "missed": 0,
+  "residue": {
+   "ghost": 399,
+   "bleed": 138152,
+   "uncovered": 146
+  },
+  "explained": 16632,
+  "colour": {
+   "mode": "materials+n27paint",
+   "materials": [
+    {
+     "name": "white marble",
+     "listed": "#e8e7e2",
+     "block": "calcite",
+     "named": "calcite",
+     "drawn_lab": [
+      92.2,
+      -0.9,
+      2.6
+     ],
+     "share": 0.447
+    },
+    {
+     "name": "marble trim",
+     "listed": "#d4d3ce",
+     "block": "chiseled_quartz_block",
+     "named": "smooth_quartz",
+     "drawn_lab": [
+      80.1,
+      -0.7,
+      2.7
+     ],
+     "share": 0.21
+    },
+    {
+     "name": "recess stone",
+     "listed": "#aaa9a3",
+     "block": "smooth_stone",
+     "named": "light_gray_concrete",
+     "drawn_lab": [
+      61.1,
+      -0.9,
+      3.1
+     ],
+     "share": 0.239
+    },
+    {
+     "name": "plinth marble",
+     "listed": "#dddcd6",
+     "block": "quartz_bricks",
+     "named": "white_concrete",
+     "drawn_lab": [
+      86.6,
+      -0.9,
+      2.8
+     ],
+     "share": 0.104
+    }
+   ],
+   "dropped": [],
+   "parts_llm_kept": 1,
+   "parts_drawn": 17,
+   "patches_merged": 202,
+   "n27_paint": [
+    {
+     "group": 0,
+     "cells": 315798,
+     "surface": 16612,
+     "levels": [
+      16612
+     ],
+     "salt": 0
+    },
+    {
+     "group": 1,
+     "cells": 43380,
+     "surface": 7969,
+     "levels": [
+      0,
+      2212,
+      5757
+     ],
+     "salt": 0
+    },
+    {
+     "group": 2,
+     "cells": 28047,
+     "surface": 4973,
+     "levels": [
+      4973
+     ],
+     "salt": 0
+    },
+    {
+     "group": 3,
+     "cells": 20187,
+     "surface": 2004,
+     "levels": [
+      2004
+     ],
+     "salt": 0
+    }
+   ],
+   "palette_blocks": 5
+  },
+  "spires": [
+   {
+    "name": "main finial",
+    "status": "built",
+    "x": 59,
+    "z": 58,
+    "y0": 85,
+    "y1": 90,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 23,
+    "carried_down": 0,
+    "ranks": "FFFwfb",
+    "blocks": {
+     "full": "stone_bricks",
+     "wall": "mud_brick_wall",
+     "fence": "poplar_fence",
+     "bars": "exposed_copper_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 7.0,
+     "fence": 12.6,
+     "bars": 5.8
+    }
+   },
+   {
+    "name": "left chhatri finial",
+    "status": "built",
+    "x": 39,
+    "z": 79,
+    "y0": 53,
+    "y1": 57,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 11,
+    "carried_down": 0,
+    "ranks": "wwwfb",
+    "blocks": {
+     "full": "stone_bricks",
+     "wall": "cobbled_deepslate_wall",
+     "fence": "warped_fence",
+     "bars": "exposed_copper_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 6.3,
+     "fence": 22.3,
+     "bars": 17.7
+    }
+   },
+   {
+    "name": "left chhatri finial",
+    "status": "built",
+    "x": 39,
+    "z": 36,
+    "y0": 53,
+    "y1": 57,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 12,
+    "carried_down": 0,
+    "ranks": "wwwfb",
+    "blocks": {
+     "full": "stone_bricks",
+     "wall": "cobbled_deepslate_wall",
+     "fence": "poplar_fence",
+     "bars": "exposed_copper_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 6.5,
+     "fence": 22.1,
+     "bars": 17.3
+    }
+   },
+   {
+    "name": "right chhatri finial",
+    "status": "built",
+    "x": 80,
+    "z": 79,
+    "y0": 53,
+    "y1": 56,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 8,
+    "carried_down": 0,
+    "ranks": "wwfb",
+    "blocks": {
+     "full": "stone_bricks",
+     "wall": "cobbled_deepslate_wall",
+     "fence": "warped_fence",
+     "bars": "exposed_copper_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 6.5,
+     "fence": 22.1,
+     "bars": 17.9
+    }
+   },
+   {
+    "name": "right chhatri finial",
+    "status": "built",
+    "x": 80,
+    "z": 36,
+    "y0": 53,
+    "y1": 57,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 8,
+    "carried_down": 0,
+    "ranks": "wwwfb",
+    "blocks": {
+     "full": "stone_bricks",
+     "wall": "cobbled_deepslate_wall",
+     "fence": "warped_fence",
+     "bars": "exposed_copper_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 6.7,
+     "fence": 22.1,
+     "bars": 17.5
+    }
+   },
+   {
+    "name": "left minaret finial",
+    "status": "built",
+    "x": 5,
+    "z": 110,
+    "y0": 63,
+    "y1": 66,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 2,
+    "carried_down": 0,
+    "ranks": "wwfb",
+    "blocks": {
+     "full": "stone_bricks",
+     "wall": "cobbled_deepslate_wall",
+     "fence": "warped_fence",
+     "bars": "exposed_copper_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 4.8,
+     "fence": 21.9,
+     "bars": 19.6
+    }
+   },
+   {
+    "name": "left minaret finial",
+    "status": "built",
+    "x": 5,
+    "z": 5,
+    "y0": 63,
+    "y1": 66,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 2,
+    "carried_down": 0,
+    "ranks": "wwfb",
+    "blocks": {
+     "full": "stone_bricks",
+     "wall": "cobbled_deepslate_wall",
+     "fence": "warped_fence",
+     "bars": "exposed_copper_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 6.1,
+     "fence": 22.2,
+     "bars": 18.3
+    }
+   },
+   {
+    "name": "right minaret finial",
+    "status": "built",
+    "x": 114,
+    "z": 110,
+    "y0": 63,
+    "y1": 66,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 5,
+    "carried_down": 0,
+    "ranks": "wwfb",
+    "blocks": {
+     "full": "stone_bricks",
+     "wall": "cobbled_deepslate_wall",
+     "fence": "warped_fence",
+     "bars": "exposed_copper_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 4.5,
+     "fence": 22.1,
+     "bars": 19.5
+    }
+   },
+   {
+    "name": "right minaret finial",
+    "status": "built",
+    "x": 114,
+    "z": 5,
+    "y0": 63,
+    "y1": 66,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 5,
+    "carried_down": 0,
+    "ranks": "wwfb",
+    "blocks": {
+     "full": "stone_bricks",
+     "wall": "cobbled_deepslate_wall",
+     "fence": "warped_fence",
+     "bars": "exposed_copper_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 5.9,
+     "fence": 22.4,
+     "bars": 18.2
+    }
+   },
+   {
+    "name": "left corner pinnacle",
+    "status": "built",
+    "x": 23,
+    "z": 94,
+    "y0": 48,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 6,
+    "carried_down": 0,
+    "ranks": "wb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "iron_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 11.1,
+     "fence": 4.5,
+     "bars": 29.4
+    }
+   },
+   {
+    "name": "left corner pinnacle",
+    "status": "built",
+    "x": 23,
+    "z": 21,
+    "y0": 48,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 6,
+    "carried_down": 0,
+    "ranks": "wb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "iron_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 10.5,
+     "fence": 4.6,
+     "bars": 28.8
+    }
+   },
+   {
+    "name": "left corner pinnacle",
+    "status": "built",
+    "x": 23,
+    "z": 86,
+    "y0": 39,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 63,
+    "carried_down": 0,
+    "ranks": "FFFFFFFFffb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "pale_oak_fence"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 14.8,
+     "fence": 5.4,
+     "bars": 5.4
+    }
+   },
+   {
+    "name": "left corner pinnacle",
+    "status": "built",
+    "x": 23,
+    "z": 29,
+    "y0": 39,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 63,
+    "carried_down": 0,
+    "ranks": "FFFFFFFFffb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "pale_oak_fence"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 14.9,
+     "fence": 5.5,
+     "bars": 5.5
+    }
+   },
+   {
+    "name": "right corner pinnacle",
+    "status": "built",
+    "x": 96,
+    "z": 94,
+    "y0": 48,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 6,
+    "carried_down": 0,
+    "ranks": "wb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "iron_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 10.2,
+     "fence": 4.6,
+     "bars": 28.6
+    }
+   },
+   {
+    "name": "right corner pinnacle",
+    "status": "built",
+    "x": 96,
+    "z": 21,
+    "y0": 48,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 6,
+    "carried_down": 0,
+    "ranks": "wb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "iron_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 9.7,
+     "fence": 4.8,
+     "bars": 27.9
+    }
+   },
+   {
+    "name": "right corner pinnacle",
+    "status": "built",
+    "x": 96,
+    "z": 86,
+    "y0": 39,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 63,
+    "carried_down": 0,
+    "ranks": "FFFFFFFFwfb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "pale_oak_fence"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 13.9,
+     "fence": 4.8,
+     "bars": 4.8
+    }
+   },
+   {
+    "name": "right corner pinnacle",
+    "status": "built",
+    "x": 96,
+    "z": 29,
+    "y0": 39,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 63,
+    "carried_down": 0,
+    "ranks": "FFFFFFFFwfb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "pale_oak_fence"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 14.1,
+     "fence": 4.9,
+     "bars": 4.9
+    }
+   },
+   {
+    "name": "left inner pinnacle",
+    "status": "built",
+    "x": 32,
+    "z": 94,
+    "y0": 44,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 12,
+    "carried_down": 0,
+    "ranks": "FFFffb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "iron_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 4.5,
+     "fence": 8.3,
+     "bars": 22.8
+    }
+   },
+   {
+    "name": "left inner pinnacle",
+    "status": "built",
+    "x": 32,
+    "z": 21,
+    "y0": 44,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 12,
+    "carried_down": 0,
+    "ranks": "FFFffb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "iron_bars"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 3.9,
+     "fence": 8.8,
+     "bars": 22.1
+    }
+   },
+   {
+    "name": "left inner pinnacle",
+    "status": "nothing under it",
+    "x": 32,
+    "z": 72
+   },
+   {
+    "name": "left inner pinnacle",
+    "status": "nothing under it",
+    "x": 32,
+    "z": 43
+   },
+   {
+    "name": "right inner pinnacle",
+    "status": "built",
+    "x": 87,
+    "z": 94,
+    "y0": 44,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 12,
+    "carried_down": 0,
+    "ranks": "FFFffb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "pale_oak_fence"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 15.0,
+     "fence": 5.5,
+     "bars": 5.5
+    }
+   },
+   {
+    "name": "right inner pinnacle",
+    "status": "built",
+    "x": 87,
+    "z": 21,
+    "y0": 44,
+    "y1": 49,
+    "panels": [
+     "front",
+     "right"
+    ],
+    "removed": 12,
+    "carried_down": 0,
+    "ranks": "FFFffb",
+    "blocks": {
+     "full": "calcite",
+     "wall": "diorite_wall",
+     "fence": "pale_oak_fence",
+     "bars": "pale_oak_fence"
+    },
+    "dE": {
+     "full": 0.0,
+     "wall": 14.4,
+     "fence": 5.1,
+     "bars": 5.1
+    }
+   },
+   {
+    "name": "left portal pinnacle",
+    "status": "nothing under it",
+    "x": 45,
+    "z": 86
+   },
+   {
+    "name": "left portal pinnacle",
+    "status": "nothing under it",
+    "x": 45,
+    "z": 29
+   },
+   {
+    "name": "right portal pinnacle",
+    "status": "nothing under it",
+    "x": 74,
+    "z": 86
+   },
+   {
+    "name": "right portal pinnacle",
+    "status": "nothing under it",
+    "x": 74,
+    "z": 29
+   }
+  ],
+  "recessed": 44,
+  "model": "v18/results/m18_taj_mahal__V8/model.json",
+  "list_usd": 0.073354,
+  "depth": {
+   "left_from_right": 0.997,
+   "front": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.17,
+    "agree_hull": 0.17,
+    "curve": [
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17,
+     0.17
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "right": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.145,
+    "agree_hull": 0.145,
+    "curve": [
+     0.14,
+     0.14,
+     0.14,
+     0.14,
+     0.13,
+     0.13,
+     0.12,
+     0.12,
+     0.12,
+     0.11,
+     0.11,
+     0.11,
+     0.11
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "left": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.145,
+    "agree_hull": 0.145,
+    "curve": [
+     0.14,
+     0.14,
+     0.14,
+     0.14,
+     0.13,
+     0.13,
+     0.12,
+     0.12,
+     0.12,
+     0.11,
+     0.11,
+     0.11,
+     0.11
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   }
+  },
+  "foot": 120
+ },
+ "sel_christ_redeemer": {
+  "low_trust": false,
+  "front_flat12": 0.821,
+  "rho": 0.782,
+  "centre": 0.782,
+  "n_sheets": 1,
+  "sheets_in_cluster": [
+   "o5_christ_redeemer"
+  ],
+  "single_sheet": true,
+  "estimators": [
+   "o5_christ_redeemer.side=0.78(w1.00)*",
+   "o5_christ_redeemer.profile=0.25(w0.80) OUT"
+  ],
+  "rejected": {
+   "o5_christ_redeemer": [
+    "top dropped by split8: footprint aspect off (2.24x)"
+   ]
+  },
+  "front": "user's original front",
+  "right": "o5_christ_redeemer.right (own extent rho 0.78 vs consensus 0.78)",
+  "top": "removed (no top carve)",
+  "left": "removed (no second-source carve)",
+  "back": "none agrees (>=0.85)"
+ },
+ "M18_christ_redeemer": {
+  "dims": [
+   100,
+   126,
+   78
+  ],
+  "thin_fair": 0.984,
+  "match_own": 0.968,
+  "iou": null,
+  "clean": -0.1,
+  "blocks": 39020,
+  "palette": 8,
+  "glass": 0,
+  "pieces": 1,
+  "slabs": 0,
+  "masses_listed": 0,
+  "masses_built": 0,
+  "collars": 0,
+  "masses_skipped": [],
+  "debris_removed": 0,
+  "listed": 30,
+  "placements": 38,
+  "landed": 37,
+  "kept": 0,
+  "flat": 1,
+  "mass": 0,
+  "missed": 0,
+  "residue": {},
+  "explained": 0,
+  "colour": {
+   "mode": "materials+n27paint",
+   "materials": [
+    {
+     "name": "statue soapstone",
+     "listed": "#cfd0c4",
+     "block": "calcite",
+     "named": "calcite",
+     "drawn_lab": [
+      84.5,
+      -2.2,
+      5.6
+     ],
+     "share": 0.274
+    },
+    {
+     "name": "dark granite pedestal",
+     "listed": "#40403c",
+     "block": "deepslate_tiles",
+     "named": "deepslate_tiles",
+     "drawn_lab": [
+      42.9,
+      -1.6,
+      3.4
+     ],
+     "share": 0.288
+    },
+    {
+     "name": "robe shade",
+     "listed": "#aaa99f",
+     "block": "smooth_stone",
+     "named": "light_gray_concrete",
+     "drawn_lab": [
+      60.5,
+      -1.9,
+      5.4
+     ],
+     "share": 0.437
+    }
+   ],
+   "dropped": [],
+   "parts_llm_kept": 0,
+   "parts_drawn": 1,
+   "patches_merged": 25,
+   "n27_paint": [
+    {
+     "group": 0,
+     "cells": 43328,
+     "surface": 9409,
+     "levels": [
+      0,
+      1506,
+      7903
+     ],
+     "salt": 0
+    },
+    {
+     "group": 1,
+     "cells": 15178,
+     "surface": 4047,
+     "levels": [
+      1034,
+      2853,
+      160
+     ],
+     "salt": 355
+    },
+    {
+     "group": 2,
+     "cells": 23171,
+     "surface": 3886,
+     "levels": [
+      3886
+     ],
+     "salt": 0
+    }
+   ],
+   "palette_blocks": 7
+  },
+  "spires": [],
+  "recessed": 4,
+  "model": "v18/results/m18_christ_redeemer__V8/model.json",
+  "list_usd": 0.037804000000000004,
+  "depth": {
+   "left_from_right": 0.963,
+   "front": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.286,
+    "agree_hull": 0.286,
+    "curve": [
+     0.29,
+     0.29,
+     0.31,
+     0.31,
+     0.32,
+     0.32,
+     0.33,
+     0.33,
+     0.34,
+     0.35,
+     0.35,
+     0.36,
+     0.37
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "right": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.723,
+    "agree_hull": 0.723,
+    "curve": [
+     0.72,
+     0.72,
+     0.72,
+     0.72,
+     0.72,
+     0.71,
+     0.71,
+     0.71,
+     0.71,
+     0.7,
+     0.7,
+     0.7,
+     0.7
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "left": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.723,
+    "agree_hull": 0.723,
+    "curve": [
+     0.72,
+     0.72,
+     0.72,
+     0.72,
+     0.72,
+     0.71,
+     0.71,
+     0.71,
+     0.71,
+     0.71,
+     0.7,
+     0.7,
+     0.7
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   }
+  },
+  "foot": 100
+ },
+ "sel_colosseum": {
+  "low_trust": false,
+  "front_flat12": 0.991,
+  "rho": 1.103,
+  "centre": 1.102,
+  "n_sheets": 1,
+  "sheets_in_cluster": [
+   "o5_colosseum"
+  ],
+  "single_sheet": true,
+  "estimators": [
+   "o5_colosseum.side=1.11(w0.84)*",
+   "o5_colosseum.profile=1.10(w0.80)*",
+   "o5_colosseum.top=1.10(w0.80)*"
+  ],
+  "rejected": {},
+  "front": "user's original front",
+  "right": "o5_colosseum.right (own extent rho 1.11 vs consensus 1.10)",
+  "top": "removed (no top carve)",
+  "left": "removed (no second-source carve)",
+  "back": "o5_colosseum (IoU vs mirrored user front 0.93)"
+ },
+ "M18_colosseum": {
+  "dims": [
+   118,
+   75,
+   130
+  ],
+  "thin_fair": 0.315,
+  "match_own": 0.947,
+  "iou": null,
+  "clean": 0.22,
+  "blocks": 112950,
+  "palette": 20,
+  "glass": 86,
+  "pieces": 1,
+  "slabs": 0,
+  "masses_listed": 0,
+  "masses_built": 0,
+  "collars": 0,
+  "masses_skipped": [],
+  "debris_removed": 0,
+  "listed": 86,
+  "placements": 113,
+  "landed": 113,
+  "kept": 0,
+  "flat": 0,
+  "mass": 0,
+  "missed": 0,
+  "residue": {},
+  "explained": 0,
+  "colour": {
+   "mode": "materials+n27paint",
+   "materials": [
+    {
+     "name": "travertine",
+     "listed": "#c9b096",
+     "block": "sandstone",
+     "named": "sandstone",
+     "drawn_lab": [
+      56.8,
+      3.2,
+      11.1
+     ],
+     "share": 0.209
+    },
+    {
+     "name": "exposed brick core",
+     "listed": "#a0735a",
+     "block": "polished_granite",
+     "named": "terracotta",
+     "drawn_lab": [
+      51.0,
+      11.7,
+      19.3
+     ],
+     "share": 0.316
+    },
+    {
+     "name": "pale trim stone",
+     "listed": "#d8c3a8",
+     "block": "smooth_sandstone",
+     "named": "smooth_sandstone",
+     "drawn_lab": [
+      75.8,
+      3.3,
+      14.3
+     ],
+     "share": 0.225
+    },
+    {
+     "name": "dark arch shadow",
+     "listed": "#5a4a3e",
+     "block": "muddy_mangrove_roots",
+     "named": "brown_terracotta",
+     "drawn_lab": [
+      34.3,
+      3.7,
+      10.4
+     ],
+     "share": 0.25
+    }
+   ],
+   "dropped": [],
+   "parts_llm_kept": 0,
+   "parts_drawn": 1,
+   "patches_merged": 255,
+   "n27_paint": [
+    {
+     "group": 0,
+     "cells": 160556,
+     "surface": 11347,
+     "levels": [
+      3904,
+      7443
+     ],
+     "salt": 928
+    },
+    {
+     "group": 1,
+     "cells": 116936,
+     "surface": 5573,
+     "levels": [
+      1614,
+      3940,
+      19
+     ],
+     "salt": 428
+    },
+    {
+     "group": 2,
+     "cells": 122260,
+     "surface": 6821,
+     "levels": [
+      6821
+     ],
+     "salt": 0
+    },
+    {
+     "group": 3,
+     "cells": 100485,
+     "surface": 4186,
+     "levels": [
+      4186,
+      0
+     ],
+     "salt": 433
+    }
+   ],
+   "palette_blocks": 10
+  },
+  "spires": [],
+  "recessed": 100,
+  "model": "v18/results/m18_colosseum__V8/model.json",
+  "list_usd": 0.061357999999999996,
+  "depth": {
+   "courtyards": 0,
+   "front": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.652,
+    "agree_hull": 0.652,
+    "curve": [
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.64,
+     0.64,
+     0.62,
+     0.6,
+     0.59,
+     0.57,
+     0.56,
+     0.54
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "right": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.297,
+    "agree_hull": 0.297,
+    "curve": [
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.31,
+     0.31,
+     0.32,
+     0.33,
+     0.33,
+     0.34,
+     0.35
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   },
+   "back": {
+    "relief_share": 0.0,
+    "relief_blocks": 0.0,
+    "agree": 0.652,
+    "agree_hull": 0.652,
+    "curve": [
+     0.65,
+     0.66,
+     0.68,
+     0.68,
+     0.69,
+     0.69,
+     0.68,
+     0.68,
+     0.68,
+     0.66,
+     0.64,
+     0.59,
+     0.55
+    ],
+    "skipped": "no peak inside the grid with the gain needed"
+   }
+  },
+  "foot": 130
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "st_james": {
+  "az": 27,
+  "el": 0,
+  "fov": 65.5,
+  "iou": 0.761,
+  "recall": 0.861,
+  "margin": 0.035,
+  "ambiguous": false,
+  "place": [
+   0.9731543624161074,
+   3,
+   15
+  ],
+  "used": true
+ },
+ "university_college": {
+  "az": 18,
+  "el": 0,
+  "fov": "ortho",
+  "iou": 0.673,
+  "recall": 0.842,
+  "margin": 0.018,
+  "ambiguous": true,
+  "place": [
+   0.4697986577181208,
+   28,
+   22
+  ],
+  "used": false
+ },
+ "robarts": {
+  "az": 348,
+  "el": 6,
+  "fov": "ortho",
+  "iou": 0.81,
+  "recall": 0.971,
+  "margin": 0.004,
+  "ambiguous": true,
+  "place": [
+   0.8791946308724832,
+   5,
+   5
+  ],
+  "used": false
+ },
+ "mississauga_ss": {
+  "az": 161,
+  "el": 20,
+  "fov": "ortho",
+  "iou": 0.809,
+  "recall": 0.964,
+  "margin": 0.022,
+  "ambiguous": false,
+  "place": [
+   0.3825503355704698,
+   41,
+   15
+  ],
+  "used": true
+ },
+ "cathedral": {
+  "az": 45,
+  "el": 1,
+  "fov": 25,
+  "iou": 0.909,
+  "recall": 0.982,
+  "margin": 0.051,
+  "ambiguous": false,
+  "place": [
+   0.7114093959731543,
+   33,
+   9
+  ],
+  "used": true
+ }
+}

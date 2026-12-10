@@ -1,0 +1,2972 @@
+{
+ "rules": "see noise28.py docstring",
+ "subjects": {
+  "st_james": {
+   "dims": [
+    63,
+    80,
+    80
+   ],
+   "panels": {
+    "front": {
+     "ppb": 5.8,
+     "sigma_b": 2.9,
+     "thr_grad": 0.03098552819778815,
+     "feature_frac": 0.19,
+     "blank_speckle": 0.05114593393761564
+    },
+    "right": {
+     "ppb": 5.44,
+     "sigma_b": 2.72,
+     "thr_grad": 0.029629246969648724,
+     "feature_frac": 0.185,
+     "blank_speckle": 0.049094215862178214
+    },
+    "back": {
+     "ppb": 5.94,
+     "sigma_b": 2.97,
+     "thr_grad": 0.03159307875070939,
+     "feature_frac": 0.194,
+     "blank_speckle": 0.05488510580001412
+    },
+    "top": {
+     "ppb": 5.8,
+     "sigma_b": 2.9,
+     "thr_grad": 0.019604756334781998,
+     "feature_frac": 0.169,
+     "blank_speckle": 0.05136550891744212
+    }
+   },
+   "materials": [
+    {
+     "idx": 0,
+     "name": "sandstone wall",
+     "role": "wall",
+     "listed": "#a8957a",
+     "named": "sandstone",
+     "share": 0.335,
+     "n_clean": 86003,
+     "per_panel": {
+      "front": {
+       "n": 31423,
+       "total": 2.8033819200311094,
+       "speckle": 2.04754342609937,
+       "pattern": 1.0188463010478181,
+       "lum": 2.7769870382801582
+      },
+      "right": {
+       "n": 18384,
+       "total": 2.6590620666475866,
+       "speckle": 1.9194792817999713,
+       "pattern": 1.0402778086660918,
+       "lum": 2.6299592592461325
+      },
+      "back": {
+       "n": 36196,
+       "total": 3.0825740392289935,
+       "speckle": 2.1889583345474533,
+       "pattern": 1.1942396995326772,
+       "lum": 3.0590708829236055
+      }
+     },
+     "total": 2.89,
+     "speckle": 2.08,
+     "pattern": 1.097,
+     "lum": 2.864,
+     "rel_total": 0.602,
+     "rel_pattern": 0.229,
+     "cur_base": "sandstone",
+     "cur_why": "named",
+     "mat19_block": "packed_mud",
+     "cur_noise": 4.76,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.556,
+     "q_pattern": 0.528,
+     "target": 5.53,
+     "target_pattern": 5.45,
+     "total_sides": 2.89,
+     "prop": "sandstone",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 4.76,
+     "prop_dE": 16.4,
+     "cur_dE": 16.4,
+     "prop_pattern": "sandstone",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 1,
+     "name": "slate roof",
+     "role": "roof",
+     "listed": "#555a66",
+     "named": "deepslate_tiles",
+     "share": 0.361,
+     "n_clean": 130689,
+     "per_panel": {
+      "front": {
+       "n": 2207,
+       "total": 3.349715757918925,
+       "speckle": 2.882520972114647,
+       "pattern": 0.769865204520835,
+       "lum": 3.3070567322086992
+      },
+      "right": {
+       "n": 36472,
+       "total": 4.117078826665489,
+       "speckle": 3.682590572465063,
+       "pattern": 0.5956700809372935,
+       "lum": 4.095555195431628
+      },
+      "back": {
+       "n": 11024,
+       "total": 4.134027728131483,
+       "speckle": 3.6031217706713257,
+       "pattern": 0.723743544803823,
+       "lum": 4.107088066772818
+      },
+      "top": {
+       "n": 80986,
+       "total": 3.955850350839433,
+       "speckle": 3.6001256446669316,
+       "pattern": 0.6914244287507665,
+       "lum": 3.9345692821960077
+      }
+     },
+     "total": 4.006,
+     "speckle": 3.611,
+     "pattern": 0.669,
+     "lum": 3.983,
+     "rel_total": 0.974,
+     "rel_pattern": 0.163,
+     "cur_base": "deepslate_tiles",
+     "cur_why": "named",
+     "mat19_block": "polished_basalt",
+     "cur_noise": 4.76,
+     "face": "top",
+     "kind": "masonry",
+     "q_total": 0.722,
+     "q_pattern": 0.389,
+     "target": 6.46,
+     "target_pattern": 4.91,
+     "total_sides": 4.087,
+     "prop": "deepslate_tiles",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 4.76,
+     "prop_dE": 13.4,
+     "cur_dE": 13.4,
+     "prop_pattern": "deepslate_tiles",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 2,
+     "name": "copper roof",
+     "role": "roof",
+     "listed": "#79b89c",
+     "named": "oxidized_copper",
+     "share": 0.095,
+     "n_clean": 23713,
+     "per_panel": {
+      "front": {
+       "n": 6197,
+       "total": 5.188529798781701,
+       "speckle": 3.4274478740806136,
+       "pattern": 2.376879632604235,
+       "lum": 5.149936072308319
+      },
+      "right": {
+       "n": 6053,
+       "total": 4.93239546392747,
+       "speckle": 3.29009399550645,
+       "pattern": 2.1650512987397894,
+       "lum": 4.8937014383812265
+      },
+      "back": {
+       "n": 6009,
+       "total": 5.155350692627786,
+       "speckle": 3.41234754995403,
+       "pattern": 2.4104809168722956,
+       "lum": 5.117173370457632
+      },
+      "top": {
+       "n": 5454,
+       "total": 3.177618065431749,
+       "speckle": 1.9345557718560658,
+       "pattern": 1.7465150912523653,
+       "lum": 3.136555487169123
+      }
+     },
+     "total": 4.652,
+     "speckle": 3.045,
+     "pattern": 2.186,
+     "lum": 4.613,
+     "rel_total": 1.01,
+     "rel_pattern": 0.477,
+     "cur_base": "oxidized_copper",
+     "cur_why": "named",
+     "mat19_block": "oxidized_copper",
+     "cur_noise": 5.75,
+     "face": "top",
+     "kind": "metal",
+     "q_total": 0.806,
+     "q_pattern": 0.833,
+     "target": 7.48,
+     "target_pattern": 7.55,
+     "total_sides": 5.093,
+     "prop": "oxidized_copper",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 5.75,
+     "prop_dE": 7.9,
+     "cur_dE": 7.9,
+     "prop_pattern": "oxidized_copper",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 3,
+     "name": "timber porch",
+     "role": "accent",
+     "listed": "#7a5e48",
+     "named": "spruce_planks",
+     "share": 0.148,
+     "n_clean": 17649,
+     "per_panel": {
+      "front": {
+       "n": 11244,
+       "total": 7.25728462500114,
+       "speckle": 5.082174654245335,
+       "pattern": 3.0537687668621283,
+       "lum": 7.207432783570413
+      },
+      "right": {
+       "n": 1950,
+       "total": 7.375361711884641,
+       "speckle": 5.635700686716383,
+       "pattern": 2.6382571687299894,
+       "lum": 7.3479407136576524
+      },
+      "back": {
+       "n": 3231,
+       "total": 7.207286410337373,
+       "speckle": 5.230437024733141,
+       "pattern": 2.6689160646862033,
+       "lum": 7.174130491195482
+      },
+      "top": {
+       "n": 1224,
+       "total": 3.779408877475378,
+       "speckle": 2.3688842844580416,
+       "pattern": 1.6188136131502822,
+       "lum": 3.71469335518909
+      }
+     },
+     "total": 7.02,
+     "speckle": 4.982,
+     "pattern": 2.838,
+     "lum": 6.975,
+     "rel_total": 1.423,
+     "rel_pattern": 0.574,
+     "cur_base": "spruce_planks",
+     "cur_why": "named",
+     "mat19_block": "spruce_planks",
+     "cur_noise": 4.51,
+     "face": "side",
+     "kind": "wood",
+     "q_total": 0.889,
+     "q_pattern": 0.917,
+     "target": 6.54,
+     "target_pattern": 6.65,
+     "total_sides": 7.261,
+     "prop": "spruce_planks",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 4.51,
+     "prop_dE": 3.8,
+     "cur_dE": 3.8,
+     "prop_pattern": "spruce_planks",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 4,
+     "name": "stone trim steps",
+     "role": "trim",
+     "listed": "#a8a6a0",
+     "named": "smooth_stone",
+     "share": 0.061,
+     "n_clean": 1720,
+     "per_panel": {
+      "front": {
+       "n": 954,
+       "total": 11.647117273915725,
+       "speckle": 8.848481632559244,
+       "pattern": 3.7656225775522953,
+       "lum": 11.64073206439961
+      },
+      "top": {
+       "n": 766,
+       "total": 7.039379154263531,
+       "speckle": 4.579091402725669,
+       "pattern": 2.863178839736875,
+       "lum": 7.021879921627475
+      }
+     },
+     "total": 9.595,
+     "speckle": 6.947,
+     "pattern": 3.364,
+     "lum": 9.584,
+     "rel_total": 2.056,
+     "rel_pattern": 0.732,
+     "cur_base": "smooth_stone",
+     "cur_why": "named",
+     "mat19_block": "smooth_stone",
+     "cur_noise": 4.65,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 1.0,
+     "q_pattern": 0.944,
+     "target": 9.41,
+     "target_pattern": 7.99,
+     "prop": "diorite",
+     "prop_why": "NM2",
+     "prop_noise": 9.41,
+     "prop_dE": 7.1,
+     "cur_dE": 2.6,
+     "prop_pattern": "smooth_stone",
+     "swap": true,
+     "swap_robust": false
+    }
+   ],
+   "cross_panel": [
+    {
+     "pair": "front/right",
+     "n": 4,
+     "rho": 1.0
+    },
+    {
+     "pair": "front/back",
+     "n": 4,
+     "rho": 1.0
+    },
+    {
+     "pair": "front/top",
+     "n": 4,
+     "rho": 0.4
+    },
+    {
+     "pair": "right/back",
+     "n": 4,
+     "rho": 1.0
+    },
+    {
+     "pair": "right/top",
+     "n": 3,
+     "rho": -0.5
+    },
+    {
+     "pair": "back/top",
+     "n": 3,
+     "rho": -0.5
+    }
+   ]
+  },
+  "university_college": {
+   "dims": [
+    130,
+    84,
+    77
+   ],
+   "panels": {
+    "front": {
+     "ppb": 3.69,
+     "sigma_b": 1.85,
+     "thr_grad": 0.026189001046109363,
+     "feature_frac": 0.201,
+     "blank_speckle": 0.05147743592416827
+    },
+    "right": {
+     "ppb": 3.69,
+     "sigma_b": 1.85,
+     "thr_grad": 0.023844356554182083,
+     "feature_frac": 0.212,
+     "blank_speckle": 0.05331739396326294
+    },
+    "back": {
+     "ppb": 3.55,
+     "sigma_b": 1.77,
+     "thr_grad": 0.02461954105623519,
+     "feature_frac": 0.201,
+     "blank_speckle": 0.05151108234559253
+    },
+    "top": {
+     "ppb": 3.69,
+     "sigma_b": 1.85,
+     "thr_grad": 0.021669418567621026,
+     "feature_frac": 0.178,
+     "blank_speckle": 0.04929386349989811
+    }
+   },
+   "materials": [
+    {
+     "idx": 0,
+     "name": "stone wall",
+     "role": "wall",
+     "listed": "#6e665c",
+     "named": "stone_bricks",
+     "share": 0.315,
+     "n_clean": 48636,
+     "per_panel": {
+      "front": {
+       "n": 16050,
+       "total": 3.8677092567064384,
+       "speckle": 3.1699137318190878,
+       "pattern": 0.9921559391619509,
+       "lum": 3.84559441074425
+      },
+      "right": {
+       "n": 12763,
+       "total": 3.2898084957361373,
+       "speckle": 2.710711174892797,
+       "pattern": 0.86119745330042,
+       "lum": 3.267009173865618
+      },
+      "back": {
+       "n": 19823,
+       "total": 3.5512875278281406,
+       "speckle": 2.909364252624327,
+       "pattern": 0.9110448965263436,
+       "lum": 3.5293333613827667
+      }
+     },
+     "total": 3.587,
+     "speckle": 2.943,
+     "pattern": 0.925,
+     "lum": 3.565,
+     "rel_total": 1.005,
+     "rel_pattern": 0.259,
+     "cur_base": "stone_bricks",
+     "cur_why": "named",
+     "mat19_block": "stone_bricks",
+     "cur_noise": 5.21,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.639,
+     "q_pattern": 0.472,
+     "target": 6.1,
+     "target_pattern": 5.24,
+     "total_sides": 3.587,
+     "prop": "stone_bricks",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 5.21,
+     "prop_dE": 6.7,
+     "cur_dE": 6.7,
+     "prop_pattern": "stone_bricks",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 1,
+     "name": "light stone trim",
+     "role": "trim",
+     "listed": "#9c8c75",
+     "named": "sandstone",
+     "share": 0.075,
+     "n_clean": 23546,
+     "per_panel": {
+      "front": {
+       "n": 454,
+       "total": 3.7516763794014683,
+       "speckle": 3.0593398478552154,
+       "pattern": 0.8870412684774811,
+       "lum": 3.731106225652164
+      },
+      "top": {
+       "n": 23092,
+       "total": 0.06429823728414132,
+       "speckle": 0.054688864782337865,
+       "pattern": 0.016223305405495082,
+       "lum": 0.04173226213157822
+      }
+     },
+     "total": 0.135,
+     "speckle": 0.113,
+     "pattern": 0.033,
+     "lum": 0.113,
+     "rel_total": 0.349,
+     "rel_pattern": 0.088,
+     "cur_base": "sandstone",
+     "cur_why": "named",
+     "mat19_block": "dripstone_block",
+     "cur_noise": 4.76,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.0,
+     "q_pattern": 0.0,
+     "target": 1.48,
+     "target_pattern": 1.48,
+     "prop": "stone",
+     "prop_why": "NM2",
+     "prop_noise": 2.78,
+     "prop_dE": 6.8,
+     "cur_dE": 19.6,
+     "prop_pattern": "stone",
+     "swap": true,
+     "swap_robust": true
+    },
+    {
+     "idx": 2,
+     "name": "slate roof",
+     "role": "roof",
+     "listed": "#6d6862",
+     "named": "deepslate_tiles",
+     "share": 0.383,
+     "n_clean": 87589,
+     "per_panel": {
+      "front": {
+       "n": 7652,
+       "total": 0.3026651164283448,
+       "speckle": 0.23098985664968158,
+       "pattern": 0.1066172921418936,
+       "lum": 0.2280500795575879
+      },
+      "right": {
+       "n": 4968,
+       "total": 0.2736196292601002,
+       "speckle": 0.21176808169409367,
+       "pattern": 0.09257307407145243,
+       "lum": 0.1956563210015712
+      },
+      "back": {
+       "n": 9072,
+       "total": 0.21489663098692774,
+       "speckle": 0.1754454576740809,
+       "pattern": 0.06044379170928104,
+       "lum": 0.15005302000283768
+      },
+      "top": {
+       "n": 65897,
+       "total": 0.19097646490662198,
+       "speckle": 0.153283856526655,
+       "pattern": 0.060346344336539945,
+       "lum": 0.12175085829042832
+      }
+     },
+     "total": 0.208,
+     "speckle": 0.166,
+     "pattern": 0.066,
+     "lum": 0.138,
+     "rel_total": 0.77,
+     "rel_pattern": 0.244,
+     "cur_base": "deepslate_tiles",
+     "cur_why": "named",
+     "mat19_block": "tuff",
+     "cur_noise": 4.76,
+     "face": "top",
+     "kind": "masonry",
+     "q_total": 0.056,
+     "q_pattern": 0.056,
+     "target": 2.25,
+     "target_pattern": 2.25,
+     "total_sides": 0.259,
+     "prop": "polished_tuff",
+     "prop_why": "NM2",
+     "prop_noise": 3.63,
+     "prop_dE": 1.8,
+     "cur_dE": 18.5,
+     "prop_pattern": "polished_tuff",
+     "swap": true,
+     "swap_robust": true
+    },
+    {
+     "idx": 3,
+     "name": "dark stone base",
+     "role": "trim",
+     "listed": "#5a524a",
+     "named": "cobbled_deepslate",
+     "share": 0.227,
+     "n_clean": 8216,
+     "per_panel": {
+      "front": {
+       "n": 1805,
+       "total": 5.981829951959507,
+       "speckle": 4.896617592857578,
+       "pattern": 1.3483753341923665,
+       "lum": 5.9660470629404445
+      },
+      "right": {
+       "n": 723,
+       "total": 5.278300027319082,
+       "speckle": 4.067187515037428,
+       "pattern": 1.4834303939731084,
+       "lum": 5.26056234010183
+      },
+      "back": {
+       "n": 1464,
+       "total": 5.659946482026041,
+       "speckle": 4.668424424475768,
+       "pattern": 1.2191565031805716,
+       "lum": 5.645506789264972
+      },
+      "top": {
+       "n": 4224,
+       "total": 6.149795116417875,
+       "speckle": 4.733067515604008,
+       "pattern": 1.7519602004875956,
+       "lum": 6.133027789482858
+      }
+     },
+     "total": 5.949,
+     "speckle": 4.699,
+     "pattern": 1.545,
+     "lum": 5.933,
+     "rel_total": 17.326,
+     "rel_pattern": 4.895,
+     "cur_base": "cobbled_deepslate",
+     "cur_why": "named",
+     "mat19_block": "cobbled_deepslate",
+     "cur_noise": 6.26,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.861,
+     "q_pattern": 0.639,
+     "target": 7.17,
+     "target_pattern": 6.1,
+     "total_sides": 5.736,
+     "prop": "cobbled_deepslate",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 6.26,
+     "prop_dE": 3.1,
+     "cur_dE": 3.1,
+     "prop_pattern": "cobbled_deepslate",
+     "swap": false,
+     "swap_robust": false
+    }
+   ],
+   "cross_panel": [
+    {
+     "pair": "front/right",
+     "n": 3,
+     "rho": 1.0
+    },
+    {
+     "pair": "front/back",
+     "n": 3,
+     "rho": 1.0
+    },
+    {
+     "pair": "front/top",
+     "n": 3,
+     "rho": 0.5
+    },
+    {
+     "pair": "right/back",
+     "n": 3,
+     "rho": 1.0
+    }
+   ]
+  },
+  "robarts": {
+   "dims": [
+    110,
+    83,
+    98
+   ],
+   "panels": {
+    "front": {
+     "ppb": 4.46,
+     "sigma_b": 2.23,
+     "thr_grad": 0.03675633216413551,
+     "feature_frac": 0.175,
+     "blank_speckle": 0.046098244278104175
+    },
+    "right": {
+     "ppb": 4.46,
+     "sigma_b": 2.23,
+     "thr_grad": 0.033334216366247296,
+     "feature_frac": 0.182,
+     "blank_speckle": 0.052336117999636424
+    },
+    "back": {
+     "ppb": 4.52,
+     "sigma_b": 2.26,
+     "thr_grad": 0.038800849076827876,
+     "feature_frac": 0.175,
+     "blank_speckle": 0.045201595521402044
+    },
+    "top": {
+     "ppb": 4.46,
+     "sigma_b": 2.23,
+     "thr_grad": 0.025963701569132563,
+     "feature_frac": 0.18,
+     "blank_speckle": 0.052448508423262596
+    }
+   },
+   "materials": [
+    {
+     "idx": 0,
+     "name": "concrete ribbed shaft",
+     "role": "wall",
+     "listed": "#b5ad9f",
+     "named": "stone",
+     "share": 0.18,
+     "n_clean": 38053,
+     "per_panel": {
+      "front": {
+       "n": 3521,
+       "total": 2.9739451327174167,
+       "speckle": 2.1478514778874565,
+       "pattern": 0.9633679655631808,
+       "lum": 2.958308183514008
+      },
+      "right": {
+       "n": 6540,
+       "total": 2.866456802765944,
+       "speckle": 2.081370777060469,
+       "pattern": 0.9246655197771505,
+       "lum": 2.852759137054842
+      },
+      "back": {
+       "n": 2510,
+       "total": 2.3380247800153366,
+       "speckle": 1.749302235127512,
+       "pattern": 0.7006468622126351,
+       "lum": 2.319443189012193
+      },
+      "top": {
+       "n": 25482,
+       "total": 0.15316488904466394,
+       "speckle": 0.12335343323115752,
+       "pattern": 0.05209966152660642,
+       "lum": 0.09965939711728726
+      }
+     },
+     "total": 1.025,
+     "speckle": 0.754,
+     "pattern": 0.329,
+     "lum": 0.984,
+     "rel_total": 0.729,
+     "rel_pattern": 0.236,
+     "cur_base": "stone",
+     "cur_why": "named",
+     "mat19_block": "diorite",
+     "cur_noise": 2.78,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.25,
+     "q_pattern": 0.278,
+     "target": 4.52,
+     "target_pattern": 4.65,
+     "total_sides": 2.791,
+     "prop": "stone",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 2.78,
+     "prop_dE": 16.1,
+     "cur_dE": 16.1,
+     "prop_pattern": "stone",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 1,
+     "name": "light precast panel",
+     "role": "wall",
+     "listed": "#c2bbae",
+     "named": "smooth_stone",
+     "share": 0.171,
+     "n_clean": 29051,
+     "per_panel": {
+      "front": {
+       "n": 7961,
+       "total": 0.8470955458363204,
+       "speckle": 0.6176015274874115,
+       "pattern": 0.3326689794130092,
+       "lum": 0.8039956816116713
+      },
+      "right": {
+       "n": 5344,
+       "total": 0.5739396935635761,
+       "speckle": 0.43301425519350967,
+       "pattern": 0.22028880792343072,
+       "lum": 0.5194793633283181
+      },
+      "back": {
+       "n": 7595,
+       "total": 0.5385120093716371,
+       "speckle": 0.409669976844876,
+       "pattern": 0.20248072614566748,
+       "lum": 0.4857146395709766
+      },
+      "top": {
+       "n": 8151,
+       "total": 0.1294977402080693,
+       "speckle": 0.10445095639804906,
+       "pattern": 0.04047855713981559,
+       "lum": 0.08228410330715033
+      }
+     },
+     "total": 0.515,
+     "speckle": 0.385,
+     "pattern": 0.196,
+     "lum": 0.466,
+     "rel_total": 0.39,
+     "rel_pattern": 0.147,
+     "cur_base": "diorite",
+     "cur_why": "named missing/far",
+     "mat19_block": "polished_diorite",
+     "cur_noise": 9.41,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.167,
+     "q_pattern": 0.167,
+     "target": 3.71,
+     "target_pattern": 3.71,
+     "total_sides": 0.665,
+     "prop": "cut_sandstone",
+     "prop_why": "NM2",
+     "prop_noise": 3.7,
+     "prop_dE": 7.1,
+     "cur_dE": 2.0,
+     "prop_pattern": "smooth_stone",
+     "swap": true,
+     "swap_robust": false
+    },
+    {
+     "idx": 2,
+     "name": "textured brown-grey infill",
+     "role": "wall",
+     "listed": "#948c7f",
+     "named": "andesite",
+     "share": 0.428,
+     "n_clean": 163838,
+     "per_panel": {
+      "front": {
+       "n": 50076,
+       "total": 4.448847474023928,
+       "speckle": 3.0193537660109766,
+       "pattern": 1.927549622988369,
+       "lum": 4.421561938899196
+      },
+      "right": {
+       "n": 38075,
+       "total": 3.5414326642039557,
+       "speckle": 2.40264482670044,
+       "pattern": 1.4918795014734876,
+       "lum": 3.511950706977491
+      },
+      "back": {
+       "n": 52856,
+       "total": 4.723701107780525,
+       "speckle": 3.088440712032109,
+       "pattern": 2.1826734981221128,
+       "lum": 4.695610917071194
+      },
+      "top": {
+       "n": 22831,
+       "total": 1.946257386493581,
+       "speckle": 1.399351665153919,
+       "pattern": 0.7277288556008848,
+       "lum": 1.900160609786681
+      }
+     },
+     "total": 3.978,
+     "speckle": 2.673,
+     "pattern": 1.741,
+     "lum": 3.947,
+     "rel_total": 2.888,
+     "rel_pattern": 1.252,
+     "cur_base": "andesite",
+     "cur_why": "named",
+     "mat19_block": "andesite",
+     "cur_noise": 4.3,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.694,
+     "q_pattern": 0.722,
+     "target": 6.35,
+     "target_pattern": 6.46,
+     "total_sides": 4.307,
+     "prop": "andesite",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 4.3,
+     "prop_dE": 2.7,
+     "cur_dE": 2.7,
+     "prop_pattern": "andesite",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 3,
+     "name": "pale trim concrete",
+     "role": "trim",
+     "listed": "#cbc4b6",
+     "named": "calcite",
+     "share": 0.013,
+     "n_clean": 412,
+     "per_panel": {
+      "front": {
+       "n": 412,
+       "total": 0.11013067935827872,
+       "speckle": 0.08228090708597734,
+       "pattern": 0.03978307312466869,
+       "lum": 0.0665466341070456
+      }
+     },
+     "too_small": true,
+     "cur_base": "calcite",
+     "cur_why": "named",
+     "mat19_block": "calcite",
+     "cur_noise": 4.93,
+     "face": "side"
+    },
+    {
+     "idx": 4,
+     "name": "roof cap grey",
+     "role": "roof",
+     "listed": "#a8a8a6",
+     "named": "light_gray_concrete",
+     "share": 0.208,
+     "n_clean": 19820,
+     "per_panel": {
+      "front": {
+       "n": 7097,
+       "total": 1.1519245927522341,
+       "speckle": 0.9245872554424952,
+       "pattern": 0.3502736211655109,
+       "lum": 1.114744028076364
+      },
+      "right": {
+       "n": 3800,
+       "total": 0.8406032604020354,
+       "speckle": 0.6779707204410713,
+       "pattern": 0.25831561642774264,
+       "lum": 0.7990219097000302
+      },
+      "back": {
+       "n": 7316,
+       "total": 0.9890275050058023,
+       "speckle": 0.8276433281910429,
+       "pattern": 0.2795956195311512,
+       "lum": 0.9447417747956476
+      },
+      "top": {
+       "n": 1607,
+       "total": 1.4060799517040503,
+       "speckle": 1.1119506470198395,
+       "pattern": 0.41057687202780385,
+       "lum": 1.3531923254142888
+      }
+     },
+     "total": 1.053,
+     "speckle": 0.857,
+     "pattern": 0.311,
+     "lum": 1.011,
+     "rel_total": 0.811,
+     "rel_pattern": 0.24,
+     "cur_base": "smooth_stone",
+     "cur_why": "named missing/far",
+     "mat19_block": "smooth_stone",
+     "cur_noise": 4.65,
+     "face": "top",
+     "kind": "masonry",
+     "q_total": 0.306,
+     "q_pattern": 0.222,
+     "target": 4.69,
+     "target_pattern": 4.29,
+     "total_sides": 1.022,
+     "prop": "smooth_stone",
+     "prop_why": "NM2",
+     "prop_noise": 4.65,
+     "prop_dE": 3.0,
+     "cur_dE": 3.0,
+     "prop_pattern": "smooth_stone",
+     "swap": false,
+     "swap_robust": false
+    }
+   ],
+   "cross_panel": [
+    {
+     "pair": "front/right",
+     "n": 4,
+     "rho": 1.0
+    },
+    {
+     "pair": "front/back",
+     "n": 4,
+     "rho": 1.0
+    },
+    {
+     "pair": "front/top",
+     "n": 4,
+     "rho": 0.8
+    },
+    {
+     "pair": "right/back",
+     "n": 4,
+     "rho": 1.0
+    },
+    {
+     "pair": "right/top",
+     "n": 4,
+     "rho": 0.8
+    },
+    {
+     "pair": "back/top",
+     "n": 4,
+     "rho": 0.8
+    }
+   ]
+  },
+  "mississauga_ss": {
+   "dims": [
+    110,
+    39,
+    107
+   ],
+   "panels": {
+    "front": {
+     "ppb": 4.21,
+     "sigma_b": 2.1,
+     "thr_grad": 0.034878678949687866,
+     "feature_frac": 0.193,
+     "blank_speckle": 0.44209070067324746
+    },
+    "right": {
+     "ppb": 4.21,
+     "sigma_b": 2.1,
+     "thr_grad": 0.023266905795674937,
+     "feature_frac": 0.218,
+     "blank_speckle": 0.8026181685469911
+    },
+    "back": {
+     "ppb": 4.23,
+     "sigma_b": 2.12,
+     "thr_grad": 0.025020382550694675,
+     "feature_frac": 0.206,
+     "blank_speckle": 0.5057977469578432
+    },
+    "top": {
+     "ppb": 4.21,
+     "sigma_b": 2.1,
+     "thr_grad": 0.03833303134485007,
+     "feature_frac": 0.189,
+     "blank_speckle": 1.649906575361761
+    }
+   },
+   "materials": [
+    {
+     "idx": 0,
+     "name": "brick wall",
+     "role": "wall",
+     "listed": "#a86e50",
+     "named": "bricks",
+     "share": 0.258,
+     "n_clean": 65465,
+     "per_panel": {
+      "front": {
+       "n": 17249,
+       "total": 1.3929229492035196,
+       "speckle": 1.0197319717795001,
+       "pattern": 0.49307476304636,
+       "lum": 1.3013119852998518
+      },
+      "right": {
+       "n": 18900,
+       "total": 0.8622480057743723,
+       "speckle": 0.6801608487742707,
+       "pattern": 0.25901849127793186,
+       "lum": 0.7763817267010906
+      },
+      "back": {
+       "n": 29316,
+       "total": 1.0030572125410495,
+       "speckle": 0.7603657431545963,
+       "pattern": 0.32848079357618437,
+       "lum": 0.9307168784324131
+      }
+     },
+     "total": 1.065,
+     "speckle": 0.806,
+     "pattern": 0.352,
+     "lum": 0.984,
+     "rel_total": 0.762,
+     "rel_pattern": 0.246,
+     "cur_base": "bricks",
+     "cur_why": "named",
+     "mat19_block": "bricks",
+     "cur_noise": 6.99,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.333,
+     "q_pattern": 0.306,
+     "target": 4.78,
+     "target_pattern": 4.69,
+     "total_sides": 1.065,
+     "prop": "bricks",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 6.99,
+     "prop_dE": 4.7,
+     "cur_dE": 4.7,
+     "prop_pattern": "bricks",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 1,
+     "name": "white dome membrane",
+     "role": "roof",
+     "listed": "#f4f4f4",
+     "named": "white_concrete",
+     "share": 0.223,
+     "n_clean": 1438,
+     "per_panel": {
+      "back": {
+       "n": 482,
+       "total": 0.8425661436517848,
+       "speckle": 0.5918721641341819,
+       "pattern": 0.302564196119891,
+       "lum": 0.7957293630632563
+      },
+      "top": {
+       "n": 956,
+       "total": 0.22539232298961795,
+       "speckle": 0.17692306576825792,
+       "pattern": 0.07698186649934752,
+       "lum": 0.16913329329038826
+      }
+     },
+     "too_small": true,
+     "cur_base": "quartz_pillar",
+     "cur_why": "named missing/far",
+     "mat19_block": "quartz_pillar",
+     "cur_noise": 2.04,
+     "face": "top"
+    },
+    {
+     "idx": 2,
+     "name": "grey penthouse",
+     "role": "wall",
+     "listed": "#c9cbcb",
+     "named": "light_gray_concrete",
+     "share": 0.329,
+     "n_clean": 30807,
+     "per_panel": {
+      "front": {
+       "n": 8624,
+       "total": 6.5921966616733565,
+       "speckle": 4.587182796718102,
+       "pattern": 2.437798092952331,
+       "lum": 6.5653020253633985
+      },
+      "right": {
+       "n": 1037,
+       "total": 1.3751363356371773,
+       "speckle": 0.8745219744820139,
+       "pattern": 0.5546106166195247,
+       "lum": 1.314111267902859
+      },
+      "back": {
+       "n": 2864,
+       "total": 1.882648175946926,
+       "speckle": 1.4282888681309507,
+       "pattern": 0.5513639102459774,
+       "lum": 1.8349367235020242
+      },
+      "top": {
+       "n": 18282,
+       "total": 5.155809894007496,
+       "speckle": 3.848331313272505,
+       "pattern": 1.641824141150534,
+       "lum": 5.125038832939937
+      }
+     },
+     "total": 5.126,
+     "speckle": 3.73,
+     "pattern": 1.727,
+     "lum": 5.094,
+     "rel_total": 14.253,
+     "rel_pattern": 4.561,
+     "cur_base": "polished_diorite",
+     "cur_why": "named missing/far",
+     "mat19_block": "polished_diorite",
+     "cur_noise": 7.9,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.833,
+     "q_pattern": 0.694,
+     "target": 7.09,
+     "target_pattern": 6.35,
+     "total_sides": 5.083,
+     "prop": "polished_diorite",
+     "prop_why": "NM2",
+     "prop_noise": 7.9,
+     "prop_dE": 3.1,
+     "cur_dE": 3.1,
+     "prop_pattern": "polished_diorite",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 3,
+     "name": "light stone trim",
+     "role": "trim",
+     "listed": "#dcdcda",
+     "named": "smooth_stone",
+     "share": 0.191,
+     "n_clean": 42321,
+     "per_panel": {
+      "top": {
+       "n": 42321,
+       "total": 0.16199784224954172,
+       "speckle": 0.12712866850797522,
+       "pattern": 0.056257712505220075,
+       "lum": 0.10280605320411611
+      }
+     },
+     "total": 0.162,
+     "speckle": 0.127,
+     "pattern": 0.056,
+     "lum": 0.103,
+     "rel_total": 0.719,
+     "rel_pattern": 0.25,
+     "cur_base": "smooth_stone",
+     "cur_why": "named",
+     "mat19_block": "calcite",
+     "cur_noise": 4.65,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.028,
+     "q_pattern": 0.028,
+     "target": 1.84,
+     "target_pattern": 1.84,
+     "prop": "quartz_bricks",
+     "prop_why": "NM2",
+     "prop_noise": 1.79,
+     "prop_dE": 3.2,
+     "cur_dE": 19.3,
+     "prop_pattern": "quartz_bricks",
+     "swap": true,
+     "swap_robust": true
+    }
+   ],
+   "cross_panel": []
+  },
+  "cathedral": {
+   "dims": [
+    71,
+    110,
+    112
+   ],
+   "panels": {
+    "front": {
+     "ppb": 3.99,
+     "sigma_b": 2.0,
+     "thr_grad": 0.027243636423090797,
+     "feature_frac": 0.194,
+     "blank_speckle": 0.05297126841503969
+    },
+    "right": {
+     "ppb": 3.84,
+     "sigma_b": 1.92,
+     "thr_grad": 0.028977830654821953,
+     "feature_frac": 0.192,
+     "blank_speckle": 0.05095550357143328
+    },
+    "back": {
+     "ppb": 3.96,
+     "sigma_b": 1.98,
+     "thr_grad": 0.0276420491726493,
+     "feature_frac": 0.196,
+     "blank_speckle": 0.05617206362517763
+    },
+    "top": {
+     "ppb": 3.99,
+     "sigma_b": 2.0,
+     "thr_grad": 0.019181346750618573,
+     "feature_frac": 0.202,
+     "blank_speckle": 0.06117723420822985
+    }
+   },
+   "materials": [
+    {
+     "idx": 0,
+     "name": "tan limestone",
+     "role": "wall",
+     "listed": "#c2a27a",
+     "named": "sandstone",
+     "share": 0.332,
+     "n_clean": 35096,
+     "per_panel": {
+      "front": {
+       "n": 10796,
+       "total": 0.47210682473504406,
+       "speckle": 0.33552970312796193,
+       "pattern": 0.1825900985360286,
+       "lum": 0.39534767533034276
+      },
+      "right": {
+       "n": 10450,
+       "total": 0.39742352669282316,
+       "speckle": 0.2952692361922665,
+       "pattern": 0.14379234552269304,
+       "lum": 0.32143751060986797
+      },
+      "back": {
+       "n": 12931,
+       "total": 0.5930294199477876,
+       "speckle": 0.42183270118012417,
+       "pattern": 0.22733477496368554,
+       "lum": 0.5142200252042921
+      },
+      "top": {
+       "n": 919,
+       "total": 0.24510844796938192,
+       "speckle": 0.18228727677855086,
+       "pattern": 0.09339237239182831,
+       "lum": 0.16571022006268524
+      }
+     },
+     "total": 0.488,
+     "speckle": 0.351,
+     "pattern": 0.185,
+     "lum": 0.411,
+     "rel_total": 0.252,
+     "rel_pattern": 0.095,
+     "cur_base": "sandstone",
+     "cur_why": "named",
+     "mat19_block": "sandstone",
+     "cur_noise": 4.76,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.139,
+     "q_pattern": 0.139,
+     "target": 3.63,
+     "target_pattern": 3.63,
+     "total_sides": 0.495,
+     "prop": "sandstone",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 4.76,
+     "prop_dE": 11.3,
+     "cur_dE": 11.3,
+     "prop_pattern": "sandstone",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 1,
+     "name": "slate roof",
+     "role": "roof",
+     "listed": "#627080",
+     "named": "deepslate_tiles",
+     "share": 0.349,
+     "n_clean": 82493,
+     "per_panel": {
+      "front": {
+       "n": 2436,
+       "total": 2.2570973070007225,
+       "speckle": 1.8947873212431763,
+       "pattern": 0.5515601192899054,
+       "lum": 2.1002278325689723
+      },
+      "right": {
+       "n": 23221,
+       "total": 1.6819294673459593,
+       "speckle": 1.4907476541883962,
+       "pattern": 0.314056212298511,
+       "lum": 1.6116890055768183
+      },
+      "back": {
+       "n": 14030,
+       "total": 1.9243842737472177,
+       "speckle": 1.7029778144482939,
+       "pattern": 0.40187577695103144,
+       "lum": 1.8774851457448343
+      },
+      "top": {
+       "n": 42806,
+       "total": 1.7969460719799066,
+       "speckle": 1.5542819955030152,
+       "pattern": 0.42714881059597265,
+       "lum": 1.751953907699756
+      }
+     },
+     "total": 1.8,
+     "speckle": 1.572,
+     "pattern": 0.395,
+     "lum": 1.744,
+     "rel_total": 1.0,
+     "rel_pattern": 0.219,
+     "cur_base": "deepslate_tiles",
+     "cur_why": "named",
+     "mat19_block": "cracked_stone_bricks",
+     "cur_noise": 4.76,
+     "face": "top",
+     "kind": "masonry",
+     "q_total": 0.444,
+     "q_pattern": 0.333,
+     "target": 5.05,
+     "target_pattern": 4.78,
+     "total_sides": 1.803,
+     "prop": "deepslate_tiles",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 4.76,
+     "prop_dE": 20.7,
+     "cur_dE": 20.7,
+     "prop_pattern": "deepslate_tiles",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 2,
+     "name": "stone trim and base",
+     "role": "trim",
+     "listed": "#b39470",
+     "named": "smooth_sandstone",
+     "share": 0.319,
+     "n_clean": 28989,
+     "per_panel": {
+      "front": {
+       "n": 14886,
+       "total": 7.736705499716602,
+       "speckle": 6.560578854113499,
+       "pattern": 1.7870197637671572,
+       "lum": 7.699687738843168
+      },
+      "right": {
+       "n": 7272,
+       "total": 7.830442033537757,
+       "speckle": 6.273768677397849,
+       "pattern": 2.138782831258523,
+       "lum": 7.803885852076323
+      },
+      "back": {
+       "n": 4728,
+       "total": 7.560467812402734,
+       "speckle": 6.000401361000927,
+       "pattern": 2.024388956108565,
+       "lum": 7.533637712823414
+      },
+      "top": {
+       "n": 2103,
+       "total": 10.360760600456867,
+       "speckle": 7.945987745627334,
+       "pattern": 3.0757818225413476,
+       "lum": 10.330508944668745
+      }
+     },
+     "total": 7.922,
+     "speckle": 6.498,
+     "pattern": 2.007,
+     "lum": 7.89,
+     "rel_total": 3.987,
+     "rel_pattern": 1.021,
+     "cur_base": "smooth_sandstone",
+     "cur_why": "named",
+     "mat19_block": "packed_mud",
+     "cur_noise": 1.48,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.972,
+     "q_pattern": 0.778,
+     "target": 8.4,
+     "target_pattern": 6.7,
+     "total_sides": 7.731,
+     "prop": "sulfur_bricks",
+     "prop_why": "NM2",
+     "prop_noise": 7.11,
+     "prop_dE": 6.6,
+     "cur_dE": 19.0,
+     "prop_pattern": "sulfur_bricks",
+     "swap": true,
+     "swap_robust": true
+    }
+   ],
+   "cross_panel": [
+    {
+     "pair": "front/right",
+     "n": 3,
+     "rho": 1.0
+    },
+    {
+     "pair": "front/back",
+     "n": 3,
+     "rho": 1.0
+    },
+    {
+     "pair": "front/top",
+     "n": 3,
+     "rho": 1.0
+    },
+    {
+     "pair": "right/back",
+     "n": 3,
+     "rho": 1.0
+    },
+    {
+     "pair": "right/top",
+     "n": 3,
+     "rho": 1.0
+    },
+    {
+     "pair": "back/top",
+     "n": 3,
+     "rho": 1.0
+    }
+   ]
+  },
+  "castle": {
+   "dims": [
+    38,
+    31,
+    40
+   ],
+   "panels": {
+    "front": {
+     "ppb": 11.42,
+     "sigma_b": 5.71,
+     "thr_grad": 0.02831737666733458,
+     "feature_frac": 0.188,
+     "blank_speckle": 0.05247639557526061
+    },
+    "right": {
+     "ppb": 9.42,
+     "sigma_b": 4.71,
+     "thr_grad": 0.017777623202855464,
+     "feature_frac": 0.163,
+     "blank_speckle": 0.05172157982032859
+    }
+   },
+   "materials": [
+    {
+     "idx": 0,
+     "name": "stone wall",
+     "role": "wall",
+     "listed": "#9c9684",
+     "named": "stone_bricks",
+     "share": 0.644,
+     "n_clean": 79483,
+     "per_panel": {
+      "front": {
+       "n": 35806,
+       "total": 1.033548854319359,
+       "speckle": 0.7529570979642509,
+       "pattern": 0.4186174339443505,
+       "lum": 0.9865137803918015
+      },
+      "right": {
+       "n": 43677,
+       "total": 0.4074955839106604,
+       "speckle": 0.2515662976814279,
+       "pattern": 0.2415512424137597,
+       "lum": 0.35672725007468264
+      }
+     },
+     "total": 0.69,
+     "speckle": 0.477,
+     "pattern": 0.321,
+     "lum": 0.64,
+     "rel_total": 0.785,
+     "rel_pattern": 0.421,
+     "cur_base": "stone_bricks",
+     "cur_why": "named",
+     "mat19_block": "smooth_stone",
+     "cur_noise": 5.21,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.222,
+     "q_pattern": 0.25,
+     "target": 4.29,
+     "target_pattern": 4.52,
+     "total_sides": 0.69,
+     "prop": "stone_bricks",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 5.21,
+     "prop_dE": 9.8,
+     "cur_dE": 9.8,
+     "prop_pattern": "stone_bricks",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 1,
+     "name": "base course",
+     "role": "trim",
+     "listed": "#847e6c",
+     "named": "andesite",
+     "share": 0.181,
+     "n_clean": 12057,
+     "per_panel": {
+      "front": {
+       "n": 11374,
+       "total": 0.21169714785890517,
+       "speckle": 0.15110438103234392,
+       "pattern": 0.1055940447370414,
+       "lum": 0.1573487687386279
+      },
+      "right": {
+       "n": 683,
+       "total": 3.4933334941953262,
+       "speckle": 2.780731002544496,
+       "pattern": 1.2484551714562258,
+       "lum": 3.471427976993654
+      }
+     },
+     "total": 0.398,
+     "speckle": 0.3,
+     "pattern": 0.17,
+     "lum": 0.345,
+     "rel_total": 0.586,
+     "rel_pattern": 0.224,
+     "cur_base": "andesite",
+     "cur_why": "named",
+     "mat19_block": "andesite",
+     "cur_noise": 4.3,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.111,
+     "q_pattern": 0.083,
+     "target": 3.3,
+     "target_pattern": 2.65,
+     "total_sides": 0.398,
+     "prop": "andesite",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 4.3,
+     "prop_dE": 4.4,
+     "cur_dE": 4.4,
+     "prop_pattern": "andesite",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 2,
+     "name": "red tile roof",
+     "role": "roof",
+     "listed": "#a85c40",
+     "named": "terracotta",
+     "share": 0.116,
+     "n_clean": 17359,
+     "per_panel": {
+      "front": {
+       "n": 10456,
+       "total": 2.926426689023425,
+       "speckle": 2.260848227876839,
+       "pattern": 0.7959819995904363,
+       "lum": 2.8816092793521553
+      },
+      "right": {
+       "n": 6903,
+       "total": 0.2837450404103177,
+       "speckle": 0.170359029142469,
+       "pattern": 0.17533984937460279,
+       "lum": 0.18557840498459016
+      }
+     },
+     "total": 1.876,
+     "speckle": 1.43,
+     "pattern": 0.549,
+     "lum": 1.81,
+     "rel_total": 1.167,
+     "rel_pattern": 0.413,
+     "cur_base": "bricks",
+     "cur_why": "named missing/far",
+     "mat19_block": "cinnabar",
+     "cur_noise": 6.99,
+     "face": "top",
+     "kind": "masonry",
+     "q_total": 0.472,
+     "q_pattern": 0.361,
+     "target": 5.24,
+     "target_pattern": 4.85,
+     "total_sides": 1.876,
+     "prop": "granite",
+     "prop_why": "NM2",
+     "prop_noise": 5.46,
+     "prop_dE": 4.2,
+     "cur_dE": 3.5,
+     "prop_pattern": "polished_granite",
+     "swap": true,
+     "swap_robust": false
+    },
+    {
+     "idx": 3,
+     "name": "spire cap",
+     "role": "roof",
+     "listed": "#7a746a",
+     "named": "stone",
+     "share": 0.059,
+     "n_clean": 652,
+     "per_panel": {
+      "front": {
+       "n": 652,
+       "total": 5.622496366386466,
+       "speckle": 4.359650826714035,
+       "pattern": 1.89440402093018,
+       "lum": 5.578761324097119
+      }
+     },
+     "too_small": true,
+     "cur_base": "stone",
+     "cur_why": "named",
+     "mat19_block": "stone",
+     "cur_noise": 2.78,
+     "face": "top"
+    }
+   ],
+   "cross_panel": [
+    {
+     "pair": "front/right",
+     "n": 3,
+     "rho": -1.0
+    }
+   ]
+  },
+  "tavern": {
+   "dims": [
+    40,
+    37,
+    33
+   ],
+   "panels": {
+    "front": {
+     "ppb": 7.49,
+     "sigma_b": 3.74,
+     "thr_grad": 0.0554414747309029,
+     "feature_frac": 0.164,
+     "blank_speckle": 0.13273668458400537
+    },
+    "right": {
+     "ppb": 8.0,
+     "sigma_b": 4.0,
+     "thr_grad": 0.05908820209791502,
+     "feature_frac": 0.189,
+     "blank_speckle": 0.06148610996032201
+    },
+    "back": {
+     "ppb": 9.16,
+     "sigma_b": 4.58,
+     "thr_grad": 0.051641415329489626,
+     "feature_frac": 0.179,
+     "blank_speckle": 0.05275399809814992
+    }
+   },
+   "materials": [
+    {
+     "idx": 0,
+     "name": "plaster",
+     "role": "wall",
+     "listed": "#cfccc4",
+     "named": "white_concrete",
+     "share": 0.289,
+     "n_clean": 36547,
+     "per_panel": {
+      "front": {
+       "n": 9046,
+       "total": 1.0137030767444812,
+       "speckle": 0.41442714483750476,
+       "pattern": 0.7213658556972301,
+       "lum": 0.9645022980317376
+      },
+      "right": {
+       "n": 10571,
+       "total": 1.0283812705703883,
+       "speckle": 0.45447879460544516,
+       "pattern": 0.7424853681531448,
+       "lum": 0.9637780497999192
+      },
+      "back": {
+       "n": 16930,
+       "total": 1.08712032161969,
+       "speckle": 0.43560595631234506,
+       "pattern": 0.826176249419095,
+       "lum": 1.0207534807625263
+      }
+     },
+     "total": 1.052,
+     "speckle": 0.436,
+     "pattern": 0.776,
+     "lum": 0.99,
+     "rel_total": 0.393,
+     "rel_pattern": 0.292,
+     "cur_base": "polished_diorite",
+     "cur_why": "named missing/far",
+     "mat19_block": "polished_diorite",
+     "cur_noise": 7.9,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.278,
+     "q_pattern": 0.417,
+     "target": 4.65,
+     "target_pattern": 4.99,
+     "total_sides": 1.052,
+     "prop": "sandstone",
+     "prop_why": "NM2",
+     "prop_noise": 4.76,
+     "prop_dE": 5.3,
+     "cur_dE": 3.8,
+     "prop_pattern": "sandstone",
+     "swap": true,
+     "swap_robust": true
+    },
+    {
+     "idx": 1,
+     "name": "timber",
+     "role": "accent",
+     "listed": "#4f3d2e",
+     "named": "dark_oak_planks",
+     "share": 0.222,
+     "n_clean": 24766,
+     "per_panel": {
+      "front": {
+       "n": 6156,
+       "total": 2.2006578985853826,
+       "speckle": 1.287087903733634,
+       "pattern": 1.239556241062596,
+       "lum": 2.136520213837864
+      },
+      "right": {
+       "n": 7042,
+       "total": 2.404847307487198,
+       "speckle": 1.4446559609806442,
+       "pattern": 1.3040019256460085,
+       "lum": 2.343923203286526
+      },
+      "back": {
+       "n": 11568,
+       "total": 2.4839607017141487,
+       "speckle": 1.3590029314834355,
+       "pattern": 1.464554715406375,
+       "lum": 2.4236313978815085
+      }
+     },
+     "total": 2.391,
+     "speckle": 1.365,
+     "pattern": 1.363,
+     "lum": 2.33,
+     "rel_total": 0.896,
+     "rel_pattern": 0.514,
+     "cur_base": "dark_oak_planks",
+     "cur_why": "named",
+     "mat19_block": "dark_oak_planks",
+     "cur_noise": 3.76,
+     "face": "side",
+     "kind": "wood",
+     "q_total": 0.5,
+     "q_pattern": 0.583,
+     "target": 3.38,
+     "target_pattern": 4.02,
+     "total_sides": 2.391,
+     "prop": "dark_oak_planks",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 3.76,
+     "prop_dE": 6.5,
+     "cur_dE": 6.5,
+     "prop_pattern": "dark_oak_planks",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 2,
+     "name": "roof tile",
+     "role": "roof",
+     "listed": "#b0684a",
+     "named": "terracotta",
+     "share": 0.293,
+     "n_clean": 56309,
+     "per_panel": {
+      "front": {
+       "n": 21580,
+       "total": 8.412801730853902,
+       "speckle": 4.465755547913147,
+       "pattern": 4.741708418068167,
+       "lum": 8.38345816241055
+      },
+      "right": {
+       "n": 3186,
+       "total": 6.366814478177749,
+       "speckle": 3.344308092748552,
+       "pattern": 3.478273717480439,
+       "lum": 6.333365736346503
+      },
+      "back": {
+       "n": 31543,
+       "total": 7.532395841084151,
+       "speckle": 3.1574538694872487,
+       "pattern": 5.009796040117809,
+       "lum": 7.50027322450348
+      }
+     },
+     "total": 7.804,
+     "speckle": 3.669,
+     "pattern": 4.82,
+     "lum": 7.773,
+     "rel_total": 2.952,
+     "rel_pattern": 1.854,
+     "cur_base": "chiseled_red_sandstone",
+     "cur_why": "named missing/far",
+     "mat19_block": "bricks",
+     "cur_noise": 4.52,
+     "face": "top",
+     "kind": "masonry",
+     "q_total": 0.944,
+     "q_pattern": 1.0,
+     "target": 7.99,
+     "target_pattern": 9.41,
+     "total_sides": 7.804,
+     "prop": "resin_bricks",
+     "prop_why": "NM2",
+     "prop_noise": 7.74,
+     "prop_dE": 6.3,
+     "cur_dE": 3.8,
+     "prop_pattern": "resin_bricks",
+     "swap": true,
+     "swap_robust": true
+    },
+    {
+     "idx": 3,
+     "name": "chimney stone",
+     "role": "trim",
+     "listed": "#6b5d48",
+     "named": "cobblestone",
+     "share": 0.196,
+     "n_clean": 10108,
+     "per_panel": {
+      "front": {
+       "n": 2032,
+       "total": 4.5951774533329655,
+       "speckle": 3.1761347252561007,
+       "pattern": 2.0233053884521817,
+       "lum": 4.559068432415854
+      },
+      "right": {
+       "n": 4095,
+       "total": 3.929491997428495,
+       "speckle": 2.5192028035792813,
+       "pattern": 1.9278586462324678,
+       "lum": 3.8878431578464725
+      },
+      "back": {
+       "n": 3981,
+       "total": 1.9823260359808648,
+       "speckle": 1.2456546879604824,
+       "pattern": 1.0321585539733593,
+       "lum": 1.9220736344838711
+      }
+     },
+     "total": 3.296,
+     "speckle": 2.15,
+     "pattern": 1.594,
+     "lum": 3.249,
+     "rel_total": 1.124,
+     "rel_pattern": 0.548,
+     "cur_base": "cobblestone",
+     "cur_why": "named",
+     "mat19_block": "dripstone_block",
+     "cur_noise": 8.59,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.583,
+     "q_pattern": 0.667,
+     "target": 5.72,
+     "target_pattern": 6.23,
+     "total_sides": 3.296,
+     "prop": "tuff",
+     "prop_why": "NM2",
+     "prop_noise": 5.96,
+     "prop_dE": 5.4,
+     "cur_dE": 11.6,
+     "prop_pattern": "cobblestone",
+     "swap": true,
+     "swap_robust": false
+    }
+   ],
+   "cross_panel": [
+    {
+     "pair": "front/right",
+     "n": 4,
+     "rho": 1.0
+    },
+    {
+     "pair": "front/back",
+     "n": 4,
+     "rho": 0.8
+    },
+    {
+     "pair": "right/back",
+     "n": 4,
+     "rho": 0.8
+    }
+   ]
+  },
+  "pagoda": {
+   "dims": [
+    37,
+    64,
+    36
+   ],
+   "panels": {
+    "front": {
+     "ppb": 8.0,
+     "sigma_b": 4.0,
+     "thr_grad": 0.0319330366272445,
+     "feature_frac": 0.192,
+     "blank_speckle": 0.006217703363772844
+    },
+    "right": {
+     "ppb": 7.03,
+     "sigma_b": 3.52,
+     "thr_grad": 0.029558581331071334,
+     "feature_frac": 0.211,
+     "blank_speckle": 0.060093062883325506
+    }
+   },
+   "materials": [
+    {
+     "idx": 0,
+     "name": "roof tile",
+     "role": "roof",
+     "listed": "#6e6c6c",
+     "named": "deepslate_tiles",
+     "share": 0.227,
+     "n_clean": 16245,
+     "per_panel": {
+      "front": {
+       "n": 8689,
+       "total": 4.564279582981802,
+       "speckle": 2.5970447605037212,
+       "pattern": 2.596001972138566,
+       "lum": 4.530131530171425
+      },
+      "right": {
+       "n": 7556,
+       "total": 4.062004699749503,
+       "speckle": 2.4975840628137616,
+       "pattern": 2.050575947589378,
+       "lum": 4.023902984008516
+      }
+     },
+     "total": 4.331,
+     "speckle": 2.551,
+     "pattern": 2.342,
+     "lum": 4.295,
+     "rel_total": 1.18,
+     "rel_pattern": 0.637,
+     "cur_base": "deepslate_tiles",
+     "cur_why": "named",
+     "mat19_block": "cracked_stone_bricks",
+     "cur_noise": 4.76,
+     "face": "top",
+     "kind": "masonry",
+     "q_total": 0.778,
+     "q_pattern": 0.889,
+     "target": 6.7,
+     "target_pattern": 7.44,
+     "total_sides": 4.331,
+     "prop": "deepslate_tiles",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 4.76,
+     "prop_dE": 19.8,
+     "cur_dE": 19.8,
+     "prop_pattern": "polished_basalt",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 1,
+     "name": "red timber",
+     "role": "wall",
+     "listed": "#b4533a",
+     "named": "mangrove_planks",
+     "share": 0.523,
+     "n_clean": 51848,
+     "per_panel": {
+      "front": {
+       "n": 29300,
+       "total": 3.7545755926871593,
+       "speckle": 2.2647641182228977,
+       "pattern": 2.0244183918547183,
+       "lum": 3.423777458876741
+      },
+      "right": {
+       "n": 22548,
+       "total": 3.073271711007781,
+       "speckle": 2.0013078764999803,
+       "pattern": 1.585351041590984,
+       "lum": 2.9736466368037298
+      }
+     },
+     "total": 3.458,
+     "speckle": 2.15,
+     "pattern": 1.833,
+     "lum": 3.228,
+     "rel_total": 0.94,
+     "rel_pattern": 0.498,
+     "cur_base": "mangrove_planks",
+     "cur_why": "named",
+     "mat19_block": "stripped_acacia_wood",
+     "cur_noise": 4.11,
+     "face": "side",
+     "kind": "wood",
+     "q_total": 0.611,
+     "q_pattern": 0.75,
+     "target": 4.18,
+     "target_pattern": 5.4,
+     "total_sides": 3.458,
+     "prop": "mangrove_planks",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 4.11,
+     "prop_dE": 14.9,
+     "cur_dE": 14.9,
+     "prop_pattern": "mangrove_planks",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 2,
+     "name": "white plaster",
+     "role": "wall",
+     "listed": "#d8d3cf",
+     "named": "calcite",
+     "share": 0.024,
+     "n_clean": 1035,
+     "per_panel": {
+      "front": {
+       "n": 1035,
+       "total": 0.1921715455930598,
+       "speckle": 0.15191333843575958,
+       "pattern": 0.08045263951006065,
+       "lum": 0.12721656718380142
+      }
+     },
+     "too_small": true,
+     "cur_base": "calcite",
+     "cur_why": "named",
+     "mat19_block": "calcite",
+     "cur_noise": 4.93,
+     "face": "side"
+    },
+    {
+     "idx": 3,
+     "name": "stone base",
+     "role": "trim",
+     "listed": "#bdbab5",
+     "named": "smooth_stone",
+     "share": 0.182,
+     "n_clean": 7312,
+     "per_panel": {
+      "front": {
+       "n": 3633,
+       "total": 2.129472275533753,
+       "speckle": 1.0655492959223962,
+       "pattern": 1.389917896844269,
+       "lum": 2.103817068249822
+      },
+      "right": {
+       "n": 3679,
+       "total": 1.4534260930325416,
+       "speckle": 0.8439727615621744,
+       "pattern": 0.9042451998906641,
+       "lum": 1.404375476552911
+      }
+     },
+     "total": 1.789,
+     "speckle": 0.954,
+     "pattern": 1.146,
+     "lum": 1.752,
+     "rel_total": 0.487,
+     "rel_pattern": 0.311,
+     "cur_base": "smooth_stone",
+     "cur_why": "named",
+     "mat19_block": "smooth_stone",
+     "cur_noise": 4.65,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.417,
+     "q_pattern": 0.556,
+     "target": 4.99,
+     "target_pattern": 5.53,
+     "total_sides": 1.789,
+     "prop": "smooth_stone",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 4.65,
+     "prop_dE": 8.9,
+     "cur_dE": 8.9,
+     "prop_pattern": "smooth_stone",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 4,
+     "name": "gold metal",
+     "role": "accent",
+     "listed": "#b39a5c",
+     "named": "cut_sandstone",
+     "share": 0.043,
+     "n_clean": 1825,
+     "per_panel": {
+      "front": {
+       "n": 1071,
+       "total": 7.906637640249854,
+       "speckle": 4.984457092066188,
+       "pattern": 3.956597207165281,
+       "lum": 7.761680566798878
+      },
+      "right": {
+       "n": 754,
+       "total": 6.814228209027787,
+       "speckle": 4.671341990905279,
+       "pattern": 3.130448668259224,
+       "lum": 6.744381058724946
+      }
+     },
+     "total": 7.455,
+     "speckle": 4.855,
+     "pattern": 3.615,
+     "lum": 7.341,
+     "rel_total": 2.025,
+     "rel_pattern": 0.981,
+     "cur_base": "cut_sandstone",
+     "cur_why": "named",
+     "mat19_block": "sulfur_bricks",
+     "cur_noise": 3.7,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.917,
+     "q_pattern": 0.972,
+     "target": 7.9,
+     "target_pattern": 8.4,
+     "total_sides": 7.455,
+     "prop": "sulfur_bricks",
+     "prop_why": "NM2",
+     "prop_noise": 7.11,
+     "prop_dE": 3.9,
+     "cur_dE": 15.8,
+     "prop_pattern": "sulfur_bricks",
+     "swap": true,
+     "swap_robust": true
+    }
+   ],
+   "cross_panel": [
+    {
+     "pair": "front/right",
+     "n": 4,
+     "rho": 1.0
+    }
+   ]
+  },
+  "onion_church": {
+   "dims": [
+    40,
+    35,
+    33
+   ],
+   "panels": {
+    "front": {
+     "ppb": 14.63,
+     "sigma_b": 7.31,
+     "thr_grad": 0.03561419423075522,
+     "feature_frac": 0.147,
+     "blank_speckle": 5.602868719418647e-16
+    },
+    "right": {
+     "ppb": 9.71,
+     "sigma_b": 4.86,
+     "thr_grad": 0.028142962429913963,
+     "feature_frac": 0.185,
+     "blank_speckle": 0.06149486229871722
+    },
+    "back": {
+     "ppb": 10.37,
+     "sigma_b": 5.19,
+     "thr_grad": 0.03301702851599592,
+     "feature_frac": 0.158,
+     "blank_speckle": 0.06021619195911347
+    }
+   },
+   "materials": [
+    {
+     "idx": 0,
+     "name": "white stone wall",
+     "role": "wall",
+     "listed": "#e8eaec",
+     "named": "white_concrete",
+     "share": 0.603,
+     "n_clean": 160634,
+     "per_panel": {
+      "front": {
+       "n": 87405,
+       "total": 4.337932691010281,
+       "speckle": 2.2648327857788266,
+       "pattern": 2.614329435056191,
+       "lum": 4.32403109251422
+      },
+      "right": {
+       "n": 26554,
+       "total": 3.19652710718019,
+       "speckle": 2.2211990859848108,
+       "pattern": 1.440294611147841,
+       "lum": 3.163580286354027
+      },
+      "back": {
+       "n": 46675,
+       "total": 3.106896361442246,
+       "speckle": 1.8976808352601273,
+       "pattern": 1.6743553552577672,
+       "lum": 3.0680764650236387
+      }
+     },
+     "total": 3.792,
+     "speckle": 2.151,
+     "pattern": 2.147,
+     "lum": 3.767,
+     "rel_total": 1.114,
+     "rel_pattern": 0.624,
+     "cur_base": "quartz_pillar",
+     "cur_why": "named missing/far",
+     "mat19_block": "calcite",
+     "cur_noise": 2.04,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.667,
+     "q_pattern": 0.806,
+     "target": 6.23,
+     "target_pattern": 6.77,
+     "total_sides": 3.792,
+     "prop": "calcite",
+     "prop_why": "NM2",
+     "prop_noise": 4.93,
+     "prop_dE": 3.1,
+     "cur_dE": 1.6,
+     "prop_pattern": "calcite",
+     "swap": true,
+     "swap_robust": true
+    },
+    {
+     "idx": 1,
+     "name": "red dome tiles",
+     "role": "roof",
+     "listed": "#a81c1c",
+     "named": "red_concrete",
+     "share": 0.279,
+     "n_clean": 74471,
+     "per_panel": {
+      "front": {
+       "n": 41653,
+       "total": 3.616190930748312,
+       "speckle": 2.1292762972298376,
+       "pattern": 1.9065048521174952,
+       "lum": 3.3755451262742064
+      },
+      "right": {
+       "n": 14350,
+       "total": 1.9168318126391526,
+       "speckle": 1.360547804018967,
+       "pattern": 0.8427650927464823,
+       "lum": 1.8400385966990882
+      },
+      "back": {
+       "n": 18468,
+       "total": 1.9746804965332532,
+       "speckle": 1.2729006857058012,
+       "pattern": 0.9834255771800625,
+       "lum": 1.8753697497705817
+      }
+     },
+     "total": 2.882,
+     "speckle": 1.769,
+     "pattern": 1.473,
+     "lum": 2.708,
+     "rel_total": 0.817,
+     "rel_pattern": 0.415,
+     "cur_base": "polished_cinnabar",
+     "cur_why": "named missing/far",
+     "mat19_block": "polished_cinnabar",
+     "cur_noise": 4.62,
+     "face": "top",
+     "kind": "masonry",
+     "q_total": 0.528,
+     "q_pattern": 0.611,
+     "target": 5.45,
+     "target_pattern": 5.95,
+     "total_sides": 2.882,
+     "prop": "cinnabar_bricks",
+     "prop_why": "NM2",
+     "prop_noise": 5.34,
+     "prop_dE": 5.0,
+     "cur_dE": 4.8,
+     "prop_pattern": "cinnabar_bricks",
+     "swap": true,
+     "swap_robust": true
+    },
+    {
+     "idx": 2,
+     "name": "gold trim",
+     "role": "accent",
+     "listed": "#c4a248",
+     "named": "gold_block",
+     "share": 0.068,
+     "n_clean": 9132,
+     "per_panel": {
+      "front": {
+       "n": 6215,
+       "total": 4.36864092831583,
+       "speckle": 2.6196082563241285,
+       "pattern": 2.5184827719339458,
+       "lum": 4.281318749674905
+      },
+      "right": {
+       "n": 1179,
+       "total": 3.530116829746789,
+       "speckle": 2.475767124072485,
+       "pattern": 1.6187423625269908,
+       "lum": 3.4331202900013973
+      },
+      "back": {
+       "n": 1738,
+       "total": 3.6531714880111545,
+       "speckle": 2.439655018735522,
+       "pattern": 1.8937583805305902,
+       "lum": 3.5867086609085392
+      }
+     },
+     "total": 4.124,
+     "speckle": 2.567,
+     "pattern": 2.283,
+     "lum": 4.04,
+     "rel_total": 1.164,
+     "rel_pattern": 0.638,
+     "cur_base": "gold_block",
+     "cur_why": "named",
+     "mat19_block": "raw_gold_block",
+     "cur_noise": 5.72,
+     "face": "side",
+     "kind": "metal",
+     "q_total": 0.75,
+     "q_pattern": 0.861,
+     "target": 7.02,
+     "target_pattern": 7.62,
+     "total_sides": 4.124,
+     "prop": "gold_block",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 5.72,
+     "prop_dE": 14.9,
+     "cur_dE": 14.9,
+     "prop_pattern": "gold_block",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 3,
+     "name": "grass base",
+     "role": "trim",
+     "listed": "#6a9c40",
+     "named": "moss_block",
+     "share": 0.049,
+     "n_clean": 10892,
+     "per_panel": {
+      "front": {
+       "n": 8783,
+       "total": 0.49113513480721366,
+       "speckle": 0.34093418274416126,
+       "pattern": 0.24024376262839886,
+       "lum": 0.40847500793028585
+      },
+      "back": {
+       "n": 2109,
+       "total": 0.6627395538868606,
+       "speckle": 0.39191152230621795,
+       "pattern": 0.407278308786708,
+       "lum": 0.5773275796525703
+      }
+     },
+     "total": 0.524,
+     "speckle": 0.351,
+     "pattern": 0.273,
+     "lum": 0.441,
+     "rel_total": 0.15,
+     "rel_pattern": 0.08,
+     "cur_base": "moss_block",
+     "cur_why": "named",
+     "mat19_block": "moss_block",
+     "cur_noise": 4.85,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.194,
+     "q_pattern": 0.194,
+     "target": 4.06,
+     "target_pattern": 4.06,
+     "total_sides": 0.524,
+     "prop": "moss_block",
+     "prop_why": "NM1 named fits noise",
+     "prop_noise": 4.85,
+     "prop_dE": 13.9,
+     "cur_dE": 13.9,
+     "prop_pattern": "moss_block",
+     "swap": false,
+     "swap_robust": false
+    }
+   ],
+   "cross_panel": [
+    {
+     "pair": "front/right",
+     "n": 3,
+     "rho": 1.0
+    },
+    {
+     "pair": "front/back",
+     "n": 4,
+     "rho": 1.0
+    },
+    {
+     "pair": "right/back",
+     "n": 3,
+     "rho": 1.0
+    }
+   ]
+  },
+  "santorini_chapel": {
+   "dims": [
+    34,
+    30,
+    40
+   ],
+   "panels": {
+    "front": {
+     "ppb": 12.27,
+     "sigma_b": 6.13,
+     "thr_grad": 0.03530734457528197,
+     "feature_frac": 0.134,
+     "blank_speckle": 0.1261072109776597
+    },
+    "right": {
+     "ppb": 11.47,
+     "sigma_b": 5.73,
+     "thr_grad": 0.02429866413636049,
+     "feature_frac": 0.179,
+     "blank_speckle": 0.055579310771870845
+    }
+   },
+   "materials": [
+    {
+     "idx": 0,
+     "name": "white plaster walls",
+     "role": "wall",
+     "listed": "#e8e8e8",
+     "named": "white_concrete",
+     "share": 0.509,
+     "n_clean": 75472,
+     "per_panel": {
+      "front": {
+       "n": 23014,
+       "total": 0.4352793886193399,
+       "speckle": 0.23570101748010577,
+       "pattern": 0.28546162441372186,
+       "lum": 0.37531754092267244
+      },
+      "right": {
+       "n": 52458,
+       "total": 0.22156394597693424,
+       "speckle": 0.1441182738438609,
+       "pattern": 0.13161611293737277,
+       "lum": 0.16389948518749237
+      }
+     },
+     "total": 0.287,
+     "speckle": 0.172,
+     "pattern": 0.179,
+     "lum": 0.228,
+     "rel_total": 0.399,
+     "rel_pattern": 0.244,
+     "cur_base": "quartz_pillar",
+     "cur_why": "named missing/far",
+     "mat19_block": "calcite",
+     "cur_noise": 2.04,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.083,
+     "q_pattern": 0.111,
+     "target": 2.65,
+     "target_pattern": 3.3,
+     "total_sides": 0.287,
+     "prop": "quartz_pillar",
+     "prop_why": "NM2",
+     "prop_noise": 2.04,
+     "prop_dE": 1.1,
+     "cur_dE": 1.1,
+     "prop_pattern": "quartz_pillar",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 1,
+     "name": "blue dome",
+     "role": "roof",
+     "listed": "#0066ac",
+     "named": "blue_concrete",
+     "share": 0.17,
+     "n_clean": 24564,
+     "per_panel": {
+      "front": {
+       "n": 15360,
+       "total": 1.6173915348992696,
+       "speckle": 0.5858233206246869,
+       "pattern": 1.295115154917939,
+       "lum": 1.508716096223383
+      },
+      "right": {
+       "n": 9204,
+       "total": 0.8706764305288744,
+       "speckle": 0.5034723664905734,
+       "pattern": 0.5091005411098155,
+       "lum": 0.7802765734843744
+      }
+     },
+     "total": 1.338,
+     "speckle": 0.555,
+     "pattern": 1.001,
+     "lum": 1.236,
+     "rel_total": 1.492,
+     "rel_pattern": 1.065,
+     "cur_base": "polished_basalt",
+     "cur_why": "named missing/far",
+     "mat19_block": "amethyst_block",
+     "cur_noise": 7.24,
+     "face": "top",
+     "kind": "masonry",
+     "q_total": 0.389,
+     "q_pattern": 0.5,
+     "target": 4.91,
+     "target_pattern": 5.36,
+     "total_sides": 1.338,
+     "prop": "polished_basalt",
+     "prop_why": "NM3 no candidate within dE 12: kept current",
+     "prop_noise": 7.24,
+     "prop_dE": 13.4,
+     "cur_dE": 13.4,
+     "prop_pattern": "polished_basalt",
+     "swap": false,
+     "swap_robust": false
+    },
+    {
+     "idx": 2,
+     "name": "white trim",
+     "role": "trim",
+     "listed": "#dcdcdc",
+     "named": "smooth_quartz",
+     "share": 0.321,
+     "n_clean": 32258,
+     "per_panel": {
+      "front": {
+       "n": 32258,
+       "total": 1.1308502385327732,
+       "speckle": 0.38953641957947993,
+       "pattern": 0.9040853510690672,
+       "lum": 1.075661570599717
+      }
+     },
+     "total": 1.131,
+     "speckle": 0.39,
+     "pattern": 0.904,
+     "lum": 1.076,
+     "rel_total": 1.0,
+     "rel_pattern": 0.799,
+     "cur_base": "calcite",
+     "cur_why": "named missing/far",
+     "mat19_block": "quartz_pillar",
+     "cur_noise": 4.93,
+     "face": "side",
+     "kind": "masonry",
+     "q_total": 0.361,
+     "q_pattern": 0.444,
+     "target": 4.85,
+     "target_pattern": 5.05,
+     "total_sides": 1.131,
+     "prop": "calcite",
+     "prop_why": "NM2",
+     "prop_noise": 4.93,
+     "prop_dE": 1.2,
+     "cur_dE": 1.2,
+     "prop_pattern": "calcite",
+     "swap": false,
+     "swap_robust": false
+    }
+   ],
+   "cross_panel": []
+  }
+ },
+ "calibration": {
+  "total": {
+   "results": {
+    "E1a": {
+     "a": 2.89,
+     "b": 3.978,
+     "ok": false
+    },
+    "E1b": {
+     "a": 2.89,
+     "b": 0.515,
+     "ok": true
+    },
+    "E1c": {
+     "a": 2.89,
+     "b": 5.126,
+     "ok": false
+    },
+    "E1d": {
+     "a": 2.89,
+     "b": null,
+     "ok": null
+    },
+    "E2a": {
+     "a": 2.89,
+     "b": 0.488,
+     "ok": true
+    },
+    "E2b": {
+     "a": 0.488,
+     "b": 3.978,
+     "ok": false
+    },
+    "E3": {
+     "a": 4.652,
+     "b": 1.065,
+     "ok": false
+    }
+   },
+   "passed": 2,
+   "testable": 6,
+   "verdict": "FAIL"
+  },
+  "pattern": {
+   "results": {
+    "E1a": {
+     "a": 1.097,
+     "b": 1.741,
+     "ok": false
+    },
+    "E1b": {
+     "a": 1.097,
+     "b": 0.196,
+     "ok": true
+    },
+    "E1c": {
+     "a": 1.097,
+     "b": 1.727,
+     "ok": false
+    },
+    "E1d": {
+     "a": 1.097,
+     "b": null,
+     "ok": null
+    },
+    "E2a": {
+     "a": 1.097,
+     "b": 0.185,
+     "ok": true
+    },
+    "E2b": {
+     "a": 0.185,
+     "b": 1.727,
+     "ok": false
+    },
+    "E3": {
+     "a": 2.186,
+     "b": 0.776,
+     "ok": false
+    }
+   },
+   "passed": 2,
+   "testable": 6,
+   "verdict": "FAIL"
+  },
+  "rel_total": {
+   "results": {
+    "E1a": {
+     "a": 0.602,
+     "b": 2.888,
+     "ok": false
+    },
+    "E1b": {
+     "a": 0.602,
+     "b": 0.39,
+     "ok": true
+    },
+    "E1c": {
+     "a": 0.602,
+     "b": 14.253,
+     "ok": false
+    },
+    "E1d": {
+     "a": 0.602,
+     "b": null,
+     "ok": null
+    },
+    "E2a": {
+     "a": 0.602,
+     "b": 0.252,
+     "ok": true
+    },
+    "E2b": {
+     "a": 0.252,
+     "b": 2.888,
+     "ok": false
+    },
+    "E3": {
+     "a": 1.01,
+     "b": 0.762,
+     "ok": false
+    }
+   },
+   "passed": 2,
+   "testable": 6,
+   "verdict": "FAIL"
+  },
+  "total_sides": {
+   "results": {
+    "E1a": {
+     "a": 2.89,
+     "b": 4.307,
+     "ok": false
+    },
+    "E1b": {
+     "a": 2.89,
+     "b": 0.665,
+     "ok": true
+    },
+    "E1c": {
+     "a": 2.89,
+     "b": 5.083,
+     "ok": false
+    },
+    "E1d": {
+     "a": 2.89,
+     "b": null,
+     "ok": null
+    },
+    "E2a": {
+     "a": 2.89,
+     "b": 0.495,
+     "ok": true
+    },
+    "E2b": {
+     "a": 0.495,
+     "b": 4.307,
+     "ok": false
+    },
+    "E3": {
+     "a": 5.093,
+     "b": 2.791,
+     "ok": false
+    }
+   },
+   "passed": 2,
+   "testable": 6,
+   "verdict": "FAIL"
+  },
+  "cross_panel_median_rho": 0.95,
+  "cross_panel_by_subject": {
+   "st_james": [
+    1.0,
+    1.0,
+    0.4,
+    1.0,
+    -0.5,
+    -0.5
+   ],
+   "university_college": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "robarts": [
+    1.0,
+    1.0,
+    0.8,
+    1.0,
+    0.8,
+    0.8
+   ],
+   "mississauga_ss": [],
+   "cathedral": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "castle": [
+    -1.0
+   ],
+   "tavern": [
+    1.0,
+    0.8,
+    0.8
+   ],
+   "pagoda": [
+    1.0
+   ],
+   "onion_church": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "santorini_chapel": []
+  },
+  "blank_speckle_floor": {
+   "st_james": {
+    "front": 0.05114593393761564,
+    "right": 0.049094215862178214,
+    "back": 0.05488510580001412,
+    "top": 0.05136550891744212
+   },
+   "university_college": {
+    "front": 0.05147743592416827,
+    "right": 0.05331739396326294,
+    "back": 0.05151108234559253,
+    "top": 0.04929386349989811
+   },
+   "robarts": {
+    "front": 0.046098244278104175,
+    "right": 0.052336117999636424,
+    "back": 0.045201595521402044,
+    "top": 0.052448508423262596
+   },
+   "mississauga_ss": {
+    "front": 0.44209070067324746,
+    "right": 0.8026181685469911,
+    "back": 0.5057977469578432,
+    "top": 1.649906575361761
+   },
+   "cathedral": {
+    "front": 0.05297126841503969,
+    "right": 0.05095550357143328,
+    "back": 0.05617206362517763,
+    "top": 0.06117723420822985
+   },
+   "castle": {
+    "front": 0.05247639557526061,
+    "right": 0.05172157982032859
+   },
+   "tavern": {
+    "front": 0.13273668458400537,
+    "right": 0.06148610996032201,
+    "back": 0.05275399809814992
+   },
+   "pagoda": {
+    "front": 0.006217703363772844,
+    "right": 0.060093062883325506
+   },
+   "onion_church": {
+    "front": 5.602868719418647e-16,
+    "right": 0.06149486229871722,
+    "back": 0.06021619195911347
+   },
+   "santorini_chapel": {
+    "front": 0.1261072109776597,
+    "right": 0.055579310771870845
+   }
+  },
+  "speckle_share_median": 0.71,
+  "pool_n": 37
+ }
+}

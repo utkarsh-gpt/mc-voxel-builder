@@ -1,0 +1,811 @@
+{
+ "st_james": {
+  "subject": "st_james",
+  "base": "st_james",
+  "variant": "V0",
+  "colour": {
+   "sheet_L": 55.1,
+   "photo_L": 35.7,
+   "gap": 19.4,
+   "photo_mask": 0.007,
+   "applies": false,
+   "ok": true
+  },
+  "stretch": {
+   "value": 1.204,
+   "why": "o5_st_james.top=1.53(w0.80) OUT",
+   "ok": false
+  },
+  "px_per_block": 4.53,
+  "foot": 80,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.959,
+   "applies": true,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.0,
+   "pairs": {
+    "front+right": {
+     "cells": 200,
+     "differ": 0.205
+    }
+   },
+   "ok": true
+  },
+  "thin": {
+   "value": null,
+   "rows": 0,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "ok": true
+  },
+  "ink": {
+   "removed": {},
+   "ok": true
+  },
+  "failed": [
+   "stretch"
+  ],
+  "pass": false
+ },
+ "university_college": {
+  "subject": "university_college",
+  "base": "university_college",
+  "variant": "V0",
+  "colour": {
+   "sheet_L": 45.8,
+   "photo_L": 51.5,
+   "gap": -5.7,
+   "photo_mask": 0.145,
+   "applies": true,
+   "ok": true
+  },
+  "stretch": {
+   "value": 1.333,
+   "why": "footprint aspect off (0.75x)",
+   "ok": false
+  },
+  "px_per_block": 3.8,
+  "foot": 130,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.76,
+   "applies": false,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.0,
+   "pairs": {
+    "front+right": {
+     "cells": 113,
+     "differ": 0.027
+    }
+   },
+   "ok": true
+  },
+  "thin": {
+   "value": 2.89,
+   "rows": 5,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right"
+   ],
+   "ok": false
+  },
+  "ink": {
+   "removed": {
+    "front": [
+     "frame component"
+    ],
+    "right": [
+     "frame component"
+    ]
+   },
+   "ok": false
+  },
+  "failed": [
+   "stretch",
+   "panels",
+   "ink"
+  ],
+  "pass": false
+ },
+ "mississauga_ss": {
+  "subject": "mississauga_ss",
+  "base": "mississauga_ss",
+  "variant": "V0",
+  "colour": {
+   "sheet_L": 52.4,
+   "photo_L": 35.7,
+   "gap": 16.7,
+   "photo_mask": 0.331,
+   "applies": true,
+   "ok": false
+  },
+  "stretch": {
+   "value": 1.054,
+   "why": "o5_mississauga_ss.top=0.92(w0.80)*",
+   "ok": true
+  },
+  "px_per_block": 4.4,
+  "foot": 110,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.759,
+   "applies": false,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.633,
+   "pairs": {
+    "front+right": {
+     "cells": 61,
+     "differ": 0.344
+    },
+    "right+back": {
+     "cells": 128,
+     "differ": 0.633
+    }
+   },
+   "ok": false
+  },
+  "thin": {
+   "value": null,
+   "rows": 0,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "ok": true
+  },
+  "ink": {
+   "removed": {
+    "front": [
+     "caption"
+    ],
+    "right": [
+     "caption"
+    ],
+    "back": [
+     "caption"
+    ],
+    "top": [
+     "caption"
+    ]
+   },
+   "ok": false
+  },
+  "failed": [
+   "colour",
+   "sheet",
+   "ink"
+  ],
+  "pass": false
+ },
+ "robarts": {
+  "subject": "robarts",
+  "base": "robarts",
+  "variant": "V0",
+  "colour": {
+   "sheet_L": 54.9,
+   "photo_L": 62.5,
+   "gap": -7.6,
+   "photo_mask": 0.124,
+   "applies": true,
+   "ok": true
+  },
+  "stretch": {
+   "value": 1.029,
+   "why": "o5_robarts.top=0.87(w0.80)*",
+   "ok": true
+  },
+  "px_per_block": 4.45,
+  "foot": 110,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.784,
+   "applies": false,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.0,
+   "pairs": {
+    "front+right": {
+     "cells": 1096,
+     "differ": 0.197
+    },
+    "right+back": {
+     "cells": 1216,
+     "differ": 0.262
+    }
+   },
+   "ok": true
+  },
+  "thin": {
+   "value": null,
+   "rows": 0,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "ok": true
+  },
+  "ink": {
+   "removed": {
+    "front": [
+     "caption"
+    ],
+    "right": [
+     "caption"
+    ],
+    "back": [
+     "caption"
+    ],
+    "top": [
+     "caption"
+    ]
+   },
+   "ok": false
+  },
+  "failed": [
+   "ink"
+  ],
+  "pass": false
+ },
+ "st_james_S": {
+  "subject": "st_james_S",
+  "base": "st_james",
+  "variant": "S",
+  "colour": {
+   "sheet_L": 55.4,
+   "photo_L": 35.7,
+   "gap": 19.6,
+   "photo_mask": 0.007,
+   "applies": false,
+   "ok": true
+  },
+  "stretch": {
+   "value": 1.051,
+   "why": "o5_st_james_S.top=1.25(w0.80)*",
+   "ok": true
+  },
+  "px_per_block": 4.08,
+  "foot": 80,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.75,
+   "applies": true,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.0,
+   "pairs": {
+    "front+right": {
+     "cells": 252,
+     "differ": 0.02
+    }
+   },
+   "ok": true
+  },
+  "thin": {
+   "value": 2.94,
+   "rows": 18,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "ok": true
+  },
+  "ink": {
+   "removed": {},
+   "ok": true
+  },
+  "failed": [],
+  "pass": true
+ },
+ "university_college_S": {
+  "subject": "university_college_S",
+  "base": "university_college",
+  "variant": "S",
+  "colour": {
+   "sheet_L": 59.8,
+   "photo_L": 51.5,
+   "gap": 8.3,
+   "photo_mask": 0.145,
+   "applies": true,
+   "ok": false
+  },
+  "stretch": {
+   "value": 1.695,
+   "why": "footprint aspect off (0.59x)",
+   "ok": false
+  },
+  "px_per_block": 4.89,
+  "foot": 130,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.758,
+   "applies": false,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.0,
+   "pairs": {
+    "front+right": {
+     "cells": 224,
+     "differ": 0.094
+    }
+   },
+   "ok": true
+  },
+  "thin": {
+   "value": 2.76,
+   "rows": 2,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right",
+    "back"
+   ],
+   "ok": false
+  },
+  "ink": {
+   "removed": {
+    "top": [
+     "frame component"
+    ]
+   },
+   "ok": false
+  },
+  "failed": [
+   "colour",
+   "stretch",
+   "panels",
+   "ink"
+  ],
+  "pass": false
+ },
+ "mississauga_ss_S": {
+  "subject": "mississauga_ss_S",
+  "base": "mississauga_ss",
+  "variant": "S",
+  "colour": {
+   "sheet_L": 53.0,
+   "photo_L": 35.7,
+   "gap": 17.3,
+   "photo_mask": 0.331,
+   "applies": true,
+   "ok": false
+  },
+  "stretch": {
+   "value": 1.118,
+   "why": "o5_mississauga_ss_S.top=0.87(w0.80)*",
+   "ok": true
+  },
+  "px_per_block": 4.27,
+  "foot": 110,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.435,
+   "applies": false,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.0,
+   "pairs": {
+    "front+right": {
+     "cells": 63,
+     "differ": 0.032
+    }
+   },
+   "ok": true
+  },
+  "thin": {
+   "value": 1.99,
+   "rows": 2,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "ok": true
+  },
+  "ink": {
+   "removed": {},
+   "ok": true
+  },
+  "failed": [
+   "colour"
+  ],
+  "pass": false
+ },
+ "st_james_ST": {
+  "subject": "st_james_ST",
+  "base": "st_james",
+  "variant": "ST",
+  "colour": {
+   "sheet_L": 64.3,
+   "photo_L": 35.7,
+   "gap": 28.6,
+   "photo_mask": 0.007,
+   "applies": false,
+   "ok": true
+  },
+  "stretch": {
+   "value": 1.072,
+   "why": "o5_st_james_ST.top=1.26(w0.80)*",
+   "ok": true
+  },
+  "px_per_block": 4.7,
+  "foot": 80,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.84,
+   "applies": true,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.426,
+   "pairs": {
+    "front+right": {
+     "cells": 195,
+     "differ": 0.426
+    },
+    "front+back": {
+     "cells": 1,
+     "differ": 0.0
+    },
+    "right+back": {
+     "cells": 256,
+     "differ": 0.328
+    }
+   },
+   "ok": false
+  },
+  "thin": {
+   "value": 2.98,
+   "rows": 19,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "ok": true
+  },
+  "ink": {
+   "removed": {
+    "front": [
+     "frame rows 2"
+    ],
+    "right": [
+     "frame rows 6"
+    ],
+    "back": [
+     "frame rows 2"
+    ]
+   },
+   "ok": false
+  },
+  "failed": [
+   "sheet",
+   "ink"
+  ],
+  "pass": false
+ },
+ "university_college_ST": {
+  "subject": "university_college_ST",
+  "base": "university_college",
+  "variant": "ST",
+  "colour": {
+   "sheet_L": 55.1,
+   "photo_L": 51.5,
+   "gap": 3.5,
+   "photo_mask": 0.145,
+   "applies": true,
+   "ok": true
+  },
+  "stretch": {
+   "value": 1.1,
+   "why": "o5_university_college_ST.top=0.91(w0.80)*",
+   "ok": true
+  },
+  "px_per_block": 3.68,
+  "foot": 130,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.629,
+   "applies": false,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.0,
+   "pairs": {
+    "front+right": {
+     "cells": 132,
+     "differ": 0.045
+    }
+   },
+   "ok": true
+  },
+  "thin": {
+   "value": 2.99,
+   "rows": 5,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "ok": true
+  },
+  "ink": {
+   "removed": {
+    "front": [
+     "frame rows 7"
+    ],
+    "right": [
+     "frame rows 2"
+    ],
+    "back": [
+     "frame rows 7"
+    ]
+   },
+   "ok": false
+  },
+  "failed": [
+   "ink"
+  ],
+  "pass": false
+ },
+ "mississauga_ss_ST": {
+  "subject": "mississauga_ss_ST",
+  "base": "mississauga_ss",
+  "variant": "ST",
+  "colour": {
+   "sheet_L": 52.5,
+   "photo_L": 35.7,
+   "gap": 16.8,
+   "photo_mask": 0.331,
+   "applies": true,
+   "ok": false
+  },
+  "stretch": {
+   "value": 1.31,
+   "why": "footprint aspect off (1.31x)",
+   "ok": false
+  },
+  "px_per_block": 3.21,
+  "foot": 110,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.61,
+   "applies": false,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.0,
+   "pairs": {
+    "front+right": {
+     "cells": 41,
+     "differ": 0.293
+    }
+   },
+   "ok": true
+  },
+  "thin": {
+   "value": null,
+   "rows": 0,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right",
+    "back"
+   ],
+   "ok": false
+  },
+  "ink": {
+   "removed": {
+    "front": [
+     "frame component",
+     "frame rows 2",
+     "caption"
+    ],
+    "right": [
+     "frame rows 2",
+     "caption"
+    ],
+    "back": [
+     "caption"
+    ],
+    "top": [
+     "caption"
+    ]
+   },
+   "ok": false
+  },
+  "failed": [
+   "colour",
+   "stretch",
+   "panels",
+   "ink"
+  ],
+  "pass": false
+ },
+ "cathedral": {
+  "subject": "cathedral",
+  "base": "cathedral",
+  "variant": "V0",
+  "colour": {
+   "sheet_L": 59.1,
+   "photo_L": 39.4,
+   "gap": 19.7,
+   "photo_mask": 0.34,
+   "applies": true,
+   "ok": false
+  },
+  "stretch": {
+   "value": 1.289,
+   "why": "o5_cathedral.top=2.02(w0.80) OUT",
+   "ok": false
+  },
+  "px_per_block": 2.45,
+  "foot": 112,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.876,
+   "applies": true,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.0,
+   "pairs": {
+    "front+right": {
+     "cells": 129,
+     "differ": 0.109
+    },
+    "front+back": {
+     "cells": 1,
+     "differ": 0.0
+    },
+    "right+back": {
+     "cells": 345,
+     "differ": 0.301
+    }
+   },
+   "ok": true
+  },
+  "thin": {
+   "value": null,
+   "rows": 0,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "ok": true
+  },
+  "ink": {
+   "removed": {
+    "right": [
+     "frame rows 17"
+    ]
+   },
+   "ok": false
+  },
+  "failed": [
+   "colour",
+   "stretch",
+   "ink"
+  ],
+  "pass": false
+ },
+ "cathedral_S": {
+  "subject": "cathedral_S",
+  "base": "cathedral",
+  "variant": "S",
+  "colour": {
+   "sheet_L": 64.7,
+   "photo_L": 39.4,
+   "gap": 25.4,
+   "photo_mask": 0.34,
+   "applies": true,
+   "ok": false
+  },
+  "stretch": {
+   "value": 1.449,
+   "why": "footprint aspect off (0.69x)",
+   "ok": false
+  },
+  "px_per_block": 3.28,
+  "foot": 112,
+  "ridge": {
+   "found": true,
+   "best_cover": 0.812,
+   "applies": true,
+   "ok": true
+  },
+  "sheet": {
+   "value": 0.0,
+   "pairs": {
+    "front+right": {
+     "cells": 123,
+     "differ": 0.098
+    },
+    "right+back": {
+     "cells": 429,
+     "differ": 0.221
+    }
+   },
+   "ok": true
+  },
+  "thin": {
+   "value": null,
+   "rows": 0,
+   "ok": true
+  },
+  "panels": {
+   "kept": [
+    "front",
+    "right",
+    "back"
+   ],
+   "ok": false
+  },
+  "ink": {
+   "removed": {},
+   "ok": true
+  },
+  "failed": [
+   "colour",
+   "stretch",
+   "panels"
+  ],
+  "pass": false
+ }
+}

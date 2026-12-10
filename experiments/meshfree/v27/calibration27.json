@@ -1,0 +1,226 @@
+{
+ "P1": {
+  "ok": true,
+  "BI_B1": 0.1823,
+  "BI_A2": 0.2087,
+  "guard_ok": false,
+  "colour_B1": 0.53,
+  "colour_A2": 0.726
+ },
+ "P2": {
+  "ok": true,
+  "BI_A2": 0.1208,
+  "BI_B1": 0.1964,
+  "guard_ok": true,
+  "colour_A2": 0.905,
+  "colour_B1": 0.516
+ },
+ "P3": "N/A: the UC verdict was on the r24 sheets (S never built) and is about hue, which score27 does not judge",
+ "PASS": true,
+ "detail": {
+  "cathedral": {
+   "A2": {
+    "BI": 0.2087,
+    "hard": 0.158,
+    "needless": 0.004,
+    "small_per100": 2.33,
+    "edge": 0.231,
+    "ids_view_max": 10,
+    "ids_building": 10,
+    "sheet_hard": 0.149,
+    "contrast": 17.8,
+    "noise_sd": 2.23,
+    "hue_span": 36.3,
+    "squint_ab": 1.15,
+    "squint_rho": 0.782,
+    "dims": [
+     71,
+     110,
+     113
+    ],
+    "blocks": 87458,
+    "top": [
+     [
+      "packed_mud",
+      0.282
+     ],
+     [
+      "sandstone",
+      0.255
+     ],
+     [
+      "stone_bricks",
+      0.126
+     ],
+     [
+      "raw_iron_block",
+      0.119
+     ],
+     [
+      "birch_planks",
+      0.117
+     ],
+     [
+      "cracked_stone_bricks",
+      0.046
+     ]
+    ],
+    "outline": 0.911,
+    "colour": 0.726,
+    "detail": 0.285
+   },
+   "B1": {
+    "BI": 0.1823,
+    "hard": 0.134,
+    "needless": 0.002,
+    "small_per100": 2.32,
+    "edge": 0.233,
+    "ids_view_max": 11,
+    "ids_building": 11,
+    "sheet_hard": 0.149,
+    "contrast": 14.0,
+    "noise_sd": 2.78,
+    "hue_span": 32.4,
+    "squint_ab": 1.82,
+    "squint_rho": 0.603,
+    "dims": [
+     71,
+     110,
+     113
+    ],
+    "blocks": 87458,
+    "top": [
+     [
+      "smooth_sandstone",
+      0.269
+     ],
+     [
+      "sandstone",
+      0.255
+     ],
+     [
+      "stone_bricks",
+      0.126
+     ],
+     [
+      "raw_iron_block",
+      0.124
+     ],
+     [
+      "birch_planks",
+      0.117
+     ],
+     [
+      "cracked_stone_bricks",
+      0.046
+     ]
+    ],
+    "outline": 0.911,
+    "colour": 0.53,
+    "detail": 0.265
+   }
+  },
+  "st_james": {
+   "A2": {
+    "BI": 0.1208,
+    "hard": 0.061,
+    "needless": 0.003,
+    "small_per100": 2.83,
+    "edge": 0.163,
+    "ids_view_max": 27,
+    "ids_building": 28,
+    "sheet_hard": 0.116,
+    "contrast": 3.2,
+    "noise_sd": 2.29,
+    "hue_span": 122.9,
+    "squint_ab": 2.31,
+    "squint_rho": 0.716,
+    "dims": [
+     63,
+     80,
+     80
+    ],
+    "blocks": 37809,
+    "top": [
+     [
+      "packed_mud",
+      0.396
+     ],
+     [
+      "cobbled_deepslate",
+      0.209
+     ],
+     [
+      "prismarine_bricks",
+      0.091
+     ],
+     [
+      "raw_iron_block",
+      0.091
+     ],
+     [
+      "spruce_planks",
+      0.06
+     ],
+     [
+      "acacia_wood",
+      0.051
+     ]
+    ],
+    "outline": 0.944,
+    "colour": 0.905,
+    "detail": 0.628
+   },
+   "B1": {
+    "BI": 0.1964,
+    "hard": 0.141,
+    "needless": 0.001,
+    "small_per100": 2.74,
+    "edge": 0.163,
+    "ids_view_max": 26,
+    "ids_building": 26,
+    "sheet_hard": 0.116,
+    "contrast": 31.5,
+    "noise_sd": 1.79,
+    "hue_span": 116.2,
+    "squint_ab": 1.89,
+    "squint_rho": 0.665,
+    "dims": [
+     63,
+     80,
+     80
+    ],
+    "blocks": 37809,
+    "top": [
+     [
+      "sandstone",
+      0.396
+     ],
+     [
+      "cobbled_deepslate",
+      0.209
+     ],
+     [
+      "raw_iron_block",
+      0.091
+     ],
+     [
+      "prismarine_bricks",
+      0.091
+     ],
+     [
+      "spruce_planks",
+      0.06
+     ],
+     [
+      "dripstone_block",
+      0.042
+     ]
+    ],
+    "outline": 0.944,
+    "colour": 0.516,
+    "detail": 0.567
+   }
+  }
+ }
+}

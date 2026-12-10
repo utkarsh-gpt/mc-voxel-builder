@@ -85,3 +85,4 @@
   cathedral V0 recognisable (two spires, nave roof, buttress rows); cathedral frame = mud-brick wall bits, neutral.
   Export: v24/export24/cathedral_W.litematic (+ .schem), N24_STATE=1, state24 read-back 100% exact (87,458 voxels, 6,326 with props).
   NOTES round 24 written. Next: one local commit (code + notes only).
+- 19:35 local commit 668da5e on meshfree-rounds-17-22-local (code + notes; no photos, renders, runs, ledgers, exports). No push.

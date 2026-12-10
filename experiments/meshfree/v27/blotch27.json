@@ -1,0 +1,342 @@
+{
+ "A2/st_james": {
+  "front": {
+   "ids": 41,
+   "top3": 0.588,
+   "edge": 0.228,
+   "hard": 0.09,
+   "needless": 0.03,
+   "patches": 232,
+   "small_per100": 7.75,
+   "cells": 2284,
+   "sheet_hard": 0.116
+  },
+  "right": {
+   "ids": 28,
+   "top3": 0.654,
+   "edge": 0.271,
+   "hard": 0.041,
+   "needless": 0.139,
+   "patches": 132,
+   "small_per100": 1.77,
+   "cells": 3212,
+   "sheet_hard": 0.094
+  }
+ },
+ "A2/university_college": {
+  "front": {
+   "ids": 23,
+   "top3": 0.805,
+   "edge": 0.249,
+   "hard": 0.133,
+   "needless": 0.041,
+   "patches": 354,
+   "small_per100": 2.89,
+   "cells": 5751,
+   "sheet_hard": 0.133
+  },
+  "right": {
+   "ids": 19,
+   "top3": 0.856,
+   "edge": 0.227,
+   "hard": 0.131,
+   "needless": 0.05,
+   "patches": 172,
+   "small_per100": 2.41,
+   "cells": 3528,
+   "sheet_hard": 0.125
+  }
+ },
+ "A2/robarts": {
+  "front": {
+   "ids": 21,
+   "top3": 0.704,
+   "edge": 0.193,
+   "hard": 0.104,
+   "needless": 0.039,
+   "patches": 348,
+   "small_per100": 1.94,
+   "cells": 8106,
+   "sheet_hard": 0.156
+  },
+  "right": {
+   "ids": 19,
+   "top3": 0.67,
+   "edge": 0.209,
+   "hard": 0.123,
+   "needless": 0.033,
+   "patches": 352,
+   "small_per100": 2.42,
+   "cells": 6062,
+   "sheet_hard": 0.115
+  }
+ },
+ "A2/mississauga_ss": {
+  "front": {
+   "ids": 21,
+   "top3": 0.662,
+   "edge": 0.244,
+   "hard": 0.113,
+   "needless": 0.115,
+   "patches": 250,
+   "small_per100": 5.29,
+   "cells": 3159,
+   "sheet_hard": 0.127
+  },
+  "right": {
+   "ids": 19,
+   "top3": 0.767,
+   "edge": 0.179,
+   "hard": 0.073,
+   "needless": 0.075,
+   "patches": 145,
+   "small_per100": 3.4,
+   "cells": 2997,
+   "sheet_hard": 0.082
+  }
+ },
+ "A2/cathedral": {
+  "front": {
+   "ids": 23,
+   "top3": 0.606,
+   "edge": 0.303,
+   "hard": 0.218,
+   "needless": 0.04,
+   "patches": 332,
+   "small_per100": 4.54,
+   "cells": 4601,
+   "sheet_hard": 0.145
+  },
+  "right": {
+   "ids": 19,
+   "top3": 0.532,
+   "edge": 0.26,
+   "hard": 0.122,
+   "needless": 0.045,
+   "patches": 345,
+   "small_per100": 2.39,
+   "cells": 7154,
+   "sheet_hard": 0.139
+  }
+ },
+ "B1/st_james": {
+  "front": {
+   "ids": 40,
+   "top3": 0.608,
+   "edge": 0.228,
+   "hard": 0.168,
+   "needless": 0.026,
+   "patches": 228,
+   "small_per100": 7.53,
+   "cells": 2284
+  },
+  "right": {
+   "ids": 27,
+   "top3": 0.654,
+   "edge": 0.271,
+   "hard": 0.12,
+   "needless": 0.138,
+   "patches": 131,
+   "small_per100": 1.77,
+   "cells": 3212
+  }
+ },
+ "B1/university_college": {
+  "front": {
+   "ids": 23,
+   "top3": 0.805,
+   "edge": 0.249,
+   "hard": 0.151,
+   "needless": 0.042,
+   "patches": 354,
+   "small_per100": 2.87,
+   "cells": 5751
+  },
+  "right": {
+   "ids": 19,
+   "top3": 0.856,
+   "edge": 0.227,
+   "hard": 0.15,
+   "needless": 0.05,
+   "patches": 172,
+   "small_per100": 2.41,
+   "cells": 3528
+  }
+ },
+ "B1/robarts": {
+  "front": {
+   "ids": 21,
+   "top3": 0.704,
+   "edge": 0.193,
+   "hard": 0.104,
+   "needless": 0.039,
+   "patches": 348,
+   "small_per100": 1.94,
+   "cells": 8106
+  },
+  "right": {
+   "ids": 19,
+   "top3": 0.67,
+   "edge": 0.209,
+   "hard": 0.123,
+   "needless": 0.033,
+   "patches": 352,
+   "small_per100": 2.42,
+   "cells": 6062
+  }
+ },
+ "B1/mississauga_ss": {
+  "front": {
+   "ids": 21,
+   "top3": 0.662,
+   "edge": 0.244,
+   "hard": 0.113,
+   "needless": 0.115,
+   "patches": 250,
+   "small_per100": 5.29,
+   "cells": 3159
+  },
+  "right": {
+   "ids": 19,
+   "top3": 0.767,
+   "edge": 0.179,
+   "hard": 0.073,
+   "needless": 0.075,
+   "patches": 145,
+   "small_per100": 3.4,
+   "cells": 2997
+  }
+ },
+ "B1/cathedral": {
+  "front": {
+   "ids": 23,
+   "top3": 0.602,
+   "edge": 0.304,
+   "hard": 0.177,
+   "needless": 0.033,
+   "patches": 331,
+   "small_per100": 4.52,
+   "cells": 4601
+  },
+  "right": {
+   "ids": 20,
+   "top3": 0.531,
+   "edge": 0.262,
+   "hard": 0.126,
+   "needless": 0.044,
+   "patches": 349,
+   "small_per100": 2.39,
+   "cells": 7154
+  }
+ },
+ "EYE/st_james": {
+  "front": {
+   "ids": 40,
+   "top3": 0.6,
+   "edge": 0.233,
+   "hard": 0.173,
+   "needless": 0.027,
+   "patches": 234,
+   "small_per100": 7.6,
+   "cells": 2315
+  },
+  "right": {
+   "ids": 28,
+   "top3": 0.622,
+   "edge": 0.306,
+   "hard": 0.148,
+   "needless": 0.14,
+   "patches": 172,
+   "small_per100": 2.49,
+   "cells": 3212
+  }
+ },
+ "EYE/university_college": {
+  "front": {
+   "ids": 25,
+   "top3": 0.73,
+   "edge": 0.244,
+   "hard": 0.138,
+   "needless": 0.048,
+   "patches": 422,
+   "small_per100": 3.87,
+   "cells": 5761
+  },
+  "right": {
+   "ids": 22,
+   "top3": 0.776,
+   "edge": 0.254,
+   "hard": 0.152,
+   "needless": 0.055,
+   "patches": 240,
+   "small_per100": 3.85,
+   "cells": 3528
+  }
+ },
+ "EYE/robarts": {
+  "front": {
+   "ids": 20,
+   "top3": 0.71,
+   "edge": 0.188,
+   "hard": 0.103,
+   "needless": 0.04,
+   "patches": 319,
+   "small_per100": 1.98,
+   "cells": 7174
+  },
+  "right": {
+   "ids": 19,
+   "top3": 0.671,
+   "edge": 0.211,
+   "hard": 0.126,
+   "needless": 0.035,
+   "patches": 360,
+   "small_per100": 2.36,
+   "cells": 6024
+  }
+ },
+ "EYE/mississauga_ss": {
+  "front": {
+   "ids": 23,
+   "top3": 0.679,
+   "edge": 0.258,
+   "hard": 0.123,
+   "needless": 0.117,
+   "patches": 260,
+   "small_per100": 5.54,
+   "cells": 3159
+  },
+  "right": {
+   "ids": 19,
+   "top3": 0.767,
+   "edge": 0.179,
+   "hard": 0.073,
+   "needless": 0.075,
+   "patches": 145,
+   "small_per100": 3.4,
+   "cells": 2997
+  }
+ },
+ "EYE/cathedral": {
+  "front": {
+   "ids": 23,
+   "top3": 0.602,
+   "edge": 0.304,
+   "hard": 0.177,
+   "needless": 0.033,
+   "patches": 331,
+   "small_per100": 4.52,
+   "cells": 4601
+  },
+  "right": {
+   "ids": 20,
+   "top3": 0.531,
+   "edge": 0.262,
+   "hard": 0.126,
+   "needless": 0.044,
+   "patches": 349,
+   "small_per100": 2.39,
+   "cells": 7154
+  }
+ }
+}

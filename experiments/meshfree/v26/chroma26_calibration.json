@@ -1,0 +1,70 @@
+{
+ "sheets": {
+  "st_james": {
+   "score": 3.15,
+   "m1": 4.471,
+   "m2": 1.829
+  },
+  "st_james_S": {
+   "score": 2.703,
+   "m1": 3.075,
+   "m2": 2.331
+  },
+  "st_james_ST": {
+   "score": 3.386,
+   "m1": 3.166,
+   "m2": 3.606
+  },
+  "university_college": {
+   "score": 1.178,
+   "m1": 1.187,
+   "m2": 1.169
+  },
+  "university_college_S": {
+   "score": 1.501,
+   "m1": 1.353,
+   "m2": 1.648
+  },
+  "university_college_ST": {
+   "score": 1.236,
+   "m1": 1.345,
+   "m2": 1.126
+  },
+  "mississauga_ss": {
+   "score": 3.074,
+   "m1": 1.431,
+   "m2": 4.718
+  },
+  "mississauga_ss_S": {
+   "score": 1.07,
+   "m1": 1.417,
+   "m2": 0.722
+  },
+  "mississauga_ss_ST": {
+   "score": 1.698,
+   "m1": 1.499,
+   "m2": 1.897
+  },
+  "cathedral": {
+   "score": 1.322,
+   "m1": 1.57,
+   "m2": 1.075
+  },
+  "cathedral_S": {
+   "score": 1.392,
+   "m1": 1.605,
+   "m2": 1.18
+  },
+  "robarts": {
+   "score": 1.069,
+   "m1": 1.178,
+   "m2": 0.961
+  }
+ },
+ "checks": {
+  "UC S < 0.95 UC V0": false,
+  "st_james S >= 0.95 V0": false,
+  "cathedral |V0-S| <= 0.15 mean": true
+ },
+ "PASS": false
+}

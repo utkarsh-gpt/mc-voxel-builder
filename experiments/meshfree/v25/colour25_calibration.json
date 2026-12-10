@@ -1,0 +1,94 @@
+{
+ "sheets": {
+  "st_james": {
+   "score": 11.59,
+   "m1": 13.74,
+   "m2": 9.44,
+   "share20": 0.816,
+   "gain": 0.682
+  },
+  "st_james_S": {
+   "score": 12.33,
+   "m1": 13.73,
+   "m2": 10.92,
+   "share20": 0.766,
+   "gain": 0.679
+  },
+  "st_james_ST": {
+   "score": 13.66,
+   "m1": 13.82,
+   "m2": 13.5,
+   "share20": 0.787,
+   "gain": 0.614
+  },
+  "university_college": {
+   "score": 6.22,
+   "m1": 7.18,
+   "m2": 5.27,
+   "share20": 0.856,
+   "gain": 1.218
+  },
+  "university_college_S": {
+   "score": 8.89,
+   "m1": 8.38,
+   "m2": 9.39,
+   "share20": 0.939,
+   "gain": 0.903
+  },
+  "university_college_ST": {
+   "score": 6.84,
+   "m1": 6.95,
+   "m2": 6.72,
+   "share20": 0.883,
+   "gain": 1.054
+  },
+  "mississauga_ss": {
+   "score": 7.34,
+   "m1": 6.08,
+   "m2": 8.61,
+   "share20": 0.963,
+   "gain": 0.616
+  },
+  "mississauga_ss_S": {
+   "score": 4.29,
+   "m1": 4.69,
+   "m2": 3.9,
+   "share20": 0.957,
+   "gain": 0.58
+  },
+  "mississauga_ss_ST": {
+   "score": 7.01,
+   "m1": 6.25,
+   "m2": 7.78,
+   "share20": 1.0,
+   "gain": 0.907
+  },
+  "cathedral": {
+   "score": 6.19,
+   "m1": 7.04,
+   "m2": 5.34,
+   "share20": 0.885,
+   "gain": 0.823
+  },
+  "cathedral_S": {
+   "score": 5.83,
+   "m1": 6.63,
+   "m2": 5.04,
+   "share20": 0.887,
+   "gain": 0.755
+  },
+  "robarts": {
+   "score": 6.62,
+   "m1": 6.77,
+   "m2": 6.47,
+   "share20": 0.95,
+   "gain": 0.901
+  }
+ },
+ "checks": {
+  "UC S better than UC V0 (by > 1.0)": false,
+  "st_james S not better than V0": true,
+  "cathedral V0 about as good as S (<= 2.0)": true
+ },
+ "PASS": false
+}

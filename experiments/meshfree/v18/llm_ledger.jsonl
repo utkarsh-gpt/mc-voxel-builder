@@ -54,3 +54,5 @@
 {"subject": "robarts", "model": "sonnet", "effort": "low", "usd": 0.06677789999999999, "usd_plain": 0.05016, "tokens_in": 8107, "tokens_out": 3395, "tokens_thinking": 0, "seconds": 21.5, "at": "2026-12-08T22:54:13"}
 {"subject": "university_college", "model": "sonnet", "effort": "low", "usd": 0.0573812, "usd_plain": 0.04354, "tokens_in": 6709, "tokens_out": 3012, "tokens_thinking": 0, "seconds": 18.8, "at": "2026-12-08T22:54:43"}
 {"subject": "mississauga_ss", "model": "sonnet", "effort": "low", "usd": 0.0528814, "usd_plain": 0.04055, "tokens_in": 5965, "tokens_out": 2862, "tokens_thinking": 0, "seconds": 17.2, "at": "2026-12-08T22:55:09"}
+{"subject": "cathedral", "model": "sonnet", "effort": "low", "usd": 0.061779999999999995, "usd_plain": 0.04827, "tokens_in": 6756, "tokens_out": 3476, "tokens_thinking": 660, "seconds": 23.8, "at": "2026-12-09T19:21:03"}
+{"subject": "st_james_S", "model": "sonnet", "effort": "low", "usd": 0.039528, "usd_plain": 0.02806, "tokens_in": 5738, "tokens_out": 1658, "tokens_thinking": 0, "seconds": 11.1, "at": "2026-12-09T19:21:31"}
