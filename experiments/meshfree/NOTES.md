@@ -568,3 +568,20 @@ Base: round 23 track A (`N23_A=1`). Plan: v24/PLAN.md; running log: v24/PROGRESS
   a tan model. The photo-side L* (rembg isnet mask) reads shadowed parts; do not trust this gate without a lit-side mask.
 - Cathedral V0 (new subject, viewer/refs/cathedral.jpg): 71x110x112, 87,458 blocks; outline 0.911, colour 0.726, detail 0.285,
   features 1, relief 1, sheet 0.235. Cost 0.08 + 0.0618 = $0.142. Export: v24/export24/cathedral_W.litematic (not in git).
+
+## Round 25: check against the photo (2026-12-09, fal $0, lists $0; STOPPED at the validations)
+Plan: v25/PLAN.md (approved; section 0 cross-ref fixed to 2a); log: v25/PROGRESS.md. St James' checks use a daylight photo
+kept outside git (a Commons photo; source and credit kept outside git); its build input is unchanged.
+- Cutout chain (v25/photo25.py, isnet -> GrabCut with sky model + sheet-aspect prior): accepted 5 of 5 (isnet: cathedral,
+  Mississauga [partial dome]; GrabCut: St James 52%, UC 35%, Robarts 77%). By eye: GrabCut takes lawn/tree at the base on
+  UC/Robarts and St James' left tree, so St James' left skyline is a tree.
+- Camera fitter (v25/cam25.py, perspective silhouette projector, az/el/vfov grid + refine): synthetic validation PASS,
+  24/25 trials within 5 deg (per model 5/5/4/5/5). The one miss: Robarts seen almost level from the front fitted as the back
+  (front/back near-symmetric silhouette, flagged ambiguous, margin 0.007).
+- colour25 (v25/colour25.py) calibration on the 12 r24 sheets: FAIL. UC S (true sandstone) scored 8.89, UC V0 (dark grey)
+  6.22: the photo's own pixels are a dull grey-brown (median Lab 45/2/11, sheet V0 46/0/7, S 60/4/20), so a measure that
+  reads the photo cannot prefer the sandstone sheet; the same order with the isnet mask (4.56 vs 8.60), so not the mask.
+  St James (S not better: ok) and cathedral (V0 ~ S: ok) held.
+- Per the stop rule (Utkarsh: stop and report if either validation fails) nothing was built: no pipeline hook, no
+  N25_PHOTO / N25_PHOTOCOL runs, look19 off. Open: the by-eye colour reference and the photo disagree on UC; decide whether the
+  photo or the by-eye note is the colour truth before any photo-colour step.
