@@ -100,6 +100,10 @@ def connect_boxes(shape, props):
                            "bars": ((7*p, 9*p), (7*p, 9*p), [(0, 1)]), "fence": ((6*p, 10*p), (7*p, 9*p), [(6*p, 9*p), (12*p, 15*p)])}[shape]
     out = []
     if shape != "wall" or props.get("up", "true") == "true": out.append((post[0], 0, post[0], post[1], 1, post[1]))
+    else:                                                   # round 24: a wall without its post still runs through the centre
+        ns = any(props.get(q, "none") not in ("none", "false") for q in ("north", "south")); ew = any(props.get(q, "none") not in ("none", "false") for q in ("east", "west"))
+        if ew: out.append((post[0], 0, arm_w[0], post[1], 14*p, arm_w[1]))
+        if ns: out.append((arm_w[0], 0, post[0], arm_w[1], 14*p, post[1]))
     for side, (dx, dz) in SIDES.items():
         v = props.get(side, "false")
         if v in ("false", "none"): continue
@@ -145,6 +149,10 @@ def export(path, out_base):
     """.schem (Sponge, via mcschematic) and .litematic (via litemapy). Returns written paths."""
     d, cells = load_model(path); W, H, D = d["size"]; written = []
     states = {k: (v["state"] if "state" in v else "minecraft:" + v["id"]) for k, v in d["palette"].items()}
+    if os.environ.get("N24_STATE"):      # round 24 (default off): a state written without [props] gets the entry's props, so slab type,
+        for k, v in d["palette"].items():  # stairs facing/half, trapdoor state and wall/pane/fence connections reach .schem/.litematic
+            if v.get("props") and "[" not in states[k]:
+                states[k] += "[" + ",".join(f"{a}={b}" for a, b in sorted(v["props"].items())) + "]"
     try:
         import mcschematic
         s = mcschematic.MCSchematic()

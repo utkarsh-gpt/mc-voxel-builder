@@ -23,6 +23,7 @@ SUBJ = {"robarts": ("robarts.jpg", "a large brutalist concrete library building 
         "university_college": ("university_college.png", "a Romanesque Revival stone university building with a central tower (University College, University of Toronto)"),
         "st_james": ("st_james.jpg", "a small Gothic Revival stone chapel with steep slate roofs, cross gables, a timber entrance porch, a chimney and a tall copper broach spire on a square stone tower (Chapel of St. James-the-Less, Toronto)"),
         "mississauga_ss": ("mississauga_ss.png", "a modern brick secondary school building with the large white air-supported sports dome that stands right behind it (school and dome together are the one object)")}
+if _os.path.isfile(f"{E}/v24/subj24.py"): sys.path.insert(0, f"{E}/v24"); import subj24; subj24.register(SUBJ)      # round 24: new subject + prompt variants (names only)
 STYLE = ("Flat albedo colours, evenly lit from all directions: no cast shadows, no ground shadow, no gradients, no highlights. Pure white background; no ground plane, frames, borders, grid lines, captions, text or labels. "
          "One object per cell, fully visible, centred, at least 10% margin. Keep thin parts (chimneys, spires, towers, poles) at true proportions.")
 def photo_prompt(h):
@@ -122,6 +123,7 @@ def _build_env(subs):
     import relief19; relief19.install(mass18)                    # round 20: panes and other non-cube blocks written per cell
     if not os.environ.get("N22_NOROOF"): import roof22; roof22.install(mass18)   # round 22: gable and hip roofs from the list
     if any(os.environ.get(f"N23_{t}") for t in "AB"): sys.path.insert(0, f"{E}/v23"); import r23; r23.install(mass18)   # round 23 (default off)
+    if os.environ.get("N24_FRAME"): sys.path.insert(0, f"{E}/v24"); import frame24; frame24.install(mass18)   # round 24 (default off)
     import plan19; vm0 = lib.view_masks
     def vm(V, W, H, D, R_):
         r = plan19.fix_top(V)
@@ -163,6 +165,7 @@ def show(subs):
     F, FS = font(17), font(13); R = json.load(open(f"{HERE}/run19.json")); cw, ch = 520, 470
     fit = lambda im, w, h: im.resize((max(1, int(im.width * min(w / im.width, h / im.height))), max(1, int(im.height * min(w / im.width, h / im.height)))), Image.LANCZOS)
     for s in subs:
+        if f"M18_{s}" not in R: continue                          # round 24: a registered subject not built yet
         r = R[f"M18_{s}"]; im = Image.new("RGB", (cw + 2 * ch + 30, 2 * ch + 60), "white"); d = ImageDraw.Draw(im)
         d.text((10, 6), f"{s}: photo and the generated sheet", fill=(20, 20, 90), font=F)
         im.paste(fit(Image.open(f"{HERE}/inputs/{s}_photo.jpg"), cw - 20, ch - 20), (10, 40)); im.paste(fit(Image.open(f"{HERE}/raw/o5_{s}.png").convert("RGB"), cw - 20, ch - 20), (10, 40 + ch))

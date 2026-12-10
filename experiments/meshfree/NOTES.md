@@ -549,3 +549,22 @@ Tried and dropped: A_v1 truncation from one panel (made the UC left pavilion one
 Renders: `v23/renders/cmp_{st_james,university_college,robarts,mississauga_ss,small}.png`; runs in `v23/runs/<variant>/`.
 Recommendation: ship A (default on next round); don't ship B2. B1 (named-block override) alone is worth a separate test;
 the UC darkness has to be fixed at the sheet / list colour, not in block picking.
+
+## Round 24: frame shapes (relief), strict sheet prompt, export states (2026-12-09, fal $0.64, lists $0.1013 logged)
+Base: round 23 track A (`N23_A=1`). Plan: v24/PLAN.md; running log: v24/PROGRESS.md. All switches off by default.
+- Export fix (`N24_STATE=1`, experiments mc_render.export): palette states carry `[prop=value]`. Read-back (v24/state24.py):
+  OFF tavern 0/2,359 prop voxels exact, St James 1,231 top slabs lost; ON 100% exact on .litematic and .schem (also cathedral,
+  st_james_S). Production pipeline/mc_render.py not touched. Renderer: walls with up=false get their centre section.
+- Relief rework (`N24_FRAME=1`, v24/frame24.py; rules sill/lintel/cornice/buttress/parapet/column/steps; `N24_F2=1` takes the
+  shape from the old trapdoor's own stem): no rule meets the plan bar (+0.03 detail on 2 large builds); best +0.002. Not shipped
+  by default. By eye: onion steps clear win, castle corbel lips and Mississauga coping small plus, UC/robarts neutral, pagoda
+  chunkier, tavern worse with nearest-colour grey deepslate rails -> F2 (material family from the trapdoor stem) fixes it
+  (colour 0.667 -> 0.684, A 0.683). Buttress matched 0 cells. Whole-word name matching needed ("leaves" matched "eave").
+- Strict prompt S vs S+template ST (v24/prompt24.py, gates v24/sheet24.py): failed gates V0/S/ST: St James 1/0/2, UC 3/4/1,
+  Mississauga 3/1/4, cathedral (new) 3/3/-. Winner S (5 vs 7). ST: NB2 ignored the template on Mississauga (captioned 6-panel
+  layout). Only st_james_S passed all gates -> built; its new list chose 84x111x110 (vs 63x80x80) and grey materials:
+  detail 0.628 -> 0.249, colour 0.905 -> 0.812, by eye much worse. Prompt variant dropped.
+- Colour gate doubt: UC_S drew the true sandstone and failed (+8.3) while V0's dark grey passed (-5.7); cathedral photo L* 39 for
+  a tan model. The photo-side L* (rembg isnet mask) reads shadowed parts; do not trust this gate without a lit-side mask.
+- Cathedral V0 (new subject, viewer/refs/cathedral.jpg): 71x110x112, 87,458 blocks; outline 0.911, colour 0.726, detail 0.285,
+  features 1, relief 1, sheet 0.235. Cost 0.08 + 0.0618 = $0.142. Export: v24/export24/cathedral_W.litematic (not in git).
