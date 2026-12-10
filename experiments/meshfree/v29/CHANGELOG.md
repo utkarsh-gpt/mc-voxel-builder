@@ -120,3 +120,41 @@ fal24 a679569961a7).
 - Revert: leave N29_CAST unset (default). Code: `git revert 0a86636 39d119e` (removes the hook line and v29/cast29.py, truth29.py).
 - Next for UC (not done): the remaining grey is block choice (list call picks stone_bricks/cobbled_deepslate/blackstone for a warm grey
   wall); a hue-aware block pick (warm grey -> e.g. tuff/granite family) and calmer two-tone walls would address it and the blotchiness.
+
+## 5. N29_HUE: hue/chroma-aware base-block choice in palette27  (default OFF; REJECTED)
+- Commits: `733f216` (pre-registration: v29/hue29.py rules + criteria, the BHOOK line in palette27 R3 + its install). Results: see git log.
+- Rule: per group, target = listed L + the more chromatic (a, b) of listed / drawn; when target chroma >= 0.015, cost = dE + 2 * w *
+  chroma-plane error (w = min(1, C/0.03)) over palette27's same-kind candidates; named kept iff within 2.0 of the best.
+- Cycle HUE29 (N29_HUE=1, all 14 builds) vs BASE29. Base swaps: UC stone_bricks -> chiseled_tuff_bricks, sandstone trim -> andesite;
+  St James sandstone wall -> smooth_stone, smooth_stone -> diorite, deepslate_tiles roof -> deepslate; cathedral roof deepslate_tiles ->
+  cracked_stone_bricks, sandstone -> sulfur_bricks, smooth_sandstone -> packed_mud; small builds also changed (castle, tavern, pagoda,
+  onion, Santorini).
+
+  | build | build dE_w to photo | build chroma | score27 colour | BI | visible-step |
+  |---|---|---|---|---|---|
+  | university_college | 8.34 -> 11.19 | 0.0058 -> 0.0067 | 0.667 -> 0.691 | 0.282 -> 0.233 | 0.140 -> 0.093 |
+  | st_james | 13.97 -> 16.13 | 0.048 -> 0.016 | 0.462 -> 0.744 | 0.297 -> 0.207 | 0.148 -> 0.116 |
+  | robarts | 7.08 -> 6.96 | 0.0008 -> 0.0012 | 0.848 -> 0.864 | 0.216 -> 0.232 | 0.084 -> 0.106 |
+  | mississauga_ss | 12.86 -> 12.65 | 0.031 -> 0.033 | 0.768 -> 0.774 | 0.221 -> 0.219 | 0.098 -> 0.093 |
+  | cathedral | 10.15 -> 11.73 | 0.044 -> 0.057 | 0.208 -> 0.667 | 0.166 -> 0.231 | 0.073 -> 0.154 |
+
+- Verdict: C1 FAILS (UC dE to photo up 2.85, chroma ~unchanged: the listed / drawn targets are themselves near-neutral, C ~0.02, so the
+  chroma term mostly swaps one grey for another), C2 FAILS (St James +2.16 and the sandstone walls go grey; cathedral +1.58 with a
+  stone-brick roof). The calmer score27 numbers on St James / UC come from flatter, greyer palettes, not better colour. Rejected; the
+  with-CAST run (HUECAST29) is reported below if it finished in time.
+- Revert: leave N29_HUE unset (default). Code: `git revert 733f216`.
+
+## Round 29 summary (2026-12-10; total spend $0, no fal / LLM calls, all ledgers unchanged; local commits only)
+Base env for every cycle: N23_A=1 N24_STATE=1 N19_PROUD=1 M18_LLM_CAP=2.6 M18_OFFLINE=1, P_calm_two defaults. Default = every switch unset.
+
+| switch | what | default | status | commits | revert |
+|---|---|---|---|---|---|
+| N29_SHADE | geometry-driven shading of palette ramps (v29/shade29.py, ZHOOK) | OFF | neutral (St James patchiness is material seams, not ramp steps) | bbdaaf1 | leave unset; `git revert bbdaaf1` (after the MATPATCH reverts, which touch the same palette27 lines) |
+| N29_MATPATCH | accent/trim blobs on walls -> wall material (v29/matpatch29.py, MHOOK); =2 = enclosed-only v2 | OFF | v1 rejected; v2 opt-in (St James calmer by eye, misses its rule) | a744f3f, 2544a2e | leave unset; `git revert 2544a2e a744f3f` |
+| N29_TOPFIX | top plan: filled-box removal + 90-degree turn (v29/topfix29.py, new19 hook) | OFF | no default build changes; tile cathedral plan recovered but rejected (x1.63 > 1.35) | 4f57866 | leave unset; `git revert 4f57866` |
+| N29_CAST | per-sheet colour correction toward the photo (v29/cast29.py, lib.load_view wrap); =2 = only clearly dull sheets | OFF | v1 rejected; v2 opt-in (UC warm, dE to photo 8.34 -> 5.13, misses colour-guard rule) | 39d119e, 0a86636 | leave unset; `git revert 0a86636 39d119e` |
+| N29_HUE | hue/chroma term in palette27 base choice (v29/hue29.py, BHOOK) | OFF | rejected (UC 8.34 -> 11.19, St James and cathedral worse) | 733f216 | leave unset; `git revert 733f216` |
+
+Tools (report only): diag29, score29, render29, render29b, truth29, topmeasure29, demo29, cycle29. Runs in v29/runs/<tag> (BASE29,
+SHADE29, MATP29, MATP29v2, TOPFIX29, CAST29, CAST29v2, HUE29, HUECAST29), renders in v29/renders (git-ignored).
+With every switch unset the builds are byte-identical to BASE29 (= v27/runs/DEF27): the hooks are no-ops when off.
