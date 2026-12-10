@@ -1,6 +1,6 @@
 # Round 28b: texture-tile sheet test (report only)
 
-Code: `v28/tiles28.py`. The rules (prompt, layout, crop, metric, expectations, elevation check) were committed as `4ca309f` BEFORE any paid call.
+Code: `v28/tiles28.py`. The rules (prompt, layout, crop, metric, expectations, elevation check) were committed as `f1ab6cc` BEFORE any paid call.
 Data: `v28/tiles28.json`, sheets `v28/raw/t28_<s>.png` (+ the exact prompt `t28_<s>_prompt.txt`), panels `v28/views/t28_<s>/`. Images (git-ignored):
 `v28/renders/tiles28_overview.png`, `v28/renders/tiles_<s>.png`.
 

@@ -56,3 +56,10 @@
 {"subject": "mississauga_ss", "model": "sonnet", "effort": "low", "usd": 0.0528814, "usd_plain": 0.04055, "tokens_in": 5965, "tokens_out": 2862, "tokens_thinking": 0, "seconds": 17.2, "at": "2026-12-08T22:55:09"}
 {"subject": "cathedral", "model": "sonnet", "effort": "low", "usd": 0.061779999999999995, "usd_plain": 0.04827, "tokens_in": 6756, "tokens_out": 3476, "tokens_thinking": 660, "seconds": 23.8, "at": "2026-12-09T19:21:03"}
 {"subject": "st_james_S", "model": "sonnet", "effort": "low", "usd": 0.039528, "usd_plain": 0.02806, "tokens_in": 5738, "tokens_out": 1658, "tokens_thinking": 0, "seconds": 11.1, "at": "2026-12-09T19:21:31"}
+{"subject": "great_wall", "model": "sonnet", "effort": "low", "usd": 0.054644000000000005, "usd_plain": 0.04257, "tokens_in": 6037, "tokens_out": 3050, "tokens_thinking": 414, "seconds": 19.7, "at": "2026-12-10T10:29:49"}
+{"subject": "petra", "model": "sonnet", "effort": "low", "usd": 0.053286, "usd_plain": 0.03918, "tokens_in": 7055, "tokens_out": 2507, "tokens_thinking": 735, "seconds": 18.2, "at": "2026-12-10T10:34:18"}
+{"subject": "machu_picchu", "model": "sonnet", "effort": "low", "usd": 0.036786, "usd_plain": 0.0252, "tokens_in": 5795, "tokens_out": 1361, "tokens_thinking": 433, "seconds": 11.6, "at": "2026-12-10T11:02:01"}
+{"subject": "chichen_itza", "model": "sonnet", "effort": "low", "usd": 0.07616400000000001, "usd_plain": 0.06407, "tokens_in": 6047, "tokens_out": 5198, "tokens_thinking": 756, "seconds": 30.1, "at": "2026-12-10T11:03:38"}
+{"subject": "taj_mahal", "model": "sonnet", "effort": "low", "usd": 0.073354, "usd_plain": 0.06254, "tokens_in": 5407, "tokens_out": 5173, "tokens_thinking": 1140, "seconds": 33.1, "at": "2026-12-10T11:21:12"}
+{"subject": "christ_redeemer", "model": "sonnet", "effort": "low", "usd": 0.037804000000000004, "usd_plain": 0.02741, "tokens_in": 5197, "tokens_out": 1702, "tokens_thinking": 296, "seconds": 12.1, "at": "2026-12-10T11:22:59"}
+{"subject": "colosseum", "model": "sonnet", "effort": "low", "usd": 0.061357999999999996, "usd_plain": 0.04944, "tokens_in": 5963, "tokens_out": 3751, "tokens_thinking": 287, "seconds": 23.4, "at": "2026-12-10T11:24:21"}

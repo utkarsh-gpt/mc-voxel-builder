@@ -1,6 +1,6 @@
 # Seven Wonders, round 29: current defaults on varied subjects
 
-Branch `wonders-r29` (a worktree off `meshfree-rounds-17-22-local` at fc8b2cc). Runner: `wonders/wonders.py`.
+Branch `wonders-r29` (a worktree off `meshfree-rounds-17-22-local` at 8afeae3). Runner: `wonders/wonders.py`.
 Pipeline: the current defaults (P_calm_two) built from each `<slug>_ref.jpg`, with env `N23_A=1 N24_STATE=1 N19_PROUD=1`.
 Per wonder: one NB2 sheet, one Sonnet list call, then build and export. Nothing was tuned per subject.
 Photos, renders, models, exports and ledgers are git-ignored and stay local.

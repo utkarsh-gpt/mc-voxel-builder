@@ -672,3 +672,8 @@ Utkarsh (pt48u): "I dont see much of a difference between p_mot and p_calm. But 
 - Verification (02:0x EST): one fresh full cycle `bash v27/cycle27.sh DEF27` with NO N27_* set (base env N23_A=1 N24_STATE=1 N19_PROUD=1
   M18_LLM_CAP=2.6 M18_OFFLINE=1 from the cycle scripts). All 14 model.json (and features.json) are byte-identical to v27/runs/P_calm_two.
   Ledger shas unchanged (llm 28bbc0be985e, fal19 827a7c5d181a, fal24 a679569961a7).
+
+## Rounds 28, 29 and the Seven Wonders (2026-12-10)
+Not written up here; they have their own files: `v28/NOISE_RESULTS.md`, `v28/TILES_RESULTS.md`, `v28/TILEBUILD_RESULTS.md` (round 28, fal $0.24),
+`v29/CHANGELOG.md` (round 29 fix sprint, $0, every switch with its revert commits), `wonders/RESULTS.md` (Seven Wonders, $1.1134).
+The overall picture, spend ledger and plan are in `HANDOFF.md`.

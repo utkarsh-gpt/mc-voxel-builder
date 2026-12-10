@@ -1,6 +1,6 @@
 # Round 28c: Minecraft models from the tile sheets (St James, Robarts, cathedral)
 
-Code: `v28/build28.py` (driver; new19 not edited), `v28/tilecolor28.py` (tile-colour rule, pre-registered and committed as `d2eb350` before any build), `v28/render28.py`.
+Code: `v28/build28.py` (driver; new19 not edited), `v28/tilecolor28.py` (tile-colour rule, pre-registered and committed as `77b5cea` before any build), `v28/render28.py`.
 **$0:** no fal call, no LLM call. The lists are cached (M18_OFFLINE=1), and `runs/<variant>/ledgers.json` shows the llm, fal19, fal24 and fal28 ledger hashes identical before and after both variants
 (the llm ledger md5 is still 4f9e1e58...). Base env N23_A=1 N24_STATE=1 N19_PROUD=1 M18_LLM_CAP=2.6 M18_OFFLINE=1, with P_calm_two defaults (no N27_* set). No defaults were changed and nothing was pushed.
 Images, exports and json are git-ignored or not added: `v28/renders/tilebuild_overview.png`, `tilebuild_<s>.png`, `tilecol_swatch_<s>.png`;

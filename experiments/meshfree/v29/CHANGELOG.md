@@ -12,7 +12,7 @@ fal24 a679569961a7).
   added to palette27 (`ZHOOK`, `MHOOK`, both None when off) change nothing.
 
 ## 1. N29_SHADE: geometry-driven shading of palette27's ramp steps  (default OFF; stays OFF)
-- Commit: `bbdaaf1` (pre-registration: v29/shade29.py, the ZHOOK line in v27/palette27.py, v29/cycle29.sh).
+- Commit: `088a70d` (pre-registration: v29/shade29.py, the ZHOOK line in v27/palette27.py, v29/cycle29.sh).
 - What it changes: palette27 P2 picked each cell's ramp step from the percentile rank of its own drawn lightness. With the switch,
   the step comes from geometry (top faces lighter, back/left slightly darker, -0.40 under eaves/overhangs, -0.30 at the foot,
   +0.25 on the top course, palette27's height and edge terms) plus the sheet's lightness blurred at 3 blocks (weight 0.30).
@@ -22,11 +22,11 @@ fal24 a679569961a7).
 - Why: `v29/diag29.py` shows St James' visible steps are material boundaries (sandstone|spruce_planks 0.040, sandstone|smooth_stone
   0.025 of all pairs, ...). Ramp steps are 3-10 dE by construction, so they are never 'hard'. The patchiness is not the ramp step.
 - Verdict: fails C1-C3, neutral by eye. Stays opt-in (OFF).
-- Revert: leave N29_SHADE unset (default), or `git revert bbdaaf1` (also removes cycle29.sh and the ZHOOK line).
+- Revert: leave N29_SHADE unset (default), or `git revert 088a70d` (also removes cycle29.sh and the ZHOOK line).
 
 ## 2. N29_MATPATCH: accent/trim blobs on wall planes -> the surrounding wall material  (default OFF; stays OFF, owner decides)
-- Commits: `a744f3f` (pre-registration v1: v29/matpatch29.py, the MHOOK line in palette27, diag29/score29/render29 tools),
-  `2544a2e` (amendment v2, pre-registered after v1 was scored).
+- Commits: `5264344` (pre-registration v1: v29/matpatch29.py, the MHOOK line in palette27, diag29/score29/render29 tools),
+  `fafb470` (amendment v2, pre-registered after v1 was scored).
 - What it changes: on each side view, a patch of an accent- or trim-role material that is at least 3x3 somewhere and >= 9 cells is
   relabelled to the wall material around it (v1: wall >= 50% of its labelled border; v2 = `N29_MATPATCH=2`: the patch must be
   enclosed, air on its border counts against, wall >= 75%). Thin frames, beams, bands, sills and window surrounds are never touched.
@@ -48,14 +48,14 @@ fal24 a679569961a7).
   on 2 of 5: Robarts +0.0006, Mississauga equal, cathedral +0.034), C4 passes (largest colour drop -0.019), C5 passes by eye. The
   default-on rule needs C1 or (C2 and C3), so it is NOT flipped. By eye it is a clear St James win and neutral elsewhere; the owner may
   turn it on (`N29_MATPATCH=2`).
-- Revert: leave N29_MATPATCH unset (default). Code: `git revert 2544a2e a744f3f` (removes the MHOOK line and the v29 tools too).
+- Revert: leave N29_MATPATCH unset (default). Code: `git revert fafb470 5264344` (removes the MHOOK line and the v29 tools too).
 
 ## Not yet done for "calmer walls"
 - The St James FRONT keeps a large grey smooth_stone rectangle and brown porch areas: they touch the porch/roof, so they are not
   enclosed islands. A rule for them would need the feature list (is there a listed trim/timber feature at this box?) rather than shape.
 
 ## 3. N29_TOPFIX: top plan registered to the elevations (filled-box removal + 90-degree turn)  (default OFF; stays OFF)
-- Commits: `4f57866` (pre-registration: v29/topfix29.py with rules T0-T3 and criteria C1-C3 in its docstring, the one hook line in
+- Commits: `7b0274c` (pre-registration: v29/topfix29.py with rules T0-T3 and criteria C1-C3 in its docstring, the one hook line in
   v19/new19.py after r23.accept_top, the tile-sheet demo driver v29/demo29.py, render29b.py, topmeasure29.py). Results commit: see git log.
 - What it does: before the accept/reject decision, a top panel whose mask fills >= 95% of its bbox has the box colour removed (object =
   pixels > 40 RGB from the box's border colour, kept if it covers 15-90% of the box; otherwise the plan is rejected as a filled box with
@@ -83,11 +83,11 @@ fal24 a679569961a7).
   the pre-registered bound rejects the one plan it recovers. NOT flipped to default. Possible next step (owner's call): accept a
   recovered plan up to x1.7 when it is the only plan, or trust the plan's proportions for depth (it and the default plan both say the
   cathedral is ~2:1 long, the side elevation says 1.35-1.57).
-- Revert: leave N29_TOPFIX unset (default). Code: `git revert 4f57866` (removes the hook line in new19 and the v29 tools).
+- Revert: leave N29_TOPFIX unset (default). Code: `git revert 7b0274c` (removes the hook line in new19 and the v29 tools).
 
 ## 4. N29_CAST: per-sheet colour correction toward the photo  (default OFF; v2 is an opt-in UC win, owner decides)
-- Commits: `39d119e` (pre-registration v1: v29/cast29.py rules + criteria, the hook line at the end of new19._build_env wrapping
-  lib.load_view, v29/truth29.py), `0a86636` (amendment v2, written after v1 was scored, flagged post-hoc). Results commit: see git log.
+- Commits: `5177be3` (pre-registration v1: v29/cast29.py rules + criteria, the hook line at the end of new19._build_env wrapping
+  lib.load_view, v29/truth29.py), `31031b4` (amendment v2, written after v1 was scored, flagged post-hoc). Results commit: see git log.
 - Colour truth first (truth29, OKLab x100, photo = v25 photo inside the v25 cutout, k=3 photo "materials" matched to the nearest
   sheet/build cluster; cache/truth29_BASE29.json):
 
@@ -117,12 +117,12 @@ fal24 a679569961a7).
 - Pre-registered verdict for v2: C1 passes (dE -3.2, C 0.026), C2 passes (byte-identical), C3 FAILS (UC colour guard -0.30; that guard
   scores the build against the uncorrected sheet, so a correction lowers it by construction, but the rule was fixed before scoring).
   NOT flipped to default. Opt-in: `N29_CAST=2`.
-- Revert: leave N29_CAST unset (default). Code: `git revert 0a86636 39d119e` (removes the hook line and v29/cast29.py, truth29.py).
+- Revert: leave N29_CAST unset (default). Code: `git revert 31031b4 5177be3` (removes the hook line and v29/cast29.py, truth29.py).
 - Next for UC (not done): the remaining grey is block choice (list call picks stone_bricks/cobbled_deepslate/blackstone for a warm grey
   wall); a hue-aware block pick (warm grey -> e.g. tuff/granite family) and calmer two-tone walls would address it and the blotchiness.
 
 ## 5. N29_HUE: hue/chroma-aware base-block choice in palette27  (default OFF; REJECTED)
-- Commits: `733f216` (pre-registration: v29/hue29.py rules + criteria, the BHOOK line in palette27 R3 + its install). Results: see git log.
+- Commits: `4e39901` (pre-registration: v29/hue29.py rules + criteria, the BHOOK line in palette27 R3 + its install). Results: see git log.
 - Rule: per group, target = listed L + the more chromatic (a, b) of listed / drawn; when target chroma >= 0.015, cost = dE + 2 * w *
   chroma-plane error (w = min(1, C/0.03)) over palette27's same-kind candidates; named kept iff within 2.0 of the best.
 - Cycle HUE29 (N29_HUE=1, all 14 builds) vs BASE29. Base swaps: UC stone_bricks -> chiseled_tuff_bricks, sandstone trim -> andesite;
@@ -145,18 +145,18 @@ fal24 a679569961a7).
 - With N29_CAST=2 (cycle HUECAST29): UC dE to photo 8.34 -> 8.58, chroma 0.0058 -> 0.0049 (CAST2 alone: 5.13 / 0.0264): the hue
   rule swaps the warm sandstone group to andesite and stone_bricks to tuff, undoing CAST's warmth. Other builds as HUE29.
   Renders: renders/overview29_hue.png, renders/crop_university_college_hue.png, renders/small29_hue.png.
-- Revert: leave N29_HUE unset (default). Code: `git revert 733f216`.
+- Revert: leave N29_HUE unset (default). Code: `git revert 4e39901`.
 
 ## Round 29 summary (2026-12-10; total spend $0, no fal / LLM calls, all ledgers unchanged; local commits only)
 Base env for every cycle: N23_A=1 N24_STATE=1 N19_PROUD=1 M18_LLM_CAP=2.6 M18_OFFLINE=1, P_calm_two defaults. Default = every switch unset.
 
 | switch | what | default | status | commits | revert |
 |---|---|---|---|---|---|
-| N29_SHADE | geometry-driven shading of palette ramps (v29/shade29.py, ZHOOK) | OFF | neutral (St James patchiness is material seams, not ramp steps) | bbdaaf1 | leave unset; `git revert bbdaaf1` (after the MATPATCH reverts, which touch the same palette27 lines) |
-| N29_MATPATCH | accent/trim blobs on walls -> wall material (v29/matpatch29.py, MHOOK); =2 = enclosed-only v2 | OFF | v1 rejected; v2 opt-in (St James calmer by eye, misses its rule) | a744f3f, 2544a2e | leave unset; `git revert 2544a2e a744f3f` |
-| N29_TOPFIX | top plan: filled-box removal + 90-degree turn (v29/topfix29.py, new19 hook) | OFF | no default build changes; tile cathedral plan recovered but rejected (x1.63 > 1.35) | 4f57866 | leave unset; `git revert 4f57866` |
-| N29_CAST | per-sheet colour correction toward the photo (v29/cast29.py, lib.load_view wrap); =2 = only clearly dull sheets | OFF | v1 rejected; v2 opt-in (UC warm, dE to photo 8.34 -> 5.13, misses colour-guard rule) | 39d119e, 0a86636 | leave unset; `git revert 0a86636 39d119e` |
-| N29_HUE | hue/chroma term in palette27 base choice (v29/hue29.py, BHOOK) | OFF | rejected (UC 8.34 -> 11.19, St James and cathedral worse) | 733f216 | leave unset; `git revert 733f216` |
+| N29_SHADE | geometry-driven shading of palette ramps (v29/shade29.py, ZHOOK) | OFF | neutral (St James patchiness is material seams, not ramp steps) | 088a70d | leave unset; `git revert 088a70d` (after the MATPATCH reverts, which touch the same palette27 lines) |
+| N29_MATPATCH | accent/trim blobs on walls -> wall material (v29/matpatch29.py, MHOOK); =2 = enclosed-only v2 | OFF | v1 rejected; v2 opt-in (St James calmer by eye, misses its rule) | 5264344, fafb470 | leave unset; `git revert fafb470 5264344` |
+| N29_TOPFIX | top plan: filled-box removal + 90-degree turn (v29/topfix29.py, new19 hook) | OFF | no default build changes; tile cathedral plan recovered but rejected (x1.63 > 1.35) | 7b0274c | leave unset; `git revert 7b0274c` |
+| N29_CAST | per-sheet colour correction toward the photo (v29/cast29.py, lib.load_view wrap); =2 = only clearly dull sheets | OFF | v1 rejected; v2 opt-in (UC warm, dE to photo 8.34 -> 5.13, misses colour-guard rule) | 5177be3, 31031b4 | leave unset; `git revert 31031b4 5177be3` |
+| N29_HUE | hue/chroma term in palette27 base choice (v29/hue29.py, BHOOK) | OFF | rejected (UC 8.34 -> 11.19, St James and cathedral worse) | 4e39901 | leave unset; `git revert 4e39901` |
 
 Tools (report only): diag29, score29, render29, render29b, truth29, topmeasure29, demo29, cycle29. Runs in v29/runs/<tag> (BASE29,
 SHADE29, MATP29, MATP29v2, TOPFIX29, CAST29, CAST29v2, HUE29, HUECAST29), renders in v29/renders (git-ignored).
