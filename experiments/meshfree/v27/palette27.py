@@ -119,6 +119,7 @@ def opts():
     return dict(plan=ON("N27_PLAN") or ON("N27_LEAK", True) or ON("N27_PAINT", True), leak=ON("N27_LEAK", True), paint=ON("N27_PAINT", True),
                 shape=ON("N27_SHAPE"), A=os.environ.get("N27_A", "calm"), B=os.environ.get("N27_B", "two"))
 CUR = {}          # subject of the build in progress, its plan, allowed table indices
+ZHOOK = None      # round 29: N29_SHADE installs v29/shade29.zhook here (replaces P2's z); None = palette27 as before
 
 def role_of(name):
     n = (name or "").lower().replace("_", " ")
@@ -285,6 +286,7 @@ def paint(B, out, K, gmap, groups, tix, S, N, o):
                 v = Lg[m]; r = np.argsort(np.argsort(v, kind="stable"), kind="stable"); z[m] = r / (len(v) - 1)
             elif m.any(): z[m] = 0.5
         z = np.clip(z + extra, 0, 1)
+        if ZHOOK is not None: z = ZHOOK(B, G, F, Lg, extra, z)                # round 29 N29_SHADE (v29/shade29.py); None = unchanged
         th = TH3 if (o["A"] == "calm" and R <= 3) else TH5; nlev = len(th) + 1; mid = nlev // 2
         lev = np.searchsorted(np.array(th), z, side="right")            # 0..nlev-1, base level = mid
         t = np.clip(lev - mid + b, 0, R - 1); t = np.where(G, t, -1)
@@ -323,6 +325,8 @@ def install(mat19, mass18, relief19=None):
     o = opts()
     if not o["plan"] or CUR.get("installed"): return
     CUR["installed"] = True; v4b = mass18.v4b; CTX = mass18.CTX; F17 = mass18.F17
+    if ON("N29_SHADE"):                                                  # round 29 fix 1, default OFF while testing
+        sys.path.insert(0, f"{E}/v29"); import shade29; shade29.install(sys.modules[__name__])
     if o["shape"]:                                                        # option D: flat blocks join the table (trim/roof/accent only, R3)
         ids0, labs0 = v4b.block_table(); B = c27.bj(); T = c27.t27()
         add = [i for i in T if FLAT(i) and i not in ids0 and i in B]
