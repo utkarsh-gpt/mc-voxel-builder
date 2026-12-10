@@ -18,12 +18,17 @@ Pre-registered criteria (vs BASE29, truth29 build numbers + score27 + by eye):
   C2 cathedral, Robarts, Mississauga: build weighted dE to photo not up by > 0.5, and by eye no worse. St James reported (its photo is a
      different, darker daylight shot than its sheet's input, so its photo numbers are confounded).
   C3 score27 colour guard not down by > 0.03 on any photo build; small builds byte-identical.
-  Default-on iff C1, C2 and C3 all hold."""
+  Default-on iff C1, C2 and C3 all hold.
+AMENDMENT v2 (N29_CAST=2), written 2026-12-10 ~11:25 EST AFTER v1 (cycle CAST29) was scored, so flagged post-hoc: v1 warmed UC but
+greyed St James and the Mississauga dome (both sheets are MORE saturated / lighter than their photos, so v1 desaturated and darkened
+them). v2 corrects only a sheet that is clearly duller than its photo: applied only when g >= G2 = 1.25 (C_photo / C_sheet >= 1.33),
+and never darkens (dL = max(dL, 0)). Same K / AB / LMAX and criteria C1-C3."""
 import os, sys, re, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); E = os.path.dirname(HERE)
 SUBS = ("st_james", "university_college", "robarts", "mississauga_ss", "cathedral")
 K, AB, LMAX = 0.75, 0.02, 0.06
+V2 = os.environ.get("N29_CAST", "").strip() == "2"; G2 = 1.25
 PAR = {}; RX = re.compile(r"/views/o5_([a-z_]+?)/(front|right|back|left|top)\.png$")
 def params(s, lv0):
     if s in PAR: return PAR[s]
@@ -43,6 +48,9 @@ def install(lib):
         if not m or m.group(1) not in SUBS: return V
         p = params(m.group(1), lv0)
         if not p: return V
+        if V2:
+            if p["g"] < G2: return V
+            p = dict(p, dL=max(p["dL"], 0.0))
         sys.path.insert(0, HERE); import truth29 as T
         V = dict(V); rgb = V["rgb"].copy(); msk = V["mask"]; px = rgb[..., :3][msk]
         L = T.oklab(px.reshape(-1, 3)); L[:, 1:] = L[:, 1:] * p["g"] + np.array([p["da"], p["db"]]); L[:, 0] = L[:, 0] + p["dL"]
