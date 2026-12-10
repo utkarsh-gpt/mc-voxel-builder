@@ -46,3 +46,4 @@
   No switch ships (N25_PHOTO detector-only, no eligible subject; N25_PHOTOCOL dropped; look19 off) -> best = base A.
   Export: v25/export25/<s>_A.litematic + .schem (N24_STATE=1), state24 read-back exact 1.0 / props 1.0 on all 5.
   Ledgers after everything: llm 58 lines sha 28bbc0be985e, v19 fal 827a7c5d181a, v24 fal a679569961a7 (unchanged, $0).
+- 21:23 local commit 626a863 (code + PLAN/PROGRESS/NOTES only; no photos, masks, renders, json, exports). Not pushed. Round 25 shape-only DONE.
