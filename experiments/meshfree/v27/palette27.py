@@ -119,6 +119,7 @@ def opts():
     return dict(plan=ON("N27_PLAN") or ON("N27_LEAK", True) or ON("N27_PAINT", True), leak=ON("N27_LEAK", True), paint=ON("N27_PAINT", True),
                 shape=ON("N27_SHAPE"), A=os.environ.get("N27_A", "calm"), B=os.environ.get("N27_B", "two"))
 CUR = {}          # subject of the build in progress, its plan, allowed table indices
+MHOOK = None      # round 29: N29_MATPATCH installs v29/matpatch29.mhook here (accent/trim blobs on walls); None = unchanged
 ZHOOK = None      # round 29: N29_SHADE installs v29/shade29.zhook here (replaces P2's z); None = palette27 as before
 
 def role_of(name):
@@ -327,6 +328,8 @@ def install(mat19, mass18, relief19=None):
     CUR["installed"] = True; v4b = mass18.v4b; CTX = mass18.CTX; F17 = mass18.F17
     if ON("N29_SHADE"):                                                  # round 29 fix 1, default OFF while testing
         sys.path.insert(0, f"{E}/v29"); import shade29; shade29.install(sys.modules[__name__])
+    if ON("N29_MATPATCH"):                                               # round 29 fix 1b, default OFF while testing
+        sys.path.insert(0, f"{E}/v29"); import matpatch29; matpatch29.install(sys.modules[__name__])
     if o["shape"]:                                                        # option D: flat blocks join the table (trim/roof/accent only, R3)
         ids0, labs0 = v4b.block_table(); B = c27.bj(); T = c27.t27()
         add = [i for i in T if FLAT(i) and i not in ids0 and i in B]
@@ -386,6 +389,7 @@ def install(mat19, mass18, relief19=None):
             if bad.any() and (pm & ~bad).any():
                 tmp = np.where(pm & ~bad, r_, -1); _, ind = ndimage.distance_transform_edt(tmp < 0, return_indices=True); r_ = np.where(pm, tmp[tuple(ind)], -1)
             out[pm] = r_[pm]
+        if MHOOK is not None: out = MHOOK(B, out, K, p)                     # round 29 N29_MATPATCH (v29/matpatch29.py); None = unchanged
         gmap = [next(gi for gi, g in enumerate(p["groups"]) if m in g["member_idx"]) for m in range(K)]
         blk, stats = paint(B, out, K, gmap, p["groups"], tix, S, N, o)
         al = np.array(sorted(CUR["allow"]))
