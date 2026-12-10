@@ -661,3 +661,14 @@ v27/runs/<tag>/. Base A2 (r26). All N27_* switches off by default. The owner ask
   stripes; Mississauga roof quartz_pillar -> white_concrete; tavern roof grey-striped; Santorini dome back to blue.
 - Verdict: nothing meets its pre-registered criteria, so A2 stays the base. Recommendations: calm over mottled, two materials over single, D off;
   the owner decides. Exports v27/export27/<s>_<tag>.{litematic,schem} (30 pairs, read-back 1.0), not committed.
+
+## Round 27 default: P_calm_two on (2026-12-10 01:55 EST)
+Utkarsh (pt48u): "I dont see much of a difference between p_mot and p_calm. But they seem like the best. If you like calm then let's go with that".
+- P_calm_two = N27_LEAK=1 N27_PAINT=1 N27_A=calm N27_B=two, N27_SHAPE/D off.
+- Code: v27/palette27.py `ON(k, default)` now treats 0/false/off/no/"" as off (before, any non-empty value was on). N27_LEAK and N27_PAINT default
+  ON. Hooks in v19/new19.py and v19/old20.py always import palette27 (it installs only if PLAN/LEAK/PAINT is on).
+- Turn off: `N27_LEAK=0 N27_PAINT=0` -> A2 (round 26 base). Opt-in: `N27_A=mottled`, `N27_SHAPE=1` (+ N24_FRAME=1 for D).
+- Note: the palette27 docstring's older sentence "All switches default OFF" was updated.
+- Verification (02:0x EST): one fresh full cycle `bash v27/cycle27.sh DEF27` with NO N27_* set (base env N23_A=1 N24_STATE=1 N19_PROUD=1
+  M18_LLM_CAP=2.6 M18_OFFLINE=1 from the cycle scripts). All 14 model.json (and features.json) are byte-identical to v27/runs/P_calm_two.
+  Ledger shas unchanged (llm 28bbc0be985e, fal19 827a7c5d181a, fal24 a679569961a7).

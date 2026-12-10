@@ -75,6 +75,18 @@ Switches (env):
 | `N22_NOBUILD` | keep the roof lines, skip building them (A/B) |
 | `M18_OFFLINE=1` | use cached lists only |
 | `M18_LLM_CAP` | bookkeeping cap on the LLM ledger (default 1.5; the cycle uses 2.6) |
+| `N23_A=1` | round 23 roofs and top plan (on in the cycles since r24) |
+| `N24_STATE=1` | round 24 export keeps block properties in .litematic/.schem (on in the cycles since r25) |
+| `N27_LEAK` | round 27 palette leak limit. **Default ON since 2026-12-10** (Utkarsh chose P_calm_two, pt48u). `N27_LEAK=0` turns it off |
+| `N27_PAINT` | round 27 palette painting from per-group ramps. **Default ON since 2026-12-10**. `N27_PAINT=0` turns it off |
+| `N27_A=calm\|mottled` | wall ramp style (default calm). mottled is opt-in |
+| `N27_B=two\|single` | two = every listed material keeps its own group (default); single = one wall ramp |
+| `N27_SHAPE=1` | round 27 option D, flat blocks + frame24 stairs on trim/roofs. Opt-in, default off |
+| `N27_PLAN=1` | round 27 report only (writes the palette plan + swatch). Now that LEAK/PAINT are default on, report-only needs `N27_LEAK=0 N27_PAINT=0 N27_PLAN=1` |
+
+**Defaults (2026-12-10):** with no N27_* variable set, the build is **P_calm_two** (LEAK + PAINT, calm walls, two materials, D off).
+To get the old round 26 base A2: `N27_LEAK=0 N27_PAINT=0`. Before this change any non-empty value counted as on, so `N27_LEAK=0` used to
+mean on; now 0/false/off/no mean off. The cycles (`v25/cycle25.sh`, `v27/cycle27.sh`) do not set N27_*, so they build P_calm_two.
 
 ### How to run
 ```bash

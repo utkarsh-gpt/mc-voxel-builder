@@ -1,5 +1,6 @@
 """round 27 (v27/PLAN.md stages 1-4): a palette PLAN per build, palette-constrained painting, leak limiting, flat/shaped blocks.
-All switches default OFF; with none set the build is A2 byte for byte. Rules written here BEFORE any palette27 build was scored.
+Switches N27_LEAK and N27_PAINT are default ON since 2026-12-10 (Utkarsh chose P_calm_two, pt48u): with no N27_* set the build is
+P_calm_two. N27_LEAK=0 N27_PAINT=0 gives A2 byte for byte. N27_SHAPE (D) and N27_A=mottled are opt-in. Rules written here BEFORE any palette27 build was scored.
 
 Switches (env):
   N27_PLAN=1   Stage 1, report only: writes v27/cache/pal_<subject>.json + pal_<subject>.png (swatch strip); the model is unchanged.
@@ -106,10 +107,17 @@ DECOR = ("chiseled_", "cracked_", "mossy_", "moss_block", "gilded_")
 decor = lambda i: any(i.startswith(d) or d in i for d in DECOR)
 FLAT = lambda i: (i.endswith("_concrete") or i == "terracotta" or (i.endswith("_terracotta") and "glazed" not in i) or i in ("quartz_block", "smooth_quartz"))
 
-ON = lambda k: bool(os.environ.get(k))
+# 2026-12-10 01:55 EST (pt48u): Utkarsh chose P_calm_two = N27_LEAK=1 N27_PAINT=1 N27_A=calm N27_B=two (N27_SHAPE/D off) as the new default.
+# So N27_LEAK and N27_PAINT are DEFAULT ON; N27_LEAK=0 / N27_PAINT=0 turn them off (both 0 = A2 byte for byte, unless N27_PLAN=1 reports).
+# N27_A=mottled and N27_SHAPE=1 stay opt-in. Before this change any non-empty value counted as on, so "0" was on.
+OFF_VALUES = ("", "0", "false", "off", "no")
+def ON(k, default=False):
+    v = os.environ.get(k)
+    if v is None: return default
+    return v.strip().lower() not in OFF_VALUES
 def opts():
-    return dict(plan=ON("N27_PLAN") or ON("N27_LEAK") or ON("N27_PAINT"), leak=ON("N27_LEAK"), paint=ON("N27_PAINT"), shape=ON("N27_SHAPE"),
-                A=os.environ.get("N27_A", "calm"), B=os.environ.get("N27_B", "two"))
+    return dict(plan=ON("N27_PLAN") or ON("N27_LEAK", True) or ON("N27_PAINT", True), leak=ON("N27_LEAK", True), paint=ON("N27_PAINT", True),
+                shape=ON("N27_SHAPE"), A=os.environ.get("N27_A", "calm"), B=os.environ.get("N27_B", "two"))
 CUR = {}          # subject of the build in progress, its plan, allowed table indices
 
 def role_of(name):
