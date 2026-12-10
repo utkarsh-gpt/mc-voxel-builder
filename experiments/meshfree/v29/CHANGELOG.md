@@ -141,7 +141,10 @@ fal24 a679569961a7).
 - Verdict: C1 FAILS (UC dE to photo up 2.85, chroma ~unchanged: the listed / drawn targets are themselves near-neutral, C ~0.02, so the
   chroma term mostly swaps one grey for another), C2 FAILS (St James +2.16 and the sandstone walls go grey; cathedral +1.58 with a
   stone-brick roof). The calmer score27 numbers on St James / UC come from flatter, greyer palettes, not better colour. Rejected; the
-  with-CAST run (HUECAST29) is reported below if it finished in time.
+  with-CAST run follows.
+- With N29_CAST=2 (cycle HUECAST29): UC dE to photo 8.34 -> 8.58, chroma 0.0058 -> 0.0049 (CAST2 alone: 5.13 / 0.0264): the hue
+  rule swaps the warm sandstone group to andesite and stone_bricks to tuff, undoing CAST's warmth. Other builds as HUE29.
+  Renders: renders/overview29_hue.png, renders/crop_university_college_hue.png, renders/small29_hue.png.
 - Revert: leave N29_HUE unset (default). Code: `git revert 733f216`.
 
 ## Round 29 summary (2026-12-10; total spend $0, no fal / LLM calls, all ledgers unchanged; local commits only)
