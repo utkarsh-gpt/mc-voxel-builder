@@ -641,3 +641,23 @@ built with N19_PROUD=1. All switches off by default; nothing meets its pre-regis
   v26/renders/overview26.png, cmp_<s>.png, crop_<s>.png; exports v26/export26/<s>_{A2,EYE}.litematic.
 - Open: windows read only when drawn contrast survives shading-flattening; a general fix would be to measure window contrast on the
   unflattened drawing; and B1's guard failure suggests the valid19 colour check should compare against lit-side drawn colours.
+
+## Round 27: palette plan, leak limit, palette painting, flat blocks (2026-12-10 early morning, fal $0, no list/LLM calls)
+Plan: v27/PLAN.md (from PALETTE_PROPOSAL.md + PLAYLIST_FINDINGS.md); log: v27/PROGRESS.md; results: v27/RESULTS.md; cycles v27/cycle27.sh ->
+v27/runs/<tag>/. Base A2 (r26). All N27_* switches off by default. The owner asked to try every option and compare (pt47u).
+- Stage 0 table27 (blocks27.json: dominant colours, noise, side/top OKLab) agrees with blocks.json on 347/357 = 0.972.
+- score27 calibration PASS: BI ranks cathedral B1 (tan) < A2 and St James A2 < B1 as by eye; the valid19 colour guard gets P1 wrong. UC N/A.
+  In this round BI mostly rewards few blocks, not correct colour (P_mot_single: lowest BI on Mississauga, red brick gone).
+- Stage 1 plan (N27_PLAN=1): byte-identical to A2; swatches in renders/swatch_<s>.png.
+- Stage 3 LEAK4 (N27_LEAK=1): leaks 0.515/0.049/0.08/0.332/0.418 (A2) -> 0.003/0.002/0/0/0; distinct blocks per elevation 27->11, 16->10, 18->5,
+  16->4, 10->4. But St James roof: cobbled_deepslate -> polished_basalt (colour 0.905 -> 0.558); Robarts colour -0.039, cathedral -0.028.
+  Small builds: castle walls poplar_planks -> andesite/smooth_stone, tavern roof jungle_slab -> brick_slab, Santorini dome blue_wool -> amethyst.
+  Fails the LEAK criteria.
+- Stage 2 PAINT (N27_PAINT=1) x A calm/mottled x B two/single: walls are repainted from ramps. By eye the cathedral turns clean pale sandstone (a
+  plus, like r26 B1) but its colour guard falls 0.726 -> 0.208-0.282; St James becomes cream sandstone with big grey/brown patches (step rate
+  0.061 -> 0.13-0.15); UC stays grey and gets busier (detail negative); Robarts gets blotchy panels. Single merges Mississauga's brick into the grey
+  main wall (colour 0.794 -> 0.279). Fails the PAINT criteria.
+- Stage 4 D (N27_SHAPE=1 + N24_FRAME=1): no change on St James, 54 wall cells on the cathedral (calm only); Robarts gets rust/brown terracotta
+  stripes; Mississauga roof quartz_pillar -> white_concrete; tavern roof grey-striped; Santorini dome back to blue.
+- Verdict: nothing meets its pre-registered criteria, so A2 stays the base. Recommendations: calm over mottled, two materials over single, D off;
+  the owner decides. Exports v27/export27/<s>_<tag>.{litematic,schem} (30 pairs, read-back 1.0), not committed.

@@ -16,6 +16,7 @@ if any(os.environ.get(f"N26_{t}") for t in ("B1", "LIT")): sys.path.insert(0, f"
 if os.environ.get("N26_SHADE"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install(mass18, mat19)   # round 26 detail (default off)
 if os.environ.get("N26_WIN"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install_win(mass18)   # round 26 detail (default off)
 if os.environ.get("N26_WINC"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install_winc()   # round 26 detail (default off)
+if any(os.environ.get(f"N27_{t}") for t in ("PLAN", "LEAK", "PAINT")): sys.path.insert(0, f"{MFROOT}/v27"); import palette27; palette27.install(mat19, mass18)   # round 27 palette (default off)
 subs = sys.argv[1:] or ["castle", "tavern"]; mp = f"{MFROOT}/v19/run20.json"; out = json.load(open(mp)) if os.path.exists(mp) else {}
 for s in subs:
     views, a0, rho, _ = H14.select(s); lst = mass18.ask(s, views, "sonnet", "low", materials=not os.environ.get("N19_NOMAT"), spires=not os.environ.get("N21_NOSPIRE"), roofs=not os.environ.get("N22_NOROOF"))

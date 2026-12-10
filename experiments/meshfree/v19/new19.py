@@ -129,6 +129,7 @@ def _build_env(subs):
     if os.environ.get("N26_WIN"): sys.path.insert(0, f"{E}/v26"); import detail26; detail26.install_win(mass18)   # round 26 detail (default off)
     if os.environ.get("N26_WINC"): sys.path.insert(0, f"{E}/v26"); import detail26; detail26.install_winc()   # round 26 detail (default off)
     if os.environ.get("N26_PHOTO"): sys.path.insert(0, f"{E}/v26"); import photo26; photo26.install(lib, mass18)   # round 26 photo nudge (default off)
+    if any(os.environ.get(f"N27_{t}") for t in ("PLAN", "LEAK", "PAINT")): sys.path.insert(0, f"{E}/v27"); import palette27; palette27.install(mat19, mass18)   # round 27 palette (default off)
     import plan19; vm0 = lib.view_masks
     def vm(V, W, H, D, R_):
         r = plan19.fix_top(V)
