@@ -28,7 +28,7 @@ Pre-registered criteria (5 photo builds; vs BASE29 = the P_calm_two default cycl
      window surrounds, bands) on the other 4 or on the small set.
   Default-on only if C1 or (C2 and C3), and C5 hold, and C4 shows no clear regression; else it stays opt-in.
 
-AMENDMENT v2 (11:15 EST, AFTER v1 = cycle MATP29 was scored and inspected; v1 stays reported as tried). v1 by eye: St James walls
+AMENDMENT v2 (10:51 EST, AFTER v1 = cycle MATP29 was scored and inspected; v1 stays reported as tried). v1 by eye: St James walls
 clearly calmer, but the tavern lost gable timber framing and the pagoda's grey stone base turned to the red wall material.
 Both lost regions are NOT islands: they touch empty space (the gable edge, the base platform's overhang). v2 = N29_MATPATCH=2:
   M1.3 v2: a blob is relabelled only when it is ENCLOSED: empty (air) cells on its 1-cell 2-D border count as border cells, and the
