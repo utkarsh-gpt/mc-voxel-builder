@@ -169,7 +169,8 @@ def install(lib, mass18):
         rep["n26_cut_cells"] = cut; print("N26 hull cut cells", cut, flush=True); return out, rep
     lib.load_view = lv; lib.view_masks = vm
 def adjust(s, a0, lst):
-    n = json.load(open(f"{HERE}/cache/nudge26.json")).get(s); CUR["s"] = s; CUR["n"] = n if n and n.get("eligible") else None
+    src = f"{E}/v30/cache/nudge30_force.json" if os.environ.get("N30_PHOTO_FORCE") == "1" else f"{HERE}/cache/nudge26.json"   # round 30 diagnostic (v30/photoforce30.py)
+    n = json.load(open(src)).get(s); CUR["s"] = s; CUR["n"] = n if n and n.get("eligible") else None
     if not CUR["n"]: return a0, lst
     a1 = a0 / n["k"]
     if n.get("xmap") and lst:
