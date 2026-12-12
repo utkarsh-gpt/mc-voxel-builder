@@ -63,3 +63,23 @@
 {"subject": "taj_mahal", "model": "sonnet", "effort": "low", "usd": 0.073354, "usd_plain": 0.06254, "tokens_in": 5407, "tokens_out": 5173, "tokens_thinking": 1140, "seconds": 33.1, "at": "2026-12-10T11:21:12"}
 {"subject": "christ_redeemer", "model": "sonnet", "effort": "low", "usd": 0.037804000000000004, "usd_plain": 0.02741, "tokens_in": 5197, "tokens_out": 1702, "tokens_thinking": 296, "seconds": 12.1, "at": "2026-12-10T11:22:59"}
 {"subject": "colosseum", "model": "sonnet", "effort": "low", "usd": 0.061357999999999996, "usd_plain": 0.04944, "tokens_in": 5963, "tokens_out": 3751, "tokens_thinking": 287, "seconds": 23.4, "at": "2026-12-10T11:24:21"}
+{"subject": "castle", "model": "sonnet", "effort": "low", "usd": 0.020985999999999998, "tag": "kind31", "tokens_in": 5170, "tokens_out": 31, "seconds": 1.6, "at": "2026-12-12T13:06:43"}
+{"subject": "tavern", "model": "sonnet", "effort": "low", "usd": 0.0293002, "tag": "kind31", "tokens_in": 7196, "tokens_out": 37, "seconds": 1.7, "at": "2026-12-12T13:06:48"}
+{"subject": "pagoda", "model": "sonnet", "effort": "low", "usd": 0.018346, "tag": "kind31", "tokens_in": 4500, "tokens_out": 35, "seconds": 1.5, "at": "2026-12-12T13:06:53"}
+{"subject": "onion_church", "model": "sonnet", "effort": "low", "usd": 0.029304, "tag": "kind31", "tokens_in": 7242, "tokens_out": 34, "seconds": 1.7, "at": "2026-12-12T13:06:57"}
+{"subject": "santorini_chapel", "model": "sonnet", "effort": "low", "usd": 0.021808, "tag": "kind31", "tokens_in": 5383, "tokens_out": 28, "seconds": 1.7, "at": "2026-12-12T13:07:03"}
+{"subject": "fox", "model": "sonnet", "effort": "low", "usd": 0.020528, "tag": "kind31", "tokens_in": 5088, "tokens_out": 18, "seconds": 1.6, "at": "2026-12-12T13:07:07"}
+{"subject": "bus", "model": "sonnet", "effort": "low", "usd": 0.0237082, "tag": "kind31", "tokens_in": 5813, "tokens_out": 31, "seconds": 1.4, "at": "2026-12-12T13:07:11"}
+{"subject": "panda", "model": "sonnet", "effort": "low", "usd": 0.026042199999999998, "tag": "kind31", "tokens_in": 6404, "tokens_out": 28, "seconds": 1.7, "at": "2026-12-12T13:07:16"}
+{"subject": "robarts", "model": "sonnet", "effort": "low", "usd": 0.027068199999999997, "tag": "kind31", "tokens_in": 6653, "tokens_out": 31, "seconds": 1.5, "at": "2026-12-12T13:07:20"}
+{"subject": "university_college", "model": "sonnet", "effort": "low", "usd": 0.021549999999999996, "tag": "kind31", "tokens_in": 5254, "tokens_out": 39, "seconds": 1.8, "at": "2026-12-12T13:07:33"}
+{"subject": "mississauga_ss", "model": "sonnet", "effort": "low", "usd": 0.018392000000000002, "tag": "kind31", "tokens_in": 4514, "tokens_out": 34, "seconds": 1.7, "at": "2026-12-12T13:07:44"}
+{"subject": "st_james", "model": "sonnet", "effort": "low", "usd": 0.0224575, "tag": "kind31", "tokens_in": 5506, "tokens_out": 29, "seconds": 1.5, "at": "2026-12-12T13:07:52"}
+{"subject": "cathedral", "model": "sonnet", "effort": "low", "usd": 0.026442, "tag": "kind31", "tokens_in": 6524, "tokens_out": 35, "seconds": 1.9, "at": "2026-12-12T13:09:27"}
+{"subject": "great_wall", "model": "sonnet", "effort": "low", "usd": 0.023706, "tag": "kind31", "tokens_in": 5805, "tokens_out": 49, "seconds": 2.0, "at": "2026-12-12T13:09:44"}
+{"subject": "petra", "model": "sonnet", "effort": "low", "usd": 0.0279032, "tag": "kind31", "tokens_in": 6823, "tokens_out": 38, "seconds": 2.1, "at": "2026-12-12T13:09:57"}
+{"subject": "christ_redeemer", "model": "sonnet", "effort": "low", "usd": 0.020172000000000002, "tag": "kind31", "tokens_in": 4964, "tokens_out": 32, "seconds": 1.6, "at": "2026-12-12T13:10:15"}
+{"subject": "machu_picchu", "model": "sonnet", "effort": "low", "usd": 0.022828, "tag": "kind31", "tokens_in": 5563, "tokens_out": 58, "seconds": 1.9, "at": "2026-12-12T13:10:25"}
+{"subject": "chichen_itza", "model": "sonnet", "effort": "low", "usd": 0.02366, "tag": "kind31", "tokens_in": 5816, "tokens_out": 40, "seconds": 1.9, "at": "2026-12-12T13:10:37"}
+{"subject": "colosseum", "model": "sonnet", "effort": "low", "usd": 0.0239222, "tag": "kind31", "tokens_in": 5729, "tokens_out": 86, "seconds": 2.1, "at": "2026-12-12T13:10:48"}
+{"subject": "taj_mahal", "model": "sonnet", "effort": "low", "usd": 0.021237499999999996, "tag": "kind31", "tokens_in": 5176, "tokens_out": 39, "seconds": 1.7, "at": "2026-12-12T13:11:05"}

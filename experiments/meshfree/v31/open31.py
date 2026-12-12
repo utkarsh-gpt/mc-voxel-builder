@@ -1,4 +1,4 @@
-"""round 31 H1' OPEN (switch N31_OPEN=1, default OFF while testing): doors, openings/arches and windows cut through the 2-block
+"""round 31 H1' OPEN (switch N31_OPEN, default ON since 2026-12-12 by the owner; N31_OPEN=0 off): doors, openings/arches and windows cut through the 2-block
 shell into the hollow that v8 hollow_shell already makes. Rules written 2026-12-12 BEFORE any OPEN build was looked at.
 
 Today: relief19.recess pushes a listed door / opening / window one block into the wall (the niche), then v8 hollow_shell keeps
@@ -31,7 +31,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 KINDS = ("door", "opening"); WALK = 3     # amendment 1: "window" dropped (owner 2026-12-12)
 
-def on(): return os.environ.get("N31_OPEN", "").strip() == "1"
+def on(): return os.environ.get("N31_OPEN", "1").strip().lower() not in ("", "0", "false", "off", "no")   # default ON since 2026-12-12 (owner)
 
 def install(mass18):
     import relief19

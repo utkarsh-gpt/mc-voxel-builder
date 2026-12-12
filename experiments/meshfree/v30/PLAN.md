@@ -248,3 +248,9 @@ Machu Picchu, panda, Petra. All 20 look right by the pre-registered definitions.
 Builds K31 + W_kind (N31_OPEN=1 N31_KIND=1): every solid build is byte-identical to its no-OPEN build, every hollow / bowl build
 byte-identical to its OPEN build (amendment 2 works as written). Picture `v31/renders/kind31.png`.
 Round-30/31 spend: $0.4693 of $2.00 (budget30). Per-build cost with H2: list ~$0.05 + sheet $0.08 + kind ~$0.023 = ~$0.15-0.17.
+
+### OPEN + KIND made default (owner 2026-12-12)
+N31_OPEN and N31_KIND are now default ON (N31_OPEN=0 / N31_KIND=0 turn them off; v19/new19.py, v19/old20.py, the modules'
+on()). Check: all 20 builds rebuilt with NO round-31 switches (cycle D31 + Wonders W_def, kind answers from cache, $0) are
+byte-identical to the tested OPEN+KIND builds (K31 / W_kind): 20 / 20 (v31/defaults31_check.json). Per new build: + ~$0.023
+(the kind call), so ~$0.15-0.17 a build.

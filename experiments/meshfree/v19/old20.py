@@ -17,8 +17,9 @@ if os.environ.get("N23_A"): sys.path.insert(0, f"{MFROOT}/v23"); import r23; r23
 if _n19._on31("N24_FRAME"): sys.path.insert(0, f"{MFROOT}/v24"); import frame24; frame24.install(mass18)   # round 24 (default ON since round 30; N24_FRAME=0 off)
 if os.environ.get("N26_WINC"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install_winc()   # round 26 detail (default off)
 sys.path.insert(0, f"{MFROOT}/v27"); import palette27; palette27.install(mat19, mass18)   # round 27 palette (LEAK + PAINT calm/two = P_calm_two default ON since 2026-12-10; N27_LEAK=0 N27_PAINT=0 -> A2)
-if os.environ.get("N31_KIND") == "1": sys.path.insert(0, f"{MFROOT}/v31"); import kind31; kind31.install(mass18)   # round 31 H2 inside type (paid, cached; default off)
-if os.environ.get("N31_OPEN") == "1": sys.path.insert(0, f"{MFROOT}/v31"); import open31; open31.install(mass18)   # round 31 H1' OPEN (default off while testing)
+if _n19._on31("N31_KIND"): sys.path.insert(0, f"{MFROOT}/v31"); import kind31; kind31.install(mass18)   # round 31 H2 inside type (paid ~$0.023, cached per sheet; default ON, owner 2026-12-12; N31_KIND=0 off)
+if _n19._on31("N31_OPEN"): sys.path.insert(0, f"{MFROOT}/v31"); import open31; open31.install(mass18)   # round 31 H1' OPEN (default ON, owner 2026-12-12; N31_OPEN=0 off)
+if os.environ.get("N31_BOWL") == "1": sys.path.insert(0, f"{MFROOT}/v31"); import bowl31; bowl31.install(mass18)   # round 31 H3 bowl (after OPEN; default off while testing)
 sys.path.insert(0, f"{MFROOT}/v30"); import loose30; loose30.install(mass18.lib)   # round 30 B4: floating loose parts removed, last (default ON; N30_LOOSE=0 off)
 subs = sys.argv[1:] or ["castle", "tavern"]; mp = f"{MFROOT}/v19/run20.json"; out = json.load(open(mp)) if os.path.exists(mp) else {}
 for s in subs:

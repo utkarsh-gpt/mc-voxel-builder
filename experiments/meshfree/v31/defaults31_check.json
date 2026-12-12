@@ -1,0 +1,102 @@
+{
+ "m18_cathedral": {
+  "tested": "K31 2d8d914849a0",
+  "default": "D31 2d8d914849a0",
+  "same": true
+ },
+ "m18_mississauga_ss": {
+  "tested": "K31 f6e28c940105",
+  "default": "D31 f6e28c940105",
+  "same": true
+ },
+ "m18_robarts": {
+  "tested": "K31 2d38a8203bc8",
+  "default": "D31 2d38a8203bc8",
+  "same": true
+ },
+ "m18_st_james": {
+  "tested": "K31 4f560a00bf10",
+  "default": "D31 4f560a00bf10",
+  "same": true
+ },
+ "m18_university_college": {
+  "tested": "K31 8b9db7d1be6b",
+  "default": "D31 8b9db7d1be6b",
+  "same": true
+ },
+ "r20_bus": {
+  "tested": "K31 524b4c6c424f",
+  "default": "D31 524b4c6c424f",
+  "same": true
+ },
+ "r20_castle": {
+  "tested": "K31 ea0217f05f7d",
+  "default": "D31 ea0217f05f7d",
+  "same": true
+ },
+ "r20_fox": {
+  "tested": "K31 434e7383b81d",
+  "default": "D31 434e7383b81d",
+  "same": true
+ },
+ "r20_onion_church": {
+  "tested": "K31 b6bb1108b37a",
+  "default": "D31 b6bb1108b37a",
+  "same": true
+ },
+ "r20_pagoda": {
+  "tested": "K31 cd0ff2ad41df",
+  "default": "D31 cd0ff2ad41df",
+  "same": true
+ },
+ "r20_panda": {
+  "tested": "K31 9c17f365fd7d",
+  "default": "D31 9c17f365fd7d",
+  "same": true
+ },
+ "r20_santorini_chapel": {
+  "tested": "K31 5657ebdd4063",
+  "default": "D31 5657ebdd4063",
+  "same": true
+ },
+ "r20_tavern": {
+  "tested": "K31 03cb4477ba5d",
+  "default": "D31 03cb4477ba5d",
+  "same": true
+ },
+ "w_chichen_itza": {
+  "tested": "W_kind 6a38fc12f8f7",
+  "default": "W_def 6a38fc12f8f7",
+  "same": true
+ },
+ "w_christ_redeemer": {
+  "tested": "W_kind b26d4b9e3e26",
+  "default": "W_def b26d4b9e3e26",
+  "same": true
+ },
+ "w_colosseum": {
+  "tested": "W_kind 5eae7b61d825",
+  "default": "W_def 5eae7b61d825",
+  "same": true
+ },
+ "w_great_wall": {
+  "tested": "W_kind 94a6d2768039",
+  "default": "W_def 94a6d2768039",
+  "same": true
+ },
+ "w_machu_picchu": {
+  "tested": "W_kind eec47ada7561",
+  "default": "W_def eec47ada7561",
+  "same": true
+ },
+ "w_petra": {
+  "tested": "W_kind 7a023f71f02c",
+  "default": "W_def 7a023f71f02c",
+  "same": true
+ },
+ "w_taj_mahal": {
+  "tested": "W_kind f28763696fcb",
+  "default": "W_def f28763696fcb",
+  "same": true
+ }
+}

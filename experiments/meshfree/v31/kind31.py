@@ -1,5 +1,5 @@
 """round 31 H2: what is the INSIDE of this build? One small Sonnet call per build on the same panels the parts list is read from
-(cached per sheet, like the list). Switch N31_KIND=1 (default off while testing); N31_KIND_OFFLINE=1 = cache only, never call.
+(cached per sheet, like the list). Switch N31_KIND (default ON since 2026-12-12 by the owner; N31_KIND=0 off); N31_KIND_OFFLINE=1 = cache only, never call.
 Rules written 2026-12-12 BEFORE any call was made (owner approved up to $0.50 for the 20 test builds).
   answer   exactly one line "T|<type>|<reason>", type one of:
            hollow     a building or vehicle with rooms, a hall or a cabin inside
@@ -26,7 +26,7 @@ bowl - an open-topped arena, amphitheatre or stadium: a ring of walls around a s
 courtyard - a building wrapped around an open-air yard that is open to the sky
 solid - not meant to be entered: a statue, figure, animal, monument, pyramid or stepped platform, a wall or rampart, a rock or cliff carving, terrain"""
 
-def on(): return os.environ.get("N31_KIND", "").strip() == "1"
+def on(): return os.environ.get("N31_KIND", "1").strip().lower() not in ("", "0", "false", "off", "no")   # default ON since 2026-12-12 (owner)
 
 def get(mass18, subject, views):
     import feat17 as F17
