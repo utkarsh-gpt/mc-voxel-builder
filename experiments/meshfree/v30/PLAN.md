@@ -98,3 +98,17 @@ add stray caps/stubs by the tower, base is cleanest.
 Verdict per the pre-registration: no constant is flagged for re-derivation (no variant is better on a build it was not tuned on),
 BUT the reason is that none of the 7 other builds exercises these rules at all. Round 23 track A is untested outside its tuning
 set. The held-out test needs pitched-roof subjects with a usable top plan: the cathedral and the Wonders (data bundle).
+
+## Pending switches, compared on the full local cycle (2026-12-12, $0; data bundle unpacked, base = R30 = BASE29 + B4 + W1)
+One cycle29 per switch (13 builds incl. the cathedral), `v30/compare30.py R30 <tag>`, numbers in `v30/switches30_stats.json`,
+pictures `v30/renders/sw_*.png` (git-ignored). Ledgers unchanged in every cycle.
+| switch | builds changed | biggest change | by eye | my recommendation |
+|---|---|---|---|---|
+| N29_MATPATCH=2 | 8 (recolour only, 0 added/removed) | cathedral 2,949 cells, UC 2,557, St James 793 | St James side walls lose brown/grey blobs, cathedral side walls slightly calmer; front porch blobs stay | ON |
+| N29_CAST=2 | 1 (UC) | 65,605 recoloured, +7,361 / -5,250 blocks | UC walls turn tan sandstone (grey roofs kept); patchy grey spots in the tan | owner's call (only route to a warm UC) |
+| N26_B1 | 0 | none | no-op under P_calm_two (palette27 picks the bases itself) | remove (dead) |
+| N26_WINC | 9 | UC +2,138 / -739, St James +236 | more window surrounds on St James' nave (grey lancets); UC hardly visible | neutral, leave off |
+| N26_PHOTO | 1 (Robarts) | -12,762 / +8,259 blocks | roofline more ragged, side bulges; worse | off (remove?) |
+| N24_FRAME + F2 | 8 | pagoda 429, tavern 249 recoloured; onion +20 | barely visible at overview scale (stair/slab edges) | needs close-up crops before deciding |
+| + N27_SHAPE | 12 | Robarts 33,707, Mississauga 22,449, castle 5,529 | castle gets red terracotta bands on its walls, Robarts faint rust stripes; Santorini ~same | off |
+N29_TOPFIX not re-run: round 29 showed it changes no default build (14/14 identical).
