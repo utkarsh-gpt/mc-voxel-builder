@@ -1,0 +1,272 @@
+{
+ "W_old->W_new": {
+  "w_chichen_itza": {
+   "blocks_a": 58512,
+   "blocks_b": 58512,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 1201,
+   "added": 0,
+   "removed": 0,
+   "dims_a": [
+    102,
+    61,
+    100
+   ],
+   "dims_b": [
+    102,
+    61,
+    100
+   ]
+  },
+  "w_christ_redeemer": {
+   "blocks_a": 39020,
+   "blocks_b": 39020,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 0,
+   "added": 0,
+   "removed": 0,
+   "dims_a": [
+    102,
+    126,
+    78
+   ],
+   "dims_b": [
+    102,
+    126,
+    78
+   ]
+  },
+  "w_colosseum": {
+   "blocks_a": 112950,
+   "blocks_b": 112950,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 115,
+   "added": 0,
+   "removed": 0,
+   "dims_a": [
+    120,
+    75,
+    130
+   ],
+   "dims_b": [
+    120,
+    75,
+    130
+   ]
+  },
+  "w_great_wall": {
+   "blocks_a": 95131,
+   "blocks_b": 95131,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 1393,
+   "added": 0,
+   "removed": 0,
+   "dims_a": [
+    102,
+    99,
+    89
+   ],
+   "dims_b": [
+    102,
+    99,
+    89
+   ]
+  },
+  "w_machu_picchu": {
+   "blocks_a": 95768,
+   "blocks_b": 95768,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 0,
+   "added": 0,
+   "removed": 0,
+   "dims_a": [
+    128,
+    72,
+    101
+   ],
+   "dims_b": [
+    128,
+    72,
+    101
+   ]
+  },
+  "w_petra": {
+   "blocks_a": 242399,
+   "blocks_b": 242399,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 772,
+   "added": 0,
+   "removed": 0,
+   "dims_a": [
+    102,
+    124,
+    95
+   ],
+   "dims_b": [
+    102,
+    124,
+    95
+   ]
+  },
+  "w_taj_mahal": {
+   "blocks_a": 153536,
+   "blocks_b": 153536,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 1375,
+   "added": 0,
+   "removed": 0,
+   "dims_a": [
+    122,
+    91,
+    117
+   ],
+   "dims_b": [
+    122,
+    91,
+    117
+   ]
+  }
+ },
+ "W_new->W_photo": {
+  "w_chichen_itza": {
+   "blocks_a": 58512,
+   "blocks_b": 57804,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 5245,
+   "added": 3629,
+   "removed": 4337,
+   "dims_a": [
+    102,
+    61,
+    100
+   ],
+   "dims_b": [
+    102,
+    61,
+    100
+   ]
+  },
+  "w_christ_redeemer": {
+   "blocks_a": 39020,
+   "blocks_b": 38958,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 219,
+   "added": 69,
+   "removed": 131,
+   "dims_a": [
+    102,
+    126,
+    78
+   ],
+   "dims_b": [
+    102,
+    126,
+    78
+   ]
+  },
+  "w_colosseum": {
+   "blocks_a": 112950,
+   "blocks_b": 111845,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 2752,
+   "added": 4714,
+   "removed": 5819,
+   "dims_a": [
+    120,
+    75,
+    130
+   ],
+   "dims_b": [
+    120,
+    75,
+    130
+   ]
+  },
+  "w_great_wall": {
+   "blocks_a": 95131,
+   "blocks_b": 94687,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 595,
+   "added": 1217,
+   "removed": 1661,
+   "dims_a": [
+    102,
+    99,
+    89
+   ],
+   "dims_b": [
+    102,
+    99,
+    89
+   ]
+  },
+  "w_machu_picchu": {
+   "blocks_a": 95768,
+   "blocks_b": 93489,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 6398,
+   "added": 10518,
+   "removed": 12797,
+   "dims_a": [
+    128,
+    72,
+    101
+   ],
+   "dims_b": [
+    128,
+    72,
+    101
+   ]
+  },
+  "w_petra": {
+   "blocks_a": 242399,
+   "blocks_b": 235332,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 9847,
+   "added": 18271,
+   "removed": 25338,
+   "dims_a": [
+    102,
+    124,
+    95
+   ],
+   "dims_b": [
+    102,
+    124,
+    95
+   ]
+  },
+  "w_taj_mahal": {
+   "blocks_a": 153536,
+   "blocks_b": 152783,
+   "pieces_a": 1,
+   "pieces_b": 1,
+   "recoloured": 5677,
+   "added": 2625,
+   "removed": 3378,
+   "dims_a": [
+    122,
+    91,
+    117
+   ],
+   "dims_b": [
+    122,
+    91,
+    117
+   ]
+  }
+ }
+}

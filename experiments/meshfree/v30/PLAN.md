@@ -157,3 +157,35 @@ crown). Top row 82 -> 79.
 Caveats: (1) circular: the cut is computed FROM this photo, so a better match to it is expected; there is no second Robarts photo to
 check against. (2) The back is cut with the mirrored front skyline (a guess), which is where it looks ragged. (3) It reaches 1 of 13
 builds. Verdict revised from "worse" to "mixed": the front now reads as Robarts' stepped towers; the back views look ragged.
+
+## N26_PHOTO forced onto every build with a photo (owner 2026-12-12, $0): `v30/photoforce30.py`, N30_PHOTO_FORCE=1
+Diagnostic only, never a default: round 26's hull cut applied without its eligibility gate (frontal, comparable camera).
+Wonders masks: photo25.mask unchanged (opencv-python-headless installed in the local venv for it); Great Wall and Machu Picchu
+masks include the mountains (`v30/renders/wonder_masks.png`). Sanity: forced Robarts == P31 Robarts byte for byte.
+Outline match to the photo (IoU at the same camera; skyline error), default -> forced:
+| build | blocks | IoU | skyline err |
+|---|---|---|---|
+| Robarts (real PHOTO) | 91,549 -> 87,046 | 0.807 -> **0.850** | 11.8% -> **7.4%** |
+| cathedral | 87,458 -> 86,927 | 0.911 -> 0.910 | 3.6% -> 3.8% |
+| Mississauga | 77,488 -> 78,151 | 0.806 -> 0.802 | 6.7% -> 6.7% |
+| St James | 37,809 -> 37,422 | 0.761 -> 0.759 | 5.7% -> 5.8% |
+| UC | 96,018 -> 95,220 | 0.657 -> 0.654 | 5.9% -> 6.0% |
+| Great Wall | 95,131 -> 94,687 | 0.595 -> 0.597 | 21.1% -> 20.7% |
+| Petra | 242,399 -> 235,332 | 0.716 -> 0.719 | 7.5% -> 6.7% |
+| Christ the Redeemer | 39,020 -> 38,958 | 0.810 -> 0.809 | 29.5% -> 29.5% |
+| Machu Picchu | 95,768 -> 93,489 | 0.713 -> 0.708 | 10.2% -> 12.9% |
+| Chichen Itza | 58,512 -> 57,804 | 0.889 -> **0.900** | 3.8% -> 2.9% |
+| Colosseum | 112,950 -> 111,845 | 0.877 -> 0.870 | 4.1% -> 4.3% |
+| Taj Mahal | 153,536 -> 152,783 | 0.616 -> 0.610 | 18.1% -> 18.4% |
+By eye (`photoforce_views.png`, `wonders_photo.png`, `wonders_photo_zoom.png`): cathedral and St James towers get notches; Petra's
+flat cliff-top turns stepped; Chichen Itza's top temple a little taller; the rest look the same. Verdict: away from Robarts it does
+nothing useful (11 builds: mean IoU change -0.001); the gate is doing its job. PHOTO stays opt-in.
+
+## Seven Wonders on the new defaults (2026-12-12, $0): W_old (MATPATCH=0, FRAME=0) vs W_new, one process per build
+Wonders split regenerated locally (the bundle had no split19_report.json): views pixel-identical to the bundle's. W_old block counts
+= round 29 RESULTS.md exactly, except the Taj Mahal: 154,034 -> 153,536 and 4 pieces -> 1 (round 30 B4 removed the floating slabs;
+B4 C3 closed). New defaults: recolour only, 0 blocks added/removed on all 7: Taj 1,375, Great Wall 1,393, Chichen 1,201, Petra 772,
+Colosseum 115, Christ and Machu Picchu identical. By eye (`wonders_defaults_zoom.png`): Great Wall's lower wall loses most of its
+pink/orange blotches, Petra's upper face and Chichen's faces slightly calmer, Taj about the same. Nothing worse.
+Still open: W5 Petra 242k blocks (unchanged by the defaults), W6 colour drift (Petra orange, Taj/Chichen grey: unchanged).
+`v30/wonders31_stats.json`, `v30/photoforce31_stats.json`.

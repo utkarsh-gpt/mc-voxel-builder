@@ -3,6 +3,8 @@ Rules fixed before any number was looked at (2026-12-12):
   photo mask = v25 cache/mask_<s>.png (the accepted cutout), put on cam25's 160-px canvas.
   camera     = (a) the camera round 26 USED for the nudge (v26/cache/tie26.json fit_used), the same for both builds, and
                (b) each build's own best cam25 fit (so a build is not penalised for a camera chosen on the other one).
+               Wonders (no round-26 fit; added 2026-12-12 before any Wonders number): (a) = build A's own best fit, used for
+               both builds; mask = v30/cache/mask_<s>.png (photoforce30), photo = wonders/inputs/<s>_photo.jpg.
   numbers    = IoU, recall (photo covered), precision (model inside the photo), and skyline error: for every canvas column
                where both have pixels, |top row of model - top row of photo| as a share of the photo's height; mean and p90.
   picture    = photo | build A overlay | build B overlay; overlay colours: grey = both, red = model where the photo is empty
@@ -37,9 +39,15 @@ def overlay(c, t, z=4):
     return Image.fromarray(im).resize((t.shape[1] * z, t.shape[0] * z), Image.NEAREST)
 
 def main(s, pa, pb, out, la="A", lb="B"):
-    tgt = cam25.canvas(photo25.load_mask(s)); used = json.load(open(f"{E}/v26/cache/tie26.json"))[s]["fit_used"]
-    res = {}; tiles = []
-    ph = photo25.photo(s); m = photo25.load_mask(s); ys, xs = np.nonzero(m)
+    tie = json.load(open(f"{E}/v26/cache/tie26.json")); wonder = s not in tie
+    if wonder:
+        from PIL import ImageOps
+        m = np.asarray(Image.open(f"{HERE}/cache/mask_{s}.png")) > 127
+        ph = ImageOps.exif_transpose(Image.open(f"{E}/wonders/inputs/{s}_photo.jpg")).convert("RGB"); ph.thumbnail((photo25.SIDE, photo25.SIDE))
+    else: m = photo25.load_mask(s); ph = photo25.photo(s)
+    tgt = cam25.canvas(m); used = cam25.fit(cam25.Model(pa), tgt) if wonder else tie[s]["fit_used"]
+    res = {"camera": {k: used[k] for k in ("az", "el", "fov")}}; tiles = []
+    ys, xs = np.nonzero(m)
     crop = ph.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)); z = 4
     ty, tx = np.nonzero(tgt); tiles.append(("photo", crop.resize(((tx.max() - tx.min() + 1) * z, (ty.max() - ty.min() + 1) * z))))
     for lab, p in ((la, pa), (lb, pb)):
