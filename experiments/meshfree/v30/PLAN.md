@@ -189,3 +189,27 @@ Colosseum 115, Christ and Machu Picchu identical. By eye (`wonders_defaults_zoom
 pink/orange blotches, Petra's upper face and Chichen's faces slightly calmer, Taj about the same. Nothing worse.
 Still open: W5 Petra 242k blocks (unchanged by the defaults), W6 colour drift (Petra orange, Taj/Chichen grey: unchanged).
 `v30/wonders31_stats.json`, `v30/photoforce31_stats.json`.
+
+## Owner decisions 2026-12-12 (after the forced-PHOTO test)
+N26_PHOTO stays opt-in, off by default. Phase 3 starts. Owner answers: hollow builds with a **2-block** shell, **just empty**
+inside (no floors), inside shape decided by **both** an LLM line (hollow / bowl / courtyard / solid) and drawing rules (the bowl's
+steps, the courtyard's outline); phase 3 also takes **eaves + 45-degree roofs**, **finishing phase 2** (W5 Petra, W6 Wonders colour,
+W7 CAST) and the **subject-type sheet prompt**. Poster problem: the Colosseum (arena filled, arches lead into solid stone).
+
+## Phase 3 plan (round 31). Every item: rules pre-registered in its module docstring, all 20 builds (13 + 7 Wonders) before/after,
+## a CUT-AWAY render (half the model removed, so the inside shows) next to the usual views, block counts, cost. One commit per step.
+Today: carving keeps every cell inside all drawn outlines, so every build is solid; windows/doors are pushed in one block
+(relief19) and end in stone. Nothing hollows a build.
+
+| # | step | rule (draft; fixed in the docstring before any build) | proof | cost |
+|---|---|---|---|---|
+| H0 | cut-away renderer | compare30 `--cut`: render with the half x > centre removed (and z > centre), same angles | picture of today's solid Colosseum, Petra, St James | $0 |
+| H1 | 2-block shell (new `v31/hollow31.py`, last stage before loose30; switch N31_HOLLOW) | outside air = empty cells 6-connected to the grid edge (courtyards count); a solid cell is kept when an outside-air cell lies within Chebyshev distance 2 (26-neighbourhood) or it is on the ground row (the floor); all other solid cells become air. A void is made only when it is >= 3x3x3; Doors / openings / arches (recessed features of kind door, entrance, opening, arch, gate, portal): the cells behind the recessed cell along the wall normal are cleared through to the inside air. Windows: the glass pane stays at depth 1, the inside is air behind it (falls out of the 2-block shell) | 20 builds: blocks before/after, pieces (must stay 1), cut-away renders; outside views must be pixel-identical except where doors now open | $0 |
+| W5 | Petra 242k blocks | re-measured after H1 (expected to drop most of its hidden fill); anything left is the plan's own fault | blocks, export size | $0 |
+| H2 | inside type from the LLM | one small cached Sonnet call per build on the sheet: "hollow building / open bowl / open courtyard / solid object (statue, pyramid, wall, rock)"; solid -> H1 skipped. A separate call so the existing parts lists stay unchanged (re-asking a list changes masses and features, which would spoil the before/after) | the 20 answers listed; Christ, Chichen Itza, fox/panda/bus must come back solid | ~$0.01-0.02 per build (measured on the first call), ~$0.40 for 20; build cost $0.13-0.15 -> ~$0.15-0.17 (< $0.20 cap) |
+| H3 | bowl and courtyard shapes from the drawings | courtyard: the top plan's enclosed open area (plan19 holes) is cut to the ground, its walls get the 2-block shell. Bowl: the arena = the top plan's inner region (colour region enclosed by the ring, plan19); from the inner face of the outer wall's shell down to 1 block above the arena floor, the seating steps down in a straight slope, as stairs facing the arena (frame24 stair rules); arena floor = ground row. Only when H2 says bowl / courtyard | Colosseum before/after (+ cut-away), any other courtyard build; others unchanged | $0 |
+| W6 | Wonders colour drift (Petra orange, Taj / Chichen grey) | trace like W2a: list vs sheet vs palette; fix only a general cause | Wonders overview + crops | $0 (a paid list fix only if traced to the list, asked first) |
+| W7 | CAST=2 on more builds | as written above | as written above | $0 |
+| E1 | eaves + 45-degree roofs | eaves: pitched roofs (roof22 / r23) overhang the walls by 1 block on the eave sides; 45-degree roofs: a roof slope of rise 1 per run 1 is laid as stairs (facing down-slope) instead of full-block steps; other pitches unchanged | tavern, St James, cathedral, pagoda, castle close-ups | $0 |
+| P1 | subject-type sheet prompt | the NB2 prompt keeps the setting when it is the subject (terraces, a wall on its ridge) instead of "leave out everything that is not the object"; chosen by H2's call | Machu Picchu + Great Wall re-drawn and rebuilt, before/after | $0.08 per sheet + list ~$0.05 = ~$0.26 for the two (asked before spending) |
+Order: H0 -> H1 -> W5 -> H2 -> H3 -> W6 -> W7 -> E1 -> P1. Budget: $2.00 round-30 cap, $0 spent; phase 3 paid total ~$0.70.
