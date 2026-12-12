@@ -112,3 +112,4 @@ pictures `v30/renders/sw_*.png` (git-ignored). Ledgers unchanged in every cycle.
 | N24_FRAME + F2 | 8 | pagoda 429, tavern 249 recoloured; onion +20 | barely visible at overview scale (stair/slab edges) | needs close-up crops before deciding |
 | + N27_SHAPE | 12 | Robarts 33,707, Mississauga 22,449, castle 5,529 | castle gets red terracotta bands on its walls, Robarts faint rust stripes; Santorini ~same | off |
 N29_TOPFIX not re-run: round 29 showed it changes no default build (14/14 identical).
+FRAME close-ups (`v30/renders/sw_frame_zoom.png`): tavern gains a fence/bracket band under the eaves (plus); pagoda walls pick up more orange brick patches (mixed); onion church and castle look the same. Verdict: small, owner's call.
