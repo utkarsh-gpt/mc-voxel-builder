@@ -237,3 +237,6 @@ no block added; 0-116 cells recoloured (palette rounding).
 By eye: tavern front door is now an open doorway into the room; Colosseum's lower arcade arches open into the ring; St James' porch
 door opens; cathedral rose window turns from a dark disc into glass you see the inside through (dark look lost: mixed).
 Known: Chichen Itza (a pyramid, should stay solid) gets its temple doors opened -> H2's "solid object" answer must switch OPEN off.
+OPEN amendment 1 (owner 2026-12-12: doors stay open doorways, windows NOT opened), cycles O31b + W_openb: inside reachable is the
+same as with windows (doors and arches alone reach it: 16/20 builds 95-100%), far fewer blocks removed (cathedral 331 instead of
+2,891; Colosseum 7,502 arch cells). `v31/renders/open_amend1.png`: cathedral rose window dark again, tavern door still open.
