@@ -70,3 +70,18 @@ v18/llm_ledger.jsonl), measured from the ledgers as pushed (llm 2.8153, fal19 0.
 | W2c | UC grey fix on the list side (only if W2a shows the list is the cause) | pre-registered C-line prompt change; re-list every build that uses the prompt (4 photo + 5 small) and rebuild all | ~$0.50-0.60 |
 | W5/W6 | Petra volume, Wonders colour drift | need the r23-29 bundle (sheets + lists); rebuild for $0 after W1/W2 | $0 |
 | reserve | | | ~$1.20 |
+
+## W2a result (2026-12-11, $0, read-only): University College grey is NOT the list's fault -> W2b/W2c not spent
+Proof: `v30/renders/w2a_colour.png` (listed | drawn swatches per material + the build's top blocks).
+- The list's colours match the sheet: UC stone wall listed #6e665c = Lab 43.6/1.3/6.8, drawn on the sheet Lab 46.6/0.5/7.2; roof
+  listed Lab 44.3/0.8/4.1 vs drawn 45.7/0.0/4.1. A list-prompt change cannot warm a colour the sheet does not have.
+- The grey/dark comes from two palette steps: (1) the named block is accepted within NAMED_DE 30 even when its lightness is far
+  off (UC roof deepslate_tiles L 33.5 vs listed 52.0; trim sandstone 84.2 vs 64.8), and the roof ramp's darker member is
+  blackstone (10,514 cells, y 1-41); (2) Minecraft's textured stone set has no warm mid-grey, so a chroma-0.02 wall lands on
+  neutral stone_bricks (chroma 0.001). N29_HUE (round 29) already showed a hue-aware pick cannot fix (2).
+- A lightness guard on named blocks (|dL| > 10) was checked read-only on all 12 builds: it would fire on 16 materials in 10 lists,
+  including St James' sandstone wall and slate roof that Utkarsh approved by eye in round 27. Too broad: NOT built.
+- What is left for UC: N29_CAST=2 (warms the sheet toward the photo before colour; UC dE 8.34 -> 5.13, patchy) - owner decision,
+  needs the bundle's v25 photo cutouts to rebuild here.
+Tavern roof (handoff: "reddish/orange"): sheet draws Lab 43.5/18.2/25.0 (reddish terracotta); P_calm_two uses
+cut_red_sandstone (orange, lighter), A2 used jungle wood. Neither matches well; not a bug in the rules, left as is.
