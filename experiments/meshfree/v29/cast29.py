@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); E = os.path.dirname(HERE)
 SUBS = ("st_james", "university_college", "robarts", "mississauga_ss", "cathedral")
 K, AB, LMAX = 0.75, 0.02, 0.06
 V2 = os.environ.get("N29_CAST", "").strip() == "2"; G2 = 1.25
+if os.environ.get("N29_CAST", "").strip() not in ("", "0", "2"): raise SystemExit("N29_CAST: only =2 exists (v1 rejected in round 29, removed in round 30 W4)")
 PAR = {}; RX = re.compile(r"/views/o5_([a-z_]+?)/(front|right|back|left|top)\.png$")
 def params(s, lv0):
     if s in PAR: return PAR[s]

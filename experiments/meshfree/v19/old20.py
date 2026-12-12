@@ -10,11 +10,12 @@ for v in ("v19", "v18", "v17", "v16", "v14"): sys.path.insert(0, f"{MFROOT}/{v}"
 import mass18, feat17, h16, hybrid14 as H14, mat19, relief19
 mass18._cmp = mat19.wrap(mass18.v4b, mass18.CTX, mass18._cmp); relief19.install(mass18)
 if not os.environ.get("N22_NOROOF"): import roof22; roof22.install(mass18)
-if any(os.environ.get(f"N23_{t}") for t in "AB"): sys.path.insert(0, f"{MFROOT}/v23"); import r23; r23.install(mass18)   # round 23 (default off)
+import new19 as _n19
+_gone = [k for k in _n19.REMOVED30 if os.environ.get(k)]
+if _gone: raise SystemExit(f"{_gone}: rejected in rounds 23-29, code removed in round 30 W4")
+if os.environ.get("N23_A"): sys.path.insert(0, f"{MFROOT}/v23"); import r23; r23.install(mass18)   # round 23 track A
 if os.environ.get("N24_FRAME"): sys.path.insert(0, f"{MFROOT}/v24"); import frame24; frame24.install(mass18)   # round 24 (default off)
-if any(os.environ.get(f"N26_{t}") for t in ("B1", "LIT")): sys.path.insert(0, f"{MFROOT}/v26"); import colour26; colour26.install(mat19, mass18)   # round 26 colour (default off)
-if os.environ.get("N26_SHADE"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install(mass18, mat19)   # round 26 detail (default off)
-if os.environ.get("N26_WIN"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install_win(mass18)   # round 26 detail (default off)
+if os.environ.get("N26_B1"): sys.path.insert(0, f"{MFROOT}/v26"); import colour26; colour26.install(mat19, mass18)   # round 26 colour (default off, owner decides)
 if os.environ.get("N26_WINC"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install_winc()   # round 26 detail (default off)
 sys.path.insert(0, f"{MFROOT}/v27"); import palette27; palette27.install(mat19, mass18)   # round 27 palette (LEAK + PAINT calm/two = P_calm_two default ON since 2026-12-10; N27_LEAK=0 N27_PAINT=0 -> A2)
 sys.path.insert(0, f"{MFROOT}/v30"); import loose30; loose30.install(mass18.lib)   # round 30 B4: floating loose parts removed, last (default ON; N30_LOOSE=0 off)

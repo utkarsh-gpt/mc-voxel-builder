@@ -131,9 +131,7 @@ def opts():
     return dict(plan=ON("N27_PLAN") or ON("N27_LEAK", True) or ON("N27_PAINT", True), leak=ON("N27_LEAK", True), paint=ON("N27_PAINT", True),
                 shape=ON("N27_SHAPE"), A=os.environ.get("N27_A", "calm"), B=os.environ.get("N27_B", "two"))
 CUR = {}          # subject of the build in progress, its plan, allowed table indices
-BHOOK = None      # round 29: N29_HUE installs v29/hue29.choose here (R3 base choice); None = unchanged
 MHOOK = None      # round 29: N29_MATPATCH installs v29/matpatch29.mhook here (accent/trim blobs on walls); None = unchanged
-ZHOOK = None      # round 29: N29_SHADE installs v29/shade29.zhook here (replaces P2's z); None = palette27 as before
 
 def role_of(name):
     n = (name or "").lower().replace("_", " ")
@@ -170,9 +168,7 @@ def plan(s, mats, share, drawn, tb_names, ids, o, masses=None):
         mem = [j for j in range(len(mats)) if gm[j] == g]; lead = max(mem, key=lambda j: share[j]); role = roles[g]
         face = "top" if role == "roof" else "side"; listed = rgb_to_ok([int(mats[lead]["colour"][q:q + 2], 16) for q in (1, 3, 5)])
         cand = [i for i in allowed(role) if i not in used]; nb = mats[lead].get("block"); k = kind(nb); why = "named"
-        hb = BHOOK(sys.modules[__name__], T, mats, lead, drawn[lead] if lead < len(drawn) else None, cand, nb, kind, face, listed) if BHOOK is not None else None   # round 29 N29_HUE
-        if hb: base, why = hb
-        elif nb in cand and 100 * np.linalg.norm(np.array(T[nb]["ok_" + face]) - listed) <= NAMED_DE: base = nb
+        if nb in cand and 100 * np.linalg.norm(np.array(T[nb]["ok_" + face]) - listed) <= NAMED_DE: base = nb
         else:
             same = [i for i in cand if kind(i) == k] or cand
             base = min(same, key=lambda i: np.linalg.norm(np.array(T[i]["ok_" + face]) - listed)); why = "named missing/far" if nb in T else "named not in table"
@@ -307,7 +303,6 @@ def paint(B, out, K, gmap, groups, tix, S, N, o):
                 v = Lg[m]; r = np.argsort(np.argsort(v, kind="stable"), kind="stable"); z[m] = r / (len(v) - 1)
             elif m.any(): z[m] = 0.5
         z = np.clip(z + extra, 0, 1)
-        if ZHOOK is not None: z = ZHOOK(B, G, F, Lg, extra, z)                # round 29 N29_SHADE (v29/shade29.py); None = unchanged
         th = TH3 if (o["A"] == "calm" and R <= 3) else TH5; nlev = len(th) + 1; mid = nlev // 2
         lev = np.searchsorted(np.array(th), z, side="right")            # 0..nlev-1, base level = mid
         t = np.clip(lev - mid + b, 0, R - 1); t = np.where(G, t, -1)
@@ -346,10 +341,6 @@ def install(mat19, mass18, relief19=None):
     o = opts()
     if not o["plan"] or CUR.get("installed"): return
     CUR["installed"] = True; v4b = mass18.v4b; CTX = mass18.CTX; F17 = mass18.F17
-    if ON("N29_SHADE"):                                                  # round 29 fix 1, default OFF while testing
-        sys.path.insert(0, f"{E}/v29"); import shade29; shade29.install(sys.modules[__name__])
-    if ON("N29_HUE"):                                                    # round 29 fix 4, default OFF while testing
-        sys.path.insert(0, f"{E}/v29"); import hue29; hue29.install(sys.modules[__name__])
     if ON("N29_MATPATCH"):                                               # round 29 fix 1b, default OFF while testing
         sys.path.insert(0, f"{E}/v29"); import matpatch29; matpatch29.install(sys.modules[__name__])
     if o["shape"]:                                                        # option D: flat blocks join the table (trim/roof/accent only, R3)

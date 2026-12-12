@@ -28,38 +28,7 @@ import os
 import numpy as np
 from scipy import ndimage as ndi
 T = 12.0; AB = 10.0; DL = (6.0, 25.0)
-def install(mass18, mat19):
-    base = mass18._cmp; v4b = mass18.v4b
-    def colour(B, bpid, parts, V, T_, W, H, D, rep):
-        blk, ids = base(B, bpid, parts, V, T_, W, H, D, rep)
-        S, N, _ = v4b.face_samples(B, V, T_, W, H, D); tids, labs = v4b.block_table(); tids = list(tids)
-        fam = mat19.families(); kind = lambda bid: mat19.KIND.get(fam.get(bid), "masonry")
-        shown = B & (N > 0) & (blk >= 0); used = set(np.unique(blk[B & (blk >= 0)]).tolist()); out = blk.copy(); info = {}
-        lab_of = lambda i: labs[tids.index(ids[i])] if ids[i] in tids else None
-        k6 = np.zeros((3, 3, 3)); k6[1, 1, 0] = k6[1, 1, 2] = k6[1, 0, 1] = k6[1, 2, 1] = k6[0, 1, 1] = k6[2, 1, 1] = 1
-        for b in sorted(used):
-            cells = shown & (blk == b)
-            if cells.sum() < 50: continue
-            Lb = lab_of(b)
-            if Lb is None: continue
-            L = S[..., 0]; m = float(np.median(L[cells])); kb = kind(ids[b]); row = {"block": ids[b], "median_L": round(m, 1)}
-            for tier, sgn in (("dark", -1), ("light", 1)):
-                cand = []
-                for j, tid in enumerate(tids):
-                    if tid not in ids: continue
-                    if ids.index(tid) in used or kind(tid) != kb: continue
-                    d = labs[j] - Lb; dl = sgn * d[0]
-                    if np.hypot(d[1], d[2]) <= AB and DL[0] <= dl <= DL[1]: cand.append((abs(dl - T), tid))
-                if not cand: row[tier] = None; continue
-                tid = min(cand)[1]; ti = ids.index(tid)
-                sel = cells & ((L - m) * sgn >= T)
-                comp = ndi.convolve(sel.astype(np.int8), k6.astype(np.int8), mode="constant") >= 2
-                sel &= comp; out[sel] = ti; row[tier] = dict(block=tid, cells=int(sel.sum()))
-            info[ids[b]] = row
-        rep["shade"] = info; print("N26_SHADE", {k: (v.get("dark") or {}).get("cells", 0) for k, v in info.items()}, {k: (v.get("light") or {}).get("cells", 0) for k, v in info.items()}, flush=True)
-        return out, ids
-    mass18._cmp = colour
-
+# install (N26_SHADE) removed in round 30 W4 (dropped in round 26)
 def detect(path, listed, lib=None):
     if lib is None: import lib
     from skimage import color as skc
@@ -87,19 +56,6 @@ def detect(path, listed, lib=None):
         hx = lambda a: "#%02x%02x%02x" % tuple(int(v) for v in np.median(a, 0))
         keep.append((bw * bh, dict(name="detected window", kind="window", relief="recessed", box=[round(x, 2) for x in b], colour=hx(rgb[c]), around=hx(rgb[ring]) if ring.any() else hx(rgb[c]))))
     keep.sort(key=lambda t: -t[0]); return [f for _, f in keep[:120]]
-def install_win(mass18):
-    sc0 = mass18.score
-    def score(name, s, views, a0=None, rho=None, lst=None):
-        if lst and (lst.get("materials") or []) and any(f.get("kind") == "window" for f in lst.get("features") or []):
-            lst = dict(lst); feats = list(lst.get("features") or []); cnt = {}
-            for pan in ("front", "right", "back"):
-                if pan not in views: continue
-                new = detect(views[pan], [f for f in feats if f.get("panel") == pan], mass18.lib)
-                for f in new: f["panel"] = pan
-                feats += new; cnt[pan] = len(new)
-            lst["features"] = feats; print("N26_WIN", name, cnt, flush=True)
-        return sc0(name, s, views, a0, rho, lst)
-    mass18.score = score
-
+# install_win (N26_WIN) removed in round 30 W4 (dropped in round 26)
 def install_winc():
     import feat17; feat17.MIN_CONTRAST = 8.0

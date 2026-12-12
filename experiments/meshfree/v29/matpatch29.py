@@ -41,6 +41,7 @@ from scipy import ndimage
 OPEN = np.ones((3, 3), bool); MIN_AREA = 9; BORDER_SHARE = 0.5; ENCLOSED_SHARE = 0.75
 import os
 V2 = os.environ.get("N29_MATPATCH", "").strip() == "2"
+if os.environ.get("N29_MATPATCH", "").strip() not in ("", "0", "2"): raise SystemExit("N29_MATPATCH: only =2 exists (v1 rejected in round 29, removed in round 30 W4)")
 VIEWS = (("front", 2, True), ("right", 0, True), ("back", 2, False), ("left", 0, False))
 REP = {}
 

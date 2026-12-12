@@ -73,24 +73,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "calibrate":
         r = calibrate(); json.dump(r, open(f"{HERE}/chroma26_calibration.json", "w"), indent=1); print(json.dumps(r["checks"]), "PASS" if r["PASS"] else "FAIL")
 
-# ------------------------------------------------------------------ build hooks (N26_B1, N26_LIT)
+# ------------------------------------------------------------------ build hook (N26_B1; N26_LIT removed in round 30 W4)
 LOG = {}
 def install(mat19, mass18):
-    if os.environ.get("N26_LIT"):
-        n0 = mat19._nearest; base_pick = mat19.pick_blocks
-        def nearest_rec(PL, cent):
-            r = n0(PL, cent); LOG["last"] = (PL, r); return r
-        def pick_lit(mats, cent, share, ids, labs):
-            PL, lp = LOG.get("last", (None, None)); cent = np.array(cent, float).copy(); rows = []
-            if PL is not None and lp is not None and lp.max() < len(mats):
-                for j in range(len(mats)):
-                    q = PL[(lp == j) & (PL[:, 0] >= 15)]
-                    if len(q) < 50: continue
-                    L = q[:, 0]; Lt = float(np.median(L[L >= np.median(L)]))
-                    if Lt > cent[j, 0] > 1:
-                        f = min(Lt / cent[j, 0], 1.5); old = cent[j].copy(); cent[j] = [Lt, cent[j, 1] * f, cent[j, 2] * f]
-                        rows.append(dict(material=mats[j].get("name"), listed=[round(float(x), 1) for x in old], lit=[round(float(x), 1) for x in cent[j]]))
-            LOG.setdefault("lit", []).append(rows); return base_pick(mats, cent, share, ids, labs)
-        mat19._nearest = nearest_rec; mat19.pick_blocks = pick_lit
     if os.environ.get("N26_B1"):
         import mat23; mat19.pick_blocks = mat23.pick_blocks_wide(mat19.pick_blocks)
