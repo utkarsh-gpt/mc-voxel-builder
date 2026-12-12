@@ -129,3 +129,13 @@ New default cycle R31 = R30 + MATPATCH=2 + FRAME/F2 (proof section below).
 | # | problem | before/after shown on |
 |---|---|---|
 | W7 | N29_CAST=2 has only ever fired on UC: its gate (photo chroma >= 1.33x sheet chroma) needs a photo cutout (v25 cache/mask_<s>.png), which exists for the 5 photo builds only, and 4 of 5 are gated out. Unproven on anything else | first $0: print the gate value g for every subject with a photo (Wonders, photos_r25) to list where it WOULD fire; cut the masks for them (photo25, $0); build the Wonders + photo builds with and without CAST=2; overview + crops, per-material dE to photo before/after. Decision rule (pre-registered): no build's weighted dE to its photo up by > 0.5 and none judged "wildly" recoloured by eye |
+
+## R31 = new default cycle (2026-12-12, $0; ledgers unchanged, shas 12b424f01df9 / 9eb9ca7252f8 / e018b6da1c29)
+`v30/defaults31_stats.json`, picture `v30/renders/r31_defaults.png`. 11 of 13 builds changed vs R30, fox and panda identical;
+every changed build's recoloured count = MATPATCH-alone + FRAME-alone exactly (the two switches never touch the same cells):
+cathedral 3,003, UC 2,678, St James 793, pagoda 429, tavern 413, Santorini 226, Mississauga 152, Robarts 140, castle 69, onion 68
+(+20 FRAME blocks), bus 17. No block count or piece count changed except onion +20 (castle is 2 pieces in R30 too).
+New hashes (model.json sha256[:12]): cathedral 2bad47bf63c8, Mississauga 04162d9460f0, Robarts 961140c0450d, St James 93afde205b3b,
+UC d2e444a28f6e, bus 214dd760fcac, castle ea0217f05f7d, fox 434e7383b81d, onion 41fba2ec7ce2, pagoda 6e9217f2fe59, panda 9c17f365fd7d,
+Santorini 52fd03a84116, tavern 6f31c9f7f2e8.
+Note: cycle29's final `mv` hit "Permission denied" on Windows (folder held open); outputs were copied by hand from v24/runs.

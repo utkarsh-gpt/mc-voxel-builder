@@ -1,0 +1,211 @@
+{
+ "m18_cathedral": {
+  "blocks_a": 87458,
+  "blocks_b": 87458,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 3003,
+  "added": 0,
+  "removed": 0,
+  "dims_a": [
+   71,
+   110,
+   113
+  ],
+  "dims_b": [
+   71,
+   110,
+   113
+  ]
+ },
+ "m18_mississauga_ss": {
+  "blocks_a": 77488,
+  "blocks_b": 77488,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 152,
+  "added": 0,
+  "removed": 0,
+  "dims_a": [
+   111,
+   39,
+   107
+  ],
+  "dims_b": [
+   111,
+   39,
+   107
+  ]
+ },
+ "m18_robarts": {
+  "blocks_a": 91549,
+  "blocks_b": 91549,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 140,
+  "added": 0,
+  "removed": 0,
+  "dims_a": [
+   110,
+   83,
+   98
+  ],
+  "dims_b": [
+   110,
+   83,
+   98
+  ]
+ },
+ "m18_st_james": {
+  "blocks_a": 37809,
+  "blocks_b": 37809,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 793,
+  "added": 0,
+  "removed": 0,
+  "dims_a": [
+   63,
+   80,
+   80
+  ],
+  "dims_b": [
+   63,
+   80,
+   80
+  ]
+ },
+ "m18_university_college": {
+  "blocks_a": 96018,
+  "blocks_b": 96018,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 2678,
+  "added": 0,
+  "removed": 0,
+  "dims_a": [
+   130,
+   84,
+   78
+  ],
+  "dims_b": [
+   130,
+   84,
+   78
+  ]
+ },
+ "r20_bus": {
+  "blocks_a": 5453,
+  "blocks_b": 5453,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 17,
+  "added": 0,
+  "removed": 0,
+  "dims_a": [
+   15,
+   21,
+   42
+  ],
+  "dims_b": [
+   15,
+   21,
+   42
+  ]
+ },
+ "r20_castle": {
+  "blocks_a": 14283,
+  "blocks_b": 14283,
+  "pieces_a": 2,
+  "pieces_b": 2,
+  "recoloured": 69,
+  "added": 0,
+  "removed": 0,
+  "dims_a": [
+   38,
+   31,
+   40
+  ],
+  "dims_b": [
+   38,
+   31,
+   40
+  ]
+ },
+ "r20_onion_church": {
+  "blocks_a": 10094,
+  "blocks_b": 10114,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 68,
+  "added": 20,
+  "removed": 0,
+  "dims_a": [
+   40,
+   35,
+   34
+  ],
+  "dims_b": [
+   40,
+   35,
+   36
+  ]
+ },
+ "r20_pagoda": {
+  "blocks_a": 13848,
+  "blocks_b": 13848,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 429,
+  "added": 0,
+  "removed": 0,
+  "dims_a": [
+   37,
+   64,
+   36
+  ],
+  "dims_b": [
+   37,
+   64,
+   36
+  ]
+ },
+ "r20_santorini_chapel": {
+  "blocks_a": 9057,
+  "blocks_b": 9057,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 226,
+  "added": 0,
+  "removed": 0,
+  "dims_a": [
+   36,
+   30,
+   40
+  ],
+  "dims_b": [
+   36,
+   30,
+   40
+  ]
+ },
+ "r20_tavern": {
+  "blocks_a": 11820,
+  "blocks_b": 11820,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 413,
+  "added": 0,
+  "removed": 0,
+  "dims_a": [
+   42,
+   37,
+   35
+  ],
+  "dims_b": [
+   42,
+   37,
+   35
+  ]
+ }
+}
