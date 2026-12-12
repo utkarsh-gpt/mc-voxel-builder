@@ -139,3 +139,21 @@ New hashes (model.json sha256[:12]): cathedral 2bad47bf63c8, Mississauga 04162d9
 UC d2e444a28f6e, bus 214dd760fcac, castle ea0217f05f7d, fox 434e7383b81d, onion 41fba2ec7ce2, pagoda 6e9217f2fe59, panda 9c17f365fd7d,
 Santorini 52fd03a84116, tavern 6f31c9f7f2e8.
 Note: cycle29's final `mv` hit "Permission denied" on Windows (folder held open); outputs were copied by hand from v24/runs.
+
+## N26_PHOTO, more proof (2026-12-12, $0): cycle P31 = R31 + N26_PHOTO=1
+Only Robarts changes (12/13 identical; the others are not eligible for the nudge). Tool `v30/photoproof30.py` (rules in its
+docstring, fixed before the numbers): model silhouette vs the photo cutout, `v30/photo31_stats.json`, pictures
+`v30/renders/photo_proof_robarts.png` (overlay) and `photo_views.png` (4 views).
+| Robarts vs its photo | R31 default | P31 PHOTO |
+|---|---|---|
+| IoU at the round-26 camera (az 348, el 6) | 0.807 | **0.850** |
+| precision (model inside the photo) | 0.826 | **0.862** |
+| skyline error, mean / p90 (share of height) | 11.8% / 17.6% | **7.4% / 15.3%** |
+| IoU at each build's own best camera | 0.809 | **0.867** |
+| blocks | 91,549 | 87,046 |
+Where it acts: nothing below y = 50 changes (of 83). Rows 70-89 lose 10,787 cells (the flat crown is cut to the photo's skyline:
+the walls between the towers come down, the towers stay); rows 50-69 gain 5,704 and lose 1,975 (the roof is rebuilt on the lower
+crown). Top row 82 -> 79.
+Caveats: (1) circular: the cut is computed FROM this photo, so a better match to it is expected; there is no second Robarts photo to
+check against. (2) The back is cut with the mirrored front skyline (a guess), which is where it looks ragged. (3) It reaches 1 of 13
+builds. Verdict revised from "worse" to "mixed": the front now reads as Robarts' stepped towers; the back views look ragged.

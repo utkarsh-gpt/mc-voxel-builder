@@ -1,0 +1,42 @@
+{
+ "default": {
+  "used_camera": {
+   "iou": 0.807,
+   "recall": 0.972,
+   "precision": 0.826,
+   "sky_mean": 0.1179,
+   "sky_p90": 0.1756
+  },
+  "own_fit": {
+   "iou": 0.809,
+   "recall": 0.968,
+   "precision": 0.832,
+   "sky_mean": 0.1157,
+   "sky_p90": 0.1679,
+   "az": 11,
+   "el": 7,
+   "fov": "ortho"
+  },
+  "blocks": 91549
+ },
+ "PHOTO": {
+  "used_camera": {
+   "iou": 0.85,
+   "recall": 0.983,
+   "precision": 0.862,
+   "sky_mean": 0.0736,
+   "sky_p90": 0.1527
+  },
+  "own_fit": {
+   "iou": 0.867,
+   "recall": 0.95,
+   "precision": 0.908,
+   "sky_mean": 0.0453,
+   "sky_p90": 0.1122,
+   "az": 179,
+   "el": 0,
+   "fov": 40
+  },
+  "blocks": 87046
+ }
+}
