@@ -22,9 +22,11 @@ O4 nothing else changes: the hollow, the floor (the bottom rows are shell becaus
    cells given back by O3; also written to v31/cache/open31_log.json.
 AMENDMENT 1 (owner 2026-12-12, after the first OPEN cycle O31): windows are NOT opened any more (the cathedral rose window lost
    its dark look when it became see-through glass); doors stay open doorways (no door block); openings / arches open. KINDS below.
+AMENDMENT 2 (H2, written with v31/kind31.py before any call): when kind31 is installed (N31_KIND=1) and its answer for the
+   build is "solid", OPEN does nothing on that build (statues, pyramids, walls, rock carvings stay closed).
 Proof (round 31): all 20 builds before/after with the cut-away views (compare30 --cut); numbers: blocks, pieces, cells cleared,
 and the share of the inside air that is reachable from outside (0 today)."""
-import os, json
+import os, sys, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 KINDS = ("door", "opening"); WALK = 3     # amendment 1: "window" dropped (owner 2026-12-12)
@@ -50,6 +52,8 @@ def install(mass18):
         CTX["open31_rec"] = rec
     def hollow_shell(B, shell=2):
         Bh, inner = hs0(B, shell); rec = CTX.pop("open31_rec", None) or []
+        k31 = sys.modules.get("kind31")
+        if k31 is not None and k31.LAST.get("type") == "solid": CTX["open31"] = dict(skipped="kind31 solid"); print("OPEN31 skipped: kind31 solid", flush=True); return Bh, inner
         if not rec: CTX["open31"] = dict(recorded=0); return Bh, inner
         W, H, D = Bh.shape; ins = lambda q: 0 <= q[0] < W and 0 <= q[1] < H and 0 <= q[2] < D
         Bo = Bh.copy(); cleared = {}; n = dict(reached=0, blocked=0, flat_windows=0)

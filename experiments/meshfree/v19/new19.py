@@ -172,6 +172,7 @@ def _install(mass18, feat17, h16, H14, lib):
         return vm0(V, W, H, D, R_)
     lib.view_masks = vm
     if os.environ.get("N29_CAST", "").strip() not in ("", "0", "false", "off", "no"): sys.path.insert(0, f"{E}/v29"); import cast29; cast29.install(lib)   # round 29 fix 3 (default off)
+    if os.environ.get("N31_KIND") == "1": sys.path.insert(0, f"{E}/v31"); import kind31; kind31.install(mass18)   # round 31 H2 inside type (paid, cached; default off)
     if os.environ.get("N31_OPEN") == "1": sys.path.insert(0, f"{E}/v31"); import open31; open31.install(mass18)   # round 31 H1' OPEN (default off while testing)
     sys.path.insert(0, f"{E}/v30"); import loose30; loose30.install(lib)   # round 30 B4: floating loose parts removed, last (default ON; N30_LOOSE=0 off)
     return mass18, feat17, h16, H14
