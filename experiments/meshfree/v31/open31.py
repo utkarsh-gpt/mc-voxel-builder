@@ -20,12 +20,14 @@ O3 outlines: after O2, any front / side / top outline pixel that lost every bloc
 O4 nothing else changes: the hollow, the floor (the bottom rows are shell because the grid edge counts as outside), the colours.
    The inside stays empty (owner 2026-12-12: no floors). CTX["open31"] reports cells cleared per kind, walks reached / blocked,
    cells given back by O3; also written to v31/cache/open31_log.json.
+AMENDMENT 1 (owner 2026-12-12, after the first OPEN cycle O31): windows are NOT opened any more (the cathedral rose window lost
+   its dark look when it became see-through glass); doors stay open doorways (no door block); openings / arches open. KINDS below.
 Proof (round 31): all 20 builds before/after with the cut-away views (compare30 --cut); numbers: blocks, pieces, cells cleared,
 and the share of the inside air that is reachable from outside (0 today)."""
 import os, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-KINDS = ("door", "opening", "window"); WALK = 3
+KINDS = ("door", "opening"); WALK = 3     # amendment 1: "window" dropped (owner 2026-12-12)
 
 def on(): return os.environ.get("N31_OPEN", "").strip() == "1"
 
