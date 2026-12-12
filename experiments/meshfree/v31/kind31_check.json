@@ -1,0 +1,82 @@
+{
+ "m18_cathedral": {
+  "type": "hollow",
+  "result": "= OPEN build"
+ },
+ "m18_mississauga_ss": {
+  "type": "hollow",
+  "result": "= OPEN build"
+ },
+ "m18_robarts": {
+  "type": "hollow",
+  "result": "= OPEN build"
+ },
+ "m18_st_james": {
+  "type": "hollow",
+  "result": "= OPEN build"
+ },
+ "m18_university_college": {
+  "type": "hollow",
+  "result": "= OPEN build"
+ },
+ "r20_bus": {
+  "type": "hollow",
+  "result": "= OPEN build"
+ },
+ "r20_castle": {
+  "type": "hollow",
+  "result": "= no-OPEN build"
+ },
+ "r20_fox": {
+  "type": "solid",
+  "result": "= no-OPEN build"
+ },
+ "r20_onion_church": {
+  "type": "hollow",
+  "result": "= OPEN build"
+ },
+ "r20_pagoda": {
+  "type": "hollow",
+  "result": "= OPEN build"
+ },
+ "r20_panda": {
+  "type": "solid",
+  "result": "= no-OPEN build"
+ },
+ "r20_santorini_chapel": {
+  "type": "hollow",
+  "result": "= OPEN build"
+ },
+ "r20_tavern": {
+  "type": "hollow",
+  "result": "= OPEN build"
+ },
+ "w_chichen_itza": {
+  "type": "solid",
+  "result": "= no-OPEN build"
+ },
+ "w_christ_redeemer": {
+  "type": "solid",
+  "result": "= no-OPEN build"
+ },
+ "w_colosseum": {
+  "type": "bowl",
+  "result": "= OPEN build"
+ },
+ "w_great_wall": {
+  "type": "solid",
+  "result": "= no-OPEN build"
+ },
+ "w_machu_picchu": {
+  "type": "solid",
+  "result": "= no-OPEN build"
+ },
+ "w_petra": {
+  "type": "solid",
+  "result": "= no-OPEN build"
+ },
+ "w_taj_mahal": {
+  "type": "hollow",
+  "result": "= OPEN build"
+ }
+}

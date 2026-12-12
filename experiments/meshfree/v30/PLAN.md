@@ -240,3 +240,11 @@ Known: Chichen Itza (a pyramid, should stay solid) gets its temple doors opened 
 OPEN amendment 1 (owner 2026-12-12: doors stay open doorways, windows NOT opened), cycles O31b + W_openb: inside reachable is the
 same as with windows (doors and arches alone reach it: 16/20 builds 95-100%), far fewer blocks removed (cathedral 331 instead of
 2,891; Colosseum 7,502 arch cells). `v31/renders/open_amend1.png`: cathedral rose window dark again, tavern door still open.
+
+## H2 result (2026-12-12): kind31 inside type, 20 calls, $0.4694 (owner cap $0.50; every call $0.018-0.029, none above $0.03)
+Answers (`v31/cache/kind31_*.json`, check `v31/kind31_check.json`): hollow = bus, castle, cathedral, Mississauga, onion church,
+pagoda, Robarts, Santorini, St James, Taj Mahal, tavern, UC; bowl = Colosseum; solid = Chichen Itza, Christ, fox, Great Wall,
+Machu Picchu, panda, Petra. All 20 look right by the pre-registered definitions.
+Builds K31 + W_kind (N31_OPEN=1 N31_KIND=1): every solid build is byte-identical to its no-OPEN build, every hollow / bowl build
+byte-identical to its OPEN build (amendment 2 works as written). Picture `v31/renders/kind31.png`.
+Round-30/31 spend: $0.4693 of $2.00 (budget30). Per-build cost with H2: list ~$0.05 + sheet $0.08 + kind ~$0.023 = ~$0.15-0.17.
