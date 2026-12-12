@@ -1,0 +1,202 @@
+{
+ "m18_cathedral": {
+  "blocks_a": 87458,
+  "blocks_b": 84567,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 75,
+  "added": 0,
+  "removed": 2891,
+  "inside_reachable_share": 0.998
+ },
+ "m18_mississauga_ss": {
+  "blocks_a": 77488,
+  "blocks_b": 76877,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 611,
+  "inside_reachable_share": 1.0
+ },
+ "m18_robarts": {
+  "blocks_a": 91549,
+  "blocks_b": 88819,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 116,
+  "added": 0,
+  "removed": 2730,
+  "inside_reachable_share": 1.0
+ },
+ "m18_st_james": {
+  "blocks_a": 37809,
+  "blocks_b": 36999,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 20,
+  "added": 0,
+  "removed": 810,
+  "inside_reachable_share": 1.0
+ },
+ "m18_university_college": {
+  "blocks_a": 96018,
+  "blocks_b": 95513,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 26,
+  "added": 0,
+  "removed": 505,
+  "inside_reachable_share": 0.998
+ },
+ "r20_bus": {
+  "blocks_a": 5453,
+  "blocks_b": 4989,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 464,
+  "inside_reachable_share": 1.0
+ },
+ "r20_castle": {
+  "blocks_a": 14283,
+  "blocks_b": 14245,
+  "pieces_a": 2,
+  "pieces_b": 2,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 38,
+  "inside_reachable_share": 0.0
+ },
+ "r20_fox": {
+  "blocks_a": 3800,
+  "blocks_b": 3800,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 0,
+  "inside_reachable_share": 0.0
+ },
+ "r20_onion_church": {
+  "blocks_a": 10114,
+  "blocks_b": 10106,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 8,
+  "inside_reachable_share": 0.951
+ },
+ "r20_pagoda": {
+  "blocks_a": 13848,
+  "blocks_b": 13786,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 1,
+  "added": 0,
+  "removed": 62,
+  "inside_reachable_share": 1.0
+ },
+ "r20_panda": {
+  "blocks_a": 9341,
+  "blocks_b": 9341,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 0,
+  "inside_reachable_share": 0.0
+ },
+ "r20_santorini_chapel": {
+  "blocks_a": 9057,
+  "blocks_b": 8934,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 123,
+  "inside_reachable_share": 1.0
+ },
+ "r20_tavern": {
+  "blocks_a": 11820,
+  "blocks_b": 11710,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 110,
+  "inside_reachable_share": 0.999
+ },
+ "w_chichen_itza": {
+  "blocks_a": 58512,
+  "blocks_b": 58338,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 174,
+  "inside_reachable_share": 1.0
+ },
+ "w_christ_redeemer": {
+  "blocks_a": 39020,
+  "blocks_b": 39020,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 0,
+  "inside_reachable_share": 0.0
+ },
+ "w_colosseum": {
+  "blocks_a": 112950,
+  "blocks_b": 105370,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 10,
+  "added": 0,
+  "removed": 7580,
+  "inside_reachable_share": 1.0
+ },
+ "w_great_wall": {
+  "blocks_a": 95131,
+  "blocks_b": 94489,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 642,
+  "inside_reachable_share": 1.0
+ },
+ "w_machu_picchu": {
+  "blocks_a": 95768,
+  "blocks_b": 95607,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 161,
+  "inside_reachable_share": 1.0
+ },
+ "w_petra": {
+  "blocks_a": 242399,
+  "blocks_b": 241917,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 482,
+  "inside_reachable_share": 0.996
+ },
+ "w_taj_mahal": {
+  "blocks_a": 153536,
+  "blocks_b": 152054,
+  "pieces_a": 1,
+  "pieces_b": 1,
+  "recoloured": 0,
+  "added": 0,
+  "removed": 1482,
+  "inside_reachable_share": 0.998
+ }
+}

@@ -34,7 +34,8 @@ def install(mass18):
     B8, CTX = mass18.B8, mass18.CTX
     if getattr(B8, "_open31", False) or not on(): return
     B8._open31 = True; rc0 = relief19.recess; hs0 = B8.hollow_shell; sc0 = mass18.score
-    def score(name, *a, **k): CTX["subject"] = name; return sc0(name, *a, **k)
+    NAME = {}
+    def score(name, *a, **k): NAME["s"] = name; return sc0(name, *a, **k)     # (CTX is reset inside score, so the name is kept here)
     mass18.score = score
     def recess(B, blk, own, jobs, feats, ctx):
         rc0(B, blk, own, jobs, feats, ctx); rec = []
@@ -78,6 +79,6 @@ def install(mass18):
         CTX["open31"] = dict(recorded=len(rec), cleared=len(cleared), by_kind=kinds, given_back=back, **n)
         print("OPEN31", CTX["open31"], flush=True)
         lp = f"{HERE}/cache/open31_log.json"; os.makedirs(os.path.dirname(lp), exist_ok=True)
-        L = json.load(open(lp)) if os.path.exists(lp) else {}; L[str(CTX.get("subject", len(L)))] = CTX["open31"]; json.dump(L, open(lp, "w"), indent=1)
+        L = json.load(open(lp)) if os.path.exists(lp) else {}; L[NAME.get("s", str(len(L)))] = CTX["open31"]; json.dump(L, open(lp, "w"), indent=1)
         return Bh, inner
     relief19.recess = recess; B8.hollow_shell = hollow_shell

@@ -1,0 +1,51 @@
+{
+ "w_chichen_itza": {
+  "inside": 158016,
+  "reachable": 158016,
+  "share": 1.0,
+  "blocks_a": 58512,
+  "blocks_b": 58338
+ },
+ "w_christ_redeemer": {
+  "inside": 44526,
+  "reachable": 0,
+  "share": 0.0,
+  "blocks_a": 39020,
+  "blocks_b": 39020
+ },
+ "w_colosseum": {
+  "inside": 384082,
+  "reachable": 384082,
+  "share": 1.0,
+  "blocks_a": 112950,
+  "blocks_b": 105370
+ },
+ "w_great_wall": {
+  "inside": 352423,
+  "reachable": 352423,
+  "share": 1.0,
+  "blocks_a": 95131,
+  "blocks_b": 94489
+ },
+ "w_machu_picchu": {
+  "inside": 356652,
+  "reachable": 356652,
+  "share": 1.0,
+  "blocks_a": 95768,
+  "blocks_b": 95607
+ },
+ "w_petra": {
+  "inside": 388809,
+  "reachable": 387324,
+  "share": 0.996,
+  "blocks_a": 242399,
+  "blocks_b": 241917
+ },
+ "w_taj_mahal": {
+  "inside": 252785,
+  "reachable": 252180,
+  "share": 0.998,
+  "blocks_a": 153536,
+  "blocks_b": 152054
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "m18_cathedral": {
+  "inside": 225033,
+  "reachable": 224600,
+  "share": 0.998,
+  "blocks_a": 87458,
+  "blocks_b": 84567
+ },
+ "m18_mississauga_ss": {
+  "inside": 147117,
+  "reachable": 147117,
+  "share": 1.0,
+  "blocks_a": 77488,
+  "blocks_b": 76877
+ },
+ "m18_robarts": {
+  "inside": 317934,
+  "reachable": 317934,
+  "share": 1.0,
+  "blocks_a": 91549,
+  "blocks_b": 88819
+ },
+ "m18_st_james": {
+  "inside": 72767,
+  "reachable": 72767,
+  "share": 1.0,
+  "blocks_a": 37809,
+  "blocks_b": 36999
+ },
+ "m18_university_college": {
+  "inside": 146450,
+  "reachable": 146132,
+  "share": 0.998,
+  "blocks_a": 96018,
+  "blocks_b": 95513
+ },
+ "r20_bus": {
+  "inside": 3078,
+  "reachable": 3078,
+  "share": 1.0,
+  "blocks_a": 5453,
+  "blocks_b": 4989
+ },
+ "r20_castle": {
+  "inside": 1853,
+  "reachable": 0,
+  "share": 0.0,
+  "blocks_a": 14283,
+  "blocks_b": 14245
+ },
+ "r20_fox": {
+  "inside": 427,
+  "reachable": 0,
+  "share": 0.0,
+  "blocks_a": 3800,
+  "blocks_b": 3800
+ },
+ "r20_onion_church": {
+  "inside": 2240,
+  "reachable": 2130,
+  "share": 0.951,
+  "blocks_a": 10114,
+  "blocks_b": 10106
+ },
+ "r20_pagoda": {
+  "inside": 7411,
+  "reachable": 7411,
+  "share": 1.0,
+  "blocks_a": 13848,
+  "blocks_b": 13786
+ },
+ "r20_panda": {
+  "inside": 6813,
+  "reachable": 0,
+  "share": 0.0,
+  "blocks_a": 9341,
+  "blocks_b": 9341
+ },
+ "r20_santorini_chapel": {
+  "inside": 6868,
+  "reachable": 6868,
+  "share": 1.0,
+  "blocks_a": 9057,
+  "blocks_b": 8934
+ },
+ "r20_tavern": {
+  "inside": 12955,
+  "reachable": 12942,
+  "share": 0.999,
+  "blocks_a": 11820,
+  "blocks_b": 11710
+ }
+}

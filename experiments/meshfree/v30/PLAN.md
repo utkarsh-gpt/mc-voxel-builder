@@ -226,3 +226,14 @@ H0 done: `compare30.py --cut` (cut-away views), `v30/renders/h0_today.png` (Colo
 H1 is replaced by **H1' OPEN**: doors, openings/arches and windows cut through the 2-block shell into the existing hollow (rules in
 v31/open31.py, written before any build). W5 becomes: Petra's size is the cliff block itself (left for P1 / H2: a rock-cut facade
 is a "solid object" whose back is cliff).
+
+## H1' OPEN result (2026-12-12, $0; ledgers unchanged): cycle O31 + W_open vs R31 + W_new, N31_OPEN=1
+`v31/open31_stats.json`, `v31/inside31_*.json`; pictures `v31/renders/open_cycle.png`, `open_wonders.png`, `open_zoom.png` (git-ignored).
+Inside air reachable from outside: **0% before on every build -> 95-100% after** on 16 of 20 (cathedral 99.8%, Colosseum 100%,
+Taj 99.8%, St James 100%, tavern 99.9%, onion church 95.1%). Unchanged (0%): fox, panda, Christ (no doors; Christ's 132 opening
+cells were all given back by the outline guard O3), castle (its 38 cleared window cells did not reach a sealed void).
+Blocks removed: Colosseum 7,580 (arches), cathedral 2,891, Robarts 2,730, Taj 1,482, St James 810; pieces unchanged everywhere;
+no block added; 0-116 cells recoloured (palette rounding).
+By eye: tavern front door is now an open doorway into the room; Colosseum's lower arcade arches open into the ring; St James' porch
+door opens; cathedral rose window turns from a dark disc into glass you see the inside through (dark look lost: mixed).
+Known: Chichen Itza (a pyramid, should stay solid) gets its temple doors opened -> H2's "solid object" answer must switch OPEN off.
