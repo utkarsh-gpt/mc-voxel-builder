@@ -26,6 +26,10 @@ B6 order: B2-B4 run on the solid build BEFORE v8 hollow_shell (so the seating we
    unchanged (each remaining cell keeps the colour the colour stage gave it).
 B7 report CTX["bowl31"]: dmax, columns arena / seating, cells emptied, stairs placed / kept full, and the front / right / top
    outline IoU against the build without BOWL (report only, no give-back: the far wall keeps the elevations' outline).
+AMENDMENT 1 (2026-12-12, after the first bowl build W_bowl, by eye): B2 says "the arena floor = the ground row", but where the
+   old build had a hole through the middle there was no ground row, so the arena showed a ragged hole to the void. Arena columns
+   with no block at y = 0 get one at export; its block = the most common block of the arena's existing ground cells (else of
+   the whole ground row). Reported as CTX["bowl31"]["floor_added"].
 Proof (round 31): Colosseum before/after with cut-away views; the 19 other builds byte-identical (kind is not bowl)."""
 import os, sys, json
 import numpy as np
@@ -36,13 +40,13 @@ A, S = 0.6, 2
 def on(): return os.environ.get("N31_BOWL", "").strip() == "1"
 
 def carve(B):
-    """B2-B4 on the solid grid B (W, H, D; y up), in place. Returns (report, stairs {cell: facing})."""
+    """B2-B4 on the solid grid B (W, H, D; y up), in place. Returns (report, stairs {cell: facing}, arena columns (W, D))."""
     W, H, D = B.shape; B0 = B.copy()
     F = ndimage.binary_fill_holes(B.any(1)); d = ndimage.distance_transform_edt(np.pad(F, 1))[1:-1, 1:-1]
     dmax = float(d.max()); dA = A * dmax
     top = np.where(B.any(1), H - 1 - np.argmax(B[:, ::-1, :], axis=1), -1)
     ring = F & (d <= S)
-    if not ring.any() or dA <= S + 1: return dict(skipped="footprint too small", dmax=round(dmax, 1)), {}
+    if not ring.any() or dA <= S + 1: return dict(skipped="footprint too small", dmax=round(dmax, 1)), {}, None
     _, (ix, iz) = ndimage.distance_transform_edt(~ring, return_indices=True); hw = top[ix, iz]
     arena = F & (d >= dA); seat = F & (d > S) & (d < dA)
     t = np.full((W, D), -1); t[seat] = np.rint(1 + (hw[seat] - 3) * (dA - d[seat]) / (dA - S)).astype(int)
@@ -62,7 +66,7 @@ def carve(B):
     iou = lambda a, b: float((a & b).sum() / max((a | b).sum(), 1))
     rep = dict(dmax=round(dmax, 1), dA=round(dA, 1), cols_arena=int(arena.sum()), cols_seat=int(seat.sum()), emptied=int(B0.sum() - B.sum()),
                stairs_marked=len(stairs), iou_front=round(iou(B0.any(2), B.any(2)), 3), iou_right=round(iou(B0.any(0), B.any(0)), 3), iou_top=round(iou(B0.any(1), B.any(1)), 3))
-    return rep, stairs
+    return rep, stairs, arena
 
 def install(mass18):
     B8, CTX, lib = mass18.B8, mass18.CTX, mass18.lib
@@ -73,11 +77,18 @@ def install(mass18):
     def hollow_shell(B, shell=2):
         k31 = sys.modules.get("kind31")
         if k31 is None or k31.LAST.get("type") != "bowl": return hs0(B, shell)
-        rep, st = carve(B); CTX["bowl31"] = rep; CTX["bowl31_stairs"] = st
+        rep, st, ar = carve(B); CTX["bowl31"] = rep; CTX["bowl31_stairs"] = st; CTX["bowl31_arena"] = ar
         if "shape" in CTX:
             for p in [p for p in CTX["shape"] if not B[p]]: CTX["shape"].pop(p)
         print("BOWL31", rep, flush=True); return hs0(B, shell)
     def to_model_json(B, blk, ids, name):
+        ar = CTX.pop("bowl31_arena", None)
+        if ar is not None:                                            # amendment 1: the arena floor is the ground row, filled
+            g = B[:, 0, :]; miss = ar & ~g; have = ar & g; src = blk[:, 0, :][have] if have.any() else blk[:, 0, :][g]
+            if miss.any() and src.size:
+                v, c = np.unique(src, return_counts=True); b0 = v[c.argmax()]
+                B[:, 0, :] |= miss; blk[:, 0, :][miss] = b0
+            CTX.setdefault("bowl31", {})["floor_added"] = int(miss.sum())
         d = tm0(B, blk, ids, name); st = CTX.pop("bowl31_stairs", None)
         if not st: return d
         import frame24, mat19
@@ -89,7 +100,7 @@ def install(mass18):
             v = pos.get(p)
             if v is None or (p[0], p[1] + 1, p[2]) in pos: n["gone"] += 1; continue
             base = pal[v["b"]]["id"]
-            if T.get(base, {}).get("shape") != "full": n["kept_full"] += 1; continue
+            if T.get(base, {}).get("shape") != "full_block": n["kept_full"] += 1; continue     # (data/blocks.json calls a cube "full_block")
             bid = frame24.variant(base, "stairs", kinds_of)
             if not bid: n["kept_full"] += 1; continue
             props = {"facing": fac, "half": "bottom", "shape": "straight"}; key = (bid, fac)

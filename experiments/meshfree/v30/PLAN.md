@@ -254,3 +254,23 @@ N31_OPEN and N31_KIND are now default ON (N31_OPEN=0 / N31_KIND=0 turn them off;
 on()). Check: all 20 builds rebuilt with NO round-31 switches (cycle D31 + Wonders W_def, kind answers from cache, $0) are
 byte-identical to the tested OPEN+KIND builds (K31 / W_kind): 20 / 20 (v31/defaults31_check.json). Per new build: + ~$0.023
 (the kind call), so ~$0.15-0.17 a build.
+
+### H3 result: the Colosseum bowl (v31/bowl31.py, switch N31_BOWL=1, default off while testing; $0)
+Rules B1-B7 pre-registered and committed (b581506) before any bowl build. There is no top view for the Colosseum, so the arena
+comes from the build's own footprint (deepest 40% by distance to the edge), not from plan19. Two fixes made after the first build:
+(a) code: blocks.json calls a cube "full_block", so the first run placed 0 stairs; (b) AMENDMENT 1 (by eye): the arena had a
+ragged hole to the void where the old build had no ground row; the arena's ground row is now filled with its most common block.
+Courtyard: no rule (none of the 20 builds is a courtyard).
+| | before (W_def) | after (W_bowlb) |
+|---|---|---|
+| blocks | 105,448 | 102,130 |
+| pieces | 1 | 1 |
+| seating columns / arena columns | - | 9,105 / 2,122 (dmax 59, arena from d >= 35.4) |
+| stairs (seat rows facing the arena) | 0 | 7,468 (958 kept full: block has no stairs form) |
+| arena floor cells added | - | 1,038 |
+| outline IoU front / right / top vs before | - | 0.998 / 0.980 / 1.000 |
+The other 19 builds: byte-identical (H31 vs D31, W_bowlb vs W_def; v31/bowl31_stats.json). Renders: v31/renders/bowl31.png
+(cut-aways), bowl31_top.png (high angle + top-down), bowl31_close.png (stairs close-up).
+Open: the seating keeps the colour stage's colours, and those are projections of the outer wall's arches through the solid
+(dark radial streaks of deepslate / mangrove roots on the seats). Not changed in H3 (colours unchanged was rule B6); a seat colour
+rule would be new and is asked first. Small: a few seating columns at the arena edge that were empty in the old build stay empty.

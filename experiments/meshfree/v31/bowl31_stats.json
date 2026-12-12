@@ -1,0 +1,55 @@
+{
+ "bowl31": {
+  "m18_colosseum": {
+   "dmax": 59.0,
+   "dA": 35.4,
+   "cols_arena": 2122,
+   "cols_seat": 9105,
+   "emptied": 239652,
+   "stairs_marked": 8426,
+   "iou_front": 0.998,
+   "iou_right": 0.98,
+   "iou_top": 1.0,
+   "floor_added": 1038,
+   "stairs": 7468,
+   "kept_full": 958,
+   "gone": 0
+  }
+ },
+ "unchanged": {
+  "m18_cathedral": true,
+  "m18_mississauga_ss": true,
+  "m18_robarts": true,
+  "m18_st_james": true,
+  "m18_university_college": true,
+  "r20_bus": true,
+  "r20_castle": true,
+  "r20_fox": true,
+  "r20_onion_church": true,
+  "r20_pagoda": true,
+  "r20_panda": true,
+  "r20_santorini_chapel": true,
+  "r20_tavern": true,
+  "w_chichen_itza": true,
+  "w_christ_redeemer": true,
+  "w_colosseum": false,
+  "w_great_wall": true,
+  "w_machu_picchu": true,
+  "w_petra": true,
+  "w_taj_mahal": true
+ },
+ "W_def": {
+  "blocks": 105448,
+  "pieces": 1,
+  "sealed_air": 0,
+  "stairs": 0,
+  "open_air_inside_footprint": 805127
+ },
+ "W_bowlb": {
+  "blocks": 102130,
+  "pieces": 1,
+  "sealed_air": 5,
+  "stairs": 7468,
+  "open_air_inside_footprint": 808440
+ }
+}
