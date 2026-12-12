@@ -27,7 +27,7 @@ os.environ.setdefault("M18_LLM_CAP", "3.20")
 sys.path[:0] = [f"{E}/v19", E]
 import new19
 CAP = 1.20; EST = {"fal": 0.08, "llm": 0.10}
-PHOTOS = "/workspace/meshfree-r22-data/photos_wonders"
+PHOTOS = os.environ.get("WONDERS_PHOTOS", os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), "external", "photos_wonders"))   # round 30 B5: was the remote box path
 WONDERS = {
     "great_wall": "a section of the Great Wall of China at Mutianyu: a crenellated grey stone wall with a walkway on top, and a square two-storey brick watchtower with arched openings and a small tiled roof standing on the wall",
     "petra": "the rock-cut facade of Al-Khazneh (the Treasury) at Petra, Jordan: a two-storey classical temple front carved into a pink sandstone cliff, with six columns and a pediment below and a round tholos between two half-pediments above",

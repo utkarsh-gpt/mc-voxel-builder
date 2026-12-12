@@ -15,7 +15,7 @@ MFROOT = _os.environ.get("MESHFREE_ROOT") or _os.path.abspath(__file__)
 while not _os.path.isfile(_os.path.join(MFROOT, "NOTES.md")) and _os.path.dirname(MFROOT) != MFROOT: MFROOT = _os.path.dirname(MFROOT)
 import sys, os, json, time, urllib.request
 from PIL import Image
-E = MFROOT; HERE = f"{E}/v19"; LEDGER = f"{HERE}/fal_ledger.jsonl"; CAP = float(os.environ.get("N19_FAL_CAP", "0.48")); SH = f"{HERE}/sheets"
+E = MFROOT; HERE = f"{E}/v19"; LEDGER = f"{HERE}/fal_ledger.jsonl"; CAP = float(os.environ.get("N19_FAL_CAP", "2.40"))   # round 30: 0.40 booked + the $2.00 round-30 cap (v30/budget30.py is the real limit); SH = f"{HERE}/sheets"
 for d in ("inputs", "raw", "sheets", "views", "renders"): os.makedirs(f"{HERE}/{d}", exist_ok=True)
 NB2 = "fal-ai/nano-banana-2/edit"; NB2_USD = 0.08
 # subject -> (photo in v19/inputs, what the photo shows)
@@ -41,6 +41,7 @@ def ledger():
 BUILD_FAL_CAP = 0.16     # per build: the sheet and at most ONE panel redraw (Utkarsh, 2026-12-08: redraw automatically, whole build <= $0.25)
 def book(subj, tag, kind="sheet-from-photo"):
     L, tot = ledger(); mine = sum(x["usd"] for x in L if x["subject"] == subj)
+    sys.path.insert(0, f"{E}/v30"); import budget30; budget30.check(NB2_USD, f"{kind} {subj}")   # round 30: $2.00 cap over the round
     if tot + NB2_USD > CAP + 1e-9: raise SystemExit(f"CAP: round-19 spent {tot:.4f} + {NB2_USD} > {CAP}")
     if mine + NB2_USD > BUILD_FAL_CAP + 1e-9: raise SystemExit(f"BUILD CAP: {subj} spent {mine:.2f} on fal + {NB2_USD} > {BUILD_FAL_CAP}")
     open(LEDGER, "a").write(json.dumps({"t": time.strftime("%Y-%m-%d %H:%M:%S"), "round": 19, "kind": kind, "subject": subj, "model": NB2, "usd": NB2_USD,
@@ -60,12 +61,38 @@ def sheet(s, tag=None):
     tag = tag or f"o5_{s}"; out = f"{HERE}/raw/{tag}.png"
     if os.path.exists(out): print("exists", out); return out
     cli = fal_client.SyncClient(key=os.environ["FAL_KEY"]); url = cli.upload_file(photo(s)); book(s, tag)
+    return _submit_wait(cli, {"prompt": photo_prompt(SUBJ[s][1]), "image_urls": [url], "aspect_ratio": "1:1", "resolution": "1K", "output_format": "png", "num_images": 1}, tag, out)
+FAL_WAIT = float(os.environ.get("N19_FAL_WAIT", "480"))           # round 30 B2: seconds to wait for one NB2 job (two hung 16-22 min)
+def _submit_wait(cli, args, tag, out, wait=None):
+    """submit one NB2 job, write its request id to the ledger at once, poll with a time limit and download the image. On a time-out
+    the job stays in fal's queue and `python new19.py fetch <tag>` collects it later for $0 (round 30 B2, from wonders.sheet_tracked;
+    before, h.get() blocked with no limit and a hung job lost its id)."""
     try:
-        h = cli.submit(NB2, arguments={"prompt": photo_prompt(SUBJ[s][1]), "image_urls": [url], "aspect_ratio": "1:1", "resolution": "1K", "output_format": "png", "num_images": 1})
-        res = h.get(); im = res["images"][0]; urllib.request.urlretrieve(im["url"], out)
-        note(tag, status="ok", request_id=getattr(h, "request_id", None), out_w=im.get("width"), out_h=im.get("height")); print("OK", tag, im.get("width"), im.get("height"), flush=True); return out
+        h = cli.submit(NB2, arguments=args); rid = getattr(h, "request_id", None); note(tag, request_id=rid); print("submitted", tag, rid, flush=True)
     except Exception as e:
         note(tag, status=f"fail {type(e).__name__}: {str(e)[:160]}"); print("FAIL", tag, type(e).__name__, str(e)[:200], flush=True); return None
+    return _collect(cli, tag, rid, out, FAL_WAIT if wait is None else wait)
+def _collect(cli, tag, rid, out, wait):
+    import fal_client
+    t0 = time.time(); last = None
+    while True:
+        try:
+            st = cli.status(NB2, rid); name = type(st).__name__
+            if name != last: print("  status", tag, name, round(time.time() - t0), "s", flush=True); last = name
+            if isinstance(st, fal_client.Completed):
+                res = cli.result(NB2, rid); im = res["images"][0]; urllib.request.urlretrieve(im["url"], out)
+                note(tag, status="ok", out_w=im.get("width"), out_h=im.get("height")); print("OK", tag, im.get("width"), im.get("height"), round(time.time() - t0), "s", flush=True); return out
+        except Exception as e:
+            note(tag, status=f"fail {type(e).__name__}: {str(e)[:160]}"); print("FAIL", tag, type(e).__name__, str(e)[:200], flush=True); return None
+        if time.time() - t0 >= wait: break
+        time.sleep(5)
+    note(tag, status=f"timeout {wait:.0f}s, last status {last}"); print("TIMEOUT", tag, last, "- collect later with: python new19.py fetch", tag, flush=True); return None
+def fetch(tag):
+    """$0: collect a timed-out job by the request id saved in the ledger (raw/<tag>.png; a redraw tag ends in _r1)"""
+    import fal_client
+    L, _ = ledger(); rid = next((r.get("request_id") for r in reversed(L) if r["tag"] == tag and r.get("request_id")), None)
+    if not rid: print("no request id for", tag); return None
+    return _collect(fal_client.SyncClient(key=os.environ["FAL_KEY"]), tag, rid, f"{HERE}/raw/{tag}.png", 30)
 
 CELL = {"front": (0, 0), "right": (0, 1), "back": (1, 0), "top": (1, 1)}       # (row, column) of each drawing in the 2x2 sheet
 SEEN_FROM = {"back": "from behind the object (the plan's top edge is the back; what is on the plan's RIGHT appears on the LEFT of this drawing)",
@@ -86,11 +113,7 @@ def redraw(s, panel, keep):
     tag = f"o5_{s}"; cur = f"{HERE}/raw/{tag}.png"; new = f"{HERE}/raw/{tag}_r1.png"
     if not os.path.exists(new):
         cli = fal_client.SyncClient(key=os.environ["FAL_KEY"]); urls = [cli.upload_file(photo(s)), cli.upload_file(cur)]; book(s, tag + "_r1", f"redraw-{panel}")
-        try:
-            h = cli.submit(NB2, arguments={"prompt": redraw_prompt(SUBJ[s][1], panel, keep), "image_urls": urls, "aspect_ratio": "1:1", "resolution": "1K", "output_format": "png", "num_images": 1})
-            res = h.get(); im = res["images"][0]; urllib.request.urlretrieve(im["url"], new); note(tag + "_r1", status="ok", request_id=getattr(h, "request_id", None))
-        except Exception as e:
-            note(tag + "_r1", status=f"fail {type(e).__name__}: {str(e)[:160]}"); print("FAIL", tag, type(e).__name__, str(e)[:200], flush=True); return None
+        if not _submit_wait(cli, {"prompt": redraw_prompt(SUBJ[s][1], panel, keep), "image_urls": urls, "aspect_ratio": "1:1", "resolution": "1K", "output_format": "png", "num_images": 1}, tag + "_r1", new): return None
     if not os.path.exists(f"{HERE}/raw/{tag}_v0.png"): shutil.copy(cur, f"{HERE}/raw/{tag}_v0.png")
     old = Image.open(f"{HERE}/raw/{tag}_v0.png").convert("RGB"); nw = Image.open(new).convert("RGB").resize(old.size, Image.LANCZOS); r, c = CELL[panel]; w, h_ = old.size
     box = (c * w // 2, r * h_ // 2, (c + 1) * w // 2, (r + 1) * h_ // 2); old.paste(nw.crop(box), box[:2]); old.save(cur); print("redrawn", s, panel, "->", cur, flush=True); return cur
@@ -107,14 +130,25 @@ def split(subs):
         print(tag, "kept", rep["kept"], "dropped", rep["dropped"], "| cells:", rep["cells"], flush=True)
     json.dump(allrep, open(rp, "w"), indent=1)
 
+_ENV = {}                                                         # round 30 B1: the wrappers below are installed once per process
+def _switches(): return tuple(sorted((k, v) for k, v in os.environ.items() if k[:1] == "N" and k[1:3].isdigit() and "_" in k))
 def _build_env(subs):
-    """the v14 selection and the round 18 builder, pointed at this round's panels"""
-    for v in ("v18", "v17", "v16", "v14"): sys.path.insert(0, f"{E}/{v}")
+    """the v14 selection and the round 18 builder, pointed at this round's panels. Safe to call more than once per process
+    (round 30 B1): subjects are registered on every call, the stage wrappers are installed only on the first. Before round 30 a
+    second call wrapped every stage again (relief19 shifted proud cells twice; IndexError on Petra)."""
+    for v in ("v18", "v17", "v16", "v14"):
+        if f"{E}/{v}" not in sys.path: sys.path.insert(0, f"{E}/{v}")
     import mass18, feat17, h16, hybrid14 as H14
     H13 = H14.H13; H11 = H13.H11; lib = mass18.lib; rep = json.load(open(f"{HERE}/split19_report.json"))
-    H11.SPL.update(rep); H13.SPL9.update(rep); H11.V11 = HERE; H13.vdir = lambda tag: f"{HERE}/views/{tag}"; H14.NEW = tuple(H14.NEW) + tuple(subs); H14.HERE = HERE
+    H11.SPL.update(rep); H13.SPL9.update(rep); H11.V11 = HERE; H13.vdir = lambda tag: f"{HERE}/views/{tag}"; H14.NEW = tuple(H14.NEW) + tuple(q for q in subs if q not in H14.NEW); H14.HERE = HERE
     for s in subs:
         lib.SUBJECTS[s] = {"views": {"front": f"{HERE}/views/o5_{s}/front.png"}, "base": None, "ref": f"{HERE}/inputs/{SUBJ[s][0]}", "organic": False, "offline": True}
+    if _ENV:
+        if _ENV["sw"] != _switches(): raise RuntimeError(f"_build_env: switches changed inside one process ({dict(_ENV['sw'])} -> {dict(_switches())}); use a new process")
+        return _ENV["out"]
+    _ENV["sw"] = _switches(); _ENV["out"] = out = _install(mass18, feat17, h16, H14, lib); return out
+def _install(mass18, feat17, h16, H14, lib):
+    """the one-time stage wrappers of rounds 19-29 (see _build_env)"""
     if os.environ.get("N19_DEPTH", "cross") == "cross":          # round 19: depth relief calibrated across views (v19/depth19.py)
         sys.path.insert(0, HERE); import depth19; f = depth19.depth_carve(lib); TR = mass18.h15.TR
         def dc(*a, **k): o = f(*a, **k); TR["depth"] = o[0].copy(); dc.last = f.last; return o      # keeps the harness's stage trace
@@ -137,6 +171,7 @@ def _build_env(subs):
         return vm0(V, W, H, D, R_)
     lib.view_masks = vm
     if os.environ.get("N29_CAST", "").strip() not in ("", "0", "false", "off", "no"): sys.path.insert(0, f"{E}/v29"); import cast29; cast29.install(lib)   # round 29 fix 3 (default off)
+    sys.path.insert(0, f"{E}/v30"); import loose30; loose30.install(lib)   # round 30 B4: floating loose parts removed, last (default ON; N30_LOOSE=0 off)
     return mass18, feat17, h16, H14
 def the_list(mass18, s, views, model="sonnet"):
     """the one list call of a build: size, materials, masses, features (cached per subject)"""
@@ -191,6 +226,8 @@ if __name__ == "__main__":
         for s in subs: sheet(s)
         print("round-19 fal total", ledger()[1], "cap", CAP)
     elif op == "redraw": redraw(sys.argv[2], sys.argv[3], sys.argv[4])      # redraw <subject> <panel to redraw> <panel it contradicts>
+    elif op == "fetch":                                              # round 30 B2: $0, collect a timed-out job by its saved id
+        for t in sys.argv[2:]: fetch(t)
     elif op == "split": split(subs)
     elif op == "build": build(subs)
     elif op == "show": show(subs)

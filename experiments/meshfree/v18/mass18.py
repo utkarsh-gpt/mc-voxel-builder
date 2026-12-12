@@ -103,6 +103,7 @@ Format:  F|panel|kind|x0,y0,x1,y1|#colour|#around|relief|name
 - One line per individual item per panel (five windows = five lines); an item visible in two panels gets a line in each.
 - At most 40 F lines per panel; if there are more, keep the largest and most recognisable."""
 
+_START = {}
 def ledger_total():
     p = f"{HERE}/llm_ledger.jsonl"
     return sum(json.loads(l)["usd"] for l in open(p)) if os.path.exists(p) else 0.0
@@ -170,10 +171,21 @@ def ask(subject, views, model="sonnet", effort="low", size=False, materials=Fals
     """cached list for the panels this subject is carved from: one lean `claude` CLI call (single turn, no tools).
     size=True (round 19): the reply also carries the object's real size, which sets the footprint in blocks."""
     cp = f"{HERE}/cache/list_{model}_{subject}{'_s' if size else ''}{'_m' if materials else ''}{'_p' if spires else ''}{'_r' if roofs else ''}.json"      # materials=True (round 20): C lines
-    if os.path.exists(cp): return json.load(open(cp))
+    hit = _cached_for_sheet(cp, views)
+    if hit is not None: return hit
+    if os.path.exists(cp) and os.environ.get("M18_OFFLINE"):
+        raise RuntimeError(f"{os.path.basename(cp)} was read from another sheet (panels changed: {', '.join(_sheet_diff(cp, views))}); "
+                           "unset M18_OFFLINE for a fresh list (about $0.05, ask first) or set M18_STALE_OK=1 to reuse the old list knowingly")
     if os.environ.get("M18_OFFLINE"): return None
-    cap = float(os.environ.get("M18_LLM_CAP", "1.5")); spent = ledger_total()
-    if spent >= cap: raise RuntimeError(f"LLM cap ${cap:.2f} reached (${spent:.2f} spent)")
+    spent = ledger_total()
+    if E + "/v30" not in sys.path: sys.path.insert(0, E + "/v30")
+    import budget30; budget30.check(0.07, f"list call {subject}")   # round 30: $2.00 cap over every paid call of the round (a list costs up to ~$0.07)
+    if os.environ.get("M18_LLM_BUDGET"):                            # round 30 B6: a budget for THIS process on top of the ledger at its first call
+        _START.setdefault("usd", spent); cap = _START["usd"] + float(os.environ["M18_LLM_BUDGET"])
+        if spent + 0.07 > cap + 1e-9: raise RuntimeError(f"LLM budget ${float(os.environ['M18_LLM_BUDGET']):.2f} for this run used (${spent - _START['usd']:.4f} spent; a list costs up to about $0.07)")
+    else:                                                           # cumulative cap over the whole ledger (2.8153 logged by round 29, so 2.6 refuses every call)
+        cap = float(os.environ.get("M18_LLM_CAP", "4.8153"))          # round 30: 2.8153 logged + the $2.00 round-30 cap (budget30 is the real limit)
+        if spent >= cap: raise RuntimeError(f"LLM cap ${cap:.2f} reached (${spent:.2f} spent in the ledger); set M18_LLM_BUDGET=<usd> for a per-run budget")
     pn = F17.panels(subject, views); content = []
     for v, p in pn.items():
         content += [{"type": "text", "text": f"{v} panel:"},
@@ -204,7 +216,41 @@ def ask(subject, views, model="sonnet", effort="low", size=False, materials=Fals
            "tokens_thinking": think, "seconds": round(time.time() - t0, 1), "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     with open(f"{HERE}/llm_ledger.jsonl", "a") as fh: fh.write(json.dumps(row) + "\n")
     out = dict(row, panels=list(pn), masses=masses, features=feats, bad_lines=bad, reply_chars=len(txt), size_blocks=float(sm.group(1)) if sm else None, materials=mats)
-    os.makedirs(f"{HERE}/cache", exist_ok=True); json.dump(out, open(cp, "w"), indent=1); return out
+    os.makedirs(f"{HERE}/cache", exist_ok=True)
+    if os.path.exists(cp):                                          # round 30 B3: the list of the old sheet is kept under its sheet key
+        old = _sheet_index().get(os.path.basename(cp))
+        if old: os.replace(cp, _keyed(cp, old))
+    json.dump(out, open(cp, "w"), indent=1); _stamp(cp, views); return out
+
+# round 30 B3: a cached list belongs to the panels it was read from. Before, the cache key was subject + prompt flags only, so a new
+# sheet of the same subject silently reused the old sheet's list (the round-28 tile-sheet St James got a skipped tower roof).
+# The key of a list = sha256 of the decoded pixels of each panel sent (top is never sent). The index cache/list_sheets.json maps
+# a cache file to that key; a cache file made before round 30 is stamped with the current panels the first time it is read (they
+# are the panels it was made from as long as no sheet was replaced since). M18_STALE_OK=1 reuses a list across sheets knowingly.
+def _sheet_key(views):
+    from PIL import Image
+    import hashlib
+    return {v: hashlib.sha256(np.asarray(Image.open(p).convert("RGB")).tobytes()).hexdigest()[:16] for v, p in sorted(views.items()) if v != "top"}
+def _sheet_index():
+    ip = f"{HERE}/cache/list_sheets.json"; return json.load(open(ip)) if os.path.exists(ip) else {}
+def _stamp(cp, views, key=None):
+    ip = f"{HERE}/cache/list_sheets.json"; idx = _sheet_index(); idx[os.path.basename(cp)] = key or _sheet_key(views)
+    json.dump(idx, open(ip, "w"), indent=1, sort_keys=True)
+def _keyed(cp, key):
+    import hashlib
+    return cp[:-5] + "__" + hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:10] + ".json"
+def _sheet_diff(cp, views):
+    old, new = _sheet_index().get(os.path.basename(cp), {}), _sheet_key(views); return [v for v in sorted(set(old) | set(new)) if old.get(v) != new.get(v)]
+def _cached_for_sheet(cp, views):
+    """-> the cached list read from these panels, or None"""
+    if not os.path.exists(cp): return None
+    if os.environ.get("M18_STALE_OK"): return json.load(open(cp))
+    key = _sheet_key(views); had = _sheet_index().get(os.path.basename(cp))
+    if had is None: _stamp(cp, views, key); return json.load(open(cp))
+    if had == key: return json.load(open(cp))
+    kp = _keyed(cp, key)
+    if os.path.exists(kp): return json.load(open(kp))
+    return None
 
 # ---------------------------------------------------------------- 2. measuring a part on its panel
 def flipped(v, flips):

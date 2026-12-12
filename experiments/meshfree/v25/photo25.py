@@ -39,7 +39,7 @@ import numpy as np
 from PIL import Image, ImageOps
 from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__)); E = os.path.dirname(HERE); V19 = f"{E}/v19"
-STJ = os.environ.get("N25_STJ_PHOTO", "/workspace/meshfree-r22-data/photos_r25/st_james/st_james_daylight_A_upright.jpg")
+STJ = os.environ.get("N25_STJ_PHOTO", os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), "external", "photos_r25", "st_james", "st_james_daylight_A_upright.jpg"))
 SUBJECTS = ("st_james", "university_college", "robarts", "mississauga_ss", "cathedral")
 NEAR_FRONTAL = ("university_college", "robarts", "st_james")
 RULE = int(os.environ.get("N25_MASK_RULE", "2"))

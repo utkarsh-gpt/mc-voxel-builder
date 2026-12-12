@@ -24,7 +24,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__)); E = os.path.dirname(HERE)
-STJ_EXIF = os.environ.get("N25_STJ_EXIF", "/workspace/meshfree-r22-data/photos_r25/st_james/st_james_daylight_A_exif_source.jpg")
+STJ_EXIF = os.environ.get("N25_STJ_EXIF", os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), "external", "photos_r25", "st_james", "st_james_daylight_A_exif_source.jpg"))
 FOVS = ("ortho", 25, 40, 60); AZS = range(0, 360, 5); ELS = range(0, 46, 5); CANVAS = 160; MARGIN_AMB = 0.02; IOU_USE = 0.70
 
 class Model:

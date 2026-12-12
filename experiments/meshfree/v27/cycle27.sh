@@ -4,7 +4,7 @@
 # cycle), ledger shas before/after.   usage: [N27_X=1 ...] bash cycle27.sh <tag>      (cycles share v19/run19.json: run SEQUENTIALLY)
 set -u
 cd "$(dirname "$0")"; V27=$(pwd); MF=$(dirname "$V27")
-export N19_PROUD=1 PY=${PY:-/workspace/bloxy-venv312/bin/python} MC_BLOCKS=${MC_BLOCKS:-/workspace/meshfree-r22/mc-blocks} LOGDIR="${LOGDIR:-/tmp/r27_$1}"
+export N19_PROUD=1 PY="${PY:?set PY to your python (round 30 B5)}" MC_BLOCKS="${MC_BLOCKS:?set MC_BLOCKS to the repo mc-blocks folder}" LOGDIR="${LOGDIR:-/tmp/r27_$1}"
 mkdir -p "$V27/cache" "$V27/runs"; rm -f "$V27"/cache/pal_*.json "$V27"/cache/pal_*.png
 bash "$MF/v25/cycle25.sh" "r27_$1" > "/tmp/r27_$1.cycle.out" 2>&1
 rm -rf "$V27/runs/$1"; mv "$MF/v25/runs/r27_$1" "$V27/runs/$1"

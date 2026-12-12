@@ -1,0 +1,72 @@
+# Round 30 plan (2026-12-11, local machine): 1 fix bugs, 2 fix what rounds 23-29 got wrong, 3 innovate
+
+Base: branch `meshfree-rounds-17-22` at 54bbea8 (rounds 23-29 + Seven Wonders, done by the remote agent).
+Cost per build today: $0.08 sheet + $0.045-0.067 list = $0.13-0.15 (target $0.15, cap $0.20). Phases 1 and 2 add **$0** per build
+and spend **$0** (offline, cached lists, no fal). Phase 3 items state their own cost and are asked for one at a time.
+
+Reference for "nothing else changed": the 14 default builds in `v29/runs/BASE29` (model.json sha256 table in HANDOFF section 3).
+Blocker: that reference, the cathedral, the Wonders data and `v27/cache/blocks27.json` are in the data bundle
+`bloxy-meshfree-r23-29-data.tar.gz` (on the remote box). Without it no default build runs here.
+
+## Phase 1: bugs (each fix: default builds byte-identical to BASE29 unless the bug itself changes output)
+| # | bug | evidence | fix | proof |
+|---|---|---|---|---|
+| B1 | `new19._build_env` stacks its wrappers when called twice in one process | Petra IndexError; relief19 proud cells shifted twice (HANDOFF 8) | install guard per module (idempotent) | build A,B,A in one process == three separate processes, byte for byte |
+| B2 | `new19.sheet` blocking fal call, no timeout; request id lost on a hang | 2 Wonders sheets hung 16-22 min | port `wonders.sheet_tracked` (submit, note id, poll with a limit, `fetch` later for $0) | dry test with a stub client (no paid call) |
+| B3 | list cache keyed by subject + flags, not by the sheet it read | tile-sheet St James reused the old sheet's list (skipped tower roof, darker) | key = subject + flags + sha of the panels sent; existing caches stamped with their current sheet's sha so nothing re-runs | cached builds byte-identical; a changed sheet misses the cache |
+| B4 | loose parts: features/relief float off the model | Taj Mahal exports as 4 pieces | drop or attach detached pieces under a size rule after the last stage | pieces count 4 -> 1 on the Taj, every other build identical or listed |
+| B5 | scripts default to the remote box (`/workspace/...`, `/tmp`), `N19_PROUD` missing for the cathedral step in older cycles | cycle29.sh line 8 | require `PY`/`MC_BLOCKS` like cycle22, logs under the run folder | cycle runs on Windows Git Bash |
+| B6 | `M18_LLM_CAP` (2.6) is below the ledger total (2.8153), so any paid list call is refused | ledger | cap becomes a per-run budget on top of the ledger at start (`M18_LLM_BUDGET`), still logged | unit check, no call |
+| B7 | builds overwrite tracked `v19/run19.json`, `run20.json`, `valid19.json` | HANDOFF 7 | write per-run copies under the run folder; untrack the live files | `git status` clean after a cycle |
+
+## Phase 2: what rounds 23-29 got wrong (each needs before/after proof: renders side by side + numbers)
+Proof format for every item: same build before and after, rendered from the same angles in one picture; block count, pieces,
+build seconds, cost; valid19 numbers reported but the decision is by eye (the colour guard is known to disagree with the eye).
+| # | problem | before/after shown on |
+|---|---|---|
+| W1 | P_calm_two's leak limit strips small-build colour (Santorini blue dome -> purple/grey, tavern roof orange) | the 5 small builds + Santorini crop |
+| W2 | University College lost its colour under the new palette (guard .941 -> .667, grey not sandstone) | UC overview + crop |
+| W3 | round 23 thresholds were tuned while debugging St James and UC, then frozen (against "no per-subject tuning") | sweep each threshold +-25%: if a build flips, show it; re-derive on the held-out builds (cathedral, Wonders) |
+| W4 | dead switches pile up (rejected: N23_B, N24_PROMPT, N26_SHADE/LIT/WIN, N29_SHADE, N29_HUE, MATPATCH=1, CAST=1) in the build path | remove them: 14/14 byte-identical, build seconds before/after, lines removed |
+| W5 | volume blow-up and interior fill on blocky subjects (Petra 242k blocks, mostly hidden) | blocks and export size before/after, renders identical outside |
+| W6 | colour drift on the Wonders (beige -> red brick, white marble -> grey, pink -> orange) | Wonders overview |
+Pending owner decisions that come with phase 2: `N29_MATPATCH=2`, `N29_CAST=2`, `N26_*`, `N24_FRAME/F2`, `N27_SHAPE` (shown as
+before/after pictures, you pick).
+
+## Phase 3: innovate (asked one at a time; requirements questions first)
+Candidates, from the review list and the Wonders: open courtyards/bowls from top-plan rings (Colosseum); a subject-type switch in the
+sheet prompt so the setting is kept when it is the subject (+$0.08 per re-sheet); eave overhangs and 45-degree stair roofs; relief from
+the drawn shading on detailed facades; list asked twice and agreeing lines kept (+$0.045 a build -> $0.17-0.19); a trusted by-eye
+metric (pinned before/after pairs).
+
+## Phase 1 results (2026-12-11, $0: no fal, no LLM call; ledgers unchanged)
+Local setup found on the way: `v27/cache/blocks27.json` regenerated with `table27.py` from the textures in the main checkout
+(`MC_BLOCKS=C:/Users/utkar/mc-voxel-builder/mc-blocks`, git-ignored). With it the pre-fix code reproduces BASE29 byte for byte on all
+12 builds this machine has data for (4 photo builds + 5 small + fox/bus/panda). The cathedral, st_james_S and the Wonders still need the bundle.
+| # | status | proof |
+|---|---|---|
+| B1 | fixed (`new19._build_env` registers subjects every call, installs wrappers once; raises if the N* switches change in-process) | St James built twice in one process: old code 37,809 then **38,387** blocks (hash 328430e4b702 -> 6c00d6e2d15f); fixed: identical both times |
+| B2 | fixed (`new19._submit_wait/_collect/fetch`, `N19_FAL_WAIT` default 480 s; `python new19.py fetch <tag>` collects for $0) | stub client: completes -> image + request id in the ledger; hang -> TIMEOUT after the limit, id kept; real fal ledger sha unchanged |
+| B3 | fixed (`mass18._cached_for_sheet`: index `v18/cache/list_sheets.json` maps each cached list to a per-panel pixel sha; old lists stamped on first read; a list of another sheet is refused offline, kept as `<name>__<key>.json` when replaced; `M18_STALE_OK=1` overrides) | St James cached build identical; one changed pixel in the front panel -> refused with "panels changed: front" |
+| B4 | fixed (`v30/loose30.py`, default on, `N30_LOOSE=0` off; rules L1-L4 pre-registered in its docstring) | onion church 2 -> 1 piece, 10,107 -> 10,094 blocks (the floating gold bar by the main dome, 13 cells); castle's standing tower kept; `v30/renders/onion_b4.png`. Taj Mahal (C3) waits for the bundle |
+| B5 | fixed (cycle26/27/29 require PY and MC_BLOCKS; photo defaults point at `external/...` in the repo; `WONDERS_PHOTOS`; render crops and roof23 debug use the system temp dir) | compiles; cycles not yet run end-to-end through bash here |
+| B6 | fixed (`M18_LLM_BUDGET=<usd>`: per-run budget on top of the ledger at the first call; without it the old cumulative cap, now with a hint) | stub: CAP 2.6 refuses (2.8153 logged); BUDGET 0.10 reaches the call; BUDGET 0.05 refuses |
+| B7 | fixed (`v19/run19.json`, `run20.json`, `valid19.json` untracked + git-ignored; cycles already copy them into runs/<tag>/) | git status clean after builds |
+Regression: 12/12 builds, pre-fix code = BASE29 hashes; fixed code = BASE29 on 11/12, onion church changed only by B4. Build time 51 s for all 12 either way.
+
+## Round-30 budget (Utkarsh 2026-12-11: "add a 2$ more budget")
+`v30/budget30.py`: one $2.00 hard cap over every paid call of round 30 (fal sheets/redraws in v19/fal_ledger.jsonl + list calls in
+v18/llm_ledger.jsonl), measured from the ledgers as pushed (llm 2.8153, fal19 0.40). Checked before each call in `mass18.ask` and
+`new19.book`; the old caps were raised so they never bind first (M18_LLM_CAP default 4.8153, N19_FAL_CAP default 2.40). Spent: $0.
+
+## Phase 2 detailed plan (each item: pre-registered rule in its module docstring, 12-build regression, before/after picture)
+| # | what | how | cost |
+|---|---|---|---|
+| W1 | accent colours lost under P_calm_two | **done**: palette27 R3c (fallback keeps the listed hue). Santorini dome/door/windows blue again (`v30/renders/w1_santorini.png`); 11/12 builds byte-identical. Tavern roof (orange vs brown) checked against its sheet next | $0 |
+| W4 | rejected switches still in the build path | unwire and delete N23_B, N26_SHADE/LIT/WIN, N29_SHADE, N29_HUE, MATPATCH=1, CAST=1; proof 12/12 identical + lines removed | $0 |
+| W3 | round-23 thresholds tuned on St James/UC | sweep each threshold x0.75 / x1.25, report which builds flip, render the flips | $0 |
+| W2a | UC grey: where does the grey come from? | per material: sheet pixels vs listed colour vs chosen block (truth29 numbers + crops) | $0 |
+| W2b | list run-to-run variance (noise floor for any list change) | same list asked twice for the 4 photo builds, compare S/C/M lines and the builds | ~$0.20 |
+| W2c | UC grey fix on the list side (only if W2a shows the list is the cause) | pre-registered C-line prompt change; re-list every build that uses the prompt (4 photo + 5 small) and rebuild all | ~$0.50-0.60 |
+| W5/W6 | Petra volume, Wonders colour drift | need the r23-29 bundle (sheets + lists); rebuild for $0 after W1/W2 | $0 |
+| reserve | | | ~$1.20 |

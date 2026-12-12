@@ -5,7 +5,7 @@
 #   usage: [N29_X=1 ...] bash cycle29.sh <tag>      (cycles share v19/run19.json: run SEQUENTIALLY)
 set -u
 cd "$(dirname "$0")"; V29=$(pwd); MF=$(dirname "$V29")
-export N23_A=1 N24_STATE=1 N19_PROUD=1 M18_LLM_CAP=2.6 M18_OFFLINE=1 PY=${PY:-/workspace/bloxy-venv312/bin/python} MC_BLOCKS=${MC_BLOCKS:-/workspace/meshfree-r22/mc-blocks} LOGDIR="${LOGDIR:-/tmp/r29_$1}"
+export N23_A=1 N24_STATE=1 N19_PROUD=1 M18_LLM_CAP=2.6 M18_OFFLINE=1 PY="${PY:?set PY to your python (round 30 B5)}" MC_BLOCKS="${MC_BLOCKS:?set MC_BLOCKS to the repo mc-blocks folder}" LOGDIR="${LOGDIR:-/tmp/r29_$1}"
 mkdir -p "$V29/runs" "$MF/v27/cache"; rm -f "$MF"/v27/cache/pal_*.json "$MF"/v27/cache/pal_*.png
 bash "$MF/v25/cycle25.sh" "r29_$1" > "/tmp/r29_$1.cycle.out" 2>&1
 rm -rf "$V29/runs/$1"; mv "$MF/v25/runs/r29_$1" "$V29/runs/$1"

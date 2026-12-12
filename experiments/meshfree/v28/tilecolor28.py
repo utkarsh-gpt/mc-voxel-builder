@@ -114,5 +114,5 @@ def install():
     P.plan = plan
     return td_all
 if __name__ == "__main__":
-    os.environ.setdefault("MC_BLOCKS", "/workspace/meshfree-r22/mc-blocks")
+    assert os.environ.get("MC_BLOCKS"), "set MC_BLOCKS"
     print(json.dumps(tile_data(), indent=1))

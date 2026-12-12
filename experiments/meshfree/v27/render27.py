@@ -32,7 +32,7 @@ def crop(tags):
         for az, bx in ((0, box), (270, boxr)):
             ims = []
             for t in ["A2"] + tags:
-                p = crop_model(mp(t, f"m18_{s}"), bx, f"/tmp/crop27_{t}_{s}.json"); ims.append(lab(fit_h(view24.render(p, az, 8, 460), 270), f"{s} {nm(t)} {'front' if az == 0 else 'side'}"))
+                p = crop_model(mp(t, f"m18_{s}"), bx, f"{__import__('tempfile').gettempdir()}/crop27_{t}_{s}.json"); ims.append(lab(fit_h(view24.render(p, az, 8, 460), 270), f"{s} {nm(t)} {'front' if az == 0 else 'side'}"))
             rws.append(row(ims))
         col(rws).save(f"{HERE}/renders/crop_{s}.png"); print("crop", s, flush=True)
 def small(tags):

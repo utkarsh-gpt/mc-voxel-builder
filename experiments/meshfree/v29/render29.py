@@ -29,7 +29,7 @@ def crop(a, b, name="x", subs=LARGE):
         cw = min(40, W); x0 = (W - cw) // 2; box = ((x0, 0, 0), (x0 + cw - 1, int(H * 0.6), D - 1))
         cd = min(40, D); z0 = (D - cd) // 2; boxr = ((0, 0, z0), (W - 1, int(H * 0.6), z0 + cd - 1))
         for az, bx in ((0, box), (270, boxr)):
-            rws.append(row([lab(fit_h(view24.render(crop_model(mp(t, f"m18_{s}"), bx, f"/tmp/crop29_{t}_{s}.json"), az, 8, 560), 340), f"{s} {t} {'front' if az == 0 else 'side'}") for t in (a, b)]))
+            rws.append(row([lab(fit_h(view24.render(crop_model(mp(t, f"m18_{s}"), bx, f"{__import__('tempfile').gettempdir()}/crop29_{t}_{s}.json"), az, 8, 560), 340), f"{s} {t} {'front' if az == 0 else 'side'}") for t in (a, b)]))
         col(rws).save(f"{HERE}/renders/crop_{s}_{name}.png"); print("crop", s, flush=True)
 def small(a, b, name="x"):
     subs = ["castle", "tavern", "pagoda", "onion_church", "santorini_chapel", "fox", "bus", "panda"]

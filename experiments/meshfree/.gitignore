@@ -34,3 +34,8 @@ venv/
 v19/split19_report.json
 v29/demo/
 v29/tb28/
+
+# round 30 B7: live outputs of the last build/cycle (each cycle copies them into its runs/<tag>/ folder)
+v19/run19.json
+v19/run20.json
+v19/valid19.json

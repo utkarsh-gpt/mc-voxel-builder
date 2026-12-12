@@ -15,7 +15,7 @@ import json, os, sys
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); E = os.path.dirname(HERE)
-TEX = os.path.join(os.environ.get("MC_BLOCKS", "/workspace/meshfree-r22/mc-blocks"), "assets", "assets", "minecraft", "textures", "block")
+TEX = os.path.join(os.environ["MC_BLOCKS"], "assets", "assets", "minecraft", "textures", "block")
 BW, MERGE = 0.03, 0.02
 def lin(c): c = np.asarray(c, float); return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 def srgb(l): l = np.clip(l, 0, 1); return np.where(l <= 0.0031308, l * 12.92, 1.055 * l ** (1 / 2.4) - 0.055)

@@ -17,6 +17,7 @@ if os.environ.get("N26_SHADE"): sys.path.insert(0, f"{MFROOT}/v26"); import deta
 if os.environ.get("N26_WIN"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install_win(mass18)   # round 26 detail (default off)
 if os.environ.get("N26_WINC"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install_winc()   # round 26 detail (default off)
 sys.path.insert(0, f"{MFROOT}/v27"); import palette27; palette27.install(mat19, mass18)   # round 27 palette (LEAK + PAINT calm/two = P_calm_two default ON since 2026-12-10; N27_LEAK=0 N27_PAINT=0 -> A2)
+sys.path.insert(0, f"{MFROOT}/v30"); import loose30; loose30.install(mass18.lib)   # round 30 B4: floating loose parts removed, last (default ON; N30_LOOSE=0 off)
 subs = sys.argv[1:] or ["castle", "tavern"]; mp = f"{MFROOT}/v19/run20.json"; out = json.load(open(mp)) if os.path.exists(mp) else {}
 for s in subs:
     views, a0, rho, _ = H14.select(s); lst = mass18.ask(s, views, "sonnet", "low", materials=not os.environ.get("N19_NOMAT"), spires=not os.environ.get("N21_NOSPIRE"), roofs=not os.environ.get("N22_NOROOF"))

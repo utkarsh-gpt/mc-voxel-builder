@@ -203,7 +203,7 @@ def build(M, B, own, sh, k, it, V, flips):
                     lo_, ac_ = (ext_.max() + 1 - ext_.min(), exa.max() + 1 - exa.min()) if len(ext_) else (0, 1)
                     if lo_ >= 0.5 * (rb - ra) and lo_ >= ELONG * ac_ and (g & plan).sum() >= 0.5 * g.sum(): mine |= g
                 info["faces"] = [[int(f_), int((fl == f_).sum()), int(((fl == f_) & plan).sum())] for f_ in sorted(set(np.unique(fl[near & face])) - {0})][:8]
-                if os.environ.get("N23_DEBUG"): np.savez(f"/tmp/r23_{it.get('id')}_f.npz", share=share, ins=ins, fl=fl, plan=plan, tall=tall, rl=rl, mine=mine)
+                if os.environ.get("N23_DEBUG"): np.savez(f"{__import__('tempfile').gettempdir()}/r23_{it.get('id')}_f.npz", share=share, ins=ins, fl=fl, plan=plan, tall=tall, rl=rl, mine=mine)
                 if mine.any():
                     mine = ndimage.binary_dilation(mine, iterations=1) & ins & ~(fl > 0) | mine        # give back the thickened line's block
                     rc = np.median(pcol[mine & plan], 0) if (mine & plan).any() else np.median(pcol[mine], 0)
@@ -212,7 +212,7 @@ def build(M, B, own, sh, k, it, V, flips):
                     ext_cut = tall & mine & ~other_c & ~plan                  # rule 9b: the same faces outside the box (cut to the eave)
                     plan = plan | ext_cut; info["tall_cut_outside"] = int(ext_cut.sum())
                     info.update(tall_cut=int((tall & plan & ~keep_tall).sum()), tall_kept=int((keep_tall & plan).sum())); tall = keep_tall
-                    if os.environ.get("N23_DEBUG"): np.savez(f"/tmp/r23_{it.get('id')}.npz", share=share, ins=ins, tall=tall, keep=keep_tall, mine=mine, plan=plan, fl=fl, other=other_c, top=top)
+                    if os.environ.get("N23_DEBUG"): np.savez(f"{__import__('tempfile').gettempdir()}/r23_{it.get('id')}.npz", share=share, ins=ins, tall=tall, keep=keep_tall, mine=mine, plan=plan, fl=fl, other=other_c, top=top)
                 ridge_mask = True
             else: info["ridge"] = "no run"
         else: info["ridge"] = "none drawn"
