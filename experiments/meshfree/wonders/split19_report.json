@@ -1,0 +1,665 @@
+{
+ "o5_great_wall": {
+  "views": {
+   "front": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_great_wall/front.png",
+   "right": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_great_wall/right.png",
+   "top": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_great_wall/top.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame rows 2",
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame rows 2",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 2",
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": [
+      "caption"
+     ]
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.961,
+     "iou": 0.965
+    },
+    "back~right": {
+     "ncc": 0.966,
+     "iou": 0.906
+    },
+    "right~front": {
+     "ncc": 0.957,
+     "iou": 0.902
+    },
+    "right~back": {
+     "ncc": 0.966,
+     "iou": 0.906
+    },
+    "top~front": {
+     "ncc": 0.219,
+     "iou": 0.621
+    },
+    "top~back": {
+     "ncc": 0.213,
+     "iou": 0.623
+    },
+    "top~right": {
+     "ncc": 0.201,
+     "iou": 0.567
+    }
+   },
+   "top": {
+    "iou_vs_elevation": 0.623,
+    "ncc_vs_elevation": 0.219
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 0.924,
+     "top_aspect": 1.233,
+     "ok": true
+    }
+   },
+   "elevation_heights_px": {
+    "front": 417,
+    "right": 417,
+    "back": 419
+   },
+   "bottom_flatness": {
+    "front": 1.0,
+    "right": 1.0,
+    "back": 1.0
+   },
+   "dropped": {
+    "back": "copy of front (ncc 0.961, iou 0.965)",
+    "right_note": "similar to front but top footprint is square -> kept"
+   },
+   "kept": [
+    "front",
+    "right",
+    "top"
+   ],
+   "usable": true
+  }
+ },
+ "o5_petra": {
+  "views": {
+   "front": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_petra/front.png",
+   "right": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_petra/right.png",
+   "back": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_petra/back.png",
+   "top": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_petra/top.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": [
+      "frame rows 2",
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "frame rows 2",
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "frame rows 2",
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": [
+      "caption"
+     ]
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.296,
+     "iou": 0.993
+    },
+    "back~right": {
+     "ncc": -0.247,
+     "iou": 0.951
+    },
+    "right~front": {
+     "ncc": 0.066,
+     "iou": 0.946
+    },
+    "right~back": {
+     "ncc": -0.247,
+     "iou": 0.951
+    },
+    "top~front": {
+     "ncc": -0.174,
+     "iou": 0.617
+    },
+    "top~back": {
+     "ncc": 0.041,
+     "iou": 0.614
+    },
+    "top~right": {
+     "ncc": -0.099,
+     "iou": 0.602
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.987,
+    "aspect_diff": 1.011,
+    "iou_vs_side": 0.951
+   },
+   "top": {
+    "iou_vs_elevation": 0.617,
+    "ncc_vs_elevation": 0.041,
+    "footprint_aspect_vs_expected": 0.888
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 1.057,
+     "top_aspect": 1.19,
+     "ok": true
+    }
+   },
+   "elevation_heights_px": {
+    "front": 442,
+    "right": 437,
+    "back": 437
+   },
+   "bottom_flatness": {
+    "front": 1.0,
+    "right": 1.0,
+    "back": 1.0
+   },
+   "dropped": {},
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "usable": true
+  }
+ },
+ "o5_christ_redeemer": {
+  "views": {
+   "front": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_christ_redeemer/front.png",
+   "right": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_christ_redeemer/right.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": []
+    },
+    "right": {
+     "clean": []
+    },
+    "back": {
+     "clean": []
+    },
+    "top": {
+     "clean": []
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.99,
+     "iou": 0.951
+    },
+    "back~right": {
+     "ncc": 0.84,
+     "iou": 0.616
+    },
+    "right~front": {
+     "ncc": 0.84,
+     "iou": 0.612
+    },
+    "right~back": {
+     "ncc": 0.84,
+     "iou": 0.616
+    },
+    "top~front": {
+     "ncc": 0.582,
+     "iou": 0.201
+    },
+    "top~back": {
+     "ncc": 0.57,
+     "iou": 0.198
+    },
+    "top~right": {
+     "ncc": 0.523,
+     "iou": 0.175
+    }
+   },
+   "top": {
+    "iou_vs_elevation": 0.201,
+    "ncc_vs_elevation": 0.582,
+    "footprint_aspect_vs_expected": 2.243,
+    "side_vs_front_iou": 0.612
+   },
+   "elevation_heights_px": {
+    "front": 457,
+    "right": 457,
+    "back": 456
+   },
+   "bottom_flatness": {
+    "front": 0.821,
+    "right": 1.0,
+    "back": 0.828
+   },
+   "dropped": {
+    "back": "copy of front (ncc 0.99, iou 0.951)",
+    "top": "footprint aspect off (2.24x)"
+   },
+   "kept": [
+    "front",
+    "right"
+   ],
+   "usable": true
+  }
+ },
+ "o5_machu_picchu": {
+  "views": {
+   "front": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_machu_picchu/front.png",
+   "right": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_machu_picchu/right.png",
+   "back": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_machu_picchu/back.png",
+   "top": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_machu_picchu/top.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": []
+    },
+    "right": {
+     "clean": []
+    },
+    "back": {
+     "clean": []
+    },
+    "top": {
+     "clean": []
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.586,
+     "iou": 0.824
+    },
+    "back~right": {
+     "ncc": 0.084,
+     "iou": 0.568
+    },
+    "right~front": {
+     "ncc": 0.305,
+     "iou": 0.644
+    },
+    "right~back": {
+     "ncc": 0.084,
+     "iou": 0.568
+    },
+    "top~front": {
+     "ncc": -0.142,
+     "iou": 0.568
+    },
+    "top~back": {
+     "ncc": -0.1,
+     "iou": 0.683
+    },
+    "top~right": {
+     "ncc": 0.15,
+     "iou": 0.411
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.821,
+    "aspect_diff": 1.083,
+    "iou_vs_side": 0.579
+   },
+   "top": {
+    "iou_vs_elevation": 0.683,
+    "ncc_vs_elevation": 0.15,
+    "footprint_aspect_vs_expected": 0.81
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 1.042,
+     "top_aspect": 1.286,
+     "ok": true
+    }
+   },
+   "elevation_heights_px": {
+    "front": 263,
+    "right": 253,
+    "back": 263
+   },
+   "bottom_flatness": {
+    "front": 1.0,
+    "right": 1.0,
+    "back": 0.998
+   },
+   "dropped": {},
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "usable": true
+  }
+ },
+ "o5_chichen_itza": {
+  "views": {
+   "front": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_chichen_itza/front.png",
+   "right": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_chichen_itza/right.png",
+   "back": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_chichen_itza/back.png",
+   "top": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_chichen_itza/top.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": []
+    },
+    "right": {
+     "clean": []
+    },
+    "back": {
+     "clean": [
+      "frame component"
+     ]
+    },
+    "top": {
+     "clean": [
+      "frame component"
+     ]
+    }
+   },
+   "cells": "widest empty runs; quality v7 gutters 0.75, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.955,
+     "iou": 0.893
+    },
+    "back~right": {
+     "ncc": 0.947,
+     "iou": 0.893
+    },
+    "right~front": {
+     "ncc": 0.911,
+     "iou": 0.892
+    },
+    "right~back": {
+     "ncc": 0.947,
+     "iou": 0.893
+    },
+    "top~front": {
+     "ncc": 0.188,
+     "iou": 0.414
+    },
+    "top~back": {
+     "ncc": 0.19,
+     "iou": 0.448
+    },
+    "top~right": {
+     "ncc": 0.181,
+     "iou": 0.408
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.894,
+    "aspect_diff": 1.052,
+    "iou_vs_side": 0.892
+   },
+   "top": {
+    "iou_vs_elevation": 0.448,
+    "ncc_vs_elevation": 0.19,
+    "footprint_aspect_vs_expected": 1.001
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 0.986,
+     "top_aspect": 1.015,
+     "ok": true
+    }
+   },
+   "elevation_heights_px": {
+    "front": 299,
+    "right": 299,
+    "back": 317
+   },
+   "bottom_flatness": {
+    "front": 1.0,
+    "right": 1.0,
+    "back": 1.0
+   },
+   "dropped": {},
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "usable": true
+  }
+ },
+ "o5_colosseum": {
+  "views": {
+   "front": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_colosseum/front.png",
+   "right": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_colosseum/right.png",
+   "back": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_colosseum/back.png",
+   "top": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_colosseum/top.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": [
+      "caption"
+     ]
+    },
+    "right": {
+     "clean": [
+      "caption"
+     ]
+    },
+    "back": {
+     "clean": [
+      "caption"
+     ]
+    },
+    "top": {
+     "clean": [
+      "caption"
+     ]
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.282,
+     "iou": 0.561
+    },
+    "back~right": {
+     "ncc": 0.392,
+     "iou": 0.62
+    },
+    "right~front": {
+     "ncc": 0.682,
+     "iou": 0.743
+    },
+    "right~back": {
+     "ncc": 0.392,
+     "iou": 0.62
+    },
+    "top~front": {
+     "ncc": 0.024,
+     "iou": 0.58
+    },
+    "top~back": {
+     "ncc": -0.053,
+     "iou": 0.581
+    },
+    "top~right": {
+     "ncc": -0.046,
+     "iou": 0.518
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.913,
+    "aspect_diff": 1.011,
+    "iou_vs_side": 0.781
+   },
+   "top": {
+    "iou_vs_elevation": 0.581,
+    "ncc_vs_elevation": 0.024,
+    "footprint_aspect_vs_expected": 1.011
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 1.109,
+     "top_aspect": 1.096,
+     "ok": true
+    }
+   },
+   "elevation_heights_px": {
+    "front": 295,
+    "right": 266,
+    "back": 293
+   },
+   "bottom_flatness": {
+    "front": 0.991,
+    "right": 0.989,
+    "back": 0.987
+   },
+   "dropped": {},
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "usable": true
+  }
+ },
+ "o5_taj_mahal": {
+  "views": {
+   "front": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_taj_mahal/front.png",
+   "right": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_taj_mahal/right.png",
+   "back": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_taj_mahal/back.png",
+   "top": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_taj_mahal/top.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": []
+    },
+    "right": {
+     "clean": []
+    },
+    "back": {
+     "clean": []
+    },
+    "top": {
+     "clean": []
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 0.75, widest empty runs 0.75",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.87,
+     "iou": 0.726
+    },
+    "back~right": {
+     "ncc": 0.828,
+     "iou": 0.678
+    },
+    "right~front": {
+     "ncc": 0.978,
+     "iou": 0.909
+    },
+    "right~back": {
+     "ncc": 0.828,
+     "iou": 0.678
+    },
+    "top~front": {
+     "ncc": 0.11,
+     "iou": 0.418
+    },
+    "top~back": {
+     "ncc": 0.078,
+     "iou": 0.46
+    },
+    "top~right": {
+     "ncc": 0.11,
+     "iou": 0.447
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.726,
+    "aspect_diff": 1.055,
+    "iou_vs_side": 0.678,
+    "flag": "front/back disagree (perspective or redraw) -> kept; pair check b decides"
+   },
+   "top": {
+    "iou_vs_elevation": 0.46,
+    "ncc_vs_elevation": 0.11
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 0.958,
+     "top_aspect": 1.019,
+     "ok": true
+    }
+   },
+   "elevation_heights_px": {
+    "front": 361,
+    "right": 361,
+    "back": 353
+   },
+   "bottom_flatness": {
+    "front": 1.0,
+    "right": 1.0,
+    "back": 1.0
+   },
+   "dropped": {
+    "right_note": "similar to front but top footprint is square -> kept"
+   },
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "usable": true
+  }
+ }
+}
