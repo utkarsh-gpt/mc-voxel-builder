@@ -39,3 +39,8 @@ v29/tb28/
 v19/run19.json
 v19/run20.json
 v19/valid19.json
+
+# round 30: data bundle folders (exports, playlist notes data, tile-test inputs) stay out of git
+v2*/export*/
+v27/playlist/
+v28/tb/

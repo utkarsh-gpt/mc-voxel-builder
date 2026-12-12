@@ -15,7 +15,7 @@ MFROOT = _os.environ.get("MESHFREE_ROOT") or _os.path.abspath(__file__)
 while not _os.path.isfile(_os.path.join(MFROOT, "NOTES.md")) and _os.path.dirname(MFROOT) != MFROOT: MFROOT = _os.path.dirname(MFROOT)
 import sys, os, json, time, urllib.request
 from PIL import Image
-E = MFROOT; HERE = f"{E}/v19"; LEDGER = f"{HERE}/fal_ledger.jsonl"; CAP = float(os.environ.get("N19_FAL_CAP", "2.40"))   # round 30: 0.40 booked + the $2.00 round-30 cap (v30/budget30.py is the real limit); SH = f"{HERE}/sheets"
+E = MFROOT; HERE = f"{E}/v19"; LEDGER = f"{HERE}/fal_ledger.jsonl"; CAP = float(os.environ.get("N19_FAL_CAP", "2.40")); SH = f"{HERE}/sheets"   # round 30: CAP = 0.40 booked + the $2.00 round-30 cap (v30/budget30.py is the real limit)
 for d in ("inputs", "raw", "sheets", "views", "renders"): os.makedirs(f"{HERE}/{d}", exist_ok=True)
 NB2 = "fal-ai/nano-banana-2/edit"; NB2_USD = 0.08
 # subject -> (photo in v19/inputs, what the photo shows)

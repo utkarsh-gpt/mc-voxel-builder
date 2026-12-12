@@ -39,3 +39,6 @@ pipeline/out/*
 # Oversized generated artefacts (GitHub file limit is 100 MB; we keep a 25 MB cap)
 *landscape*_fine.json
 *_mc_baked_fine.json
+
+# meshfree data bundle (round 30): reference photos + third-party credits stay out of git
+external/
