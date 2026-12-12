@@ -85,3 +85,16 @@ Proof: `v30/renders/w2a_colour.png` (listed | drawn swatches per material + the 
   needs the bundle's v25 photo cutouts to rebuild here.
 Tavern roof (handoff: "reddish/orange"): sheet draws Lab 43.5/18.2/25.0 (reddish terracotta); P_calm_two uses
 cut_red_sandstone (orange, lighter), A2 used jungle wood. Neither matches well; not a bug in the rules, left as is.
+
+## W3 result (2026-12-11, $0): the round-23 constants only ever act on the two builds they were tuned on
+Sweep (`v30/sweep30.py`, rules pre-registered in 81f6c2f; numbers in `v30/sweep30_results.json`; base = default builds byte for byte):
+12 constants x0.75 / x1.25 = 24 variants x 9 roofed builds. ROBUST both ways: EAVE_OFF, HIP_GAP, TRUNC. Every SENSITIVE variant
+changes ONLY St James and/or University College; castle, tavern, pagoda, onion church, Santorini, Robarts and Mississauga never
+change under any variant. Biggest: MAX_STRETCH x0.75 (bound 1.35 -> 1.26) UC -4,180 blocks (its top plan, stretch 1.33, is
+rejected: the plan bound passes UC by 0.02); RIDGE_K x1.25 UC -2,964; LINE_DE x1.25 UC +2,683; ELONG x0.75 St James +773.
+By eye (`v30/renders/w3_uc.png`, `w3_stj.png`): MAX_STRETCH x0.75 is clearly worse (UC loses its plan: courtyards and roof lines
+gone, sandstone patches on the roofs); the other UC variants move roof pieces without a clear winner; the St James ELONG variants
+add stray caps/stubs by the tower, base is cleanest.
+Verdict per the pre-registration: no constant is flagged for re-derivation (no variant is better on a build it was not tuned on),
+BUT the reason is that none of the 7 other builds exercises these rules at all. Round 23 track A is untested outside its tuning
+set. The held-out test needs pitched-roof subjects with a usable top plan: the cathedral and the Wonders (data bundle).

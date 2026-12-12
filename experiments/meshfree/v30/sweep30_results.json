@@ -1,0 +1,1386 @@
+{
+ "base": {
+  "robarts": {
+   "sha": "d4ba501f434a",
+   "blocks": 91549
+  },
+  "university_college": {
+   "sha": "1839f7e12697",
+   "blocks": 96018
+  },
+  "mississauga_ss": {
+   "sha": "d11152904544",
+   "blocks": 77488
+  },
+  "st_james": {
+   "sha": "cf758733d651",
+   "blocks": 37809
+  },
+  "castle": {
+   "sha": "12e786e132d7",
+   "blocks": 14283
+  },
+  "tavern": {
+   "sha": "88c6214019d9",
+   "blocks": 11820
+  },
+  "pagoda": {
+   "sha": "a9f9786b2e9e",
+   "blocks": 13848
+  },
+  "onion_church": {
+   "sha": "bc4eade9d508",
+   "blocks": 10094
+  },
+  "santorini_chapel": {
+   "sha": "888efceb3dc8",
+   "blocks": 9057
+  }
+ },
+ "variants": {
+  "EAVE_OFF_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "EAVE_OFF_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "ELONG_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "de09ca6c906e",
+    "blocks": 38582,
+    "changed": true,
+    "d_blocks": 773
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "ELONG_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "570d1f4bffec",
+    "blocks": 38400,
+    "changed": true,
+    "d_blocks": 591
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "HIP_GAP_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "HIP_GAP_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "LINE_DE_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "5dae9d2c8bcc",
+    "blocks": 97765,
+    "changed": true,
+    "d_blocks": 1747
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "bc1fb5e18f91",
+    "blocks": 37759,
+    "changed": true,
+    "d_blocks": -50
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "LINE_DE_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "cc616bf32a66",
+    "blocks": 98701,
+    "changed": true,
+    "d_blocks": 2683
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "c7a63a687bba",
+    "blocks": 37951,
+    "changed": true,
+    "d_blocks": 142
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "LINE_WIN_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "dfdfb74036f7",
+    "blocks": 96034,
+    "changed": true,
+    "d_blocks": 16
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "adcfc79fc35a",
+    "blocks": 37856,
+    "changed": true,
+    "d_blocks": 47
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "LINE_WIN_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "46edd4f3ade7",
+    "blocks": 97833,
+    "changed": true,
+    "d_blocks": 1815
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "MAX_STRETCH_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "11395ad237ca",
+    "blocks": 91838,
+    "changed": true,
+    "d_blocks": -4180
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "MAX_STRETCH_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "RIDGE_K_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "7cf492e09977",
+    "blocks": 98757,
+    "changed": true,
+    "d_blocks": 2739
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "b4551939b2f3",
+    "blocks": 37954,
+    "changed": true,
+    "d_blocks": 145
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "RIDGE_K_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "cbd9c27fd0e7",
+    "blocks": 93054,
+    "changed": true,
+    "d_blocks": -2964
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "fb85ad2eaec9",
+    "blocks": 37739,
+    "changed": true,
+    "d_blocks": -70
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "SQUARE_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "f4de188d9ffa",
+    "blocks": 97739,
+    "changed": true,
+    "d_blocks": 1721
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "b289951271cb",
+    "blocks": 37756,
+    "changed": true,
+    "d_blocks": -53
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "SQUARE_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "SWAP_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "8332087a35e4",
+    "blocks": 98411,
+    "changed": true,
+    "d_blocks": 2393
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "SWAP_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "TALL_DE_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "adcfc79fc35a",
+    "blocks": 37856,
+    "changed": true,
+    "d_blocks": 47
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "TALL_DE_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "8bbd5385e04f",
+    "blocks": 37692,
+    "changed": true,
+    "d_blocks": -117
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "TRUNC_MAX_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "e5d2e0dba4e3",
+    "blocks": 96848,
+    "changed": true,
+    "d_blocks": 830
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "394837fae03f",
+    "blocks": 37731,
+    "changed": true,
+    "d_blocks": -78
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "TRUNC_MAX_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "TRUNC_x0.75": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  },
+  "TRUNC_x1.25": {
+   "robarts": {
+    "sha": "d4ba501f434a",
+    "blocks": 91549,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "university_college": {
+    "sha": "1839f7e12697",
+    "blocks": 96018,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "mississauga_ss": {
+    "sha": "d11152904544",
+    "blocks": 77488,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "st_james": {
+    "sha": "cf758733d651",
+    "blocks": 37809,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "castle": {
+    "sha": "12e786e132d7",
+    "blocks": 14283,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "tavern": {
+    "sha": "88c6214019d9",
+    "blocks": 11820,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "pagoda": {
+    "sha": "a9f9786b2e9e",
+    "blocks": 13848,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "onion_church": {
+    "sha": "bc4eade9d508",
+    "blocks": 10094,
+    "changed": false,
+    "d_blocks": 0
+   },
+   "santorini_chapel": {
+    "sha": "888efceb3dc8",
+    "blocks": 9057,
+    "changed": false,
+    "d_blocks": 0
+   }
+  }
+ }
+}
