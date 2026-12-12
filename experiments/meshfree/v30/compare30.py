@@ -1,6 +1,8 @@
 """round 30: before/after picture of two cycles (v29/runs/<A> vs v29/runs/<B>) for every build whose model changed.
 Per changed build: two views (A row, B row) + numbers: blocks, pieces, cells whose block changed / added / removed.
-usage: python compare30.py <A> <B> <out.png> [--views 35,-35] [--only s1,s2]   (needs MC_BLOCKS with textures for rendering)"""
+usage: python compare30.py <A> <B> <out.png> [--views 35,-35] [--only s1,s2] [--cut] [--all]   (needs MC_BLOCKS with textures for rendering)
+--cut (round 31 H0): two extra cut-away views per row: the half x > centre removed seen from azim -35, and the half z > centre
+removed seen from azim 35, so the inside of the build shows. --all: every build, not only the changed ones."""
 import os, sys, json, hashlib, argparse
 import numpy as np
 from scipy import ndimage
@@ -36,13 +38,22 @@ def stats(a, b, n):
                 added=len(cb.keys() - ca.keys()), removed=len(ca.keys() - cb.keys()), dims_a=da["size"], dims_b=db["size"])
 
 
-def picture(a, b, names, out, views=(35, -35), size=420):
+def cut_model(path, axis):
+    """model.json with the half above the centre on `axis` (0 = x, 2 = z) removed -> temp path"""
+    import tempfile
+    d = json.load(open(path)); k = "xyz"[axis]; mid = d["size"][axis] // 2
+    e = dict(d); e["voxels"] = [v for v in d["voxels"] if v[k] <= mid]
+    p = os.path.join(tempfile.gettempdir(), f"cut30_{os.getpid()}_{k}.json"); json.dump(e, open(p, "w")); return p
+
+
+def picture(a, b, names, out, views=(35, -35), size=420, cut=False):
     import view24
     F = ImageFont.load_default(18); FB = ImageFont.load_default(22); blocks = []
     for n in names:
         st = stats(a, b, n); rows = []
         for tag in (a, b):
-            ims = [view24.render(f"{RUNS}/{tag}/models/{n}/model.json", az, 20, size).convert("RGB") for az in views]
+            mp = f"{RUNS}/{tag}/models/{n}/model.json"; ims = [view24.render(mp, az, 20, size).convert("RGB") for az in views]
+            if cut: ims += [view24.render(cut_model(mp, 0), -35, 25, size).convert("RGB"), view24.render(cut_model(mp, 2), 35, 25, size).convert("RGB")]
             r = Image.new("RGB", (sum(i.width for i in ims) + 150, ims[0].height), "white"); x = 150
             for i in ims: r.paste(i, (x, 0)); x += i.width
             ImageDraw.Draw(r).text((6, 8), tag, fill=(140, 0, 0), font=FB); rows.append(r)
@@ -60,8 +71,8 @@ def picture(a, b, names, out, views=(35, -35), size=420):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("out")
-    ap.add_argument("--views", default="35,-35"); ap.add_argument("--only", default="")
-    q = ap.parse_args(); names = diff(q.a, q.b)
+    ap.add_argument("--views", default="35,-35"); ap.add_argument("--only", default=""); ap.add_argument("--cut", action="store_true"); ap.add_argument("--all", action="store_true")
+    q = ap.parse_args(); names = sorted(os.listdir(f"{RUNS}/{q.a}/models")) if q.all else diff(q.a, q.b)
     if q.only: names = [n for n in names if any(n.endswith(s) for s in q.only.split(","))]
     print("changed:", names)
-    print(json.dumps(picture(q.a, q.b, names, q.out, tuple(int(v) for v in q.views.split(","))), indent=0) if names else "no change")
+    print(json.dumps(picture(q.a, q.b, names, q.out, tuple(int(v) for v in q.views.split(",")), cut=q.cut), indent=0) if names else "no change")

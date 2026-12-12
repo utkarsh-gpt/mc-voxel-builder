@@ -213,3 +213,16 @@ Today: carving keeps every cell inside all drawn outlines, so every build is sol
 | E1 | eaves + 45-degree roofs | eaves: pitched roofs (roof22 / r23) overhang the walls by 1 block on the eave sides; 45-degree roofs: a roof slope of rise 1 per run 1 is laid as stairs (facing down-slope) instead of full-block steps; other pitches unchanged | tavern, St James, cathedral, pagoda, castle close-ups | $0 |
 | P1 | subject-type sheet prompt | the NB2 prompt keeps the setting when it is the subject (terraces, a wall on its ridge) instead of "leave out everything that is not the object"; chosen by H2's call | Machu Picchu + Great Wall re-drawn and rebuilt, before/after | $0.08 per sheet + list ~$0.05 = ~$0.26 for the two (asked before spending) |
 Order: H0 -> H1 -> W5 -> H2 -> H3 -> W6 -> W7 -> E1 -> P1. Budget: $2.00 round-30 cap, $0 spent; phase 3 paid total ~$0.70.
+
+## CORRECTION to the phase 3 plan (2026-12-12, found while doing H0)
+Builds are NOT solid: v8/build.py `hollow_shell(B, shell=2)` (on since round 7/8, inside the build chain) already removes every
+block more than 2 blocks inside the surface (26-connected erosion). Measured: Colosseum, Petra, St James, Robarts, tavern all have
+max solid depth 2 and large SEALED air inside (Colosseum 384k cells, Petra 389k). So the 2-block shell the owner chose already
+exists, and W5 (Petra 242k) is not hidden fill: it is a 2-block skin over a 100x124x95 cliff block.
+The real problem: the inside is sealed. relief19 pushes a door / arch / window one block in (the "niche"); hollow_shell then counts
+the niche as outside, so 2 blocks of stone stay behind every door and window and the void is never reached. Cells involved
+(R31 + Wonders, recessed): doors ~1,000, openings/arches ~7,400 (Colosseum 4,221, Taj 2,607), windows ~9,000.
+H0 done: `compare30.py --cut` (cut-away views), `v30/renders/h0_today.png` (Colosseum and Petra today: hollow and closed).
+H1 is replaced by **H1' OPEN**: doors, openings/arches and windows cut through the 2-block shell into the existing hollow (rules in
+v31/open31.py, written before any build). W5 becomes: Petra's size is the cliff block itself (left for P1 / H2: a rock-cut facade
+is a "solid object" whose back is cliff).
