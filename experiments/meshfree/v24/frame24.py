@@ -1,4 +1,4 @@
-"""round 24 job 2: framing with slabs, stairs, walls and fences (switch N24_FRAME=1, default off; N24_FRAME_RULES = a comma
+"""round 24 job 2: framing with slabs, stairs, walls and fences (switch N24_FRAME, DEFAULT ON since round 30 (owner 2026-12-12), N24_FRAME=0 off; N24_FRAME_RULES = a comma
 list of rule names to switch on, default all). Replaces the SHAPE choice of relief19.proud only; which features are proud,
 where their cells go (one block out from the wall, in front of each painted cell) and the colour block stay as in round 20.
 Rules fixed before any frame24 build was scored.
@@ -27,7 +27,7 @@ material kind (mat19.KIND) within dE 12, else within dE 25; else the next thicke
 full block), so an outline never thins because of a missing block. Waxed blocks are never picked.
 Walls / fences connect to a neighbouring wall/fence/pane cell or a solid block on the same row (wall "low", fence "true");
 a wall gets `up=true` unless it runs straight through (exactly two opposite connections).
-F2 (added 19:14 after the per-rule runs, a general rule, recorded as such; switch N24_F2=1): where today's path put a
+F2 (added 19:14 after the per-rule runs, a general rule, recorded as such; switch N24_F2, DEFAULT ON since round 30 with FRAME, N24_F2=0 off): where today's path put a
 TRAPDOOR (small builds), the wanted shape is taken from the trapdoor's own material (same wood type / family and id stem,
 e.g. spruce_trapdoor -> spruce_fence / spruce_slab / spruce_stairs); if that material has no such shape the trapdoor
 stays. Reason: on the tavern the colour stage's full block for a brown rail was deepslate tile, so rails and posts turned
@@ -96,7 +96,7 @@ def proud(B, blk, own, jobs, feats, ids, CTX, _old=None):
         base = ids[j["bi"]]; fac = WALLSIDE[v]; u = 0 if v in ("front", "back") else 2
         def put(o, shape, props):
             s = shape; old = add.get(o)
-            if os.environ.get("N24_F2") and old and table()["info"].get(old[0], {}).get("shape") == "trapdoor":
+            if os.environ.get("N24_F2", "1").strip().lower() not in ("", "0", "false", "off", "no") and old and table()["info"].get(old[0], {}).get("shape") == "trapdoor":
                 stem = old[0][: -len("_trapdoor")]; T = table()["info"]
                 cand = [i for i in (f"{stem}_{shape}", f"{stem}_{'slab' if shape == 'slab' else shape}") if i in T and T[i]["shape"] == shape]
                 if not cand and shape in ("wall", "fence"):

@@ -42,3 +42,4 @@ pipeline/out/*
 
 # meshfree data bundle (round 30): reference photos + third-party credits stay out of git
 external/
+experiments/meshfree/v24/frame24_log.json

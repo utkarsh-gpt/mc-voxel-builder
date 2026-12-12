@@ -130,7 +130,8 @@ def split(subs):
         print(tag, "kept", rep["kept"], "dropped", rep["dropped"], "| cells:", rep["cells"], flush=True)
     json.dump(allrep, open(rp, "w"), indent=1)
 
-REMOVED30 = ("N23_B", "N23_B2INK", "N23_B2PATCH", "N23_B2SMOOTH", "N23_B2MEAN", "N26_SHADE", "N26_LIT", "N26_WIN", "N29_SHADE", "N29_HUE")   # round 30 W4: rejected switches, code removed
+REMOVED30 = ("N23_B", "N23_B2INK", "N23_B2PATCH", "N23_B2SMOOTH", "N23_B2MEAN", "N26_SHADE", "N26_LIT", "N26_WIN", "N29_SHADE", "N29_HUE", "N26_B1")   # round 30 W4: rejected switches, code removed
+def _on31(k): return os.environ.get(k, "1").strip().lower() not in ("", "0", "false", "off", "no")   # round 30: switches made default ON by the owner
 _ENV = {}                                                         # round 30 B1: the wrappers below are installed once per process
 def _switches(): return tuple(sorted((k, v) for k, v in os.environ.items() if k[:1] == "N" and k[1:3].isdigit() and "_" in k))
 def _build_env(subs):
@@ -160,8 +161,7 @@ def _install(mass18, feat17, h16, H14, lib):
     gone = [k for k in REMOVED30 if os.environ.get(k)]
     if gone: raise SystemExit(f"{gone}: rejected in rounds 23-29, code removed in round 30 W4 (git revert that commit to get it back)")
     if os.environ.get("N23_A"): sys.path.insert(0, f"{E}/v23"); import r23; r23.install(mass18)   # round 23 track A (on in every cycle)
-    if os.environ.get("N24_FRAME"): sys.path.insert(0, f"{E}/v24"); import frame24; frame24.install(mass18)   # round 24 (default off)
-    if os.environ.get("N26_B1"): sys.path.insert(0, f"{E}/v26"); import colour26; colour26.install(mat19, mass18)   # round 26 colour (default off, owner decides)
+    if _on31("N24_FRAME"): sys.path.insert(0, f"{E}/v24"); import frame24; frame24.install(mass18)   # round 24 (default ON since round 30, owner 2026-12-12; N24_FRAME=0 off)
     if os.environ.get("N26_WINC"): sys.path.insert(0, f"{E}/v26"); import detail26; detail26.install_winc()   # round 26 detail (default off)
     if os.environ.get("N26_PHOTO"): sys.path.insert(0, f"{E}/v26"); import photo26; photo26.install(lib, mass18)   # round 26 photo nudge (default off)
     sys.path.insert(0, f"{E}/v27"); import palette27; palette27.install(mat19, mass18)   # round 27 palette (LEAK + PAINT calm/two = P_calm_two default ON since 2026-12-10; N27_LEAK=0 N27_PAINT=0 -> A2)

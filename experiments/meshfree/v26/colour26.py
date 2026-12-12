@@ -7,7 +7,7 @@ chroma26 (measure): pixels -> linear RGB (sRGB decode) -> chromaticity r = R/(R+
   samples); m1 = median over photo pixels of the distance to the nearest other-side centre, m2 reverse; score = 100 (m1+m2)/2.
   Model mode: colour25.model_view (flat baked colours at the USED fit) pixels inside the photo mask vs the photo mask pixels.
   Calibration (r24 by eye): UC_S < 0.95 UC_V0; st_james_S >= 0.95 st_james_V0; |cath V0 - cath S| <= 0.15 mean. FAIL -> report only.
-N26_B1: mat19.pick_blocks <- mat23.pick_blocks_wide (r23 B1 alone, NAME_AB 12, NAME_DL 25).
+N26_B1: removed in round 30 (a no-op under the P_calm_two palette; owner 2026-12-12).
 N26_LIT: in the mat19 colour stage, each kept material's LISTED colour (what picks the block) takes Lt = median L* of the lit
   half (L* >= median) of the drawn pixels nearest to it (ink L* < 15 dropped) when Lt > listed L*; a*, b* scale by
   min(Lt / L, 1.5). Ownership of pixels (drawn centres) unchanged.
@@ -73,8 +73,3 @@ if __name__ == "__main__":
     if sys.argv[1] == "calibrate":
         r = calibrate(); json.dump(r, open(f"{HERE}/chroma26_calibration.json", "w"), indent=1); print(json.dumps(r["checks"]), "PASS" if r["PASS"] else "FAIL")
 
-# ------------------------------------------------------------------ build hook (N26_B1; N26_LIT removed in round 30 W4)
-LOG = {}
-def install(mat19, mass18):
-    if os.environ.get("N26_B1"):
-        import mat23; mat19.pick_blocks = mat23.pick_blocks_wide(mat19.pick_blocks)

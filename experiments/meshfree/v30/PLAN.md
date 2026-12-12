@@ -113,3 +113,19 @@ pictures `v30/renders/sw_*.png` (git-ignored). Ledgers unchanged in every cycle.
 | + N27_SHAPE | 12 | Robarts 33,707, Mississauga 22,449, castle 5,529 | castle gets red terracotta bands on its walls, Robarts faint rust stripes; Santorini ~same | off |
 N29_TOPFIX not re-run: round 29 showed it changes no default build (14/14 identical).
 FRAME close-ups (`v30/renders/sw_frame_zoom.png`): tavern gains a fence/bracket band under the eaves (plus); pagoda walls pick up more orange brick patches (mixed); onion church and castle look the same. Verdict: small, owner's call.
+
+## Owner decisions on the switches (Utkarsh 2026-12-12)
+| switch | decision | done |
+|---|---|---|
+| N29_MATPATCH=2 | ON by default | `matpatch29` defaults to v2, `palette27` installs it unless N29_MATPATCH=0 |
+| N29_CAST=2 | not yet: "see it on other builds, check it doesn't colour them wildly" | plan item W7 below |
+| N26_PHOTO | not yet: "a little bit more proof" | silhouette-vs-photo numbers + 4-view renders (section below) |
+| N27_SHAPE | off | unchanged (opt-in) |
+| N24_FRAME + N24_F2 | ON by default | `new19` / `old20` / `palette27` / `frame24` default on; N24_FRAME=0 or N24_F2=0 off |
+| N26_WINC | off | unchanged (opt-in) |
+| N26_B1 | delete | hook removed from new19/old20/colour26; N26_B1 added to REMOVED30 (setting it now raises) |
+New default cycle R31 = R30 + MATPATCH=2 + FRAME/F2 (proof section below).
+
+| # | problem | before/after shown on |
+|---|---|---|
+| W7 | N29_CAST=2 has only ever fired on UC: its gate (photo chroma >= 1.33x sheet chroma) needs a photo cutout (v25 cache/mask_<s>.png), which exists for the 5 photo builds only, and 4 of 5 are gated out. Unproven on anything else | first $0: print the gate value g for every subject with a photo (Wonders, photos_r25) to list where it WOULD fire; cut the masks for them (photo25, $0); build the Wonders + photo builds with and without CAST=2; overview + crops, per-material dE to photo before/after. Decision rule (pre-registered): no build's weighted dE to its photo up by > 0.5 and none judged "wildly" recoloured by eye |

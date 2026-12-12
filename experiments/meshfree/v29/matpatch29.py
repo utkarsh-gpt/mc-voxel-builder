@@ -1,5 +1,6 @@
 """round 29, fix 1b (N29_MATPATCH): calmer walls by removing accent/trim BLOBS painted onto wall planes.
-Switch: N29_MATPATCH=1 turns it on (default OFF while testing). Off -> palette27 unchanged byte for byte (MHOOK stays None).
+Switch: v2 is DEFAULT ON since round 30 (owner decision 2026-12-12 after the 13-build comparison); N29_MATPATCH=0 turns it off
+(-> palette27 unchanged byte for byte, MHOOK stays None). v1 was removed in round 30 W4.
 Rules written here BEFORE any N29_MATPATCH build was scored (pre-registration, round 29 / CHANGELOG.md).
 
 Why (v29/diag29.py on the N29_SHADE cycle, report only): St James' visible steps (score27 'hard', dE > 10) are almost all MATERIAL
@@ -40,8 +41,8 @@ from scipy import ndimage
 
 OPEN = np.ones((3, 3), bool); MIN_AREA = 9; BORDER_SHARE = 0.5; ENCLOSED_SHARE = 0.75
 import os
-V2 = os.environ.get("N29_MATPATCH", "").strip() == "2"
-if os.environ.get("N29_MATPATCH", "").strip() not in ("", "0", "2"): raise SystemExit("N29_MATPATCH: only =2 exists (v1 rejected in round 29, removed in round 30 W4)")
+V2 = os.environ.get("N29_MATPATCH", "2").strip() == "2"                 # round 30: v2 is the default (owner 2026-12-12)
+if os.environ.get("N29_MATPATCH", "2").strip() not in ("0", "2"): raise SystemExit("N29_MATPATCH: only =2 exists (v1 rejected in round 29, removed in round 30 W4)")
 VIEWS = (("front", 2, True), ("right", 0, True), ("back", 2, False), ("left", 0, False))
 REP = {}
 

@@ -14,8 +14,7 @@ import new19 as _n19
 _gone = [k for k in _n19.REMOVED30 if os.environ.get(k)]
 if _gone: raise SystemExit(f"{_gone}: rejected in rounds 23-29, code removed in round 30 W4")
 if os.environ.get("N23_A"): sys.path.insert(0, f"{MFROOT}/v23"); import r23; r23.install(mass18)   # round 23 track A
-if os.environ.get("N24_FRAME"): sys.path.insert(0, f"{MFROOT}/v24"); import frame24; frame24.install(mass18)   # round 24 (default off)
-if os.environ.get("N26_B1"): sys.path.insert(0, f"{MFROOT}/v26"); import colour26; colour26.install(mat19, mass18)   # round 26 colour (default off, owner decides)
+if _n19._on31("N24_FRAME"): sys.path.insert(0, f"{MFROOT}/v24"); import frame24; frame24.install(mass18)   # round 24 (default ON since round 30; N24_FRAME=0 off)
 if os.environ.get("N26_WINC"): sys.path.insert(0, f"{MFROOT}/v26"); import detail26; detail26.install_winc()   # round 26 detail (default off)
 sys.path.insert(0, f"{MFROOT}/v27"); import palette27; palette27.install(mat19, mass18)   # round 27 palette (LEAK + PAINT calm/two = P_calm_two default ON since 2026-12-10; N27_LEAK=0 N27_PAINT=0 -> A2)
 sys.path.insert(0, f"{MFROOT}/v30"); import loose30; loose30.install(mass18.lib)   # round 30 B4: floating loose parts removed, last (default ON; N30_LOOSE=0 off)

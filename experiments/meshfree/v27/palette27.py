@@ -341,7 +341,7 @@ def install(mat19, mass18, relief19=None):
     o = opts()
     if not o["plan"] or CUR.get("installed"): return
     CUR["installed"] = True; v4b = mass18.v4b; CTX = mass18.CTX; F17 = mass18.F17
-    if ON("N29_MATPATCH"):                                               # round 29 fix 1b, default OFF while testing
+    if ON("N29_MATPATCH", True):                                         # round 29 fix 1b v2, default ON since round 30 (owner 2026-12-12; N29_MATPATCH=0 off)
         sys.path.insert(0, f"{E}/v29"); import matpatch29; matpatch29.install(sys.modules[__name__])
     if o["shape"]:                                                        # option D: flat blocks join the table (trim/roof/accent only, R3)
         ids0, labs0 = v4b.block_table(); B = c27.bj(); T = c27.t27()
@@ -469,7 +469,7 @@ def install(mat19, mass18, relief19=None):
         CTX["n27_slab"] = dict(swapped=n_sw, full=n_full)
         return tmj0(B, blk, ids, name)
     mass18.lib.to_model_json = to_model_json
-    if o["shape"] or os.environ.get("N24_FRAME"):
+    if o["shape"] or ON("N24_FRAME", True):                       # round 30: FRAME default ON
         try:
             sys.path.insert(0, f"{E}/v24"); import frame24
             v0 = frame24.variant
