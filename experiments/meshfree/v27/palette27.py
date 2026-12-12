@@ -59,6 +59,17 @@ Stage 1 rules (plan; deterministic, from the cached list + mat19's own pixel ass
     only the fallback for masses without a listed colour. LEAK3 / P_calm_two / P_calm_single are reported as tried.)
  palette_all = with N27_PAINT: all ramp + salt blocks; without: mat19's material blocks (what the build paints).
 
+R3c (round 30 W1, pre-registered 2026-12-11 before any build with it; default ON, N30_HUEKEEP=0 restores R3 as it was). R3's
+    fallback "allowed block of the same kind nearest to the listed colour" loses the colour when the named block has no kind (no
+    family: kind() defaults to masonry) or its kind has no block of that colour: Santorini's "blue dome" (#0066ac, named
+    blue_concrete, flat, so not allowed) got polished_basalt (dark grey) and a basalt/stone_bricks ramp. Rule: when R3 falls back
+    (named block missing, far or not allowed) and the same-kind choice is 100 x dE_OK > NAMED_DE (30) from the listed colour, or the
+    listed colour is chromatic (chroma >= 0.06) and the choice's hue differs > HUE_TOL (30 deg) or its chroma is < half the listed
+    chroma, the base is the allowed block of ANY kind nearest to the listed colour (same face), and the group's ramp/salt use the
+    kind of that base (R4 'same kind'). Nothing else changes.
+    Criteria: C1 Santorini dome blue again by eye; C2 every build where R3c does not fire is byte-identical; C3 every build where it
+    fires is shown before/after and is not worse by eye.
+
 Stage 2 rules (paint), per group g with ramp R (dark -> light) and base position b:
  P1 cells: mat19's per-part material result (same face_samples, same vote/patch steps); small parts keep mat19's choice mapped
     into the palette (nearest palette block, CIELab).
@@ -100,6 +111,7 @@ TH5 = [0.08, 0.25, 0.75, 0.92]; TH3 = [0.15, 0.85]
 H_TERM = 0.10; EDGE_K = 0.025; CLIP = 0.15; MIN_PATCH = 4
 CHK = dict(hue_span=90.0, wall_chroma=0.08, sep=0.08, accent=0.10, total=15)
 CHROMA_TOL = 0.03; SLAB_DE = 10.0; ROOF_T = ("gable_roof", "hip_roof", "tier_roof", "cone", "dome", "flat_roof", "spire")
+def ON30(k): return os.environ.get(k, "1").strip().lower() not in ("0", "false", "off", "no")   # round 30 switches: default ON
 def same_tex(a, b):
     B = c27.bj(); ta = ((B.get(a) or {}).get("textures") or {}).get("side"); tb = ((B.get(b) or {}).get("textures") or {}).get("side")
     return a.replace("waxed_", "") == b.replace("waxed_", "") or (ta is not None and ta == tb)
@@ -153,7 +165,7 @@ def plan(s, mats, share, drawn, tb_names, ids, o, masses=None):
         for j in range(len(mats)):
             if j != main and roles[j] in ("wall", "trim") and kind(mats[j].get("block")) == kind(mats[main].get("block")): gm[j] = main
     gids = sorted(set(gm), key=lambda g: -sum(share[j] for j in range(len(mats)) if gm[j] == g))
-    used = set(); groups = []; bases = {}
+    used = set(); groups = []; bases = {}; KIND30 = {}
     for g in gids:                                                       # R3 for every group first (R7a)
         mem = [j for j in range(len(mats)) if gm[j] == g]; lead = max(mem, key=lambda j: share[j]); role = roles[g]
         face = "top" if role == "roof" else "side"; listed = rgb_to_ok([int(mats[lead]["colour"][q:q + 2], 16) for q in (1, 3, 5)])
@@ -164,11 +176,16 @@ def plan(s, mats, share, drawn, tb_names, ids, o, masses=None):
         else:
             same = [i for i in cand if kind(i) == k] or cand
             base = min(same, key=lambda i: np.linalg.norm(np.array(T[i]["ok_" + face]) - listed)); why = "named missing/far" if nb in T else "named not in table"
+            if ON30("N30_HUEKEEP"):                                      # R3c (round 30 W1): the fallback keeps the listed colour
+                ob_ = np.array(T[base]["ok_" + face]); cl = chroma(listed)
+                if 100 * np.linalg.norm(ob_ - listed) > NAMED_DE or (cl >= 0.06 and (hdiff(ob_, listed) > HUE_TOL or chroma(ob_) < 0.5 * cl)):
+                    b2 = min(cand, key=lambda i: np.linalg.norm(np.array(T[i]["ok_" + face]) - listed))
+                    if b2 != base: base = b2; why += " -> R3c any kind"; KIND30[g] = kind(base)
         used.add(base); bases[g] = (base, why)
     for g in gids:
         mem = [j for j in range(len(mats)) if gm[j] == g]; lead = max(mem, key=lambda j: share[j]); role = roles[g]
         face = "top" if role == "roof" else "side"; cand = [i for i in allowed(role) if not decor(i) or i == mats[lead].get("block")]
-        nb = mats[lead].get("block"); k = kind(nb); base, why = bases[g]
+        nb = mats[lead].get("block"); k = KIND30.get(g, kind(nb)); base, why = bases[g]
         okc = lambda i: np.array(T[i]["ok_" + face], float)
         n = RLEN[o["A"]][role]; ramp = [base]; nz = T[base]["noise"]; ob = okc(base); cb = chroma(ob)
         def fits(i):
