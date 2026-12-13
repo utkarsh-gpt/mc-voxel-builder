@@ -59,6 +59,13 @@ Stage 1 rules (plan; deterministic, from the cached list + mat19's own pixel ass
     only the fallback for masses without a listed colour. LEAK3 / P_calm_two / P_calm_single are reported as tried.)
  palette_all = with N27_PAINT: all ramp + salt blocks; without: mat19's material blocks (what the build paints).
 
+R3d (round 31 W6 EXPERIMENT, opt-in N31_NAMED_DE=<value>, default unset = 30 as before; written 2026-12-13 before any build
+    with it): R3 accepts the list's named block only when it is within <value> (100 x dE_OK) of the listed colour; else R3's own
+    fallback (same kind nearest to the listed colour, then R3c, whose trigger stays at 30). Experiment value 15. Reason (W6 trace,
+    v31/w6_trace.json): the named block is where Petra (rose -> orange red_sandstone, 19.0), Chichen Itza (andesite / stone /
+    light_gray_concrete 16-23, all darker) and the Great Wall (deepslate_tiles 26.5) drift. Known before building: it also
+    changes 13 materials in builds the owner approved (cathedral, Mississauga, pagoda, UC, St James, Robarts, Santorini, onion
+    church); the owner judges all 20 by eye. Not a default unless the owner picks it.
 R3c (round 30 W1, pre-registered 2026-12-11 before any build with it; default ON, N30_HUEKEEP=0 restores R3 as it was). R3's
     fallback "allowed block of the same kind nearest to the listed colour" loses the colour when the named block has no kind (no
     family: kind() defaults to masonry) or its kind has no block of that colour: Santorini's "blue dome" (#0066ac, named
@@ -168,7 +175,7 @@ def plan(s, mats, share, drawn, tb_names, ids, o, masses=None):
         mem = [j for j in range(len(mats)) if gm[j] == g]; lead = max(mem, key=lambda j: share[j]); role = roles[g]
         face = "top" if role == "roof" else "side"; listed = rgb_to_ok([int(mats[lead]["colour"][q:q + 2], 16) for q in (1, 3, 5)])
         cand = [i for i in allowed(role) if i not in used]; nb = mats[lead].get("block"); k = kind(nb); why = "named"
-        if nb in cand and 100 * np.linalg.norm(np.array(T[nb]["ok_" + face]) - listed) <= NAMED_DE: base = nb
+        if nb in cand and 100 * np.linalg.norm(np.array(T[nb]["ok_" + face]) - listed) <= float(os.environ.get("N31_NAMED_DE") or NAMED_DE): base = nb   # R3d (round 31 W6 experiment)
         else:
             same = [i for i in cand if kind(i) == k] or cand
             base = min(same, key=lambda i: np.linalg.norm(np.array(T[i]["ok_" + face]) - listed)); why = "named missing/far" if nb in T else "named not in table"

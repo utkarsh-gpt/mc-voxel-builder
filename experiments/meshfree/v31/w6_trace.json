@@ -1,0 +1,917 @@
+{
+ "chichen_itza": {
+  "P": [
+   59.0,
+   -0.6,
+   3.9
+  ],
+  "S": [
+   74.4,
+   -0.8,
+   1.9
+  ],
+  "D": [
+   65.1,
+   -0.8,
+   1.8
+  ],
+  "L": [
+   73.9,
+   -1.2,
+   2.3
+  ],
+  "N": [
+   57.9,
+   -0.1,
+   0.4
+  ],
+  "B": [
+   59.8,
+   -0.1,
+   -0.2
+  ],
+  "chain": {
+   "P->S": 12.5,
+   "S->D": 7.2,
+   "D->L": 6.9,
+   "L->N": 13.2,
+   "N->B": 1.8,
+   "P->B (total)": 3.9
+  },
+  "cause": "L->N",
+  "materials": [
+   {
+    "name": "pyramid stone",
+    "share": 0.328,
+    "listed": "#b9bab5",
+    "drawn": [
+     73.9,
+     -1.0,
+     2.1
+    ],
+    "named": "andesite",
+    "block": "diorite",
+    "dE_drawn_listed": 1.1,
+    "dE_listed_named": 15.5,
+    "dL_listed_named": -18.6,
+    "dhue_listed_named": 172.4
+   },
+   {
+    "name": "terrace cornices and balustrades",
+    "share": 0.106,
+    "listed": "#c2c3be",
+    "drawn": [
+     77.6,
+     -0.5,
+     1.3
+    ],
+    "named": "light_gray_concrete",
+    "block": "calcite",
+    "dE_drawn_listed": 1.6,
+    "dE_listed_named": 21.8,
+    "dL_listed_named": -26.5,
+    "dhue_listed_named": -8.4
+   },
+   {
+    "name": "temple walls",
+    "share": 0.247,
+    "listed": "#babbb6",
+    "drawn": [
+     75.9,
+     -1.2,
+     2.4
+    ],
+    "named": "stone",
+    "block": "polished_diorite",
+    "dE_drawn_listed": 0.2,
+    "dE_listed_named": 19.6,
+    "dL_listed_named": -23.3,
+    "dhue_listed_named": 62.2
+   },
+   {
+    "name": "stair steps",
+    "share": 0.319,
+    "listed": "#a9aaa6",
+    "drawn": [
+     43.5,
+     -0.5,
+     1.3
+    ],
+    "named": "smooth_stone",
+    "block": "smooth_stone",
+    "dE_drawn_listed": 24.0,
+    "dE_listed_named": 4.2,
+    "dL_listed_named": -4.3,
+    "dhue_listed_named": 60.2
+   }
+  ],
+  "top_visible": [
+   [
+    "smooth_stone",
+    15607
+   ],
+   [
+    "andesite",
+    10466
+   ],
+   [
+    "stone",
+    7573
+   ],
+   [
+    "polished_diorite",
+    2375
+   ],
+   [
+    "stone_bricks",
+    2078
+   ],
+   [
+    "polished_tuff",
+    1678
+   ]
+  ]
+ },
+ "christ_redeemer": {
+  "P": [
+   44.2,
+   -0.2,
+   6.6
+  ],
+  "S": [
+   81.8,
+   -2.0,
+   5.3
+  ],
+  "D": [
+   62.0,
+   -1.9,
+   4.9
+  ],
+  "L": [
+   60.8,
+   -1.6,
+   4.6
+  ],
+  "N": [
+   53.8,
+   -0.9,
+   2.6
+  ],
+  "B": [
+   61.7,
+   0.1,
+   0.1
+  ],
+  "chain": {
+   "P->S": 31.9,
+   "S->D": 15.0,
+   "D->L": 1.2,
+   "L->N": 6.7,
+   "N->B": 7.7,
+   "P->B (total)": 18.1
+  },
+  "cause": "P->S",
+  "materials": [
+   {
+    "name": "statue soapstone",
+    "share": 0.274,
+    "listed": "#cfd0c4",
+    "drawn": [
+     84.5,
+     -2.2,
+     5.6
+    ],
+    "named": "calcite",
+    "block": "calcite",
+    "dE_drawn_listed": 1.0,
+    "dE_listed_named": 5.7,
+    "dL_listed_named": 5.9,
+    "dhue_listed_named": 10.0
+   },
+   {
+    "name": "dark granite pedestal",
+    "share": 0.288,
+    "listed": "#40403c",
+    "drawn": [
+     42.9,
+     -1.6,
+     3.4
+    ],
+    "named": "deepslate_tiles",
+    "block": "deepslate_tiles",
+    "dE_drawn_listed": 13.2,
+    "dE_listed_named": 4.7,
+    "dL_listed_named": -4.2,
+    "dhue_listed_named": -145.2
+   },
+   {
+    "name": "robe shade",
+    "share": 0.437,
+    "listed": "#aaa99f",
+    "drawn": [
+     60.5,
+     -1.9,
+     5.4
+    ],
+    "named": "light_gray_concrete",
+    "block": "smooth_stone",
+    "dE_drawn_listed": 7.1,
+    "dE_listed_named": 14.8,
+    "dL_listed_named": -16.9,
+    "dhue_listed_named": 3.9
+   }
+  ],
+  "top_visible": [
+   [
+    "smooth_stone",
+    14628
+   ],
+   [
+    "calcite",
+    7970
+   ],
+   [
+    "deepslate_tiles",
+    3415
+   ],
+   [
+    "andesite",
+    3354
+   ],
+   [
+    "blackstone",
+    1772
+   ],
+   [
+    "deepslate_bricks",
+    658
+   ]
+  ]
+ },
+ "colosseum": {
+  "P": [
+   55.4,
+   9.9,
+   19.9
+  ],
+  "S": [
+   53.0,
+   3.8,
+   13.1
+  ],
+  "D": [
+   53.6,
+   6.0,
+   14.2
+  ],
+  "L": [
+   58.0,
+   7.5,
+   16.2
+  ],
+  "N": [
+   56.9,
+   7.7,
+   21.8
+  ],
+  "B": [
+   55.2,
+   4.5,
+   13.9
+  ],
+  "chain": {
+   "P->S": 6.7,
+   "S->D": 2.5,
+   "D->L": 4.4,
+   "L->N": 3.5,
+   "N->B": 5.0,
+   "P->B (total)": 5.5
+  },
+  "cause": null,
+  "materials": [
+   {
+    "name": "travertine",
+    "share": 0.209,
+    "listed": "#c9b096",
+    "drawn": [
+     56.8,
+     3.2,
+     11.1
+    ],
+    "named": "sandstone",
+    "block": "sandstone",
+    "dE_drawn_listed": 14.1,
+    "dE_listed_named": 11.5,
+    "dL_listed_named": 9.1,
+    "dhue_listed_named": 22.8
+   },
+   {
+    "name": "exposed brick core",
+    "share": 0.316,
+    "listed": "#a0735a",
+    "drawn": [
+     51.0,
+     11.7,
+     19.3
+    ],
+    "named": "terracotta",
+    "block": "polished_granite",
+    "dE_drawn_listed": 2.4,
+    "dE_listed_named": 7.6,
+    "dL_listed_named": -6.6,
+    "dhue_listed_named": -5.3
+   },
+   {
+    "name": "pale trim stone",
+    "share": 0.225,
+    "listed": "#d8c3a8",
+    "drawn": [
+     75.8,
+     3.3,
+     14.3
+    ],
+    "named": "smooth_sandstone",
+    "block": "smooth_sandstone",
+    "dE_drawn_listed": 3.1,
+    "dE_listed_named": 8.9,
+    "dL_listed_named": 5.6,
+    "dhue_listed_named": 19.5
+   },
+   {
+    "name": "dark arch shadow",
+    "share": 0.25,
+    "listed": "#5a4a3e",
+    "drawn": [
+     34.3,
+     3.7,
+     10.4
+    ],
+    "named": "brown_terracotta",
+    "block": "muddy_mangrove_roots",
+    "dE_drawn_listed": 1.9,
+    "dE_listed_named": 8.5,
+    "dL_listed_named": -8.8,
+    "dhue_listed_named": -8.5
+   }
+  ],
+  "top_visible": [
+   [
+    "cobbled_deepslate",
+    15096
+   ],
+   [
+    "smooth_sandstone",
+    13625
+   ],
+   [
+    "polished_granite",
+    12255
+   ],
+   [
+    "sandstone",
+    7012
+   ],
+   [
+    "muddy_mangrove_roots",
+    6782
+   ],
+   [
+    "polished_granite_stairs",
+    2293
+   ]
+  ]
+ },
+ "great_wall": {
+  "P": [
+   50.2,
+   1.7,
+   2.2
+  ],
+  "S": [
+   60.9,
+   0.5,
+   6.8
+  ],
+  "D": [
+   55.2,
+   1.7,
+   8.9
+  ],
+  "L": [
+   57.8,
+   3.6,
+   9.3
+  ],
+  "N": [
+   42.7,
+   6.6,
+   6.2
+  ],
+  "B": [
+   46.4,
+   5.7,
+   5.7
+  ],
+  "chain": {
+   "P->S": 11.0,
+   "S->D": 5.6,
+   "D->L": 3.4,
+   "L->N": 15.9,
+   "N->B": 3.6,
+   "P->B (total)": 6.6
+  },
+  "cause": "L->N",
+  "materials": [
+   {
+    "name": "red brick",
+    "share": 0.261,
+    "listed": "#a5846c",
+    "drawn": [
+     62.9,
+     5.4,
+     15.7
+    ],
+    "named": "bricks",
+    "block": "packed_mud",
+    "dE_drawn_listed": 5.9,
+    "dE_listed_named": 13.6,
+    "dL_listed_named": -10.6,
+    "dhue_listed_named": -21.6
+   },
+   {
+    "name": "grey stone base",
+    "share": 0.136,
+    "listed": "#9c968c",
+    "drawn": [
+     63.9,
+     -0.2,
+     6.7
+    ],
+    "named": "andesite",
+    "block": "andesite",
+    "dE_drawn_listed": 1.6,
+    "dE_listed_named": 7.7,
+    "dL_listed_named": -5.6,
+    "dhue_listed_named": -156.2
+   },
+   {
+    "name": "grey roof tile",
+    "share": 0.166,
+    "listed": "#808080",
+    "drawn": [
+     30.3,
+     -0.0,
+     3.7
+    ],
+    "named": "deepslate_tiles",
+    "block": "cobblestone",
+    "dE_drawn_listed": 21.3,
+    "dE_listed_named": 26.5,
+    "dL_listed_named": -30.8,
+    "dhue_listed_named": -153.3
+   },
+   {
+    "name": "grey gable brick",
+    "share": 0.31,
+    "listed": "#99948a",
+    "drawn": [
+     59.7,
+     -0.5,
+     5.3
+    ],
+    "named": "stone_bricks",
+    "block": "stone_bricks",
+    "dE_drawn_listed": 1.8,
+    "dE_listed_named": 10.9,
+    "dL_listed_named": -10.2,
+    "dhue_listed_named": 90.1
+   },
+   {
+    "name": "brick band trim",
+    "share": 0.127,
+    "listed": "#8f705c",
+    "drawn": [
+     51.7,
+     4.1,
+     13.0
+    ],
+    "named": "brown_terracotta",
+    "block": "dripstone_block",
+    "dE_drawn_listed": 5.6,
+    "dE_listed_named": 21.8,
+    "dL_listed_named": -25.8,
+    "dhue_listed_named": -3.9
+   }
+  ],
+  "top_visible": [
+   [
+    "stone_bricks",
+    21331
+   ],
+   [
+    "polished_tuff",
+    13813
+   ],
+   [
+    "bricks",
+    13785
+   ],
+   [
+    "andesite",
+    12036
+   ],
+   [
+    "cinnabar",
+    6036
+   ],
+   [
+    "packed_mud",
+    5538
+   ]
+  ]
+ },
+ "machu_picchu": {
+  "P": [
+   37.7,
+   1.1,
+   7.5
+  ],
+  "S": [
+   67.4,
+   -0.4,
+   0.5
+  ],
+  "D": [
+   62.9,
+   -4.9,
+   7.4
+  ],
+  "L": [
+   64.2,
+   -4.4,
+   6.8
+  ],
+  "N": [
+   51.0,
+   -4.5,
+   7.8
+  ],
+  "B": [
+   48.7,
+   -4.7,
+   7.2
+  ],
+  "chain": {
+   "P->S": 29.8,
+   "S->D": 8.5,
+   "D->L": 1.3,
+   "L->N": 12.1,
+   "N->B": 2.4,
+   "P->B (total)": 12.8
+  },
+  "cause": "P->S",
+  "materials": [
+   {
+    "name": "stone_wall",
+    "share": 0.584,
+    "listed": "#a6a6a6",
+    "drawn": [
+     68.4,
+     -0.0,
+     0.1
+    ],
+    "named": "stone",
+    "block": "smooth_stone",
+    "dE_drawn_listed": 0.2,
+    "dE_listed_named": 13.8,
+    "dL_listed_named": -15.7,
+    "dhue_listed_named": 62.2
+   },
+   {
+    "name": "grass_terrace",
+    "share": 0.241,
+    "listed": "#80965c",
+    "drawn": [
+     60.5,
+     -20.1,
+     29.9
+    ],
+    "named": "moss_block",
+    "block": "moss_block",
+    "dE_drawn_listed": 1.6,
+    "dE_listed_named": 15.7,
+    "dL_listed_named": -15.7,
+    "dhue_listed_named": -2.8
+   },
+   {
+    "name": "shaded_stone",
+    "share": 0.175,
+    "listed": "#8c8c8c",
+    "drawn": [
+     48.1,
+     -0.3,
+     0.5
+    ],
+    "named": "andesite",
+    "block": "andesite",
+    "dE_drawn_listed": 9.9,
+    "dE_listed_named": 1.5,
+    "dL_listed_named": -1.5,
+    "dhue_listed_named": 172.4
+   }
+  ],
+  "top_visible": [
+   [
+    "stone",
+    36301
+   ],
+   [
+    "polished_tuff",
+    18498
+   ],
+   [
+    "moss_block",
+    17538
+   ],
+   [
+    "andesite",
+    6656
+   ],
+   [
+    "tuff",
+    2572
+   ],
+   [
+    "stone_bricks",
+    1795
+   ]
+  ]
+ },
+ "petra": {
+  "P": [
+   53.9,
+   11.4,
+   12.1
+  ],
+  "S": [
+   72.8,
+   20.0,
+   18.4
+  ],
+  "D": [
+   67.8,
+   19.4,
+   17.8
+  ],
+  "L": [
+   67.6,
+   20.7,
+   18.1
+  ],
+  "N": [
+   48.1,
+   27.3,
+   44.7
+  ],
+  "B": [
+   51.5,
+   27.5,
+   45.6
+  ],
+  "chain": {
+   "P->S": 17.0,
+   "S->D": 3.9,
+   "D->L": 0.8,
+   "L->N": 21.5,
+   "N->B": 3.4,
+   "P->B (total)": 15.2
+  },
+  "cause": "L->N",
+  "materials": [
+   {
+    "name": "rose sandstone",
+    "share": 0.685,
+    "listed": "#e2a391",
+    "drawn": [
+     72.9,
+     20.5,
+     18.6
+    ],
+    "named": "red_sandstone",
+    "block": "polished_granite",
+    "dE_drawn_listed": 0.4,
+    "dE_listed_named": 22.9,
+    "dL_listed_named": -21.3,
+    "dhue_listed_named": 17.8
+   },
+   {
+    "name": "shadowed rock",
+    "share": 0.116,
+    "listed": "#bb8072",
+    "drawn": [
+     59.8,
+     15.9,
+     15.6
+    ],
+    "named": "terracotta",
+    "block": "granite",
+    "dE_drawn_listed": 3.3,
+    "dE_listed_named": 14.1,
+    "dL_listed_named": -13.4,
+    "dhue_listed_named": 11.2
+   },
+   {
+    "name": "carved trim",
+    "share": 0.105,
+    "listed": "#d39584",
+    "drawn": [
+     68.1,
+     19.7,
+     17.8
+    ],
+    "named": "cut_red_sandstone",
+    "block": "bricks",
+    "dE_drawn_listed": 1.1,
+    "dE_listed_named": 19.7,
+    "dL_listed_named": -15.7,
+    "dhue_listed_named": 18.3
+   },
+   {
+    "name": "dark interior",
+    "share": 0.094,
+    "listed": "#87584b",
+    "drawn": [
+     39.7,
+     15.1,
+     14.7
+    ],
+    "named": "brown_terracotta",
+    "block": "mud_bricks",
+    "dE_drawn_listed": 2.9,
+    "dE_listed_named": 16.0,
+    "dL_listed_named": -18.3,
+    "dhue_listed_named": 14.6
+   }
+  ],
+  "top_visible": [
+   [
+    "red_sandstone",
+    149266
+   ],
+   [
+    "raw_iron_block",
+    17492
+   ],
+   [
+    "cut_red_sandstone",
+    14152
+   ],
+   [
+    "raw_copper_block",
+    6411
+   ],
+   [
+    "cinnabar",
+    6367
+   ],
+   [
+    "polished_granite",
+    3578
+   ]
+  ]
+ },
+ "taj_mahal": {
+  "P": [
+   60.6,
+   -1.6,
+   7.5
+  ],
+  "S": [
+   91.4,
+   -0.9,
+   2.7
+  ],
+  "D": [
+   81.6,
+   -0.9,
+   2.8
+  ],
+  "L": [
+   84.3,
+   -0.6,
+   2.8
+  ],
+  "N": [
+   80.3,
+   -0.8,
+   2.6
+  ],
+  "B": [
+   85.1,
+   -0.6,
+   1.5
+  ],
+  "chain": {
+   "P->S": 22.6,
+   "S->D": 6.3,
+   "D->L": 1.8,
+   "L->N": 2.7,
+   "N->B": 3.3,
+   "P->B (total)": 19.0
+  },
+  "cause": "P->S",
+  "materials": [
+   {
+    "name": "white marble",
+    "share": 0.447,
+    "listed": "#e8e7e2",
+    "drawn": [
+     92.2,
+     -0.9,
+     2.6
+    ],
+    "named": "calcite",
+    "block": "calcite",
+    "dE_drawn_listed": 0.6,
+    "dE_listed_named": 2.0,
+    "dL_listed_named": -2.6,
+    "dhue_listed_named": 20.9
+   },
+   {
+    "name": "marble trim",
+    "share": 0.21,
+    "listed": "#d4d3ce",
+    "drawn": [
+     80.1,
+     -0.7,
+     2.7
+    ],
+    "named": "smooth_quartz",
+    "block": "chiseled_quartz_block",
+    "dE_drawn_listed": 3.0,
+    "dE_listed_named": 5.4,
+    "dL_listed_named": 7.2,
+    "dhue_listed_named": -31.5
+   },
+   {
+    "name": "recess stone",
+    "share": 0.239,
+    "listed": "#aaa9a3",
+    "drawn": [
+     61.1,
+     -0.9,
+     3.1
+    ],
+    "named": "light_gray_concrete",
+    "block": "smooth_stone",
+    "dE_drawn_listed": 6.6,
+    "dE_listed_named": 15.0,
+    "dL_listed_named": -17.0,
+    "dhue_listed_named": 6.2
+   },
+   {
+    "name": "plinth marble",
+    "share": 0.104,
+    "listed": "#dddcd6",
+    "drawn": [
+     86.6,
+     -0.9,
+     2.8
+    ],
+    "named": "white_concrete",
+    "block": "quartz_bricks",
+    "dE_drawn_listed": 0.8,
+    "dE_listed_named": 4.7,
+    "dL_listed_named": -2.8,
+    "dhue_listed_named": 109.8
+   }
+  ],
+  "top_visible": [
+   [
+    "calcite",
+    90463
+   ],
+   [
+    "smooth_stone",
+    12689
+   ],
+   [
+    "chiseled_quartz_block",
+    8150
+   ],
+   [
+    "quartz_bricks",
+    5195
+   ],
+   [
+    "andesite",
+    5126
+   ],
+   [
+    "andesite_stairs",
+    657
+   ]
+  ]
+ }
+}
