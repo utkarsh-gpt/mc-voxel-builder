@@ -1,4 +1,4 @@
-"""round 31 H3 BOWL (switch N31_BOWL=1, default OFF while testing): an arena / amphitheatre gets an open arena floor and seating
+"""round 31 H3 BOWL (switch N31_BOWL, default ON since 2026-12-13 by the owner; N31_BOWL=0 off): an arena / amphitheatre gets an open arena floor and seating
 that steps down from the outer wall to the arena, laid as stairs. Rules written 2026-12-12 BEFORE any bowl build was looked at.
 
 Why: kind31 (H2) answers "bowl" for the Colosseum, but the build is a filled oval: the drawings are elevations only (front /
@@ -37,7 +37,7 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 A, S = 0.6, 2
 
-def on(): return os.environ.get("N31_BOWL", "").strip() == "1"
+def on(): return os.environ.get("N31_BOWL", "1").strip().lower() not in ("", "0", "false", "off", "no")   # default ON since 2026-12-13 (owner)
 
 def carve(B):
     """B2-B4 on the solid grid B (W, H, D; y up), in place. Returns (report, stairs {cell: facing}, arena columns (W, D))."""

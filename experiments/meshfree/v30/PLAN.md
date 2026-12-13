@@ -274,3 +274,17 @@ The other 19 builds: byte-identical (H31 vs D31, W_bowlb vs W_def; v31/bowl31_st
 Open: the seating keeps the colour stage's colours, and those are projections of the outer wall's arches through the solid
 (dark radial streaks of deepslate / mangrove roots on the seats). Not changed in H3 (colours unchanged was rule B6); a seat colour
 rule would be new and is asked first. Small: a few seating columns at the arena edge that were empty in the old build stay empty.
+
+### BOWL made default (owner 2026-12-13: "make it default ... seats are fine")
+N31_BOWL default ON (N31_BOWL=0 off). Check: all 20 builds with no switches (E31 + W_def2, $0) byte-identical to the tested
+bowl builds (H31 + W_bowlb): 20 / 20. Seat colours left as they are (owner).
+Defaults now: P_calm_two, MATPATCH=2, FRAME+F2, loose30, OPEN, KIND (paid ~$0.023, cached), BOWL. Opt-in: PHOTO, SHAPE, WINC, CAST.
+
+## Next steps after H3 (planned 2026-12-13; order W6 -> W7 -> E1 -> P1, each its own proof + commit)
+| # | what | how (rules pre-registered in the module docstring before any build) | proof | cost |
+|---|---|---|---|---|
+| W6 | Wonders colour drift: Petra all orange, Taj Mahal and Chichen Itza grey, Great Wall red brick | trace first, read-only (like W2a): per listed material, 4 colours side by side: photo (v30/cache masks) / sheet drawing / list hex / chosen block, with dE between each step. The step where dE jumps is the cause. Fix only if the cause is general (a palette step that also acts on other builds) | swatch table per Wonder + verdict; if a fix: 20-build before/after | $0 |
+| W7 | N29_CAST=2 (pulls the sheet's colours toward the photo before colouring) on more builds | if W6 shows the drift is already in the drawing, CAST is the existing tool for it. Print the gate value for the 7 Wonders + 5 photo builds, build with and without CAST=2, per-material dE to the photo. Pre-registered rule (already in PLAN): no build's dE to its photo up by > 0.5, none recoloured "wildly" by eye | overview + crops of every build it fires on | $0 |
+| E1 | eaves + 45-degree roofs | eaves: pitched roofs overhang the walls by 1 block on the eave sides (stairs, half=top under the edge); 45-degree slopes (rise 1 per run 1) laid as stairs facing down-slope instead of full-block steps; other pitches unchanged | tavern, St James, cathedral, pagoda, castle close-ups; 20-build hash check (others identical) | $0 |
+| P1 | subject-type sheet prompt | Great Wall is built as one watchtower and Machu Picchu loses its terraces because the sheet prompt says "leave out everything that is not the object". When H2 says "solid" and the subject's one-line description names a site (wall, terraces, ruins), the prompt keeps the setting. Re-draw + re-list those 2 only | before/after of both; others untouched | ~$0.26 (2 sheets $0.16 + 2 lists ~$0.10); asked before spending |
+| later | courtyard rule (H3 left it out: no test build) | needs one courtyard subject (e.g. a cloister or palazzo) | | ~$0.15 for one new build, asked first |
