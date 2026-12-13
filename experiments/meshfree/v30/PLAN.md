@@ -288,3 +288,21 @@ Defaults now: P_calm_two, MATPATCH=2, FRAME+F2, loose30, OPEN, KIND (paid ~$0.02
 | E1 | eaves + 45-degree roofs | eaves: pitched roofs overhang the walls by 1 block on the eave sides (stairs, half=top under the edge); 45-degree slopes (rise 1 per run 1) laid as stairs facing down-slope instead of full-block steps; other pitches unchanged | tavern, St James, cathedral, pagoda, castle close-ups; 20-build hash check (others identical) | $0 |
 | P1 | subject-type sheet prompt | Great Wall is built as one watchtower and Machu Picchu loses its terraces because the sheet prompt says "leave out everything that is not the object". When H2 says "solid" and the subject's one-line description names a site (wall, terraces, ruins), the prompt keeps the setting. Re-draw + re-list those 2 only | before/after of both; others untouched | ~$0.26 (2 sheets $0.16 + 2 lists ~$0.10); asked before spending |
 | later | courtyard rule (H3 left it out: no test build) | needs one courtyard subject (e.g. a cloister or palazzo) | | ~$0.15 for one new build, asked first |
+
+## W6 result (2026-12-13, $0)
+Trace (v31/w6trace.py, method pre-registered in its docstring; v31/w6_trace.json, v31/renders/w6_trace.png): per Wonder the
+chain photo -> sheet -> drawn -> listed -> named block -> build, CIEDE2000 per step.
+| Wonder | biggest step (dE00) | what happens |
+|---|---|---|
+| Petra | listed -> named 21.5 | listed rose #e2a391 -> named red_sandstone (orange, L -18, hue +17) |
+| Chichen Itza | listed -> named 13.2 | named andesite / stone / light_gray_concrete, 16-23 lightness darker than listed |
+| Great Wall | listed -> named 15.9 | named deepslate_tiles roof (L -27), brown_terracotta trim (L -22) |
+| Taj Mahal / Christ / Machu Picchu | photo -> sheet 22.6 / 31.9 / 29.8 | already in the drawing -> W7 (CAST) |
+| Colosseum | none >= 10 | - |
+Cause: palette27 R3 takes the list's named block when within NAMED_DE 30 (100 x OKLab), which accepts nearly every name.
+Read-only check on all 68 materials of the 20 builds: no named-distance threshold separates the Wonders from approved builds
+(Petra rose 19.0 sits between cathedral slate roof 20.7, pagoda roof 19.8, UC trim 19.6 and St James sandstone wall 16.4).
+Experiment R3d (opt-in N31_NAMED_DE=15, pre-registered in palette27): 9 builds change (v31/renders/w6_nd_wonders.png,
+w6_nd_cycle.png). By eye: Petra becomes pink but out of cherry_planks + stripped_cherry_wood (wood, via R3c any kind); Chichen
+lighter and flatter; Great Wall roof lighter grey; St James sandstone wall -> grey stone, UC loses its sandstone, cathedral gets
+gold/tan patches (all worse on builds the owner approved); pagoda roofs grey instead of black. Recommendation: reject R3d.
