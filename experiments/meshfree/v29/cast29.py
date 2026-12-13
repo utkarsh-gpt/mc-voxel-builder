@@ -22,7 +22,18 @@ Pre-registered criteria (vs BASE29, truth29 build numbers + score27 + by eye):
 AMENDMENT v2 (N29_CAST=2), written 2026-12-10 ~11:25 EST AFTER v1 (cycle CAST29) was scored, so flagged post-hoc: v1 warmed UC but
 greyed St James and the Mississauga dome (both sheets are MORE saturated / lighter than their photos, so v1 desaturated and darkened
 them). v2 corrects only a sheet that is clearly duller than its photo: applied only when g >= G2 = 1.25 (C_photo / C_sheet >= 1.33),
-and never darkens (dL = max(dL, 0)). Same K / AB / LMAX and criteria C1-C3."""
+and never darkens (dL = max(dL, 0)). Same K / AB / LMAX and criteria C1-C3.
+AMENDMENT W7 (round 31, written 2026-12-13 BEFORE any Wonders build with CAST; scope only, the rule itself is unchanged):
+  v2 also applies to the 7 Wonders (WOND). Their photo = wonders/inputs/<s>_photo.jpg inside v30/cache/mask_<s>.png (the cutout the
+  W6 trace used), resized to the photo; their sheet = wonders/views/o5_<s>/front.png. The 5 photo builds keep exactly their old
+  inputs. Gate values before building (v31/w7gate.py -> v31/w7_gate.json): fires on university_college, chichen_itza, taj_mahal,
+  machu_picchu, colosseum; not on st_james, robarts, mississauga_ss, cathedral, petra, great_wall, christ_redeemer (g 1.18).
+  Known before building: Taj / Christ / Machu sheets are much LIGHTER than their photos (L 0.85 / 0.84 / 0.72 vs 0.66 / 0.52 / 0.46);
+  v2 never darkens, so for those only the chroma / a-b part acts.
+  Criteria (PLAN W7, pre-registered): every build's weighted per-material dE to its photo (truth29 metric, k=3; v31/w7score.py)
+  not up by > 0.5 vs the same build without CAST, and none judged "wildly" recoloured by eye (overview + crops of every build it
+  fires on); builds where it does not fire byte-identical. Reported, not gating: the dE change on Taj and Machu (W6 targets).
+  Default stays off unless the owner picks it."""
 import os, sys, re, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); E = os.path.dirname(HERE)
@@ -30,13 +41,20 @@ SUBS = ("st_james", "university_college", "robarts", "mississauga_ss", "cathedra
 K, AB, LMAX = 0.75, 0.02, 0.06
 V2 = os.environ.get("N29_CAST", "").strip() == "2"; G2 = 1.25
 if os.environ.get("N29_CAST", "").strip() not in ("", "0", "2"): raise SystemExit("N29_CAST: only =2 exists (v1 rejected in round 29, removed in round 30 W4)")
+WOND = ("petra", "chichen_itza", "great_wall", "taj_mahal", "christ_redeemer", "machu_picchu", "colosseum")   # amendment W7
 PAR = {}; RX = re.compile(r"/views/o5_([a-z_]+?)/(front|right|back|left|top)\.png$")
+def _wonder_px(s, T):
+    from PIL import Image
+    pp, mp = f"{E}/wonders/inputs/{s}_photo.jpg", f"{E}/v30/cache/mask_{s}.png"
+    if not (os.path.exists(pp) and os.path.exists(mp)): return None
+    ph = np.asarray(Image.open(pp).convert("RGB")); mk = np.asarray(Image.open(mp).convert("L").resize((ph.shape[1], ph.shape[0]), Image.NEAREST)) > 127
+    return T.oklab(ph[mk].reshape(-1, 3))
 def params(s, lv0):
     if s in PAR: return PAR[s]
     sys.path.insert(0, HERE); import truth29 as T
-    P = T.photo_px(s); p = None
+    P = T.photo_px(s) if s in SUBS else _wonder_px(s, T); p = None
     if P is not None:
-        V = lv0(f"{E}/v19/views/o5_{s}/front.png"); S = T.oklab(V["rgb"][..., :3][V["mask"] & ~V["holes"]].reshape(-1, 3))
+        V = lv0(f"{E}/v19/views/o5_{s}/front.png" if s in SUBS else f"{E}/wonders/views/o5_{s}/front.png"); S = T.oklab(V["rgb"][..., :3][V["mask"] & ~V["holes"]].reshape(-1, 3))
         CP, CS = np.hypot(P[:, 1], P[:, 2]).mean(), np.hypot(S[:, 1], S[:, 2]).mean(); g = float(np.clip(1 + K * (CP / max(CS, 1e-4) - 1), 0.8, 1.8))
         mP, mS = np.median(P, 0), np.median(S, 0)
         p = dict(g=round(g, 3), da=round(float(np.clip(K * (mP[1] - g * mS[1]), -AB, AB)), 4), db=round(float(np.clip(K * (mP[2] - g * mS[2]), -AB, AB)), 4), dL=round(float(np.clip(K * (mP[0] - mS[0]), -LMAX, LMAX)), 4),
@@ -46,7 +64,7 @@ def install(lib):
     lv0 = lib.load_view
     def lv(path, *a, **k):
         V = lv0(path, *a, **k); m = RX.search(str(path).replace("\\", "/"))
-        if not m or m.group(1) not in SUBS: return V
+        if not m or m.group(1) not in SUBS + WOND: return V
         p = params(m.group(1), lv0)
         if not p: return V
         if V2:
