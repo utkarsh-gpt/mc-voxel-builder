@@ -310,3 +310,23 @@ gold/tan patches (all worse on builds the owner approved); pagoda roofs grey ins
 ### R3d rejected (owner, 2026-12-13)
 Owner: "i dont like the tighter limit". N31_NAMED_DE removed: v27/palette27.py is byte-identical to its version before 631899f
 (the default path never changed, so no rebuild is needed). The W6 trace (v31/w6trace.py, w6_trace.json) stays as the record.
+
+### W7 result (2026-12-13, $0): CAST=2 on the 7 Wonders + 5 photo builds
+Pre-registered in v29/cast29.py (amendment W7, commit 26394f7) before building. Runs: C31 (cycle, N29_CAST=2) + W_cast (Wonders)
+vs E31 + W_def2 (current defaults). Score: v31/w7score.py -> v31/w7_score.json (truth29 weighted per-material dE to photo).
+
+| build | fires (g) | blocks recoloured | dE to photo before -> after | by eye |
+|---|---|---|---|---|
+| university_college | yes (1.75) | 65,855 | 8.35 -> 5.13 (-3.22) | walls turn tan sandstone, grey patches stay (as round 29) |
+| chichen_itza | yes (1.80) | 9,838 | 7.82 -> 7.73 (-0.09) | andesite/stone -> smooth_stone; barely visible |
+| taj_mahal | yes (1.80) | 46,181 | 7.86 -> 7.96 (+0.10) | calcite -> quartz_bricks: walls a touch warmer/whiter; drawing's grey patches stay |
+| machu_picchu | yes (1.80) | 2,090 | 14.92 -> 14.92 (0.00) | no visible change |
+| colosseum | yes (1.38) | 36,335 | 11.07 -> 11.00 (-0.07) | smooth_sandstone -> sandstone texture, a few cinnabar specks; same colours |
+| other 15 builds | no | 0 | identical (byte) | - |
+
+Decision rule: no build up by > 0.5 (max +0.10, Taj) and none recoloured wildly by eye -> PASSES on all 12.
+But it does not fix the W6 targets: Taj / Machu move by <= 0.1 and Christ does not fire (g 1.18). Their drawing drift is mostly
+LIGHTNESS (sheet L 0.85 / 0.72 / 0.84 vs photo 0.66 / 0.46 / 0.52) and v2 never darkens by design (photo L carries shade and
+lighting; darkening white marble toward a shaded photo is not a safe general rule). So CAST=2 is safe but only matters for UC.
+Owner decision: CAST=2 default on (only UC really changes) or leave it opt-in. Renders: v31/renders/w7_cast.png, w7_taj_zoom.png,
+w7_colosseum_zoom.png.

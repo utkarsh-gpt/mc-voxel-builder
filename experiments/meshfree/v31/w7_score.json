@@ -1,0 +1,206 @@
+{
+ "st_james": {
+  "identical": true,
+  "dE_w_before": 10.75,
+  "dE_w_after": 10.75,
+  "change": 0.0,
+  "per_mat_before": [
+   14.3,
+   6.5,
+   8.1
+  ],
+  "per_mat_after": [
+   14.3,
+   6.5,
+   8.1
+  ],
+  "passes": true
+ },
+ "university_college": {
+  "identical": false,
+  "dE_w_before": 8.35,
+  "dE_w_after": 5.13,
+  "change": -3.22,
+  "per_mat_before": [
+   3.6,
+   17.7,
+   5.5
+  ],
+  "per_mat_after": [
+   3.7,
+   9.4,
+   2.8
+  ],
+  "passes": true
+ },
+ "robarts": {
+  "identical": true,
+  "dE_w_before": 7.13,
+  "dE_w_after": 7.13,
+  "change": 0.0,
+  "per_mat_before": [
+   3.4,
+   3.8,
+   19.9
+  ],
+  "per_mat_after": [
+   3.4,
+   3.8,
+   19.9
+  ],
+  "passes": true
+ },
+ "mississauga_ss": {
+  "identical": true,
+  "dE_w_before": 13.88,
+  "dE_w_after": 13.88,
+  "change": 0.0,
+  "per_mat_before": [
+   16.9,
+   10.5,
+   7.6
+  ],
+  "per_mat_after": [
+   16.9,
+   10.5,
+   7.6
+  ],
+  "passes": true
+ },
+ "cathedral": {
+  "identical": true,
+  "dE_w_before": 10.11,
+  "dE_w_after": 10.11,
+  "change": 0.0,
+  "per_mat_before": [
+   17.6,
+   4.0,
+   6.0
+  ],
+  "per_mat_after": [
+   17.6,
+   4.0,
+   6.0
+  ],
+  "passes": true
+ },
+ "petra": {
+  "identical": true,
+  "dE_w_before": 8.0,
+  "dE_w_after": 8.0,
+  "change": 0.0,
+  "per_mat_before": [
+   4.3,
+   9.6,
+   11.9
+  ],
+  "per_mat_after": [
+   4.3,
+   9.6,
+   11.9
+  ],
+  "passes": true
+ },
+ "chichen_itza": {
+  "identical": false,
+  "dE_w_before": 7.82,
+  "dE_w_after": 7.73,
+  "change": -0.09,
+  "per_mat_before": [
+   1.7,
+   8.8,
+   17.5
+  ],
+  "per_mat_after": [
+   1.7,
+   8.7,
+   17.3
+  ],
+  "passes": true
+ },
+ "great_wall": {
+  "identical": true,
+  "dE_w_before": 9.83,
+  "dE_w_after": 9.83,
+  "change": 0.0,
+  "per_mat_before": [
+   3.2,
+   13.8,
+   19.8
+  ],
+  "per_mat_after": [
+   3.2,
+   13.8,
+   19.8
+  ],
+  "passes": true
+ },
+ "taj_mahal": {
+  "identical": false,
+  "dE_w_before": 7.86,
+  "dE_w_after": 7.96,
+  "change": 0.1,
+  "per_mat_before": [
+   2.1,
+   18.0,
+   5.0
+  ],
+  "per_mat_after": [
+   2.1,
+   18.3,
+   5.0
+  ],
+  "passes": true
+ },
+ "christ_redeemer": {
+  "identical": true,
+  "dE_w_before": 9.74,
+  "dE_w_after": 9.74,
+  "change": 0.0,
+  "per_mat_before": [
+   9.5,
+   3.4,
+   17.0
+  ],
+  "per_mat_after": [
+   9.5,
+   3.4,
+   17.0
+  ],
+  "passes": true
+ },
+ "machu_picchu": {
+  "identical": false,
+  "dE_w_before": 14.92,
+  "dE_w_after": 14.92,
+  "change": 0.0,
+  "per_mat_before": [
+   22.2,
+   3.0,
+   20.1
+  ],
+  "per_mat_after": [
+   22.2,
+   3.0,
+   20.1
+  ],
+  "passes": true
+ },
+ "colosseum": {
+  "identical": false,
+  "dE_w_before": 11.07,
+  "dE_w_after": 11.0,
+  "change": -0.07,
+  "per_mat_before": [
+   6.9,
+   9.8,
+   20.0
+  ],
+  "per_mat_after": [
+   6.9,
+   9.4,
+   20.4
+  ],
+  "passes": true
+ }
+}
