@@ -306,3 +306,7 @@ Experiment R3d (opt-in N31_NAMED_DE=15, pre-registered in palette27): 9 builds c
 w6_nd_cycle.png). By eye: Petra becomes pink but out of cherry_planks + stripped_cherry_wood (wood, via R3c any kind); Chichen
 lighter and flatter; Great Wall roof lighter grey; St James sandstone wall -> grey stone, UC loses its sandstone, cathedral gets
 gold/tan patches (all worse on builds the owner approved); pagoda roofs grey instead of black. Recommendation: reject R3d.
+
+### R3d rejected (owner, 2026-12-13)
+Owner: "i dont like the tighter limit". N31_NAMED_DE removed: v27/palette27.py is byte-identical to its version before 631899f
+(the default path never changed, so no rebuild is needed). The W6 trace (v31/w6trace.py, w6_trace.json) stays as the record.
