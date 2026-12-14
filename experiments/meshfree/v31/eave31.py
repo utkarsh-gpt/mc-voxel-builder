@@ -29,6 +29,12 @@ E2 eaves: a roof cell c that is the top of its column, with a full block or a sl
 E3 order: decided at export on the grids the writer gets (outermost wrapper, after BOWL, before loose30); stairs and eaves are
    applied to the written model. Colours unchanged. Report CTX["eave31"]: stairs, kept_full, eaves by kind, no_variant, corners,
    grid growth; log v31/cache/eave31_log.json.
+AMENDMENT 1 (2026-12-14, after a smoke build of the tavern, counts only, no render looked at): palette27 wraps frame24.variant
+   so the nearest-colour fallback is refused when its base block is not in the build's palette; the tavern's roof is
+   chiseled_red_sandstone (no stairs of its own texture), so 289 of 306 planned stairs stayed full although red_sandstone_stairs
+   is the same family (red_sandstone) at dE 1.4. Block choice for E1 / E2 is now: frame24.variant as before; when it gives
+   nothing, the nearest piece of the wanted shape whose data/blocks.json family is the roof block's own family, within
+   frame24.DE1 (12). Still nothing -> full block / no eave (counted).
 Proof plan: 20-build hash check (builds with no pitched roof byte-identical), before/after renders and close-ups of the tavern,
 St James, cathedral, pagoda, castle, Santorini, onion church, UC, Robarts, Mississauga; owner judges by eye. Default off unless the owner picks it."""
 import os, sys, json
@@ -55,7 +61,7 @@ def plan(B, sh, own, rep):
     def rat(x, z): return bool(rtop[x, z]) if 0 <= x < W and 0 <= z < D else False
     stairs, eaves = {}, {}
     def empty(p): return not (0 <= p[0] < W and 0 <= p[1] < H and 0 <= p[2] < D) or not B[p]
-    cols = list(zip(*np.nonzero(rtop)))
+    cols = [(int(a), int(b)) for a, b in zip(*np.nonzero(rtop))]
     for x, z in cols:                                                                         # E2 first (E1 reads its eaves)
         y = int(top[x, z]); s = int(S[x, z])
         if y == 0 or not B[x, y - 1, z]: continue                                             # on a wall only
@@ -102,6 +108,7 @@ def install(mass18):
         if own is None or own.shape != B.shape: return tm0(B, blk, ids, name)
         shx = sh if sh is not None and sh.shape == B.shape else np.zeros(B.shape, np.int8)
         stairs, eaves, n = plan(B, shx, own, rep)
+        if os.environ.get("N31_EAVE_DEBUG"): np.savez_compressed(f"{HERE}/cache/eave31_dbg_{NAME.get('s', name)}.npz", B=B, sh=shx, own=own, ks=np.array([r["k"] for r in rep if r.get("status") == "built" and r.get("type") in ROOFS]))
         d = tm0(B, blk, ids, name)
         if not stairs and not eaves: return d
         if E not in sys.path: sys.path.insert(0, E)
@@ -117,16 +124,24 @@ def install(mass18):
             if key not in new: new[key] = {"key": f"e{len(new)}", "id": bid, "props": dict(props), "state": "minecraft:" + bid, "count": 0}
             new[key]["count"] += 1; return new[key]["key"]
         src_id = {p: pal[pos[p]["b"]]["id"] for p in set(stairs) | {v[2] for v in eaves.values()} if p in pos}
+        def pick(base, shape):
+            r = frame24.variant(base, shape, kinds_of)
+            if r or base not in T: return r
+            lab = np.array(T[base]["overall"]["lab"], float); fam = T[base].get("family")
+            c = [(float(np.linalg.norm(l - lab)), i) for i, l, f in frame24.table()["shape"].get(shape, []) if fam and f == fam]
+            c = [q for q in c if q[0] <= frame24.DE1]
+            return min(c)[1] if c else None
         for p, fac in stairs.items():                                                         # E1
             v = pos.get(p)
-            if v is None or (p[0], p[1] + 1, p[2]) in pos or T.get(src_id.get(p), {}).get("shape") != "full_block": n["kept_full"] += 1; continue
-            bid = frame24.variant(src_id[p], "stairs", kinds_of)
-            if not bid: n["kept_full"] += 1; continue
+            why = "gone" if v is None else "covered" if (p[0], p[1] + 1, p[2]) in pos else None if T.get(src_id.get(p), {}).get("shape") == "full_block" else "shape:" + str(T.get(src_id.get(p), {}).get("shape"))
+            if why: n["kept_full"] += 1; n.setdefault("why", {}); n["why"][why] = n["why"].get(why, 0) + 1; continue
+            bid = pick(src_id[p], "stairs")
+            if not bid: n["kept_full"] += 1; n.setdefault("why", {}); w_ = "no stairs:" + src_id[p]; n["why"][w_] = n["why"].get(w_, 0) + 1; continue
             pal[v["b"]]["count"] -= 1; v["b"] = piece(bid, {"facing": fac, "half": "bottom", "shape": "straight"}); n["stairs"] += 1
         add = []
         for p, (shape, props, c) in eaves.items():                                            # E2
             if p in pos or c not in src_id: continue
-            bid = frame24.variant(src_id[c], shape, kinds_of)
+            bid = pick(src_id[c], shape)
             if not bid: n["no_variant"] += 1; continue
             add.append((p, piece(bid, props))); n["eaves_stairs" if shape == "stairs" else "eaves_slab"] += 1
         for q in new.values(): pal[q["key"]] = q
