@@ -1,4 +1,4 @@
-"""round 31 E1 EAVE (switch N31_EAVE, default OFF while testing): pitched roofs get 45-degree slopes laid as stairs and a one-block
+"""round 31 E1 EAVE (switch N31_EAVE, default ON since 2026-12-14 by the owner; N31_EAVE=0 off): pitched roofs get 45-degree slopes laid as stairs and a one-block
 eave overhang. Rules written 2026-12-14 BEFORE any build with them was looked at.
 
 Why: roof22 / roof23 / mass18 build pitched roofs as a half-block height field (full blocks and slabs). A 45-degree slope
@@ -36,7 +36,7 @@ AMENDMENT 1 (2026-12-14, after a smoke build of the tavern, counts only, no rend
    nothing, the nearest piece of the wanted shape whose data/blocks.json family is the roof block's own family, within
    frame24.DE1 (12). Still nothing -> full block / no eave (counted).
 Proof plan: 20-build hash check (builds with no pitched roof byte-identical), before/after renders and close-ups of the tavern,
-St James, cathedral, pagoda, castle, Santorini, onion church, UC, Robarts, Mississauga; owner judges by eye. Default off unless the owner picks it."""
+St James, cathedral, pagoda, castle, Santorini, onion church, UC, Robarts, Mississauga; owner judges by eye. Owner 2026-12-14: "keep it from now on" -> default ON."""
 import os, sys, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); E = os.path.dirname(HERE)
@@ -44,7 +44,7 @@ ROOFS = ("gable_roof", "hip_roof", "tier_roof")
 DIRS = {(1, 0): "east", (-1, 0): "west", (0, 1): "south", (0, -1): "north"}      # +x east, -x west, +z south, -z north
 
 
-def on(): return os.environ.get("N31_EAVE", "").strip().lower() not in ("", "0", "false", "off", "no")
+def on(): return os.environ.get("N31_EAVE", "1").strip().lower() not in ("", "0", "false", "off", "no")
 
 
 def plan(B, sh, own, rep):

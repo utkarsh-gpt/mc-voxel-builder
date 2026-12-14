@@ -354,3 +354,7 @@ nothing broken, no holes. But the change is SMALL: at full-build scale it is har
 already overhang their walls (tavern, pagoda skirts), or stand behind a parapet / timber band (St James, cathedral), so E2's
 "roof sits on a wall" condition holds only along a few runs. Pagoda (tier roofs, slab pitches) and castle (cones) unchanged.
 Owner decision: default on (small, safe improvement) or drop.
+
+### E1 default ON (owner, 2026-12-14: "keep it from now on")
+N31_EAVE unset = on (v31/eave31.py); N31_EAVE=0 off. Proof: G31 + W_def4 (no switches) byte-identical to the tested V31 + W_eave, 20 / 20.
+Defaults now: P_calm_two, MATPATCH=2, FRAME+F2, loose30, OPEN, KIND, BOWL, CAST=2, EAVE. Opt-in: PHOTO, SHAPE, WINC.
