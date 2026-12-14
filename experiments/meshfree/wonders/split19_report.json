@@ -3,82 +3,71 @@
   "views": {
    "front": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_great_wall/front.png",
    "right": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_great_wall/right.png",
-   "top": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_great_wall/top.png"
+   "back": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_great_wall/back.png"
   },
   "iso": null,
   "checks": {
    "layout": "2x2",
    "panels": {
     "front": {
-     "clean": [
-      "frame rows 2",
-      "caption"
-     ]
+     "clean": []
     },
     "right": {
-     "clean": [
-      "frame rows 2",
-      "caption"
-     ]
+     "clean": []
     },
     "back": {
-     "clean": [
-      "frame rows 2",
-      "caption"
-     ]
+     "clean": []
     },
     "top": {
-     "clean": [
-      "caption"
-     ]
+     "clean": []
     }
    },
    "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
    "dup_scores": {
     "back~front": {
-     "ncc": 0.961,
-     "iou": 0.965
+     "ncc": 0.914,
+     "iou": 0.916
     },
     "back~right": {
-     "ncc": 0.966,
-     "iou": 0.906
+     "ncc": 0.872,
+     "iou": 0.778
     },
     "right~front": {
-     "ncc": 0.957,
-     "iou": 0.902
+     "ncc": 0.911,
+     "iou": 0.813
     },
     "right~back": {
-     "ncc": 0.966,
-     "iou": 0.906
+     "ncc": 0.872,
+     "iou": 0.778
     },
     "top~front": {
-     "ncc": 0.219,
-     "iou": 0.621
+     "ncc": 0.248,
+     "iou": 0.356
     },
     "top~back": {
-     "ncc": 0.213,
-     "iou": 0.623
+     "ncc": 0.222,
+     "iou": 0.364
     },
     "top~right": {
-     "ncc": 0.201,
-     "iou": 0.567
+     "ncc": 0.22,
+     "iou": 0.313
     }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.914,
+    "aspect_diff": 1.003,
+    "iou_vs_side": 0.781
    },
    "top": {
-    "iou_vs_elevation": 0.623,
-    "ncc_vs_elevation": 0.219
-   },
-   "side_vs_top": {
-    "right": {
-     "depth_over_width_side": 0.924,
-     "top_aspect": 1.233,
-     "ok": true
-    }
+    "iou_vs_elevation": 0.364,
+    "ncc_vs_elevation": 0.248,
+    "footprint_aspect_vs_expected": 2.529,
+    "side_vs_front_iou": 0.813
    },
    "elevation_heights_px": {
-    "front": 417,
-    "right": 417,
-    "back": 419
+    "front": 265,
+    "right": 265,
+    "back": 276
    },
    "bottom_flatness": {
     "front": 1.0,
@@ -86,13 +75,12 @@
     "back": 1.0
    },
    "dropped": {
-    "back": "copy of front (ncc 0.961, iou 0.965)",
-    "right_note": "similar to front but top footprint is square -> kept"
+    "top": "footprint aspect off (2.53x)"
    },
    "kept": [
     "front",
     "right",
-    "top"
+    "back"
    ],
    "usable": true
   }
@@ -304,63 +292,63 @@
      "clean": []
     }
    },
-   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "cells": "widest empty runs; quality v7 gutters 0.75, widest empty runs 1.00",
    "dup_scores": {
     "back~front": {
-     "ncc": 0.586,
-     "iou": 0.824
+     "ncc": 0.633,
+     "iou": 0.854
     },
     "back~right": {
-     "ncc": 0.084,
-     "iou": 0.568
+     "ncc": 0.359,
+     "iou": 0.551
     },
     "right~front": {
-     "ncc": 0.305,
-     "iou": 0.644
+     "ncc": 0.422,
+     "iou": 0.572
     },
     "right~back": {
-     "ncc": 0.084,
-     "iou": 0.568
+     "ncc": 0.359,
+     "iou": 0.551
     },
     "top~front": {
-     "ncc": -0.142,
-     "iou": 0.568
+     "ncc": -0.123,
+     "iou": 0.521
     },
     "top~back": {
-     "ncc": -0.1,
-     "iou": 0.683
+     "ncc": -0.125,
+     "iou": 0.511
     },
     "top~right": {
-     "ncc": 0.15,
-     "iou": 0.411
+     "ncc": -0.073,
+     "iou": 0.421
     }
    },
    "back": {
-    "iou_vs_mirrored_front": 0.821,
-    "aspect_diff": 1.083,
-    "iou_vs_side": 0.579
+    "iou_vs_mirrored_front": 0.886,
+    "aspect_diff": 1.028,
+    "iou_vs_side": 0.58
    },
    "top": {
-    "iou_vs_elevation": 0.683,
-    "ncc_vs_elevation": 0.15,
-    "footprint_aspect_vs_expected": 0.81
+    "iou_vs_elevation": 0.521,
+    "ncc_vs_elevation": -0.073,
+    "footprint_aspect_vs_expected": 1.29
    },
    "side_vs_top": {
     "right": {
-     "depth_over_width_side": 1.042,
-     "top_aspect": 1.286,
+     "depth_over_width_side": 0.883,
+     "top_aspect": 1.461,
      "ok": true
     }
    },
    "elevation_heights_px": {
-    "front": 263,
-    "right": 253,
-    "back": 263
+    "front": 217,
+    "right": 217,
+    "back": 209
    },
    "bottom_flatness": {
     "front": 1.0,
     "right": 1.0,
-    "back": 0.998
+    "back": 1.0
    },
    "dropped": {},
    "kept": [

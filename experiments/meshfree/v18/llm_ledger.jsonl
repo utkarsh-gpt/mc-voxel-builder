@@ -95,3 +95,7 @@
 {"subject": "site31:bb9e40c310b1", "model": "sonnet", "effort": "low", "usd": 0.010093000000000001, "tag": "site31", "tokens_in": 2421, "tokens_out": 26, "seconds": 1.4, "at": "2026-12-14T11:38:08"}
 {"subject": "site31:fb607e020710", "model": "sonnet", "effort": "low", "usd": 0.010111600000000002, "tag": "site31", "tokens_in": 2418, "tokens_out": 29, "seconds": 1.9, "at": "2026-12-14T11:38:10"}
 {"subject": "site31:3fc64324203e", "model": "sonnet", "effort": "low", "usd": 0.010107699999999999, "tag": "site31", "tokens_in": 2410, "tokens_out": 32, "seconds": 1.8, "at": "2026-12-14T11:38:12"}
+{"subject": "great_wall", "model": "sonnet", "effort": "low", "usd": 0.0416139, "usd_plain": 0.02633, "tokens_in": 7430, "tokens_out": 1147, "tokens_thinking": 0, "seconds": 7.7, "at": "2026-12-14T12:05:21"}
+{"subject": "great_wall", "model": "sonnet", "effort": "low", "usd": 0.02385, "tag": "kind31", "tokens_in": 5876, "tokens_out": 35, "seconds": 1.8, "at": "2026-12-14T12:05:23"}
+{"subject": "machu_picchu", "model": "sonnet", "effort": "low", "usd": 0.0469339, "usd_plain": 0.03326, "tokens_in": 6636, "tokens_out": 1999, "tokens_thinking": 896, "seconds": 16.5, "at": "2026-12-14T12:06:36"}
+{"subject": "machu_picchu", "model": "sonnet", "effort": "low", "usd": 0.02069, "tag": "kind31", "tokens_in": 5071, "tokens_out": 41, "seconds": 1.8, "at": "2026-12-14T12:06:38"}

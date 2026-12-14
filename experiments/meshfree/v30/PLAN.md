@@ -367,3 +367,16 @@ made no fal calls); the owner's key is needed for the one $0.08 sheet. The Great
 for the redraw and restored when it could not run. Run when the key is there:
   N31_SITE=1 N19_FAL_CAP=0.80 FAL_KEY=... python wonders.py one great_wall   (after moving the 12 great_wall cache paths aside, see p1_backup)
 Machu Picchu: ~$0.14 more (P1 total ~$0.42 > the $0.36 cap) -> owner's call; its current sheet already draws the terraces.
+
+### P1 result (2026-12-14, paid $0.41 of the $0.50 P1 cap; owner: "redraw on all, come up with the limit")
+FAL_KEY is in /c/Users/utkar/mcvb-stamping/.env (read inside v31/p1run.sh, never printed). Run: v31/p1run.sh great_wall machu_picchu
+(N31_SITE=1). Spend: decisions $0.12 + Great Wall $0.08 sheet + $0.042 list + $0.024 kind + Machu Picchu $0.08 + $0.047 + $0.021
+= $0.413. Round 30/31 total ~$0.88 of $2.00 (budget30 counts $0.72: the Wonders' fal ledger is separate, +$0.16).
+Old caches in v31/cache/p1_backup/ (restore = copy back); the Wonders caches now hold the NEW sheets for these two.
+
+| build | old sheet -> new sheet | build (W_def4 -> W_site) | dE to photo |
+|---|---|---|---|
+| Great Wall | watchtower alone -> wall stretch through the tower (front + plan) | single red-brick tower -> square grey stone block with a tan tower; NOT a wall run: the split drops the new top plan ("footprint aspect off 2.53x") because NB2 also drew wall stubs in the SIDE view, so front x side is a square | 9.83 -> 4.50 |
+| Machu Picchu | terraces + houses -> cleaner: gabled houses on green stepped terraces | big grey cliff block -> readable gabled houses on terraces; 95,766 -> 56,432 blocks | 14.90 -> 15.58 |
+
+Owner decision: keep the new sheets (and N31_SITE default on for new subjects) or restore the old ones.

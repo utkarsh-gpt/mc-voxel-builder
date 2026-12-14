@@ -14,3 +14,7 @@
 {"t": "2026-12-10 11:22:47", "kind": "llm", "subject": "christ_redeemer", "tag": "list_sonnet_christ_redeemer_s_m_p_r.json", "est_usd": 0.1, "usd": 0.0378, "status": "ok", "cum_est": 1.0342}
 {"t": "2026-12-10 11:23:26", "kind": "fal", "subject": "colosseum", "tag": "o5_colosseum", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 1.052, "request_id": "01a260c4-58bb-7940-9930-7caf76193615"}
 {"t": "2026-12-10 11:23:57", "kind": "llm", "subject": "colosseum", "tag": "list_sonnet_colosseum_s_m_p_r.json", "est_usd": 0.1, "usd": 0.06136, "status": "ok", "cum_est": 1.152}
+{"t": "2026-12-14 12:04:46", "kind": "fal", "subject": "great_wall", "tag": "o5_great_wall", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 1.1934, "request_id": "01a27583-9432-7e92-bdcd-d434cee1ceef"}
+{"t": "2026-12-14 12:05:13", "kind": "llm", "subject": "great_wall", "tag": "list_sonnet_great_wall_s_m_p_r.json", "est_usd": 0.1, "usd": 0.04161, "status": "ok", "cum_est": 1.2934}
+{"t": "2026-12-14 12:05:57", "kind": "fal", "subject": "machu_picchu", "tag": "o5_machu_picchu", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 1.315, "request_id": "01a27584-a8a0-7d52-a09b-37e73b4bf3d5"}
+{"t": "2026-12-14 12:06:19", "kind": "llm", "subject": "machu_picchu", "tag": "list_sonnet_machu_picchu_s_m_p_r.json", "est_usd": 0.1, "usd": 0.04693, "status": "ok", "cum_est": 1.415}

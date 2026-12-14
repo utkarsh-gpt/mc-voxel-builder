@@ -26,7 +26,7 @@ for k, v in dict(N23_A="1", N24_STATE="1", N19_PROUD="1", PYTHONIOENCODING="utf-
 os.environ.setdefault("M18_LLM_CAP", "3.20")
 sys.path[:0] = [f"{E}/v19", E]
 import new19
-CAP = 1.30; EST = {"fal": 0.08, "llm": 0.10}   # round 31 P1 (owner approved P1 ~$0.26, 2026-12-14): 1.20 -> 1.30 = one Great Wall redraw + list at the estimates; Machu Picchu would be refused
+CAP = 1.48; EST = {"fal": 0.08, "llm": 0.10}   # round 31 P1 (owner 2026-12-14: "redraw on all, come up with the limit"): 1.20 -> 1.48 = Great Wall + Machu Picchu redraw + lists at the estimates; P1 cap $0.50 total
 PHOTOS = os.environ.get("WONDERS_PHOTOS", os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), "external", "photos_wonders"))   # round 30 B5: was the remote box path
 WONDERS = {
     "great_wall": "a section of the Great Wall of China at Mutianyu: a crenellated grey stone wall with a walkway on top, and a square two-storey brick watchtower with arched openings and a small tiled roof standing on the wall",
