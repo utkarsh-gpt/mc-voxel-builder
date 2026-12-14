@@ -99,3 +99,5 @@
 {"subject": "great_wall", "model": "sonnet", "effort": "low", "usd": 0.02385, "tag": "kind31", "tokens_in": 5876, "tokens_out": 35, "seconds": 1.8, "at": "2026-12-14T12:05:23"}
 {"subject": "machu_picchu", "model": "sonnet", "effort": "low", "usd": 0.0469339, "usd_plain": 0.03326, "tokens_in": 6636, "tokens_out": 1999, "tokens_thinking": 896, "seconds": 16.5, "at": "2026-12-14T12:06:36"}
 {"subject": "machu_picchu", "model": "sonnet", "effort": "low", "usd": 0.02069, "tag": "kind31", "tokens_in": 5071, "tokens_out": 41, "seconds": 1.8, "at": "2026-12-14T12:06:38"}
+{"subject": "castel_del_monte", "model": "sonnet", "effort": "low", "usd": 0.0503034, "usd_plain": 0.03651, "tokens_in": 6674, "tokens_out": 2316, "tokens_thinking": 662, "seconds": 17.0, "at": "2026-12-14T12:32:01"}
+{"subject": "castel_del_monte", "model": "sonnet", "effort": "low", "usd": 0.020882, "tag": "kind31", "tokens_in": 5119, "tokens_out": 41, "seconds": 1.8, "at": "2026-12-14T12:32:03"}

@@ -26,7 +26,7 @@ for k, v in dict(N23_A="1", N24_STATE="1", N19_PROUD="1", PYTHONIOENCODING="utf-
 os.environ.setdefault("M18_LLM_CAP", "3.20")
 sys.path[:0] = [f"{E}/v19", E]
 import new19
-CAP = 1.48; EST = {"fal": 0.08, "llm": 0.10}   # round 31 P1 (owner 2026-12-14: "redraw on all, come up with the limit"): 1.20 -> 1.48 = Great Wall + Machu Picchu redraw + lists at the estimates; P1 cap $0.50 total
+CAP = 1.56; EST = {"fal": 0.08, "llm": 0.10}   # round 31: 1.20 -> 1.48 for P1 (Great Wall + Machu Picchu, owner 2026-12-14), -> 1.56 for ONE courtyard test subject (castel_del_monte, limit $0.20, owner 2026-12-14)
 PHOTOS = os.environ.get("WONDERS_PHOTOS", os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), "external", "photos_wonders"))   # round 30 B5: was the remote box path
 WONDERS = {
     "great_wall": "a section of the Great Wall of China at Mutianyu: a crenellated grey stone wall with a walkway on top, and a square two-storey brick watchtower with arched openings and a small tiled roof standing on the wall",
@@ -41,7 +41,10 @@ ORDER = list(WONDERS)
 # ---- point new19 at wonders/
 new19.HERE = HERE; new19.LEDGER = f"{HERE}/fal_ledger.jsonl"; new19.SH = f"{HERE}/sheets"; new19.CAP = float(os.environ["N19_FAL_CAP"])
 for d in ("inputs", "raw", "sheets", "views", "renders", "models", "export"): os.makedirs(f"{HERE}/{d}", exist_ok=True)
-for s, h in WONDERS.items(): new19.SUBJ[s] = (f"{s}.jpg", h)
+EXTRA = {   # round 31 courtyard test subject (owner 2026-12-14: "go ahead with new for courtyard"); not in ORDER (the 7 Wonders)
+    "castel_del_monte": "Castel del Monte in Apulia: an octagonal pale limestone castle of two storeys with an octagonal tower at each of its eight corners, built around an open octagonal courtyard that is open to the sky, with a pointed-arch marble portal on its main face",
+}
+for s, h in {**WONDERS, **EXTRA}.items(): new19.SUBJ[s] = (f"{s}.jpg", h)
 SL = f"{HERE}/spend_ledger.jsonl"
 def rows(): return [json.loads(l) for l in open(SL)] if os.path.exists(SL) else []
 def spent(R=None): return round(sum((r["usd"] if r.get("usd") is not None else r["est_usd"]) for r in (R or rows())), 4)

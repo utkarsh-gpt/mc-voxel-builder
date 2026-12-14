@@ -18,3 +18,5 @@
 {"t": "2026-12-14 12:05:13", "kind": "llm", "subject": "great_wall", "tag": "list_sonnet_great_wall_s_m_p_r.json", "est_usd": 0.1, "usd": 0.04161, "status": "ok", "cum_est": 1.2934}
 {"t": "2026-12-14 12:05:57", "kind": "fal", "subject": "machu_picchu", "tag": "o5_machu_picchu", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 1.315, "request_id": "01a27584-a8a0-7d52-a09b-37e73b4bf3d5"}
 {"t": "2026-12-14 12:06:19", "kind": "llm", "subject": "machu_picchu", "tag": "list_sonnet_machu_picchu_s_m_p_r.json", "est_usd": 0.1, "usd": 0.04693, "status": "ok", "cum_est": 1.415}
+{"t": "2026-12-14 12:31:21", "kind": "fal", "subject": "castel_del_monte", "tag": "o5_castel_del_monte", "est_usd": 0.08, "usd": 0.08, "status": "ok", "cum_est": 1.4419, "request_id": "01a2759b-ea0d-7060-8cfe-50a78ce64898"}
+{"t": "2026-12-14 12:31:43", "kind": "llm", "subject": "castel_del_monte", "tag": "list_sonnet_castel_del_monte_s_m_p_r.json", "est_usd": 0.1, "usd": 0.0503, "status": "ok", "cum_est": 1.5419}

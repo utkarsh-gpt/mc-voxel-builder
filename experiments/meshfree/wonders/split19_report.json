@@ -649,5 +649,98 @@
    ],
    "usable": true
   }
+ },
+ "o5_castel_del_monte": {
+  "views": {
+   "front": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_castel_del_monte/front.png",
+   "right": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_castel_del_monte/right.png",
+   "back": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_castel_del_monte/back.png",
+   "top": "C:\\Users\\utkar\\mcvb-meshfree\\experiments\\meshfree\\wonders/views/o5_castel_del_monte/top.png"
+  },
+  "iso": null,
+  "checks": {
+   "layout": "2x2",
+   "panels": {
+    "front": {
+     "clean": []
+    },
+    "right": {
+     "clean": []
+    },
+    "back": {
+     "clean": []
+    },
+    "top": {
+     "clean": []
+    }
+   },
+   "cells": "v7 gutters; quality v7 gutters 1.00, widest empty runs 1.00",
+   "dup_scores": {
+    "back~front": {
+     "ncc": 0.846,
+     "iou": 0.97
+    },
+    "back~right": {
+     "ncc": 0.967,
+     "iou": 0.975
+    },
+    "right~front": {
+     "ncc": 0.87,
+     "iou": 0.991
+    },
+    "right~back": {
+     "ncc": 0.967,
+     "iou": 0.975
+    },
+    "top~front": {
+     "ncc": -0.01,
+     "iou": 0.597
+    },
+    "top~back": {
+     "ncc": -0.003,
+     "iou": 0.596
+    },
+    "top~right": {
+     "ncc": 0.02,
+     "iou": 0.6
+    }
+   },
+   "back": {
+    "iou_vs_mirrored_front": 0.97,
+    "aspect_diff": 1.011,
+    "iou_vs_side": 0.975
+   },
+   "top": {
+    "iou_vs_elevation": 0.6,
+    "ncc_vs_elevation": 0.02
+   },
+   "side_vs_top": {
+    "right": {
+     "depth_over_width_side": 0.998,
+     "top_aspect": 1.007,
+     "ok": true
+    }
+   },
+   "elevation_heights_px": {
+    "front": 225,
+    "right": 225,
+    "back": 223
+   },
+   "bottom_flatness": {
+    "front": 1.0,
+    "right": 1.0,
+    "back": 1.0
+   },
+   "dropped": {
+    "right_note": "similar to back but top footprint is square -> kept"
+   },
+   "kept": [
+    "front",
+    "right",
+    "back",
+    "top"
+   ],
+   "usable": true
+  }
  }
 }
