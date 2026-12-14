@@ -36,6 +36,7 @@ def photo_prompt(h):
             "- BOTTOM-LEFT = BACK elevation. Camera level with the ground, behind the object, looking at its rear face. Its outline is the mirror image of the front's outline.\n"
             "- BOTTOM-RIGHT = TOP PLAN. Camera directly above, looking straight down. The front edge of the object is at the BOTTOM of the cell. Its width equals the front's width; its depth equals the right side's width. Show only roofs/tops; no walls visible, not a 3/4 view.\n\n"
             "ZERO perspective: no vanishing points, no camera tilt, parallel lines stay parallel, the bottom edge of every elevation is one flat horizontal line.\n" + STYLE)
+sys.path.insert(0, f"{E}/v31"); import site31; site31.install(sys.modules[__name__])   # round 31 P1 subject-type sheet prompt (default OFF, N31_SITE=1 on)
 def ledger():
     L = [json.loads(l) for l in open(LEDGER)] if os.path.exists(LEDGER) else []; return L, round(sum(x["usd"] for x in L), 4)
 BUILD_FAL_CAP = 0.16     # per build: the sheet and at most ONE panel redraw (Utkarsh, 2026-12-08: redraw automatically, whole build <= $0.25)

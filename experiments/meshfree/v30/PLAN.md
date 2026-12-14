@@ -358,3 +358,12 @@ Owner decision: default on (small, safe improvement) or drop.
 ### E1 default ON (owner, 2026-12-14: "keep it from now on")
 N31_EAVE unset = on (v31/eave31.py); N31_EAVE=0 off. Proof: G31 + W_def4 (no switches) byte-identical to the tested V31 + W_eave, 20 / 20.
 Defaults now: P_calm_two, MATPATCH=2, FRAME+F2, loose30, OPEN, KIND, BOWL, CAST=2, EAVE. Opt-in: PHOTO, SHAPE, WINC.
+
+### P1 status (2026-12-14)
+Rules + decisions committed (e6ee3c9): site = Great Wall, Machu Picchu; object = the other 10 ($0.12 for the 12 decisions).
+site31 wired into v19/new19.py (default OFF; it only changes the prompt of a NEW sheet, cached sheets and every build are
+untouched). wonders.py CAP 1.20 -> 1.30 (one Great Wall redraw + list). Blocked: no FAL_KEY in this environment (rounds 30-31
+made no fal calls); the owner's key is needed for the one $0.08 sheet. The Great Wall's caches were moved to v31/cache/p1_backup
+for the redraw and restored when it could not run. Run when the key is there:
+  N31_SITE=1 N19_FAL_CAP=0.80 FAL_KEY=... python wonders.py one great_wall   (after moving the 12 great_wall cache paths aside, see p1_backup)
+Machu Picchu: ~$0.14 more (P1 total ~$0.42 > the $0.36 cap) -> owner's call; its current sheet already draws the terraces.
