@@ -395,3 +395,7 @@ All other 19 byte-identical (Great Wall / Machu Picchu equal to their new-sheet 
 both yards now have a floor; nothing else moves. Owner decision: default on or not.
 PLAN status: every planned item of round 31 is done (W6, W7, E1, P1, courtyard). Round 30/31 spend ~$1.03 of $2.00
 (P1 $0.41 + courtyard subject $0.15 + earlier $0.47).
+
+### COURT default ON (owner, 2026-12-14: "ok make it yes")
+N31_COURT unset = on; N31_COURT=0 off. Proof: Z31 + W_def5 (no switches) byte-identical to the tested Y31 + W_courtY, 21 / 21
+(the cycle folder's m18_castel_del_monte is a stale copy of the previous Wonders run, not a cycle build).

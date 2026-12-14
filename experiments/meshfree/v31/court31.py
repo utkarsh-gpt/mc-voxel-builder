@@ -1,4 +1,4 @@
-"""round 31 COURT (switch N31_COURT, default OFF while testing): the courtyard rule H3 left out. Rules written 2026-12-14 BEFORE
+"""round 31 COURT (switch N31_COURT, default ON since 2026-12-14 by the owner; N31_COURT=0 off): the courtyard rule H3 left out. Rules written 2026-12-14 BEFORE
 any build with them, after ONE baseline build of the new test subject (castel_del_monte, owner: "go ahead with new for courtyard").
 
 What the baseline shows (v29/runs/W_court, all defaults; kind31 answered "courtyard"): the pipeline ALREADY opens the courtyard:
@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MIN_COLS = 9
 
 
-def on(): return os.environ.get("N31_COURT", "").strip().lower() not in ("", "0", "false", "off", "no")
+def on(): return os.environ.get("N31_COURT", "1").strip().lower() not in ("", "0", "false", "off", "no")
 
 
 def floor(B, blk):

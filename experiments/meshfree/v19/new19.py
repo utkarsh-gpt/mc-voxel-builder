@@ -177,7 +177,7 @@ def _install(mass18, feat17, h16, H14, lib):
     if _on31("N31_OPEN"): sys.path.insert(0, f"{E}/v31"); import open31; open31.install(mass18)   # round 31 H1' OPEN (default ON, owner 2026-12-12; N31_OPEN=0 off)
     if _on31("N31_BOWL"): sys.path.insert(0, f"{E}/v31"); import bowl31; bowl31.install(mass18)   # round 31 H3 bowl (after OPEN; default ON, owner 2026-12-13; N31_BOWL=0 off)
     sys.path.insert(0, f"{E}/v31"); import eave31; eave31.install(mass18)   # round 31 E1 eaves + 45-degree stairs (after BOWL, before loose30; default ON, owner 2026-12-14; N31_EAVE=0 off)
-    sys.path.insert(0, f"{E}/v31"); import court31; court31.install(mass18)   # round 31 courtyard floor (after EAVE, before loose30; default OFF, N31_COURT=1 on)
+    sys.path.insert(0, f"{E}/v31"); import court31; court31.install(mass18)   # round 31 courtyard floor (after EAVE, before loose30; default ON, owner 2026-12-14; N31_COURT=0 off)
     sys.path.insert(0, f"{E}/v30"); import loose30; loose30.install(lib)   # round 30 B4: floating loose parts removed, last (default ON; N30_LOOSE=0 off)
     return mass18, feat17, h16, H14
 def the_list(mass18, s, views, model="sonnet"):
