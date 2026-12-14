@@ -1,0 +1,21 @@
+{"label": "castle", "wall_s": 6.0, "cpu_s": 5.3, "cpu_avg_pct": 87, "cpu_peak_pct": 101, "rss_peak_mb": 238, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:12:55"}
+{"label": "tavern", "wall_s": 4.2, "cpu_s": 3.9, "cpu_avg_pct": 92, "cpu_peak_pct": 100, "rss_peak_mb": 194, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:12:59"}
+{"label": "pagoda", "wall_s": 4.1, "cpu_s": 3.8, "cpu_avg_pct": 93, "cpu_peak_pct": 101, "rss_peak_mb": 211, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:13:03"}
+{"label": "onion_church", "wall_s": 5.1, "cpu_s": 4.8, "cpu_avg_pct": 93, "cpu_peak_pct": 101, "rss_peak_mb": 213, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:13:08"}
+{"label": "santorini_chapel", "wall_s": 3.6, "cpu_s": 3.2, "cpu_avg_pct": 90, "cpu_peak_pct": 99, "rss_peak_mb": 208, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:13:12"}
+{"label": "fox", "wall_s": 3.0, "cpu_s": 2.7, "cpu_avg_pct": 90, "cpu_peak_pct": 101, "rss_peak_mb": 174, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:13:15"}
+{"label": "bus", "wall_s": 4.2, "cpu_s": 3.9, "cpu_avg_pct": 93, "cpu_peak_pct": 101, "rss_peak_mb": 192, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:16:49", "first_run_wall_s": 30.5}
+{"label": "panda", "wall_s": 3.9, "cpu_s": 3.3, "cpu_avg_pct": 86, "cpu_peak_pct": 98, "rss_peak_mb": 201, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:13:50"}
+{"label": "robarts", "wall_s": 11.6, "cpu_s": 11.3, "cpu_avg_pct": 97, "cpu_peak_pct": 101, "rss_peak_mb": 818, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:17:01", "first_run_wall_s": 29.8}
+{"label": "university_college", "wall_s": 11.5, "cpu_s": 11.2, "cpu_avg_pct": 97, "cpu_peak_pct": 101, "rss_peak_mb": 810, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:14:32"}
+{"label": "mississauga_ss", "wall_s": 7.1, "cpu_s": 6.8, "cpu_avg_pct": 94, "cpu_peak_pct": 101, "rss_peak_mb": 507, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:17:08"}
+{"label": "st_james", "wall_s": 7.7, "cpu_s": 7.4, "cpu_avg_pct": 96, "cpu_peak_pct": 101, "rss_peak_mb": 475, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:14:47"}
+{"label": "cathedral", "wall_s": 11.5, "cpu_s": 11.0, "cpu_avg_pct": 95, "cpu_peak_pct": 101, "rss_peak_mb": 845, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:14:58"}
+{"label": "great_wall", "wall_s": 10.4, "cpu_s": 10.0, "cpu_avg_pct": 97, "cpu_peak_pct": 101, "rss_peak_mb": 853, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:15:09"}
+{"label": "petra", "wall_s": 17.0, "cpu_s": 16.5, "cpu_avg_pct": 97, "cpu_peak_pct": 101, "rss_peak_mb": 1111, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:15:26"}
+{"label": "christ_redeemer", "wall_s": 7.9, "cpu_s": 7.5, "cpu_avg_pct": 94, "cpu_peak_pct": 101, "rss_peak_mb": 876, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:15:34"}
+{"label": "machu_picchu", "wall_s": 6.8, "cpu_s": 6.5, "cpu_avg_pct": 95, "cpu_peak_pct": 103, "rss_peak_mb": 443, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:15:41"}
+{"label": "chichen_itza", "wall_s": 9.7, "cpu_s": 9.4, "cpu_avg_pct": 97, "cpu_peak_pct": 101, "rss_peak_mb": 586, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:15:51"}
+{"label": "colosseum", "wall_s": 13.4, "cpu_s": 13.0, "cpu_avg_pct": 97, "cpu_peak_pct": 103, "rss_peak_mb": 1035, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:16:04"}
+{"label": "taj_mahal", "wall_s": 15.3, "cpu_s": 15.1, "cpu_avg_pct": 99, "cpu_peak_pct": 106, "rss_peak_mb": 1142, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:16:20"}
+{"label": "castel_del_monte", "wall_s": 8.0, "cpu_s": 7.6, "cpu_avg_pct": 95, "cpu_peak_pct": 101, "rss_peak_mb": 615, "procs_max": 2, "rc": 0, "cores": 12, "at": "2026-12-14T13:16:28"}

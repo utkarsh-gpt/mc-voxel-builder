@@ -416,3 +416,11 @@ mean $0.151 over the 21 test builds, range $0.103 (fox) to $0.180 (chichen_itza)
 bus / fox / panda list rows ($0.003-0.007) look under-counted; with a typical list ($0.04-0.06) they would be ~$0.14-0.16.
 Worst case seen: $0.18, inside the $0.40-0.50 goal. A redraw (only by hand, P1/SITE off) adds $0.08 + $0.01.
 Gallery: v31/gallery31.py -> v31/renders/gallery31.png (git-ignored).
+
+### Resource use per build (2026-12-14, v31/res31.py -> v31/res31_log.jsonl; this PC, 12 cores, 31 GB; lists/sheets cached)
+Local build step only (python start to model.json), each build in its own process, sampled every 0.1 s:
+single-threaded (avg 86-99 % of ONE core, peak ~100 %), 3-17 s wall, peak memory 174 MB (fox) to 1,142 MB (taj_mahal);
+small builds 174-238 MB / 3-6 s, large photo builds and Wonders 443-1,142 MB / 7-17 s. Memory follows grid volume.
+The first pass had one-off 25 s idle stalls on bus and robarts (CPU idle, not repeated on rerun; rerun values kept,
+first wall time kept as first_run_wall_s). Not measured here: the paid calls (NB2 sheet, Sonnet list 8-33 s, kind ~2 s), which wait on the network.
+Monitor any build: python v31/res31.py <label> <log.jsonl> -- <build command>   (outputs unchanged, 21/21 verified).
