@@ -380,3 +380,18 @@ Old caches in v31/cache/p1_backup/ (restore = copy back); the Wonders caches now
 | Machu Picchu | terraces + houses -> cleaner: gabled houses on green stepped terraces | big grey cliff block -> readable gabled houses on terraces; 95,766 -> 56,432 blocks | 14.90 -> 15.58 |
 
 Owner decision: keep the new sheets (and N31_SITE default on for new subjects) or restore the old ones.
+
+### Courtyard result (2026-12-14; new test subject castel_del_monte, paid $0.15 of the $0.20 limit; court31 $0)
+Subject: Castel del Monte (owner: "go ahead with new for courtyard"); photo = Wikimedia Commons CC BY-SA 4.0 drone shot, kept out
+of git (credit in wonders/inputs/CREDITS.txt, ignored). Registered as wonders.EXTRA (not in the 7-Wonder ORDER). Baseline
+(W_court): kind31 = courtyard; the pipeline already opens the yard from the top plan, but the yard had no ground (hole to the void).
+court31 (pre-registered 87b3ed1, N31_COURT=1): enclosed empty footprint columns (>= 3x3) get their ground row, block = most common
+ground block around the yard; only kind courtyard / hollow. Runs Y31 + W_courtY vs G31 + W_def4 / W_site / W_court:
+| build | yards | floor cells | block |
+|---|---|---|---|
+| castel_del_monte | 1 | 1,176 | calcite |
+| university_college | 2 | 1,464 | polished_tuff, stone_bricks |
+All other 19 byte-identical (Great Wall / Machu Picchu equal to their new-sheet W_site builds). By eye (v31/renders/court31.png):
+both yards now have a floor; nothing else moves. Owner decision: default on or not.
+PLAN status: every planned item of round 31 is done (W6, W7, E1, P1, courtyard). Round 30/31 spend ~$1.03 of $2.00
+(P1 $0.41 + courtyard subject $0.15 + earlier $0.47).

@@ -1,0 +1,21 @@
+{
+ "m18_university_college": {
+  "yards": 2,
+  "columns": 1464,
+  "floor_added": 1464,
+  "blocks": [
+   "polished_tuff",
+   "stone_bricks"
+  ],
+  "kind": "hollow"
+ },
+ "m18_castel_del_monte": {
+  "yards": 1,
+  "columns": 1176,
+  "floor_added": 1176,
+  "blocks": [
+   "calcite"
+  ],
+  "kind": "courtyard"
+ }
+}
