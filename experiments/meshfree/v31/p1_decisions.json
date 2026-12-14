@@ -1,0 +1,62 @@
+{
+ "robarts": {
+  "type": "object",
+  "reason": "single free-standing building, Robarts Library is one massive structure",
+  "usd": 0.009901700000000001
+ },
+ "university_college": {
+  "type": "object",
+  "reason": "single free-standing building with central tower, one facade-focused structure",
+  "usd": 0.009916500000000002
+ },
+ "st_james": {
+  "type": "object",
+  "reason": "one small free-standing chapel building with attached tower, porch and spire",
+  "usd": 0.0101539
+ },
+ "mississauga_ss": {
+  "type": "object",
+  "reason": "school and dome are described as one object, a single adjoining building complex",
+  "usd": 0.009826000000000001
+ },
+ "cathedral": {
+  "type": "object",
+  "reason": "single cathedral building on a flat base, one free-standing structure",
+  "usd": 0.010128700000000001
+ },
+ "great_wall": {
+  "type": "site",
+  "reason": "stretch of long wall with a watchtower standing on it, run of the wall is part of the subject",
+  "usd": 0.010188599999999999
+ },
+ "petra": {
+  "type": "object",
+  "reason": "a single carved facade, one free-standing front despite being cut into a cliff",
+  "usd": 0.010185300000000001
+ },
+ "christ_redeemer": {
+  "type": "object",
+  "reason": "single free-standing statue on its pedestal",
+  "usd": 0.010015699999999999
+ },
+ "machu_picchu": {
+  "type": "site",
+  "reason": "many stone houses on stepped terraces with a mountain backdrop",
+  "usd": 0.010077800000000001
+ },
+ "chichen_itza": {
+  "type": "object",
+  "reason": "single free-standing stepped pyramid monument with a temple on top",
+  "usd": 0.010093000000000001
+ },
+ "colosseum": {
+  "type": "object",
+  "reason": "single free-standing amphitheatre building, one monument with its own broken ring",
+  "usd": 0.010111600000000002
+ },
+ "taj_mahal": {
+  "type": "object",
+  "reason": "single free-standing mausoleum with its plinth and four corner minarets as one monument",
+  "usd": 0.010107699999999999
+ }
+}
