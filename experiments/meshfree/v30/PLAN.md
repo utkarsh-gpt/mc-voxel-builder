@@ -399,3 +399,20 @@ PLAN status: every planned item of round 31 is done (W6, W7, E1, P1, courtyard).
 ### COURT default ON (owner, 2026-12-14: "ok make it yes")
 N31_COURT unset = on; N31_COURT=0 off. Proof: Z31 + W_def5 (no switches) byte-identical to the tested Y31 + W_courtY, 21 / 21
 (the cycle folder's m18_castel_del_monte is a stale copy of the previous Wonders run, not a cycle build).
+
+### Round 31 cleanup + final review (2026-12-14, owner: "clean out any unused features ... make it ready")
+Removed (opt-in, never adopted): N26_WINC (v26/detail26.py), N26_PHOTO + N30_PHOTO_FORCE (v26/photo26.py, v30/photoforce30.py),
+N29_TOPFIX (v29/topfix29.py + its demo/measure/render tools), N27_SHAPE (palette27 option D), N31_EAVE_DEBUG (eave31 dump).
+All six names joined the REMOVED30 guard: setting one now stops the build instead of being ignored.
+Kept: test knobs (N19_NOMAT, N21_NOSPIRE, N22_NOROOF, N19_FLAT, N19_NOTOP, N19_DEPTH, N19_VARIANTS, N24_FRAME_RULES, N23_DEBUG),
+N27_A/N27_B options, offline flags, SITE (opt-in, owner "leave p1"), and every default-off switch (=0) of an adopted step.
+Proof: K31 + W_def6 (no switches) byte-identical to Z31 + W_def5, 21 / 21.
+
+Defaults ON (production chain): P_calm_two (N27_LEAK, N27_PAINT), MATPATCH v2, FRAME + F2, loose30, OPEN, KIND, BOWL, CAST=2,
+EAVE, COURT. Every run also sets N23_A=1 N24_STATE=1 N19_PROUD=1 (port must carry these three).
+
+Cost per new photo build = NB2 sheet $0.08 + Sonnet list + kind31 call (v18/llm_ledger.jsonl, last call per subject):
+mean $0.151 over the 21 test builds, range $0.103 (fox) to $0.180 (chichen_itza); kind31 is ~$0.018-0.029 of that.
+bus / fox / panda list rows ($0.003-0.007) look under-counted; with a typical list ($0.04-0.06) they would be ~$0.14-0.16.
+Worst case seen: $0.18, inside the $0.40-0.50 goal. A redraw (only by hand, P1/SITE off) adds $0.08 + $0.01.
+Gallery: v31/gallery31.py -> v31/renders/gallery31.png (git-ignored).

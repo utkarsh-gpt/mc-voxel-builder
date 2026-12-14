@@ -108,7 +108,6 @@ def install(mass18):
         if own is None or own.shape != B.shape: return tm0(B, blk, ids, name)
         shx = sh if sh is not None and sh.shape == B.shape else np.zeros(B.shape, np.int8)
         stairs, eaves, n = plan(B, shx, own, rep)
-        if os.environ.get("N31_EAVE_DEBUG"): np.savez_compressed(f"{HERE}/cache/eave31_dbg_{NAME.get('s', name)}.npz", B=B, sh=shx, own=own, ks=np.array([r["k"] for r in rep if r.get("status") == "built" and r.get("type") in ROOFS]))
         d = tm0(B, blk, ids, name)
         if not stairs and not eaves: return d
         if E not in sys.path: sys.path.insert(0, E)

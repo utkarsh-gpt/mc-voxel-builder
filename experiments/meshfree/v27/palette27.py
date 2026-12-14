@@ -1,6 +1,6 @@
 """round 27 (v27/PLAN.md stages 1-4): a palette PLAN per build, palette-constrained painting, leak limiting, flat/shaped blocks.
 Switches N27_LEAK and N27_PAINT are default ON since 2026-12-10 (Utkarsh chose P_calm_two, pt48u): with no N27_* set the build is
-P_calm_two. N27_LEAK=0 N27_PAINT=0 gives A2 byte for byte. N27_SHAPE (D) and N27_A=mottled are opt-in. Rules written here BEFORE any palette27 build was scored.
+P_calm_two. N27_LEAK=0 N27_PAINT=0 gives A2 byte for byte. N27_A=mottled is opt-in (option D, N27_SHAPE, removed in the round 31 cleanup). Rules written here BEFORE any palette27 build was scored.
 
 Switches (env):
   N27_PLAN=1   Stage 1, report only: writes v27/cache/pal_<subject>.json + pal_<subject>.png (swatch strip); the model is unchanged.
@@ -8,8 +8,6 @@ Switches (env):
                pass and frame24's fallback variants may only use the build's palette ("palette_all").
   N27_PAINT=1  Stage 2: the wall/trim/roof/accent cells are painted from per-group ramps (below) instead of one block per material.
   N27_A=calm|mottled (default calm)   option A.   N27_B=two|single (default two)   option B.
-  N27_SHAPE=1  Stage 4 / option D: flat blocks (concrete, terracotta, quartz) join the table for trim/roof/accent groups (walls stay
-               textured); the caller also exports N24_FRAME=1 (frame24 stairs/slabs on trim/sills/cornices/roofs, r24 code).
   (option E, the list-prompt tweak, is NOT implemented: not approved.)
 
 Stage 1 rules (plan; deterministic, from the cached list + mat19's own pixel assignment, no new list call):
@@ -25,7 +23,7 @@ Stage 1 rules (plan; deterministic, from the cached list + mat19's own pixel ass
  R3 base block per group: the named block of the group's largest-share material when it is in the allowed table for the role and
     within 100 x dE_OK <= 30 of the listed colour (face: top for roof, side otherwise); else the allowed block of the same kind nearest
     to the listed colour. Groups are processed by share; a block is never in two groups (next nearest).
-    Allowed table: the v4b block table (textured, as A2). N27_SHAPE adds flat blocks for trim/roof/accent groups only.
+    Allowed table: the v4b block table (textured, as A2), flat blocks never.
  R4 ramp per group (A=calm: wall/roof 3 blocks, trim/accent 1; A=mottled: wall 5, roof 4, trim 3, accent 2): from the base, add
     neighbours darker then lighter alternately, each from the allowed table with: same kind; not in another group; |noise - base
     noise| <= 2.5 (table27 noise); hue within 30 deg of the base when both chroma >= 0.03, and chroma < 0.06 when the base chroma
@@ -121,7 +119,7 @@ FLAT = lambda i: (i.endswith("_concrete") or i == "terracotta" or (i.endswith("_
 
 # 2026-12-10 01:55 EST (pt48u): Utkarsh chose P_calm_two = N27_LEAK=1 N27_PAINT=1 N27_A=calm N27_B=two (N27_SHAPE/D off) as the new default.
 # So N27_LEAK and N27_PAINT are DEFAULT ON; N27_LEAK=0 / N27_PAINT=0 turn them off (both 0 = A2 byte for byte, unless N27_PLAN=1 reports).
-# N27_A=mottled and N27_SHAPE=1 stay opt-in. Before this change any non-empty value counted as on, so "0" was on.
+# N27_A=mottled stays opt-in. Before this change any non-empty value counted as on, so "0" was on.
 OFF_VALUES = ("", "0", "false", "off", "no")
 def ON(k, default=False):
     v = os.environ.get(k)
@@ -129,7 +127,7 @@ def ON(k, default=False):
     return v.strip().lower() not in OFF_VALUES
 def opts():
     return dict(plan=ON("N27_PLAN") or ON("N27_LEAK", True) or ON("N27_PAINT", True), leak=ON("N27_LEAK", True), paint=ON("N27_PAINT", True),
-                shape=ON("N27_SHAPE"), A=os.environ.get("N27_A", "calm"), B=os.environ.get("N27_B", "two"))
+                A=os.environ.get("N27_A", "calm"), B=os.environ.get("N27_B", "two"))
 CUR = {}          # subject of the build in progress, its plan, allowed table indices
 MHOOK = None      # round 29: N29_MATPATCH installs v29/matpatch29.mhook here (accent/trim blobs on walls); None = unchanged
 
@@ -151,8 +149,7 @@ def plan(s, mats, share, drawn, tb_names, ids, o, masses=None):
     """-> plan dict (rules R1-R6). mats: kept list materials; share/drawn: mat19's; tb_names: mat19's picks; ids: table ids"""
     import mat19
     T = c27.t27(); fam = mat19.families(); kind = lambda b: mat19.KIND.get(fam.get(b), "masonry")
-    flat_ok = {r: o["shape"] and r != "wall" for r in ("wall", "trim", "roof", "accent")}
-    def allowed(role): return [i for i in ids if i in T and (not FLAT(i) or flat_ok[role])]
+    def allowed(role): return [i for i in ids if i in T and not FLAT(i)]
     roles = [role_of(m["name"]) for m in mats]
     for j in range(len(mats)):
         if roles[j] == "accent" and share[j] > ACC_MAX_SHARE: roles[j] = "wall"
@@ -239,7 +236,7 @@ def plan(s, mats, share, drawn, tb_names, ids, o, masses=None):
         if g["role"] == "accent" and g["share"] > CHK["accent"]: flags.append(f"accent share {g['share']} > 0.10 ({g['members'][0]})")
     pal_paint = sorted({i for g in groups for i in g["ramp"] + ([g["salt"]] if g["salt"] else [])})
     if len(pal_paint) > CHK["total"]: flags.append(f"{len(pal_paint)} blocks > 15")
-    return dict(subject=s, opts={k: o[k] for k in ("A", "B", "shape", "paint", "leak")}, roles=roles, main=main, groups=groups, flags=flags,
+    return dict(subject=s, opts={k: o[k] for k in ("A", "B", "paint", "leak")}, roles=roles, main=main, groups=groups, flags=flags,
                 hue_span=round(span, 1), mat19_blocks=list(tb_names), listed_lab=[[float(x) for x in mat19._hexlab(m["colour"])] for m in mats], ramp_palette=pal_paint,
                 palette_all=pal_paint if o["paint"] else sorted(set(tb_names)),
                 materials=[dict(name=m["name"], listed=m["colour"], named=m.get("block"), share=round(float(share[j]), 3), role=roles[j],
@@ -343,10 +340,6 @@ def install(mat19, mass18, relief19=None):
     CUR["installed"] = True; v4b = mass18.v4b; CTX = mass18.CTX; F17 = mass18.F17
     if ON("N29_MATPATCH", True):                                         # round 29 fix 1b v2, default ON since round 30 (owner 2026-12-12; N29_MATPATCH=0 off)
         sys.path.insert(0, f"{E}/v29"); import matpatch29; matpatch29.install(sys.modules[__name__])
-    if o["shape"]:                                                        # option D: flat blocks join the table (trim/roof/accent only, R3)
-        ids0, labs0 = v4b.block_table(); B = c27.bj(); T = c27.t27()
-        add = [i for i in T if FLAT(i) and i not in ids0 and i in B]
-        v4b._T["t"] = (list(ids0) + add, np.vstack([labs0, np.array([B[i]["overall"]["lab"] for i in add], float)]))
     sc0 = mass18.score
     def score(name, s, *a, **k):
         CUR.update(s=s, name=name, plan=None, allow=None); return sc0(name, s, *a, **k)
@@ -469,7 +462,7 @@ def install(mat19, mass18, relief19=None):
         CTX["n27_slab"] = dict(swapped=n_sw, full=n_full)
         return tmj0(B, blk, ids, name)
     mass18.lib.to_model_json = to_model_json
-    if o["shape"] or ON("N24_FRAME", True):                       # round 30: FRAME default ON
+    if ON("N24_FRAME", True):                       # round 30: FRAME default ON
         try:
             sys.path.insert(0, f"{E}/v24"); import frame24
             v0 = frame24.variant

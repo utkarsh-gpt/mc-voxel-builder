@@ -131,7 +131,8 @@ def split(subs):
         print(tag, "kept", rep["kept"], "dropped", rep["dropped"], "| cells:", rep["cells"], flush=True)
     json.dump(allrep, open(rp, "w"), indent=1)
 
-REMOVED30 = ("N23_B", "N23_B2INK", "N23_B2PATCH", "N23_B2SMOOTH", "N23_B2MEAN", "N26_SHADE", "N26_LIT", "N26_WIN", "N29_SHADE", "N29_HUE", "N26_B1")   # round 30 W4: rejected switches, code removed
+REMOVED30 = ("N23_B", "N23_B2INK", "N23_B2PATCH", "N23_B2SMOOTH", "N23_B2MEAN", "N26_SHADE", "N26_LIT", "N26_WIN", "N29_SHADE", "N29_HUE", "N26_B1",
+             "N26_WINC", "N26_PHOTO", "N30_PHOTO_FORCE", "N29_TOPFIX", "N27_SHAPE", "N31_EAVE_DEBUG")   # round 30 W4 + round 31 cleanup: never-adopted switches, code removed
 def _on31(k): return os.environ.get(k, "1").strip().lower() not in ("", "0", "false", "off", "no")   # round 30: switches made default ON by the owner
 _ENV = {}                                                         # round 30 B1: the wrappers below are installed once per process
 def _switches(): return tuple(sorted((k, v) for k, v in os.environ.items() if k[:1] == "N" and k[1:3].isdigit() and "_" in k))
@@ -160,11 +161,9 @@ def _install(mass18, feat17, h16, H14, lib):
     import relief19; relief19.install(mass18)                    # round 20: panes and other non-cube blocks written per cell
     if not os.environ.get("N22_NOROOF"): import roof22; roof22.install(mass18)   # round 22: gable and hip roofs from the list
     gone = [k for k in REMOVED30 if os.environ.get(k)]
-    if gone: raise SystemExit(f"{gone}: rejected in rounds 23-29, code removed in round 30 W4 (git revert that commit to get it back)")
+    if gone: raise SystemExit(f"{gone}: rejected or never adopted in rounds 23-31, code removed (round 30 W4, round 31 cleanup; git revert that commit to get it back)")
     if os.environ.get("N23_A"): sys.path.insert(0, f"{E}/v23"); import r23; r23.install(mass18)   # round 23 track A (on in every cycle)
     if _on31("N24_FRAME"): sys.path.insert(0, f"{E}/v24"); import frame24; frame24.install(mass18)   # round 24 (default ON since round 30, owner 2026-12-12; N24_FRAME=0 off)
-    if os.environ.get("N26_WINC"): sys.path.insert(0, f"{E}/v26"); import detail26; detail26.install_winc()   # round 26 detail (default off)
-    if os.environ.get("N26_PHOTO"): sys.path.insert(0, f"{E}/v26"); import photo26; photo26.install(lib, mass18)   # round 26 photo nudge (default off)
     sys.path.insert(0, f"{E}/v27"); import palette27; palette27.install(mat19, mass18)   # round 27 palette (LEAK + PAINT calm/two = P_calm_two default ON since 2026-12-10; N27_LEAK=0 N27_PAINT=0 -> A2)
     import plan19; vm0 = lib.view_masks
     def vm(V, W, H, D, R_):
@@ -189,14 +188,12 @@ def build(subs, model="sonnet"):
     for s in subs:
         views, a0, rho, sel = H14.select(s); print("select", s, json.dumps(sel), flush=True); out[f"sel_{s}"] = sel
         lst = the_list(mass18, s, views, model); print("materials", s, (lst or {}).get("materials"), flush=True); print("size", s, lst.get("size_blocks"), "->", mass18.foot_blocks(lst), "blocks", flush=True)
-        if os.environ.get("N26_PHOTO") and lst: import photo26; a0, lst = photo26.adjust(s, a0, lst)   # round 26 (default off)
         if lst: print("list", s, {k: lst[k] for k in ("usd", "usd_plain", "tokens_in", "tokens_out", "seconds", "bad_lines")}, "masses", len(lst["masses"]), "features", len(lst["features"]), flush=True)
         # the sheet's top plan is used (outline, courtyards, roof colours) when split8 kept it and its depth ratio is in the
         # consensus cluster, or when split8 dropped it only for its aspect (it is stretched to the footprint anyway)
         tp = f"{HERE}/views/o5_{s}/top.png"; why = json.load(open(f"{HERE}/split19_report.json"))[f"o5_{s}"]["checks"]["dropped"].get("top", "")
         top_ok = os.path.exists(tp) and (any(e.startswith(f"o5_{s}.top=") and e.endswith("*") for e in sel["estimators"]) or why.startswith("footprint aspect off"))
         if os.environ.get("N23_A"): import r23; top_ok, why = r23.accept_top(s, sel, tp, why, top_ok)   # round 23 track A rule 1
-        if os.environ.get("N29_TOPFIX", "").strip() not in ("", "0", "false", "off", "no"): sys.path.insert(0, f"{E}/v29"); import topfix29; top_ok, why, tp = topfix29.decide(s, sel, tp, why, top_ok)   # round 29 fix 2 (default off)
         print("top plan", s, "used" if top_ok else "not used", why, flush=True)
         for v, cfg in (("M18", dict(features=True, mass=True)),):
             vw = dict(views, top=tp) if top_ok and not os.environ.get("N19_NOTOP") else views
