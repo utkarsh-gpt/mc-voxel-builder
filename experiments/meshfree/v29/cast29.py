@@ -1,5 +1,5 @@
 """round 29, fix 3 (N29_CAST): per-sheet colour correction toward the photo, applied to the photo builds' panels as they are loaded
-(lib.load_view wrapped), i.e. before mat19 / feat17 / palette27 see any colour. Default OFF while testing.
+(lib.load_view wrapped), i.e. before mat19 / feat17 / palette27 see any colour. Default OFF while testing (now default ON as =2, see the end of this docstring).
 Rules written BEFORE any N29_CAST build was scored (pre-registration).
 
 Evidence (v29/truth29.py on BASE29, cache/truth29_BASE29.json; OKLab, dE x100): UC's sheet is close to its photo (weighted per-material
@@ -33,14 +33,15 @@ AMENDMENT W7 (round 31, written 2026-12-13 BEFORE any Wonders build with CAST; s
   Criteria (PLAN W7, pre-registered): every build's weighted per-material dE to its photo (truth29 metric, k=3; v31/w7score.py)
   not up by > 0.5 vs the same build without CAST, and none judged "wildly" recoloured by eye (overview + crops of every build it
   fires on); builds where it does not fire byte-identical. Reported, not gating: the dE change on Taj and Machu (W6 targets).
-  Default stays off unless the owner picks it."""
+  Default stays off unless the owner picks it.
+DEFAULT ON (owner, 2026-12-14, after the W7 result): N29_CAST unset = 2; N29_CAST=0 turns it off."""
 import os, sys, re, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); E = os.path.dirname(HERE)
 SUBS = ("st_james", "university_college", "robarts", "mississauga_ss", "cathedral")
 K, AB, LMAX = 0.75, 0.02, 0.06
-V2 = os.environ.get("N29_CAST", "").strip() == "2"; G2 = 1.25
-if os.environ.get("N29_CAST", "").strip() not in ("", "0", "2"): raise SystemExit("N29_CAST: only =2 exists (v1 rejected in round 29, removed in round 30 W4)")
+V2 = os.environ.get("N29_CAST", "2").strip() == "2"; G2 = 1.25
+if os.environ.get("N29_CAST", "2").strip() not in ("", "0", "2"): raise SystemExit("N29_CAST: only =2 exists (v1 rejected in round 29, removed in round 30 W4)")
 WOND = ("petra", "chichen_itza", "great_wall", "taj_mahal", "christ_redeemer", "machu_picchu", "colosseum")   # amendment W7
 PAR = {}; RX = re.compile(r"/views/o5_([a-z_]+?)/(front|right|back|left|top)\.png$")
 def _wonder_px(s, T):

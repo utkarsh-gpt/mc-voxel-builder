@@ -330,3 +330,8 @@ LIGHTNESS (sheet L 0.85 / 0.72 / 0.84 vs photo 0.66 / 0.46 / 0.52) and v2 never 
 lighting; darkening white marble toward a shaded photo is not a safe general rule). So CAST=2 is safe but only matters for UC.
 Owner decision: CAST=2 default on (only UC really changes) or leave it opt-in. Renders: v31/renders/w7_cast.png, w7_taj_zoom.png,
 w7_colosseum_zoom.png.
+
+### CAST=2 default ON (owner, 2026-12-14: "sure leave it on and move on")
+N29_CAST unset now = 2 (v19/new19.py, v29/cast29.py); N29_CAST=0 turns it off. Proof: runs F31 + W_def3 built with no switches
+are byte-identical to the tested C31 + W_cast builds, 20 / 20.
+Defaults now: P_calm_two, MATPATCH=2, FRAME+F2, loose30, OPEN, KIND, BOWL, CAST=2. Opt-in: PHOTO, SHAPE, WINC.

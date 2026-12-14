@@ -171,7 +171,7 @@ def _install(mass18, feat17, h16, H14, lib):
         if r: print("top plan read:", r, flush=True)
         return vm0(V, W, H, D, R_)
     lib.view_masks = vm
-    if os.environ.get("N29_CAST", "").strip() not in ("", "0", "false", "off", "no"): sys.path.insert(0, f"{E}/v29"); import cast29; cast29.install(lib)   # round 29 fix 3 (default off)
+    if os.environ.get("N29_CAST", "2").strip() not in ("", "0", "false", "off", "no"): sys.path.insert(0, f"{E}/v29"); import cast29; cast29.install(lib)   # round 29 fix 3 (=2 default ON, owner 2026-12-14; N29_CAST=0 off)
     if _on31("N31_KIND"): sys.path.insert(0, f"{E}/v31"); import kind31; kind31.install(mass18)   # round 31 H2 inside type (paid ~$0.023, cached per sheet; default ON, owner 2026-12-12; N31_KIND=0 off)
     if _on31("N31_OPEN"): sys.path.insert(0, f"{E}/v31"); import open31; open31.install(mass18)   # round 31 H1' OPEN (default ON, owner 2026-12-12; N31_OPEN=0 off)
     if _on31("N31_BOWL"): sys.path.insert(0, f"{E}/v31"); import bowl31; bowl31.install(mass18)   # round 31 H3 bowl (after OPEN; default ON, owner 2026-12-13; N31_BOWL=0 off)
