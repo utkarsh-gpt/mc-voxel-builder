@@ -1,0 +1,83 @@
+{
+ "r20_tavern": {
+  "stairs_planned": 306,
+  "eaves_planned": 11,
+  "corners": 0,
+  "roofs": 2,
+  "stairs": 293,
+  "kept_full": 13,
+  "eaves_stairs": 2,
+  "eaves_slab": 3,
+  "no_variant": 0,
+  "grew": false,
+  "why": {
+   "covered": 13
+  }
+ },
+ "m18_university_college": {
+  "stairs_planned": 391,
+  "eaves_planned": 91,
+  "corners": 0,
+  "roofs": 9,
+  "stairs": 391,
+  "kept_full": 0,
+  "eaves_stairs": 72,
+  "eaves_slab": 19,
+  "no_variant": 0,
+  "grew": false
+ },
+ "m18_st_james": {
+  "stairs_planned": 521,
+  "eaves_planned": 32,
+  "corners": 0,
+  "roofs": 3,
+  "stairs": 507,
+  "kept_full": 14,
+  "eaves_stairs": 32,
+  "eaves_slab": 0,
+  "no_variant": 0,
+  "grew": false,
+  "why": {
+   "covered": 14
+  }
+ },
+ "m18_cathedral": {
+  "stairs_planned": 0,
+  "eaves_planned": 29,
+  "corners": 0,
+  "roofs": 2,
+  "stairs": 0,
+  "kept_full": 0,
+  "eaves_stairs": 25,
+  "eaves_slab": 4,
+  "no_variant": 0,
+  "grew": false
+ },
+ "m18_great_wall": {
+  "stairs_planned": 396,
+  "eaves_planned": 0,
+  "corners": 0,
+  "roofs": 2,
+  "stairs": 389,
+  "kept_full": 7,
+  "eaves_stairs": 0,
+  "eaves_slab": 0,
+  "no_variant": 0,
+  "grew": false,
+  "why": {
+   "covered": 7
+  }
+ },
+ "m18_taj_mahal": {
+  "stairs_planned": 4,
+  "eaves_planned": 4,
+  "corners": 0,
+  "roofs": 3,
+  "stairs": 4,
+  "kept_full": 0,
+  "eaves_stairs": 0,
+  "eaves_slab": 4,
+  "no_variant": 0,
+  "grew": false
+ }
+}

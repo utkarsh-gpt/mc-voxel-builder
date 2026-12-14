@@ -335,3 +335,22 @@ w7_colosseum_zoom.png.
 N29_CAST unset now = 2 (v19/new19.py, v29/cast29.py); N29_CAST=0 turns it off. Proof: runs F31 + W_def3 built with no switches
 are byte-identical to the tested C31 + W_cast builds, 20 / 20.
 Defaults now: P_calm_two, MATPATCH=2, FRAME+F2, loose30, OPEN, KIND, BOWL, CAST=2. Opt-in: PHOTO, SHAPE, WINC.
+
+### E1 result (2026-12-14, $0): eaves + 45-degree stairs (N31_EAVE=1, rules v31/eave31.py, pre-registered 8a4b7e9 + amendment 1 ffb7dbd)
+Runs V31 + W_eave vs F31 + W_def3 (current defaults). 15 / 20 byte-identical (no pitched roof touched, or the change fell on a
+floating piece loose30 removes: Taj, 4 cells on a 282-cell loose roof piece). Stats: v31/eave31_stats.json.
+
+| build | stairs placed | kept full (block on top) | eaves (stairs / slab) |
+|---|---|---|---|
+| tavern | 293 | 13 | 2 / 3 |
+| St James | 507 | 14 | 32 / 0 |
+| University College | 391 | 0 | 72 / 19 |
+| cathedral | 0 | 0 | 25 / 4 |
+| Great Wall | 389 | 7 | 0 / 0 |
+
+By eye (v31/renders/e1_closeups.png, e1_side.png, e1_<build>.png): the stairs work as meant: 45-degree steps on St James' and the
+tavern's gables now read as stair profiles (smaller steps on the silhouette) and the roof faces get a finer tiled line pattern;
+nothing broken, no holes. But the change is SMALL: at full-build scale it is hard to see. Eaves almost never fire: these roofs
+already overhang their walls (tavern, pagoda skirts), or stand behind a parapet / timber band (St James, cathedral), so E2's
+"roof sits on a wall" condition holds only along a few runs. Pagoda (tier roofs, slab pitches) and castle (cones) unchanged.
+Owner decision: default on (small, safe improvement) or drop.
