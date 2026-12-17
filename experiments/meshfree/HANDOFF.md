@@ -1,5 +1,7 @@
 # Bloxy mesh-free sheet pipeline: handoff, rounds 23-29 + Seven Wonders (2026-12-10, America/Toronto)
 
+> **Newer handoff: `HANDOFF_r30-31.md` (2026-12-16).** Its sections 3-5 replace sections 3, 4 and 9 below (defaults, switches, plans).
+
 Folder `experiments/meshfree/` of utkarsh-gpt/mc-voxel-builder, branch **`meshfree-rounds-17-22`** (this checkpoint is fast-forwarded
 onto it; the branch started at round 22 `3243a66`). Written so Utkarsh can continue on his own machine. Dec 9 = the day we picked up
 from the round 17-22 checkpoint; everything below Dec 9 onward was local-only until this push.
